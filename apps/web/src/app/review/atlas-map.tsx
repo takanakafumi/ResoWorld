@@ -301,7 +301,7 @@ export const AtlasMap = memo(function AtlasMap({
     mapRevision,
     canvasRef: areaZoneCanvasRef,
     areaZones: scene.areaZones,
-    visible: natureFilter === "all" && connectionVisibility.lens && recognitionLens !== "overview",
+    visible: explorationMode !== "stratum" && natureFilter === "all" && connectionVisibility.lens && recognitionLens !== "overview",
   });
 
   const ghostDotCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -375,6 +375,7 @@ export const AtlasMap = memo(function AtlasMap({
     natureFilter,
     activeArtifactOverlay,
     recognitionLens,
+    explorationMode,
     settledViewport,
   });
 
@@ -407,13 +408,14 @@ export const AtlasMap = memo(function AtlasMap({
       .filter((spot): spot is ReviewAtlasSpot => Boolean(spot));
   }, [focusedAreaZone, spots]);
 
+  const { open: fieldSearchOpen, close: closeFieldSearch } = fieldSearch;
   useEffect(() => {
-    if (!fieldSearch.open && !selectedArtifactSiteId && connectionChoiceIds.length === 0 && !focusedAreaZone) return;
+    if (!fieldSearchOpen && !selectedArtifactSiteId && connectionChoiceIds.length === 0 && !focusedAreaZone) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
-      if (fieldSearch.open) {
+      if (fieldSearchOpen) {
         event.preventDefault();
-        fieldSearch.close();
+        closeFieldSearch();
       } else if (selectedArtifactSiteId) {
         event.preventDefault();
         setSelectedArtifactSiteId(null);
@@ -428,7 +430,7 @@ export const AtlasMap = memo(function AtlasMap({
     };
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [fieldSearch, selectedArtifactSiteId, connectionChoiceIds.length, focusedAreaZone, onClearMapConnection]);
+  }, [fieldSearchOpen, closeFieldSearch, selectedArtifactSiteId, connectionChoiceIds.length, focusedAreaZone, onClearMapConnection]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;

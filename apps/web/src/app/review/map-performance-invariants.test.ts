@@ -107,11 +107,13 @@ describe("Map Pan/Zoom Performance Invariants (Issue #53 Phase 1+2)", () => {
     ).toBe(false);
   });
 
-  it("offloads non-active ghost and OVERVIEW markers to Retina 2D Canvas and hit-tests clicks in AtlasMap (Issues #54 & #55)", () => {
+  it("offloads non-active ghost and OVERVIEW markers via explicit 3-mode resolver without hijacking STRATUM (Issues #54 & #55)", () => {
     const atlasMapSrc = fs.readFileSync(path.resolve(__dirname, "atlas-map.tsx"), "utf-8");
     const markersHookSrc = fs.readFileSync(path.resolve(__dirname, "use-map-markers.ts"), "utf-8");
     expect(markersHookSrc).toContain("partitionUnifiedMarkers(unifiedMarkers,");
-    expect(markersHookSrc).toContain("isOverviewMode: !topicScope");
+    expect(markersHookSrc).toContain("resolveMapMarkerPartitionMode(");
+    expect(markersHookSrc).toContain("explorationMode");
+    expect(markersHookSrc).not.toContain("isOverviewMode");
     expect(atlasMapSrc).toContain("useMapMarkers(");
     expect(atlasMapSrc).toContain("syncSettledViewport()");
     expect(atlasMapSrc).toContain("useGhostDotOverlay(");

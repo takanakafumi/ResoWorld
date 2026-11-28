@@ -8,6 +8,7 @@ import type { ArtifactOverlayId } from "@/domain/archaeology/artifact-overlay-ty
 import type { MapConnectionProjection } from "@/domain/map/connections";
 import {
   partitionUnifiedMarkers,
+  resolveMapMarkerPartitionMode,
   type GhostDotDescriptor,
   type MapViewportBounds,
 } from "@/domain/map/ghost-dots";
@@ -89,6 +90,7 @@ type UseMapMarkersOptions = {
   natureFilter: MapNatureFilter;
   activeArtifactOverlay: ArtifactOverlayId;
   recognitionLens: string;
+  explorationMode: "lens" | "stratum";
   settledViewport: { zoom: number; bounds: MapViewportBounds } | null;
 };
 
@@ -124,6 +126,7 @@ export function useMapMarkers({
   natureFilter,
   activeArtifactOverlay,
   recognitionLens,
+  explorationMode,
   settledViewport,
 }: UseMapMarkersOptions) {
   const markersMapRef = useRef<Map<string, ManagedMarker>>(new Map());
@@ -158,8 +161,14 @@ export function useMapMarkers({
       activeArtifactOverlay,
     });
 
+    const partitionMode = resolveMapMarkerPartitionMode({
+      explorationMode,
+      recognitionLens,
+      hasTopicScope: Boolean(topicScope),
+    });
+
     const { domMarkers, ghostDots } = partitionUnifiedMarkers(unifiedMarkers, {
-      isOverviewMode: !topicScope,
+      mode: partitionMode,
       zoom: settledViewport?.zoom,
       bounds: settledViewport?.bounds,
     });
@@ -213,6 +222,13 @@ export function useMapMarkers({
         } else {
           delete el.dataset.focusAura;
           el.style.removeProperty("--focus-color");
+        }
+        if (marker.isProvenanceOrigin && (marker.isOriginEmphasized || marker.isActive)) {
+          el.classList.add(cls.mapFocusedOriginMarker);
+          el.dataset.focusedOrigin = "true";
+        } else {
+          el.classList.remove(cls.mapFocusedOriginMarker);
+          delete el.dataset.focusedOrigin;
         }
         continue;
       }
@@ -407,6 +423,7 @@ export function useMapMarkers({
     activeArtifactOverlay,
     activeMapConnectionId,
     containerRef,
+    explorationMode,
     focusedViewport,
     ghostDotOverlayRef,
     ghostDotsRef,

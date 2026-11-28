@@ -4,13 +4,69 @@ import {
   findNearestGhostDotAtPoint,
   partitionUnifiedMarkers,
   projectGhostDotsToScreen,
+  resolveMapMarkerPartitionMode,
 } from "@/domain/map/ghost-dots";
 import { projectMapMarkers, type TopicMapScope } from "@/domain/map/markers";
+import {
+  CHRONOLOGICAL_STRATA,
+  buildClaimsByIdMap,
+  getSpotStratumMemberships,
+} from "@/domain/review/stratum-types";
 import type { ReviewAtlasSpot, ReviewDataset } from "@/domain/review/types";
 
-describe("Non-DOM Ghost Dots Partition, Projection & Hit-Testing (Issue #54 Phase 3)", () => {
+describe("Non-DOM Ghost Dots Partition, Projection & Hit-Testing (Issue #54 / #55 / Tri-Mode Invariants)", () => {
   const dataset = publishedDataset as unknown as ReviewDataset;
   const spots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];
+
+  it("resolves exhaustive 3-mode marker partitioning deterministically without sniffing STRATUM as OVERVIEW", () => {
+    // STRATUM mode ALWAYS resolves to "stratum" even when topicScope is absent and recognitionLens is overview
+    expect(
+      resolveMapMarkerPartitionMode({
+        explorationMode: "stratum",
+        recognitionLens: "overview",
+        hasTopicScope: false,
+      }),
+    ).toBe("stratum");
+    expect(
+      resolveMapMarkerPartitionMode({
+        explorationMode: "stratum",
+        recognitionLens: "religion",
+        hasTopicScope: false,
+      }),
+    ).toBe("stratum");
+    expect(
+      resolveMapMarkerPartitionMode({
+        explorationMode: "stratum",
+        recognitionLens: "mythology",
+        hasTopicScope: true,
+      }),
+    ).toBe("stratum");
+
+    // LENS mode with topicScope resolves to "lens-topic"
+    expect(
+      resolveMapMarkerPartitionMode({
+        explorationMode: "lens",
+        recognitionLens: "mythology",
+        hasTopicScope: true,
+      }),
+    ).toBe("lens-topic");
+
+    // OVERVIEW (or LENS without topicScope) resolves to "overview"
+    expect(
+      resolveMapMarkerPartitionMode({
+        explorationMode: "lens",
+        recognitionLens: "overview",
+        hasTopicScope: false,
+      }),
+    ).toBe("overview");
+    expect(
+      resolveMapMarkerPartitionMode({
+        explorationMode: "lens",
+        recognitionLens: "overview",
+        hasTopicScope: true,
+      }),
+    ).toBe("overview");
+  });
 
   it("offloads non-active ghost markers to Canvas in LENS mode, reducing DOM markers drastically", () => {
     // Pick a realistic 10-spot LENS topic scope out of 200+ spots
@@ -33,7 +89,12 @@ describe("Non-DOM Ghost Dots Partition, Projection & Hit-Testing (Issue #54 Phas
       natureFilter: "all",
     });
 
-    const { domMarkers, ghostDots } = partitionUnifiedMarkers(unified);
+    const mode = resolveMapMarkerPartitionMode({
+      explorationMode: "lens",
+      recognitionLens: "mythology",
+      hasTopicScope: true,
+    });
+    const { domMarkers, ghostDots } = partitionUnifiedMarkers(unified, { mode });
     const visibleDomMarkers = domMarkers.filter((m) => m.isVisible);
 
     // Topic-related spots remain rich DOM markers; ~190 off-topic ghost spots move to Canvas
@@ -63,7 +124,9 @@ describe("Non-DOM Ghost Dots Partition, Projection & Hit-Testing (Issue #54 Phas
       natureFilter: "all",
     });
 
-    const { domMarkers, ghostDots } = partitionUnifiedMarkers(unified);
+    const { domMarkers, ghostDots } = partitionUnifiedMarkers(unified, {
+      mode: "lens-topic",
+    });
     expect(domMarkers.some((m) => m.id === clickedGhostSpot.id && m.isActive)).toBe(true);
     expect(ghostDots.some((d) => d.id === clickedGhostSpot.id)).toBe(false);
   });
@@ -114,7 +177,7 @@ describe("Non-DOM Ghost Dots Partition, Projection & Hit-Testing (Issue #54 Phas
     });
 
     const { domMarkers, ghostDots } = partitionUnifiedMarkers(unified, {
-      isOverviewMode: true,
+      mode: "overview",
       zoom: 7.5,
       bounds: { west: 128.5, south: 31.0, east: 136.0, north: 36.0 },
     });
@@ -149,7 +212,7 @@ describe("Non-DOM Ghost Dots Partition, Projection & Hit-Testing (Issue #54 Phas
     };
 
     const { domMarkers, ghostDots } = partitionUnifiedMarkers(unified, {
-      isOverviewMode: true,
+      mode: "overview",
       zoom: 12.0,
       bounds: chikuhoBounds,
     });
@@ -163,5 +226,106 @@ describe("Non-DOM Ghost Dots Partition, Projection & Hit-Testing (Issue #54 Phas
     // Off-screen spots (~180+ in other prefectures/regions) stay culled out of DOM!
     expect(visibleDomIds.length).toBeLessThan(35);
     expect(ghostDots.length).toBeGreaterThanOrEqual(150);
+  });
+
+  it("End-to-End STRATUM State Slice: preserves 100% of multi-stratum aura badges and 0-layer dimming as DOM markers at all zoom levels (Principle 12)", () => {
+    const stratumContext = {
+      claimsById: buildClaimsByIdMap(dataset.claims),
+      connections: dataset.atlas?.connections ?? [],
+    };
+    const allMemberships = getSpotStratumMemberships(spots, CHRONOLOGICAL_STRATA, stratumContext);
+    const stratumCountBySpotId = new Map<string, number>();
+    for (const [spotId, membership] of allMemberships) {
+      if (membership.strataCount >= 1) {
+        stratumCountBySpotId.set(spotId, membership.strataCount);
+      }
+    }
+
+    const partitionMode = resolveMapMarkerPartitionMode({
+      explorationMode: "stratum",
+      recognitionLens: "overview",
+      hasTopicScope: false,
+    });
+    expect(partitionMode).toBe("stratum");
+
+    // Case A: Default STRATUM view (all 5 strata selected -> highlightedSpotIds is [])
+    const allStrataUnified = projectMapMarkers({
+      spots,
+      suggestions: [],
+      suggestionsVisible: false,
+      suggestionStatuses: {},
+      selectedSpotId: "",
+      highlightedSpotIds: [],
+      mapConnections: [],
+      focusedViewport: false,
+      topicScope: null,
+      stratumCountBySpotId,
+      natureFilter: "all",
+    });
+
+    const wideBounds = { west: 128.5, south: 31.0, east: 136.0, north: 36.0 };
+    const closeBounds = { west: 130.60, south: 33.56, east: 130.72, north: 33.68 };
+
+    for (const viewport of [
+      { zoom: 7.5, bounds: wideBounds },
+      { zoom: 9.5, bounds: wideBounds },
+      { zoom: 12.0, bounds: closeBounds },
+    ]) {
+      const { domMarkers, ghostDots } = partitionUnifiedMarkers(allStrataUnified, {
+        mode: partitionMode,
+        zoom: viewport.zoom,
+        bounds: viewport.bounds,
+      });
+
+      // Zero markers may be hijacked into Canvas dots in STRATUM mode at any zoom level
+      expect(ghostDots).toEqual([]);
+      const visibleDom = domMarkers.filter((m) => m.isVisible && m.kind === "visited");
+      expect(visibleDom.length).toBe(spots.length);
+
+      // Multi-stratum sanctuaries (2..5層) retain rich DOM attributes (badge + aura)
+      const multiStratumDom = visibleDom.filter((m) => m.isMultiStratum && (m.stratumCount ?? 0) >= 2);
+      expect(multiStratumDom.length).toBeGreaterThanOrEqual(20);
+      expect(multiStratumDom.every((m) => (m.stratumCount ?? 0) >= 2)).toBe(true);
+
+      // 0-layer spots retain stratumCount === 0 so CSS dimming applies rather than blazing as Canvas dots
+      const zeroLayerDom = visibleDom.filter((m) => m.stratumCount === 0);
+      expect(zeroLayerDom.length).toBeGreaterThanOrEqual(10);
+    }
+
+    // Case B: Single-stratum filter (e.g., L1 古層のみ) -> non-matching spots STILL remain DOM (dimmed by data-stratum-count="0")
+    const l1Only = [CHRONOLOGICAL_STRATA[0]];
+    const l1Memberships = getSpotStratumMemberships(spots, l1Only, stratumContext);
+    const l1CountMap = new Map<string, number>();
+    const l1MatchingSpotIds: string[] = [];
+    for (const [spotId, membership] of l1Memberships) {
+      if (membership.strataCount >= 1) {
+        l1CountMap.set(spotId, membership.strataCount);
+        l1MatchingSpotIds.push(spotId);
+      }
+    }
+
+    const singleStratumUnified = projectMapMarkers({
+      spots,
+      suggestions: [],
+      suggestionsVisible: false,
+      suggestionStatuses: {},
+      selectedSpotId: "",
+      highlightedSpotIds: l1MatchingSpotIds,
+      mapConnections: [],
+      focusedViewport: false,
+      topicScope: null,
+      stratumCountBySpotId: l1CountMap,
+      natureFilter: "all",
+    });
+
+    const singleResult = partitionUnifiedMarkers(singleStratumUnified, {
+      mode: partitionMode,
+      zoom: 7.5,
+      bounds: wideBounds,
+    });
+    expect(singleResult.ghostDots).toEqual([]);
+    expect(singleResult.domMarkers.filter((m) => m.isVisible && m.kind === "visited").length).toBe(
+      spots.length,
+    );
   });
 });

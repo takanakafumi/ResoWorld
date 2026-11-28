@@ -157,9 +157,10 @@ export function useMapCameraControls({
 
   useEffect(() => {
     if (!mapRevision || !mapRef.current) return;
+    const latestCamera = sceneRef.current.camera;
 
     const { command, nextPannedKey } = decideCameraCommand({
-      camera,
+      camera: latestCamera,
       isInitial: isInitialLoadRef.current,
       autoZoom: autoCameraZoom,
       lastPannedKey: lastPannedTargetRef.current,
@@ -171,11 +172,11 @@ export function useMapCameraControls({
     lastPannedTargetRef.current = nextPannedKey;
 
     if (command.type === "fit") {
-      handleFitCamera(camera);
+      handleFitCamera(latestCamera);
     } else if (command.type === "pan") {
       handlePanToPoint(command.longitude, command.latitude);
     }
-  }, [cameraKey, mapRevision, autoCameraZoom, handleFitCamera, handlePanToPoint, camera, mapRef]);
+  }, [cameraKey, mapRevision, autoCameraZoom, handleFitCamera, handlePanToPoint, mapRef]);
 
   return {
     autoCameraZoom,

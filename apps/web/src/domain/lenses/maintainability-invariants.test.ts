@@ -286,4 +286,160 @@ describe("Maintainability Ratchet Guards (Structural CI Enforcement)", () => {
 
     expect(overlaps).toEqual([]);
   });
+
+  it("Invariant M5: CSS module alias integrity (zero wrong-module refs, zero cross-module selector fractures, zero new undefined classes)", () => {
+    /**
+     * 既存コードに元々存在していた未定義クラス参照（62f8027 以前からのレガシー残骸）。
+     * 新規追加は厳禁。対象参照を整理したら必ずここから削除する引き下げ専用ラチェット。
+     */
+    const LEGACY_PHANTOM_CSS_CLASS_REFS = new Set<string>([
+      "artifactTrajectoryGroup",
+      "edgeBadgeGroup",
+      "factionActiveDescription",
+      "factionActiveDetail",
+      "factionActiveHeader",
+      "factionActiveKind",
+      "factionActiveTitle",
+      "factionSpotArrow",
+      "factionSpotIcon",
+      "factionSpotName",
+      "genealogySpotAction",
+      "historicalOverlayLineGroup",
+      "lensInspectorContent",
+      "lensNodeTitle",
+      "routeQuestionCallout",
+      "stratumBasisClaim",
+      "stratumBasisKind",
+      "stratumBasisSource",
+      "stratumBasisTopic",
+      "stratumBasisTradition",
+      "stratumScrollContent",
+    ]);
+
+    const cssModules = new Map<string, Set<string>>();
+    for (const name of fs.readdirSync(REVIEW_ROOT)) {
+      if (!name.endsWith(".module.css")) continue;
+      const raw = fs.readFileSync(path.join(REVIEW_ROOT, name), "utf8");
+      const strippedGlobal = raw.replace(/:global\([^)]*\)/g, "");
+      cssModules.set(name, extractCssClassNames(strippedGlobal));
+    }
+
+    const reviewTsFiles = fs
+      .readdirSync(REVIEW_ROOT)
+      .filter((name) => (name.endsWith(".ts") || name.endsWith(".tsx")) && !name.includes(".test."))
+      .sort();
+
+    const wrongModuleViolations: string[] = [];
+    const newPhantomViolations: string[] = [];
+    const seenLegacyPhantoms = new Set<string>();
+    const usedInModule = new Map<string, Set<string>>();
+    const cssImportRegex = /import\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s+from\s+["']\.\/([a-zA-Z0-9_.-]+\.module\.css)["']/g;
+
+    for (const fileName of reviewTsFiles) {
+      const content = fs.readFileSync(path.join(REVIEW_ROOT, fileName), "utf8");
+      const aliasToCss = new Map<string, string>();
+      for (const match of content.matchAll(cssImportRegex)) {
+        aliasToCss.set(match[1], match[2]);
+      }
+
+      for (const [alias, cssFile] of aliasToCss) {
+        const definedClasses = cssModules.get(cssFile);
+        if (!definedClasses) {
+          wrongModuleViolations.push(`${fileName} imports missing CSS module ${cssFile}`);
+          continue;
+        }
+        let usedSet = usedInModule.get(cssFile);
+        if (!usedSet) {
+          usedSet = new Set<string>();
+          usedInModule.set(cssFile, usedSet);
+        }
+
+        const propAccessRegex = new RegExp(`\\b${alias}\\.([a-zA-Z_][a-zA-Z0-9_-]*)`, "g");
+        for (const propMatch of content.matchAll(propAccessRegex)) {
+          const className = propMatch[1];
+          usedSet.add(className);
+          if (definedClasses.has(className)) continue;
+
+          // M5a: Does this class exist in ANOTHER CSS module? (Fatal wrong-module reference!)
+          const otherModules = [...cssModules.entries()]
+            .filter(([otherFile, set]) => otherFile !== cssFile && set.has(className))
+            .map(([otherFile]) => otherFile);
+
+          if (otherModules.length > 0) {
+            wrongModuleViolations.push(
+              `${fileName}: ${alias}.${className} is not in ${cssFile} — it is defined in ${otherModules.join(", ")}!`,
+            );
+          } else if (LEGACY_PHANTOM_CSS_CLASS_REFS.has(className)) {
+            seenLegacyPhantoms.add(className);
+          } else {
+            // M5b: Newly introduced typo / missing CSS class
+            newPhantomViolations.push(
+              `${fileName}: ${alias}.${className} is not defined in ${cssFile} or any other CSS module!`,
+            );
+          }
+        }
+      }
+    }
+
+    // M5b downward ratchet: ensure cleaned-up legacy phantom entries are removed
+    const staleLegacyPhantoms = [...LEGACY_PHANTOM_CSS_CLASS_REFS]
+      .filter((cls) => !seenLegacyPhantoms.has(cls))
+      .sort();
+
+    // M5c: Cross-module descendant selector fracture (CSS references a class only applied by a different module)
+    const crossModuleSelectorFractures: string[] = [];
+    for (const [cssFile, classesInCss] of cssModules) {
+      const ownUsed = usedInModule.get(cssFile) ?? new Set<string>();
+      for (const cls of classesInCss) {
+        if (ownUsed.has(cls)) continue;
+        const otherOwners = [...usedInModule.entries()]
+          .filter(([otherFile, usedSet]) => otherFile !== cssFile && usedSet.has(cls))
+          .map(([otherFile]) => otherFile);
+        if (otherOwners.length > 0) {
+          crossModuleSelectorFractures.push(
+            `${cssFile} references .${cls} in a selector, but it is only applied from ${otherOwners.join(", ")}`,
+          );
+        }
+      }
+    }
+
+    expect(wrongModuleViolations, "M5a: Zero cross-module wrong-alias CSS references").toEqual([]);
+    expect(newPhantomViolations, "M5b: Zero new undefined CSS class references").toEqual([]);
+    expect(
+      staleLegacyPhantoms,
+      "M5b ratchet: remove cleaned-up class names from LEGACY_PHANTOM_CSS_CLASS_REFS",
+    ).toEqual([]);
+    expect(
+      crossModuleSelectorFractures,
+      "M5c: Zero cross-module CSS descendant selector fractures",
+    ).toEqual([]);
+  });
+
+  it("Invariant M6: Map camera & Escape effects never depend on unstable per-render object references (prevents pan/zoom hijacking & listener churn)", () => {
+    const cameraHookSrc = fs.readFileSync(
+      path.join(REVIEW_ROOT, "use-map-camera-controls.ts"),
+      "utf8",
+    );
+    const decideEffectMatch = cameraHookSrc.match(
+      /decideCameraCommand\([\s\S]*?\}\s*,\s*\[([^\]]*)\]\s*\);/,
+    );
+    expect(decideEffectMatch, "decideCameraCommand effect must exist").not.toBeNull();
+    const cameraEffectDeps = decideEffectMatch![1]
+      .split(",")
+      .map((token) => token.trim())
+      .filter(Boolean);
+    expect(cameraEffectDeps).toContain("cameraKey");
+    expect(cameraEffectDeps).not.toContain("camera");
+
+    const atlasMapSrc = fs.readFileSync(path.join(REVIEW_ROOT, "atlas-map.tsx"), "utf8");
+    const escapeEffectMatch = atlasMapSrc.match(
+      /event\.key !== "Escape"[\s\S]*?\}\s*,\s*\[([^\]]*)\]\s*\);/,
+    );
+    expect(escapeEffectMatch, "Escape keydown effect must exist").not.toBeNull();
+    const escapeEffectDeps = escapeEffectMatch![1]
+      .split(",")
+      .map((token) => token.trim())
+      .filter(Boolean);
+    expect(escapeEffectDeps).not.toContain("fieldSearch");
+  });
 });
