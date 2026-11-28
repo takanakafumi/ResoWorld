@@ -1902,7 +1902,7 @@
 /* 地層モード時：0層（該当なし）は控えめに退かせ、1層〜5層の重み差を際立たせる */
 
 .mapSpotMarker[data-stratum-count="0"]:not([data-active="true"]):not(:hover) {
-  opacity: .34;
+  opacity: .34 !important;
   filter: saturate(.5);
 }
 

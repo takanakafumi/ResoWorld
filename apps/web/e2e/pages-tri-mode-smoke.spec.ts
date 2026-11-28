@@ -1,0 +1,118 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * Real-Browser Tri-Mode Smoke Suite against the actual static Pages export (`apps/web/out`)
+ * using the real `published-review-dataset.json` (203+ spots, 1,048+ claims).
+ *
+ * Prevents structural regressions like the STRATUM Canvas-hijack bug from ever reaching
+ * GitHub Pages again, even when unit tests pass.
+ */
+async function stubExternalMapTiles(page: Page) {
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) => {
+    const url = route.request().url();
+    if (url.includes("tile.openstreetmap.org") || url.includes("cyberjapandata.gsi.go.jp")) {
+      // Return a tiny 1x1 transparent PNG so MapLibre never logs tile network errors
+      const emptyPng = Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "base64",
+      );
+      return route.fulfill({ status: 200, contentType: "image/png", body: emptyPng });
+    }
+    return route.abort();
+  });
+}
+
+test.describe("Pages Static Export — Tri-Mode Real-Browser Smoke (OVERVIEW / STRATUM / LENS)", () => {
+  test("renders OVERVIEW, STRATUM (full DOM aura/badges + 0-layer dimming), and LENS without page errors", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => {
+      pageErrors.push(error.message);
+    });
+
+    await stubExternalMapTiles(page);
+    await page.goto("./review", { waitUntil: "domcontentloaded" });
+
+    // Wait for MapLibre shell & mode tabs to mount
+    const stratumTab = page.getByRole("tab", { name: /STRATUM/ });
+    const lensTab = page.getByRole("tab", { name: /LENS/ });
+    await expect(stratumTab).toBeVisible({ timeout: 20_000 });
+    await expect(lensTab).toBeVisible();
+
+    // -------------------------------------------------------------------------
+    // 1. INITIAL STRATUM MODE: ZERO Canvas hijack — all visited spots render as rich DOM markers
+    // -------------------------------------------------------------------------
+    await expect(page.locator("main[data-mode='stratum']")).toBeVisible();
+
+    // All visited spots (~203) must remain in DOM in STRATUM mode
+    await expect
+      .poll(async () => page.locator('button[data-kind="visited"]').count(), { timeout: 15_000 })
+      .toBeGreaterThanOrEqual(150);
+
+    // Multi-stratum sanctuaries (2..5層) must render with their floating "N層" badges
+    const multiStratumBadges = page.locator(
+      'button[data-kind="visited"][data-stratum-count="2"], button[data-kind="visited"][data-stratum-count="3"], button[data-kind="visited"][data-stratum-count="4"], button[data-kind="visited"][data-stratum-count="5"]',
+    );
+    const multiStratumCount = await multiStratumBadges.count();
+    expect(multiStratumCount).toBeGreaterThanOrEqual(20);
+    await expect(multiStratumBadges.first()).toContainText(/[2-5]層/);
+
+    // 0-layer inactive spots must remain in DOM with CSS dimming applied (opacity < 0.6)
+    const zeroLayerMarkers = page.locator(
+      'button[data-kind="visited"][data-stratum-count="0"][data-active="false"]',
+    );
+    const zeroLayerCount = await zeroLayerMarkers.count();
+    expect(zeroLayerCount).toBeGreaterThanOrEqual(10);
+    const zeroLayerOpacity = await zeroLayerMarkers
+      .first()
+      .evaluate((el) => Number.parseFloat(getComputedStyle(el).opacity));
+    expect(zeroLayerOpacity).toBeLessThan(0.6);
+
+    // Single-stratum filter (第1層) must STILL preserve full DOM markers (no Canvas hijack)
+    const layer1Button = page.getByRole("button", { name: /第1層/ }).first();
+    await layer1Button.click();
+    await page.waitForTimeout(250);
+    const l1DomVisitedCount = await page.locator('button[data-kind="visited"]').count();
+    expect(l1DomVisitedCount).toBeGreaterThanOrEqual(150);
+
+    // Clicking a multi-stratum marker opens STRATUM inspector; close button dismisses it
+    await page.getByRole("button", { name: "全5層の累重" }).click();
+    await multiStratumBadges.first().click({ force: true });
+    const inspectorCloseBtn = page.getByRole("button", { name: /閉じる/ }).first();
+    await expect(inspectorCloseBtn).toBeVisible({ timeout: 10_000 });
+    await inspectorCloseBtn.click();
+
+    // -------------------------------------------------------------------------
+    // 2. OVERVIEW MODE (LENS tab default / 全体): wide zoom offloads unselected spots to Canvas
+    // -------------------------------------------------------------------------
+    await lensTab.click();
+    await expect(page.locator("main[data-mode='lens']")).toBeVisible();
+    await expect
+      .poll(async () => page.locator('button[data-kind="visited"]').count(), { timeout: 10_000 })
+      .toBeLessThan(80);
+
+    // -------------------------------------------------------------------------
+    // 3. LENS TOPIC MODE: off-topic spots offload to Canvas while topic spots stay rich DOM pins
+    // -------------------------------------------------------------------------
+    const lensNav = page.getByRole("navigation", { name: "探索を見直すレンズ" });
+    await lensNav.getByRole("button", { name: "神・系譜", exact: true }).click();
+    await expect
+      .poll(async () => page.locator('button[data-kind="visited"]').count(), { timeout: 10_000 })
+      .toBeGreaterThan(0);
+    const lensDomVisitedCount = await page.locator('button[data-kind="visited"]').count();
+    expect(lensDomVisitedCount).toBeLessThan(120);
+
+    // -------------------------------------------------------------------------
+    // 4. ROUNDTRIP BACK TO STRATUM: full DOM markers & multi-stratum badges cleanly restore
+    // -------------------------------------------------------------------------
+    await stratumTab.click();
+    await expect(page.locator("main[data-mode='stratum']")).toBeVisible();
+    await expect
+      .poll(async () => page.locator('button[data-kind="visited"]').count(), { timeout: 10_000 })
+      .toBeGreaterThanOrEqual(150);
+
+    // Zero uncaught runtime errors across all 3 modes
+    expect(pageErrors).toEqual([]);
+  });
+});
