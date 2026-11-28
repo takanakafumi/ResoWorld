@@ -16,22 +16,8 @@ import type {
 } from "@/domain/review/types";
 
 import { dominantFacet, facetColor } from "./atlas-lenses";
-import {
-  CHRONOLOGICAL_STRATA,
-  buildClaimsByIdMap,
-  getSpotStratumMemberships,
-  type SpotStratumMembership,
-  type StratumResolutionContext,
-} from "@/domain/review/stratum-types";
-import {
-  buildStratumPatternProjection,
-  type StratumPatternProjection,
-} from "@/domain/review/stratum-patterns";
-import {
-  buildSurfaceHorizonIndex,
-  type SurfaceHorizonIndex,
-} from "@/domain/knowledge/surface-horizon";
 import { useAtlasDatasetScope, makeFallbackAtlas } from "./use-atlas-dataset-scope";
+import { useAtlasStratumState } from "./use-atlas-stratum-state";
 import {
   recognitionLensDefinitions,
   useAtlasLensState,
@@ -136,81 +122,24 @@ export function useAtlasWorkspace({
     if (initialLensId && initialLensId !== "overview") return "lens";
     return "stratum";
   });
-  const [selectedStratumIds, setSelectedStratumIds] = useState<string[]>(() =>
-    CHRONOLOGICAL_STRATA.map((s) => s.id),
-  );
-
-  const stratumContext = useMemo<StratumResolutionContext>(() => {
-    return {
-      claimsById: buildClaimsByIdMap(dataset.claims),
-      connections: scopedAtlas.connections,
-    };
-  }, [dataset.claims, scopedAtlas.connections]);
-
-  const selectedStrata = useMemo(() => {
-    const matched = CHRONOLOGICAL_STRATA.filter((s) => selectedStratumIds.includes(s.id));
-    return matched.length > 0 ? matched : CHRONOLOGICAL_STRATA;
-  }, [selectedStratumIds]);
-
-  const spotStratumMemberships = useMemo<Map<string, SpotStratumMembership>>(() => {
-    return getSpotStratumMemberships(scopedAtlas.spots, selectedStrata, stratumContext);
-  }, [scopedAtlas.spots, selectedStrata, stratumContext]);
-
-  // 重層パターンは構造全体の性質のため、地層フィルタに依存しない全層分の所属から事前実体化する
-  const stratumPatternProjection = useMemo<StratumPatternProjection | undefined>(() => {
-    if (explorationMode !== "stratum") return undefined;
-    return buildStratumPatternProjection(
-      scopedAtlas.spots,
-      getSpotStratumMemberships(scopedAtlas.spots, CHRONOLOGICAL_STRATA, stratumContext),
-    );
-  }, [explorationMode, scopedAtlas.spots, stratumContext]);
-
-  // 4象限「表層動態 (Surface Horizon)」を事前実体化し、インスペクター・対比パネル双方で $O(1)$ 参照する（ADR-0021）
-  const surfaceHorizonIndex = useMemo<SurfaceHorizonIndex>(() => {
-    return buildSurfaceHorizonIndex(scopedAtlas.spots, stratumContext);
-  }, [scopedAtlas.spots, stratumContext]);
-
-  const stratumCountBySpotId = useMemo<ReadonlyMap<string, number> | undefined>(() => {
-    if (explorationMode !== "stratum") return undefined;
-    const map = new Map<string, number>();
-    for (const [spotId, membership] of spotStratumMemberships) {
-      if (membership.strataCount >= 1) {
-        map.set(spotId, membership.strataCount);
-      }
-    }
-    return map;
-  }, [explorationMode, spotStratumMemberships]);
-
-  const stratumMatchingSpotIds = useMemo(() => {
-    if (selectedStrata.length !== 1) return [];
-    return scopedAtlas.spots
-      .filter((spot) => (spotStratumMemberships.get(spot.id)?.strataCount ?? 0) >= 1)
-      .map((s) => s.id);
-  }, [scopedAtlas.spots, spotStratumMemberships, selectedStrata.length]);
-
-  const handleToggleStratum = (stratumId: string) => {
-    setSelectedStratumIds((prev) => {
-      const exists = prev.includes(stratumId);
-      if (exists) {
-        const next = prev.filter((id) => id !== stratumId);
-        return next.length > 0 ? next : CHRONOLOGICAL_STRATA.map((s) => s.id);
-      }
-      return [...prev, stratumId];
-    });
-  };
-
-  const handleSelectOnlyStratum = (stratumId: string) => {
-    setSelectedStratumIds((prev) => {
-      if (prev.length === 1 && prev[0] === stratumId) {
-        return CHRONOLOGICAL_STRATA.map((s) => s.id);
-      }
-      return [stratumId];
-    });
-  };
-
-  const handleSelectAllStrata = () => {
-    setSelectedStratumIds(CHRONOLOGICAL_STRATA.map((s) => s.id));
-  };
+  const {
+    selectedStratumIds,
+    stratumContext,
+    selectedStrata,
+    spotStratumMemberships,
+    stratumPatternProjection,
+    surfaceHorizonIndex,
+    stratumCountBySpotId,
+    stratumMatchingSpotIds,
+    handleToggleStratum,
+    handleSelectOnlyStratum,
+    handleSelectAllStrata,
+  } = useAtlasStratumState({
+    explorationMode,
+    claims: dataset.claims,
+    spots: scopedAtlas.spots,
+    connections: scopedAtlas.connections,
+  });
 
   const handleSelectMode = (mode: "lens" | "stratum") => {
     if (selection.spotId) {

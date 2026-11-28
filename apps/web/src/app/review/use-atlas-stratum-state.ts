@@ -1,0 +1,123 @@
+"use client";
+
+import { useCallback, useMemo, useState } from "react";
+
+import {
+  buildSurfaceHorizonIndex,
+  type SurfaceHorizonIndex,
+} from "@/domain/knowledge/surface-horizon";
+import type { Claim } from "@/domain/knowledge/schema";
+import {
+  buildStratumPatternProjection,
+  type StratumPatternProjection,
+} from "@/domain/review/stratum-patterns";
+import {
+  CHRONOLOGICAL_STRATA,
+  buildClaimsByIdMap,
+  getSpotStratumMemberships,
+  type SpotStratumMembership,
+  type StratumResolutionContext,
+} from "@/domain/review/stratum-types";
+import type { ReviewAtlasConnection, ReviewAtlasSpot } from "@/domain/review/types";
+
+export function useAtlasStratumState({
+  explorationMode,
+  claims,
+  spots,
+  connections,
+}: {
+  explorationMode: "lens" | "stratum";
+  claims: readonly Claim[] | undefined;
+  spots: readonly ReviewAtlasSpot[];
+  connections: readonly ReviewAtlasConnection[];
+}) {
+  const [selectedStratumIds, setSelectedStratumIds] = useState<string[]>(() =>
+    CHRONOLOGICAL_STRATA.map((s) => s.id),
+  );
+
+  const stratumContext = useMemo<StratumResolutionContext>(() => {
+    return {
+      claimsById: buildClaimsByIdMap(claims),
+      connections,
+    };
+  }, [claims, connections]);
+
+  const selectedStrata = useMemo(() => {
+    const matched = CHRONOLOGICAL_STRATA.filter((s) => selectedStratumIds.includes(s.id));
+    return matched.length > 0 ? matched : CHRONOLOGICAL_STRATA;
+  }, [selectedStratumIds]);
+
+  const spotStratumMemberships = useMemo<Map<string, SpotStratumMembership>>(() => {
+    return getSpotStratumMemberships(spots, selectedStrata, stratumContext);
+  }, [spots, selectedStrata, stratumContext]);
+
+  // 重層パターンは構造全体の性質のため、地層フィルタに依存しない全層分の所属から事前実体化する
+  const stratumPatternProjection = useMemo<StratumPatternProjection | undefined>(() => {
+    if (explorationMode !== "stratum") return undefined;
+    return buildStratumPatternProjection(
+      spots,
+      getSpotStratumMemberships(spots, CHRONOLOGICAL_STRATA, stratumContext),
+    );
+  }, [explorationMode, spots, stratumContext]);
+
+  // 4象限「表層動態 (Surface Horizon)」を事前実体化し、インスペクター・対比パネル双方で O(1) 参照する（ADR-0021）
+  const surfaceHorizonIndex = useMemo<SurfaceHorizonIndex>(() => {
+    return buildSurfaceHorizonIndex(spots, stratumContext);
+  }, [spots, stratumContext]);
+
+  const stratumCountBySpotId = useMemo<ReadonlyMap<string, number> | undefined>(() => {
+    if (explorationMode !== "stratum") return undefined;
+    const map = new Map<string, number>();
+    for (const [spotId, membership] of spotStratumMemberships) {
+      if (membership.strataCount >= 1) {
+        map.set(spotId, membership.strataCount);
+      }
+    }
+    return map;
+  }, [explorationMode, spotStratumMemberships]);
+
+  const stratumMatchingSpotIds = useMemo(() => {
+    if (selectedStrata.length !== 1) return [];
+    return spots
+      .filter((spot) => (spotStratumMemberships.get(spot.id)?.strataCount ?? 0) >= 1)
+      .map((s) => s.id);
+  }, [spots, spotStratumMemberships, selectedStrata.length]);
+
+  const handleToggleStratum = useCallback((stratumId: string) => {
+    setSelectedStratumIds((prev) => {
+      const exists = prev.includes(stratumId);
+      if (exists) {
+        const next = prev.filter((id) => id !== stratumId);
+        return next.length > 0 ? next : CHRONOLOGICAL_STRATA.map((s) => s.id);
+      }
+      return [...prev, stratumId];
+    });
+  }, []);
+
+  const handleSelectOnlyStratum = useCallback((stratumId: string) => {
+    setSelectedStratumIds((prev) => {
+      if (prev.length === 1 && prev[0] === stratumId) {
+        return CHRONOLOGICAL_STRATA.map((s) => s.id);
+      }
+      return [stratumId];
+    });
+  }, []);
+
+  const handleSelectAllStrata = useCallback(() => {
+    setSelectedStratumIds(CHRONOLOGICAL_STRATA.map((s) => s.id));
+  }, []);
+
+  return {
+    selectedStratumIds,
+    stratumContext,
+    selectedStrata,
+    spotStratumMemberships,
+    stratumPatternProjection,
+    surfaceHorizonIndex,
+    stratumCountBySpotId,
+    stratumMatchingSpotIds,
+    handleToggleStratum,
+    handleSelectOnlyStratum,
+    handleSelectAllStrata,
+  };
+}

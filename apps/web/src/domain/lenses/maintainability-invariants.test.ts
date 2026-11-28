@@ -36,13 +36,10 @@ const DATA_MODULE_PATTERNS: readonly RegExp[] = [
  * 分割完了ごとに上限を引き下げ、DEFAULT_TS_MAX_LINES 以下になったらテーブルから削除すること。
  */
 const LEGACY_TS_LINE_RATCHETS: Readonly<Record<string, number>> = {
-  "domain/review/stratum-types.ts": 1200,
   "app/review/sequence-route-lens.tsx": 910,
-  "app/review/atlas-workspace.tsx": 865,
   "app/review/comparison-matrix-lens.tsx": 825,
   "app/review/faction-network-lens.tsx": 735,
   "app/review/stratigraphy-profile-card.tsx": 715,
-  "app/review/use-atlas-workspace.ts": 715,
   "app/review/use-lens-zoom-pan.tsx": 675,
   "app/review/genealogy-tree-lens.tsx": 675,
 };
