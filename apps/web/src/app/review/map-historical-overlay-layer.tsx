@@ -65,7 +65,6 @@ export const MapHistoricalOverlayLayer = memo(function MapHistoricalOverlayLayer
           {historicalOverlay.projection.lines.map((line) => (
             <g
               key={line.id}
-              className={styles.historicalOverlayLineGroup}
               data-category={line.category}
               data-dashed={line.dashed}
             >

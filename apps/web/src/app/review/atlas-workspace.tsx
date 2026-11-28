@@ -29,17 +29,6 @@ import { recognitionLensDefinitions, useAtlasWorkspace, type RecognitionLensDefi
 import styles from "./atlas.module.css";
 
 const MOBILE_WORKSPACE_CLASS_NAMES: AtlasWorkspaceMobileClassNames = {
-  mobileSelectionCard: styles.mobileSelectionCard,
-  mobileSelectionMeta: styles.mobileSelectionMeta,
-  mobileSelectionHeader: styles.mobileSelectionHeader,
-  mobileSelectionBadge: styles.mobileSelectionBadge,
-  mobileSelectionCloseBtn: styles.mobileSelectionCloseBtn,
-  mobileSelectionReasonBox: styles.mobileSelectionReasonBox,
-  mobileSelectionReasonTag: styles.mobileSelectionReasonTag,
-  mobileSelectionActions: styles.mobileSelectionActions,
-  mobileSelectionPrimaryBtn: styles.mobileSelectionPrimaryBtn,
-  mobileSelectionSecondaryBtn: styles.mobileSelectionSecondaryBtn,
-  mobileSelectionEmpty: styles.mobileSelectionEmpty,
   mobileLensLauncher: styles.mobileLensLauncher,
   mobileLensLauncherCard: styles.mobileLensLauncherCard,
   mobileLensLauncherStratumBtn: styles.mobileLensLauncherStratumBtn,

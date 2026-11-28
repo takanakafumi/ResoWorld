@@ -277,7 +277,6 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
                   ) : null}
                   <button
                     type="button"
-                    className={styles.genealogySpotAction}
                     style={{ width: "100%", textAlign: "center", padding: "8px 12px" }}
                     onClick={() => onSelectRecognitionLens(selectedSuggestion.lensId!, selectedSuggestion.topicId ?? undefined, selectedSuggestion.targetPlaceId ?? undefined)}
                   >
@@ -297,7 +296,6 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
                     <button
                       key={portal.topicId}
                       type="button"
-                      className={styles.genealogySpotAction}
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
@@ -467,7 +465,6 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
                     <button
                       key={p.topicId}
                       type="button"
-                      className={styles.genealogySpotAction}
                       style={{
                         padding: "6px 10px",
                         fontSize: "0.75rem",

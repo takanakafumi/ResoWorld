@@ -10,30 +10,12 @@ import type { MapNatureFilter } from "@/domain/map/spot-presentation";
 import { AtlasConnectionLayerControl } from "./atlas-connection-layer-control";
 import type { ConnectionLayerVisibility } from "./use-connection-lines";
 import type { PaleoThreshold } from "./use-paleo-layer";
+import chromeStyles from "./atlas-map-chrome.module.css";
 
 export type AtlasMapChromeClassNames = {
   panelHeader: string;
-  panelHeaderTitle: string;
   panelIndex: string;
-  mapHeaderToolbar: string;
   connectionLayerButton: string;
-  layerDotSuggestion: string;
-  mapHeaderDivider: string;
-  mapHeaderPaleoGroup: string;
-  mapHeaderPaleoLabel: string;
-  mapHeaderPaleoSelect: string;
-  mapHeaderArtifactGroup: string;
-  mapHeaderArtifactLabel: string;
-  mapHeaderArtifactSelect: string;
-  mapHeaderFilterGroup: string;
-  mapHeaderFilterLabel: string;
-  mapHeaderFilterSelect: string;
-  mapFloatingCameraControls: string;
-  mapFloatingSearchBtn: string;
-  mapFloatingLocateBtn: string;
-  mapFloatingCameraFit: string;
-  mapFloatingAutoZoom: string;
-  mapLegend: string;
 };
 
 type NatureCounts = {
@@ -85,11 +67,11 @@ export function AtlasMapHeaderToolbar({
 
   return (
     <div className={classes.panelHeader}>
-      <div className={classes.panelHeaderTitle}>
+      <div className={chromeStyles.panelHeaderTitle}>
         <span className={classes.panelIndex}>MAP</span>
         <h1>訪問スポット</h1>
       </div>
-      <div className={classes.mapHeaderToolbar} aria-label="地図ツールバー">
+      <div className={chromeStyles.mapHeaderToolbar} aria-label="地図ツールバー">
         <AtlasConnectionLayerControl
           visibility={connectionVisibility}
           onChange={onChangeConnectionVisibility}
@@ -108,23 +90,23 @@ export function AtlasMapHeaderToolbar({
             onClick={() => onToggleSuggestions(!suggestionsVisible)}
             title="探索候補ピンの表示・非表示を切り替えます"
           >
-            <span className={classes.layerDotSuggestion}>⚑</span>
+            <span className={chromeStyles.layerDotSuggestion}>⚑</span>
             <span>探索候補</span>
             <small>{suggestionCount}</small>
           </button>
         ) : null}
 
-        <span className={classes.mapHeaderDivider} />
+        <span className={chromeStyles.mapHeaderDivider} />
 
-        <div className={classes.mapHeaderPaleoGroup} data-active={paleoVisible}>
-          <label className={classes.mapHeaderPaleoLabel} htmlFor="paleo-threshold-select">
+        <div className={chromeStyles.mapHeaderPaleoGroup} data-active={paleoVisible}>
+          <label className={chromeStyles.mapHeaderPaleoLabel} htmlFor="paleo-threshold-select">
             <span aria-hidden="true">🌊</span>
             <span>古地形:</span>
           </label>
           <select
             id="paleo-threshold-select"
             aria-label="古地形（仮想海水準）"
-            className={classes.mapHeaderPaleoSelect}
+            className={chromeStyles.mapHeaderPaleoSelect}
             value={paleoVisible ? String(paleoThreshold) : "off"}
             onChange={(event) => {
               const val = event.target.value;
@@ -146,15 +128,15 @@ export function AtlasMapHeaderToolbar({
           </select>
         </div>
 
-        <div className={classes.mapHeaderArtifactGroup} data-active={isArtifactOverlayActive}>
-          <label className={classes.mapHeaderArtifactLabel} htmlFor="artifact-overlay-select">
+        <div className={chromeStyles.mapHeaderArtifactGroup} data-active={isArtifactOverlayActive}>
+          <label className={chromeStyles.mapHeaderArtifactLabel} htmlFor="artifact-overlay-select">
             <span aria-hidden="true">🏺</span>
             <span>出土品:</span>
           </label>
           <select
             id="artifact-overlay-select"
             aria-label="出土遺物・物質文化分布"
-            className={classes.mapHeaderArtifactSelect}
+            className={chromeStyles.mapHeaderArtifactSelect}
             value={activeArtifactOverlay}
             onChange={(event) => onChangeArtifactOverlay(event.target.value as ArtifactOverlayId)}
             title="三角縁神獣鏡や弥生青銅器（銅矛・銅鐸・銅剣）の出土分布・数量バブルを地図にオーバーレイ表示します"
@@ -168,15 +150,15 @@ export function AtlasMapHeaderToolbar({
           </select>
         </div>
 
-        <div className={classes.mapHeaderFilterGroup} data-active={natureFilter !== "all"}>
-          <label className={classes.mapHeaderFilterLabel} htmlFor="nature-filter-select">
+        <div className={chromeStyles.mapHeaderFilterGroup} data-active={natureFilter !== "all"}>
+          <label className={chromeStyles.mapHeaderFilterLabel} htmlFor="nature-filter-select">
             <span aria-hidden="true">🏛️</span>
             <span>地層/性格:</span>
           </label>
           <select
             id="nature-filter-select"
             aria-label="スポットの歴史的性格・地層フィルタ"
-            className={classes.mapHeaderFilterSelect}
+            className={chromeStyles.mapHeaderFilterSelect}
             value={natureFilter}
             onChange={(event) => onChangeNatureFilter(event.target.value as MapNatureFilter)}
             title="古層聖域、現代宗教景観、資料館などの性格でスポットを絞り込みます"
@@ -215,10 +197,10 @@ export function AtlasMapFloatingCameraControls({
   onToggleAutoCameraZoom: (enabled: boolean) => void;
 }) {
   return (
-    <div className={classes.mapFloatingCameraControls}>
+    <div className={chromeStyles.mapFloatingCameraControls}>
       <button
         type="button"
-        className={classes.mapFloatingSearchBtn}
+        className={chromeStyles.mapFloatingSearchBtn}
         data-active={fieldSearchOpen}
         aria-expanded={fieldSearchOpen}
         aria-label="スポット・周辺を検索"
@@ -230,7 +212,7 @@ export function AtlasMapFloatingCameraControls({
       </button>
       <button
         type="button"
-        className={classes.mapFloatingLocateBtn}
+        className={chromeStyles.mapFloatingLocateBtn}
         data-status={locatingStatus}
         disabled={locatingStatus === "locating"}
         onClick={onLocateCurrentPosition}
@@ -247,14 +229,14 @@ export function AtlasMapFloatingCameraControls({
       </button>
       <button
         type="button"
-        className={classes.mapFloatingCameraFit}
+        className={chromeStyles.mapFloatingCameraFit}
         onClick={onFitCamera}
         title="現在のトピックまたは選択地点にカメラを合わせる"
       >
         <span aria-hidden="true">⛶</span> 全体を表示
       </button>
       <label
-        className={classes.mapFloatingAutoZoom}
+        className={chromeStyles.mapFloatingAutoZoom}
         data-active={autoCameraZoom}
         title="地点やトピック選択時にカメラを自動でズーム追従させるか切り替えます（OFF時は手動操作・現在の縮尺を維持）"
       >
@@ -289,7 +271,7 @@ export function AtlasMapLegend({
   mapConnections: readonly MapConnectionProjection[];
 }) {
   return (
-    <div className={classes.mapLegend} aria-label="地図の地点状態">
+    <div className={chromeStyles.mapLegend} aria-label="地図の地点状態">
       {paleoVisible ? <span><i data-kind="paleo-water" />仮想水域（+{paleoThreshold}m）</span> : null}
       {isArtifactOverlayActive && artifactLegendScene.legend.length > 0 ? (
         <>

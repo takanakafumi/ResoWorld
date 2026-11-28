@@ -658,11 +658,10 @@ export function SequenceRouteLens({
             Active Node Detail Inspector (地点詳細 & 典拠・史料)
            ========================================================================= */}
         {activeWaypoint && activeNode ? (
-          <div className={localStyles.factionActiveDetail} style={{ marginTop: 14 }}>
-            <div className={localStyles.factionActiveHeader}>
+          <div style={{ marginTop: 14 }}>
+            <div>
               {activeNodeMeta ? (
                 <span
-                  className={styles.factionActiveKind}
                   style={{
                     color: activeNodeMeta.color,
                     backgroundColor: activeNodeMeta.bg,
@@ -672,19 +671,19 @@ export function SequenceRouteLens({
                   {activeNodeMeta.icon} {activeNodeMeta.label}
                 </span>
               ) : null}
-              <strong className={localStyles.factionActiveTitle}>{activeWaypoint.label}</strong>
+              <strong>{activeWaypoint.label}</strong>
               <span style={{ fontSize: "11px", color: "var(--gold)", marginLeft: "auto", fontWeight: 700 }}>
                 {activeWaypoint.polityLabel ? `[${activeWaypoint.polityLabel}]` : ""}
               </span>
             </div>
 
             {activeNode.description ? (
-              <p className={localStyles.factionActiveDescription}>{activeNode.description}</p>
+              <p>{activeNode.description}</p>
             ) : null}
 
             {/* Exploration question for this waypoint */}
             {activeWaypoint.question ? (
-              <div className={localStyles.routeQuestionCallout} style={{ margin: "10px 0" }}>
+              <div style={{ margin: "10px 0" }}>
                 <strong>探索の問い:</strong> {activeWaypoint.question}
                 {activeWaypoint.reason ? <small>（{activeWaypoint.reason}）</small> : null}
               </div>

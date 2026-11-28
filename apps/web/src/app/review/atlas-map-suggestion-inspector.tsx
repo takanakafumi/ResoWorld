@@ -10,6 +10,7 @@ import { resolveCrossTopicPortals } from "@/domain/lens-packs/cross-topic-portal
 import { suggestionStatusLabels } from "./exploration-suggestions";
 import { useDraggablePanel } from "./use-draggable-panel";
 import styles from "./atlas.module.css";
+import localStyles from "./atlas-map-suggestion-inspector.module.css";
 
 export type AtlasMapSuggestionInspectorProps = {
   suggestion: ReviewExplorationSuggestion;
@@ -95,12 +96,12 @@ export function AtlasMapSuggestionInspector({
       onClick={(event) => event.stopPropagation()}
     >
       <div
-        className={styles.mapSuggestionInspectorHeader}
+        className={localStyles.mapSuggestionInspectorHeader}
         {...dragHandleProps}
         title="ドラッグして移動できます"
       >
-        <div className={styles.mapSuggestionInspectorTitle}>
-          <span className={styles.mapSuggestionInspectorDragHandle} aria-hidden="true">
+        <div className={localStyles.mapSuggestionInspectorTitle}>
+          <span className={localStyles.mapSuggestionInspectorDragHandle} aria-hidden="true">
             ⠿
           </span>
           <span>CANDIDATE SPOT</span>
@@ -202,7 +203,7 @@ export function AtlasMapSuggestionInspector({
       </div>
 
       {suggestion.question ? (
-        <div className={styles.mapSuggestionInspectorQuestion} style={{ margin: "10px 0" }}>
+        <div className={localStyles.mapSuggestionInspectorQuestion} style={{ margin: "10px 0" }}>
           <span>探求の問い</span>
           <p>{suggestion.question}</p>
         </div>

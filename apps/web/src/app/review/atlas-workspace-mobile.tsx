@@ -10,19 +10,9 @@ import type {
 } from "@/domain/review/types";
 
 import type { RecognitionLensDefinition } from "./atlas-recognition-bar";
+import mobileStyles from "./atlas-workspace-mobile.module.css";
 
 export type AtlasWorkspaceMobileClassNames = {
-  mobileSelectionCard: string;
-  mobileSelectionMeta: string;
-  mobileSelectionHeader: string;
-  mobileSelectionBadge: string;
-  mobileSelectionCloseBtn: string;
-  mobileSelectionReasonBox: string;
-  mobileSelectionReasonTag: string;
-  mobileSelectionActions: string;
-  mobileSelectionPrimaryBtn: string;
-  mobileSelectionSecondaryBtn: string;
-  mobileSelectionEmpty: string;
   mobileLensLauncher: string;
   mobileLensLauncherCard: string;
   mobileLensLauncherStratumBtn: string;
@@ -71,18 +61,18 @@ export function AtlasMobileSelectionCard({
   onSelectMobileTab: (tab: MobileTab) => void;
 }) {
   return (
-    <div className={classes.mobileSelectionCard} aria-label="選択中の地点・接続クイック情報">
+    <div className={mobileStyles.mobileSelectionCard} aria-label="選択中の地点・接続クイック情報">
       {selectedSuggestion ? (
         <>
-          <div className={classes.mobileSelectionMeta}>
-            <div className={classes.mobileSelectionHeader}>
+          <div className={mobileStyles.mobileSelectionMeta}>
+            <div className={mobileStyles.mobileSelectionHeader}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                <span className={classes.mobileSelectionBadge} data-kind="suggestion">
+                <span className={mobileStyles.mobileSelectionBadge} data-kind="suggestion">
                   未訪問候補
                 </span>
                 {selectedSuggestion.lensId ? (
                   <span
-                    className={classes.mobileSelectionBadge}
+                    className={mobileStyles.mobileSelectionBadge}
                     style={{
                       background: "rgba(215, 166, 255, 0.14)",
                       borderColor: "rgba(215, 166, 255, 0.4)",
@@ -94,7 +84,7 @@ export function AtlasMobileSelectionCard({
                 ) : null}
                 {selectedSuggestionSpots[0] ? (
                   <span
-                    className={classes.mobileSelectionBadge}
+                    className={mobileStyles.mobileSelectionBadge}
                     style={{
                       background: "rgba(213, 180, 109, 0.14)",
                       borderColor: "rgba(213, 180, 109, 0.4)",
@@ -107,7 +97,7 @@ export function AtlasMobileSelectionCard({
               </div>
               <button
                 type="button"
-                className={classes.mobileSelectionCloseBtn}
+                className={mobileStyles.mobileSelectionCloseBtn}
                 onClick={onClearFocus}
                 aria-label="候補の選択を閉じる"
               >
@@ -115,22 +105,22 @@ export function AtlasMobileSelectionCard({
               </button>
             </div>
             <strong>{selectedSuggestion.targetName}</strong>
-            <div className={classes.mobileSelectionReasonBox}>
-              <span className={classes.mobileSelectionReasonTag}>💡 推薦理由:</span>
+            <div className={mobileStyles.mobileSelectionReasonBox}>
+              <span className={mobileStyles.mobileSelectionReasonTag}>💡 推薦理由:</span>
               <p>{selectedSuggestion.reason || selectedSuggestion.title}</p>
             </div>
           </div>
-          <div className={classes.mobileSelectionActions}>
+          <div className={mobileStyles.mobileSelectionActions}>
             <button
               type="button"
-              className={classes.mobileSelectionPrimaryBtn}
+              className={mobileStyles.mobileSelectionPrimaryBtn}
               onClick={() => onSelectMobileTab("spot")}
             >
               📍 候補詳細・7項目を見る
             </button>
             <button
               type="button"
-              className={classes.mobileSelectionSecondaryBtn}
+              className={mobileStyles.mobileSelectionSecondaryBtn}
               onClick={() => onSelectMobileTab("lens")}
             >
               🔍 レンズ図
@@ -139,14 +129,14 @@ export function AtlasMobileSelectionCard({
         </>
       ) : selectedSpot ? (
         <>
-          <div className={classes.mobileSelectionMeta}>
-            <div className={classes.mobileSelectionHeader}>
-              <span className={classes.mobileSelectionBadge}>
+          <div className={mobileStyles.mobileSelectionMeta}>
+            <div className={mobileStyles.mobileSelectionHeader}>
+              <span className={mobileStyles.mobileSelectionBadge}>
                 {selectedSpot.region} · {selectedSpot.kind}
               </span>
               <button
                 type="button"
-                className={classes.mobileSelectionCloseBtn}
+                className={mobileStyles.mobileSelectionCloseBtn}
                 onClick={onClearFocus}
                 aria-label="地点の選択を閉じる"
               >
@@ -159,17 +149,17 @@ export function AtlasMobileSelectionCard({
                 `訪問記録 ${selectedSpotClaims.length}件 · 接続テーマ ${spotConnectionsCount}件`}
             </small>
           </div>
-          <div className={classes.mobileSelectionActions}>
+          <div className={mobileStyles.mobileSelectionActions}>
             <button
               type="button"
-              className={classes.mobileSelectionPrimaryBtn}
+              className={mobileStyles.mobileSelectionPrimaryBtn}
               onClick={() => onSelectMobileTab("spot")}
             >
               📍 地点詳細・7項目を見る
             </button>
             <button
               type="button"
-              className={classes.mobileSelectionSecondaryBtn}
+              className={mobileStyles.mobileSelectionSecondaryBtn}
               onClick={() => onSelectMobileTab("lens")}
             >
               {explorationMode === "stratum" ? "📜 地層断面" : "🔍 レンズ分析"}
@@ -178,14 +168,14 @@ export function AtlasMobileSelectionCard({
         </>
       ) : selectedConnection ? (
         <>
-          <div className={classes.mobileSelectionMeta}>
-            <div className={classes.mobileSelectionHeader}>
-              <span className={classes.mobileSelectionBadge} data-kind="connection">
+          <div className={mobileStyles.mobileSelectionMeta}>
+            <div className={mobileStyles.mobileSelectionHeader}>
+              <span className={mobileStyles.mobileSelectionBadge} data-kind="connection">
                 接続テーマ · {selectedConnection.eyebrow}
               </span>
               <button
                 type="button"
-                className={classes.mobileSelectionCloseBtn}
+                className={mobileStyles.mobileSelectionCloseBtn}
                 onClick={onClearMapConnection}
                 aria-label="選択中の接続を閉じる"
               >
@@ -195,11 +185,11 @@ export function AtlasMobileSelectionCard({
             <strong>{selectedConnection.title}</strong>
             <small>{selectedConnection.summary}</small>
           </div>
-          <div className={classes.mobileSelectionActions}>
+          <div className={mobileStyles.mobileSelectionActions}>
             {connectedSpots[0] ? (
               <button
                 type="button"
-                className={classes.mobileSelectionPrimaryBtn}
+                className={mobileStyles.mobileSelectionPrimaryBtn}
                 onClick={() => {
                   onSelectSpotWithCamera(connectedSpots[0].id);
                   onSelectMobileTab("spot");
@@ -210,7 +200,7 @@ export function AtlasMobileSelectionCard({
             ) : (
               <button
                 type="button"
-                className={classes.mobileSelectionPrimaryBtn}
+                className={mobileStyles.mobileSelectionPrimaryBtn}
                 onClick={onClearMapConnection}
               >
                 × 選択を解除
@@ -218,7 +208,7 @@ export function AtlasMobileSelectionCard({
             )}
             <button
               type="button"
-              className={classes.mobileSelectionSecondaryBtn}
+              className={mobileStyles.mobileSelectionSecondaryBtn}
               onClick={() =>
                 companionActive ? onSelectMobileTab("lens") : onClearMapConnection()
               }
@@ -231,7 +221,7 @@ export function AtlasMobileSelectionCard({
         const activeAreaZone = areaZones.find((z) => z.isFocused);
         if (!activeAreaZone) {
           return (
-            <p className={classes.mobileSelectionEmpty}>
+            <p className={mobileStyles.mobileSelectionEmpty}>
               地図上のピンをタップすると、ここに地点の概要と詳細ボタンが表示されます。
             </p>
           );
@@ -242,16 +232,16 @@ export function AtlasMobileSelectionCard({
         const isExplored = activeAreaZone.visitedSpotCount > 0;
         return (
           <>
-            <div className={classes.mobileSelectionMeta}>
-              <div className={classes.mobileSelectionHeader}>
-                <span className={classes.mobileSelectionBadge} data-kind="area">
+            <div className={mobileStyles.mobileSelectionMeta}>
+              <div className={mobileStyles.mobileSelectionHeader}>
+                <span className={mobileStyles.mobileSelectionBadge} data-kind="area">
                   {isExplored
                     ? `◎ 広域エリア · 半径${activeAreaZone.radiusKm}km · ${activeAreaZone.visitedSpotCount}地点踏査済`
                     : `◇ 広域エリア · 半径${activeAreaZone.radiusKm}km · 未踏査`}
                 </span>
                 <button
                   type="button"
-                  className={classes.mobileSelectionCloseBtn}
+                  className={mobileStyles.mobileSelectionCloseBtn}
                   onClick={onClearFocus}
                   aria-label="選択中の広域エリアを閉じる"
                 >
@@ -265,11 +255,11 @@ export function AtlasMobileSelectionCard({
                   : "この半径内に訪問済みスポットはまだありません。"}
               </small>
             </div>
-            <div className={classes.mobileSelectionActions}>
+            <div className={mobileStyles.mobileSelectionActions}>
               {areaSpots[0] ? (
                 <button
                   type="button"
-                  className={classes.mobileSelectionPrimaryBtn}
+                  className={mobileStyles.mobileSelectionPrimaryBtn}
                   onClick={() => {
                     onSelectSpotWithCamera(areaSpots[0].id);
                     onSelectMobileTab("spot");
@@ -280,7 +270,7 @@ export function AtlasMobileSelectionCard({
               ) : (
                 <button
                   type="button"
-                  className={classes.mobileSelectionPrimaryBtn}
+                  className={mobileStyles.mobileSelectionPrimaryBtn}
                   onClick={() => onSelectMobileTab("lens")}
                 >
                   🔍 レンズ詳細を見る
@@ -288,7 +278,7 @@ export function AtlasMobileSelectionCard({
               )}
               <button
                 type="button"
-                className={classes.mobileSelectionSecondaryBtn}
+                className={mobileStyles.mobileSelectionSecondaryBtn}
                 onClick={() => onSelectMobileTab("lens")}
               >
                 🔍 レンズ分析

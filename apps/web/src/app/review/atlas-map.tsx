@@ -57,27 +57,8 @@ import { usePaleoLayer } from "./use-paleo-layer";
 
 const MAP_CHROME_CLASS_NAMES: AtlasMapChromeClassNames = {
   panelHeader: styles.panelHeader,
-  panelHeaderTitle: styles.panelHeaderTitle,
   panelIndex: styles.panelIndex,
-  mapHeaderToolbar: styles.mapHeaderToolbar,
   connectionLayerButton: styles.connectionLayerButton,
-  layerDotSuggestion: styles.layerDotSuggestion,
-  mapHeaderDivider: styles.mapHeaderDivider,
-  mapHeaderPaleoGroup: styles.mapHeaderPaleoGroup,
-  mapHeaderPaleoLabel: styles.mapHeaderPaleoLabel,
-  mapHeaderPaleoSelect: styles.mapHeaderPaleoSelect,
-  mapHeaderArtifactGroup: styles.mapHeaderArtifactGroup,
-  mapHeaderArtifactLabel: styles.mapHeaderArtifactLabel,
-  mapHeaderArtifactSelect: styles.mapHeaderArtifactSelect,
-  mapHeaderFilterGroup: styles.mapHeaderFilterGroup,
-  mapHeaderFilterLabel: styles.mapHeaderFilterLabel,
-  mapHeaderFilterSelect: styles.mapHeaderFilterSelect,
-  mapFloatingCameraControls: styles.mapFloatingCameraControls,
-  mapFloatingSearchBtn: styles.mapFloatingSearchBtn,
-  mapFloatingLocateBtn: styles.mapFloatingLocateBtn,
-  mapFloatingCameraFit: styles.mapFloatingCameraFit,
-  mapFloatingAutoZoom: styles.mapFloatingAutoZoom,
-  mapLegend: styles.mapLegend,
 };
 
 const MAP_MARKER_CLASS_NAMES: MapMarkerClassNames = {

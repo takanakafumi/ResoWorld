@@ -59,7 +59,7 @@ export const MapArtifactOverlayLayer = memo(function MapArtifactOverlayLayer({
         >
           {/* Supply Chain Trajectory Line (Origin -> Recipient) */}
           {artifact.screenTrajectory ? (
-            <g className={styles.artifactTrajectoryGroup}>
+            <g>
               <path
                 d={artifact.screenTrajectory.pathD}
                 className={styles.artifactSupplyChainTrajectoryLine}

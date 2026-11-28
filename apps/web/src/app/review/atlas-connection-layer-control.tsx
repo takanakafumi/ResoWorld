@@ -2,6 +2,7 @@
 
 import type { ConnectionLayerVisibility } from "./use-connection-lines";
 import styles from "./atlas.module.css";
+import localStyles from "./atlas-connection-layer-control.module.css";
 
 export function AtlasConnectionLayerControl({
   visibility,
@@ -32,9 +33,9 @@ export function AtlasConnectionLayerControl({
       : "LENS線";
 
   return (
-    <div className={styles.connectionLayerControl} aria-label="地図の接続線レイヤー">
-      <span className={styles.connectionLayerTitle}>LINES</span>
-      <div className={styles.connectionLayerButtons}>
+    <div className={localStyles.connectionLayerControl} aria-label="地図の接続線レイヤー">
+      <span className={localStyles.connectionLayerTitle}>LINES</span>
+      <div className={localStyles.connectionLayerButtons}>
         <button
           type="button"
           className={styles.connectionLayerButton}
@@ -42,7 +43,7 @@ export function AtlasConnectionLayerControl({
           onClick={() => toggle("itinerary")}
           title="旅行記の移動順・足跡ルート"
         >
-          <span className={styles.layerDotItinerary} />
+          <span className={localStyles.layerDotItinerary} />
           <span>訪問ルート</span>
           {itineraryCount > 0 ? <small>{itineraryCount}</small> : null}
         </button>
@@ -56,7 +57,7 @@ export function AtlasConnectionLayerControl({
             ? `${selectedLensLabel}の知識・史料ネットワーク線`
             : "知識・史料ネットワーク線を表示します"}
         >
-          <span className={styles.layerDotLens} />
+          <span className={localStyles.layerDotLens} />
           <span>{lensButtonText}</span>
           {lensCount > 0 ? <small>{lensCount}</small> : null}
         </button>

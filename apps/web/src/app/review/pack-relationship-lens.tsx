@@ -454,9 +454,9 @@ function ProjectedRelationshipLens({
                         onClick={() => onSelectSpot(spot.id)}
                         title={`${spot.name}を地図上でフォーカス`}
                       >
-                        <span className={styles.factionSpotIcon}>📍</span>
-                        <span className={styles.factionSpotName}>{spot.name}</span>
-                        <span className={styles.factionSpotArrow}>→</span>
+                        <span>📍</span>
+                        <span>{spot.name}</span>
+                        <span>→</span>
                       </button>
                     ))}
                   </div>

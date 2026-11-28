@@ -15,6 +15,7 @@ import type {
 } from "@/domain/review/types";
 
 import styles from "./atlas.module.css";
+import localStyles from "./contextual-perspective-lens.module.css";
 import { ComparisonMatrixLens } from "./comparison-matrix-lens";
 import { FactionNetworkLens } from "./faction-network-lens";
 import { GenealogyTreeLens } from "./genealogy-tree-lens";
@@ -195,7 +196,7 @@ export const ContextualPerspectiveLens = memo(function ContextualPerspectiveLens
             <h2>{config.label}</h2>
           </div>
         </div>
-        <div className={styles.lensEmptyTopic}>
+        <div className={localStyles.lensEmptyTopic}>
           <strong>{config.emptyStrong}</strong>
           <p>{config.emptyText}</p>
         </div>
@@ -204,15 +205,15 @@ export const ContextualPerspectiveLens = memo(function ContextualPerspectiveLens
   }
 
   return (
-    <div className={styles.contextualLens}>
-      <div className={styles.contextualLensSplitLayout}>
+    <div className={localStyles.contextualLens}>
+      <div className={localStyles.contextualLensSplitLayout}>
         <LensTopicSidebar
           topics={topics}
           selectedTopicId={selectedTopic.id}
           onSelectTopic={handleSelectTopic}
           lensLabel={config.label}
         />
-        <div className={styles.contextualLensMainArea}>
+        <div className={localStyles.contextualLensMainArea}>
       {selectedTopic.archetype === "sequence" ? (
         <SequenceRouteLens
           key={selectedTopic.id}

@@ -641,7 +641,6 @@ export function ComparisonMatrixLens({
                       y={pos.y}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      className={localStyles.lensNodeTitle}
                       style={{
                         fill: isActive ? "var(--gold)" : "var(--ink)",
                         fontWeight: pos.tier === 1 ? 700 : 500,
@@ -696,13 +695,12 @@ export function ComparisonMatrixLens({
             </button>
           </div>
 
-          <div className={localStyles.lensInspectorContent}>
+          <div>
             {inspectorTab === "node" && activeNode ? (
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
                   {activeNodeMeta ? (
                     <span
-                      className={styles.factionActiveKind}
                       style={{
                         color: activeNodeMeta.color,
                         backgroundColor: activeNodeMeta.bg,

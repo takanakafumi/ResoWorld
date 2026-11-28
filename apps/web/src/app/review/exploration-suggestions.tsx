@@ -348,7 +348,6 @@ export function SuggestionDrawer({
               ) : null}
               <button
                 type="button"
-                className={styles.genealogySpotAction}
                 style={{ width: "100%", textAlign: "center" }}
                 onClick={() => onSelectLens(suggestion.lensId!, suggestion.topicId ?? undefined, suggestion.targetPlaceId ?? undefined)}
               >

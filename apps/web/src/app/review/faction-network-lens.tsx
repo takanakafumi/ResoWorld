@@ -420,7 +420,6 @@ export function FactionNetworkLens({
                       {showBadge ? (
                         <g
                           transform={`translate(${edge.labelPosition.x}, ${edge.labelPosition.y})`}
-                          className={styles.edgeBadgeGroup}
                         >
                           <rect
                             x={-(relMeta.shortLabel.length * 5.2 + 6)}
@@ -598,7 +597,6 @@ export function FactionNetworkLens({
                 <div>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
                     <span
-                      className={styles.factionActiveKind}
                       style={{
                         color: activeNodeMeta.color,
                         backgroundColor: activeNodeMeta.bg,

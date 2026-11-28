@@ -48,7 +48,7 @@ const LEGACY_TS_LINE_RATCHETS: Readonly<Record<string, number>> = {
  * 既存の大規模 CSS ファイルに対するラチェット上限。
  */
 const LEGACY_CSS_LINE_RATCHETS: Readonly<Record<string, number>> = {
-  "app/review/atlas.module.css": 5020,
+  "app/review/atlas.module.css": 4200,
   "app/review/review.module.css": 765,
 };
 
@@ -284,35 +284,7 @@ describe("Maintainability Ratchet Guards (Structural CI Enforcement)", () => {
     expect(overlaps).toEqual([]);
   });
 
-  it("Invariant M5: CSS module alias integrity (zero wrong-module refs, zero cross-module selector fractures, zero new undefined classes)", () => {
-    /**
-     * 既存コードに元々存在していた未定義クラス参照（62f8027 以前からのレガシー残骸）。
-     * 新規追加は厳禁。対象参照を整理したら必ずここから削除する引き下げ専用ラチェット。
-     */
-    const LEGACY_PHANTOM_CSS_CLASS_REFS = new Set<string>([
-      "artifactTrajectoryGroup",
-      "edgeBadgeGroup",
-      "factionActiveDescription",
-      "factionActiveDetail",
-      "factionActiveHeader",
-      "factionActiveKind",
-      "factionActiveTitle",
-      "factionSpotArrow",
-      "factionSpotIcon",
-      "factionSpotName",
-      "genealogySpotAction",
-      "historicalOverlayLineGroup",
-      "lensInspectorContent",
-      "lensNodeTitle",
-      "routeQuestionCallout",
-      "stratumBasisClaim",
-      "stratumBasisKind",
-      "stratumBasisSource",
-      "stratumBasisTopic",
-      "stratumBasisTradition",
-      "stratumScrollContent",
-    ]);
-
+  it("Invariant M5: CSS module alias integrity (zero wrong-module refs, zero cross-module selector fractures, zero undefined classes)", () => {
     const cssModules = new Map<string, Set<string>>();
     for (const name of fs.readdirSync(REVIEW_ROOT)) {
       if (!name.endsWith(".module.css")) continue;
@@ -327,8 +299,7 @@ describe("Maintainability Ratchet Guards (Structural CI Enforcement)", () => {
       .sort();
 
     const wrongModuleViolations: string[] = [];
-    const newPhantomViolations: string[] = [];
-    const seenLegacyPhantoms = new Set<string>();
+    const undefinedClassViolations: string[] = [];
     const usedInModule = new Map<string, Set<string>>();
     const cssImportRegex = /import\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s+from\s+["']\.\/([a-zA-Z0-9_.-]+\.module\.css)["']/g;
 
@@ -366,22 +337,15 @@ describe("Maintainability Ratchet Guards (Structural CI Enforcement)", () => {
             wrongModuleViolations.push(
               `${fileName}: ${alias}.${className} is not in ${cssFile} — it is defined in ${otherModules.join(", ")}!`,
             );
-          } else if (LEGACY_PHANTOM_CSS_CLASS_REFS.has(className)) {
-            seenLegacyPhantoms.add(className);
           } else {
-            // M5b: Newly introduced typo / missing CSS class
-            newPhantomViolations.push(
+            // M5b: Undefined CSS class reference (zero tolerance)
+            undefinedClassViolations.push(
               `${fileName}: ${alias}.${className} is not defined in ${cssFile} or any other CSS module!`,
             );
           }
         }
       }
     }
-
-    // M5b downward ratchet: ensure cleaned-up legacy phantom entries are removed
-    const staleLegacyPhantoms = [...LEGACY_PHANTOM_CSS_CLASS_REFS]
-      .filter((cls) => !seenLegacyPhantoms.has(cls))
-      .sort();
 
     // M5c: Cross-module descendant selector fracture (CSS references a class only applied by a different module)
     const crossModuleSelectorFractures: string[] = [];
@@ -401,11 +365,7 @@ describe("Maintainability Ratchet Guards (Structural CI Enforcement)", () => {
     }
 
     expect(wrongModuleViolations, "M5a: Zero cross-module wrong-alias CSS references").toEqual([]);
-    expect(newPhantomViolations, "M5b: Zero new undefined CSS class references").toEqual([]);
-    expect(
-      staleLegacyPhantoms,
-      "M5b ratchet: remove cleaned-up class names from LEGACY_PHANTOM_CSS_CLASS_REFS",
-    ).toEqual([]);
+    expect(undefinedClassViolations, "M5b: Zero undefined CSS class references").toEqual([]);
     expect(
       crossModuleSelectorFractures,
       "M5c: Zero cross-module CSS descendant selector fractures",

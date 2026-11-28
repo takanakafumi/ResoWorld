@@ -344,7 +344,6 @@ export function HubSpokeTopologyLens({
                       {showBadge ? (
                         <g
                           transform={`translate(${spoke.labelPosition.x}, ${spoke.labelPosition.y})`}
-                          className={styles.edgeBadgeGroup}
                         >
                           <rect
                             x={-(relMeta.shortLabel.length * 5.2 + 6)}

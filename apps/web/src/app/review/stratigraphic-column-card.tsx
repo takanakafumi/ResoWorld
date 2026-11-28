@@ -19,12 +19,12 @@ import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-
 import styles from "./atlas.module.css";
 import localStyles from "./stratigraphic-column-card.module.css";
 
-const BASIS_KIND_LABELS: Record<string, { label: string; icon: string; className: string }> = {
-  claim_observation: { label: "現地観察Claim", icon: "📖", className: localStyles.stratumBasisClaim },
-  historical_source: { label: "由緒史料・記録", icon: "📜", className: localStyles.stratumBasisSource },
-  spot_kind: { label: "遺構形態・種別", icon: "⛩️", className: localStyles.stratumBasisKind },
-  topic_link: { label: "探索トピック", icon: "🏷️", className: localStyles.stratumBasisTopic },
-  known_tradition: { label: "公知由緒・伝統", icon: "🏛️", className: localStyles.stratumBasisTradition },
+const BASIS_KIND_LABELS: Record<string, { label: string; icon: string }> = {
+  claim_observation: { label: "現地観察Claim", icon: "📖" },
+  historical_source: { label: "由緒史料・記録", icon: "📜" },
+  spot_kind: { label: "遺構形態・種別", icon: "⛩️" },
+  topic_link: { label: "探索トピック", icon: "🏷️" },
+  known_tradition: { label: "公知由緒・伝統", icon: "🏛️" },
 };
 
 /**
