@@ -564,6 +564,8 @@ export function ingestTravelogue(params: {
           kindMismatchViolations: [],
           unsafeRegexRuleViolations: [],
           archetypeSubstringViolations: [],
+          multiPrecinctPrimaryViolations: [],
+          categoryCClaimedOriginAncientViolations: [],
         }
       : auditStratumGovernance({ spots: finalSpots, claims: nextClaims });
 
@@ -585,6 +587,8 @@ export function ingestTravelogue(params: {
     stratumReport.kindMismatchViolations.length +
     stratumReport.unsafeRegexRuleViolations.length +
     stratumReport.archetypeSubstringViolations.length +
+    stratumReport.multiPrecinctPrimaryViolations.length +
+    stratumReport.categoryCClaimedOriginAncientViolations.length +
     lensReport.missingExplicitSpatialScaleTopicIds.length +
     lensReport.unusedTopicFocusKeys.length +
     lensReport.registryDriftViolations.length +

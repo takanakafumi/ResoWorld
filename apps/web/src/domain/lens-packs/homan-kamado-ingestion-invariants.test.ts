@@ -144,6 +144,8 @@ describe("2026-11-29 Mt. Homan & Kamado Jinja Travelogue Ingestion Semantic Inva
     expect(stratumReport.kindMismatchViolations).toEqual([]);
     expect(stratumReport.unsafeRegexRuleViolations).toEqual([]);
     expect(stratumReport.archetypeSubstringViolations).toEqual([]);
+    expect(stratumReport.multiPrecinctPrimaryViolations).toEqual([]);
+    expect(stratumReport.categoryCClaimedOriginAncientViolations).toEqual([]);
 
     const lensReport = auditLensTopicGovernance();
     expect(lensReport.missingExplicitSpatialScaleTopicIds).toEqual([]);

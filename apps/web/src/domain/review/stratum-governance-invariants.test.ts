@@ -81,13 +81,56 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(report.unsafeRegexRuleViolations.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("locks all 5 ADR-0030 governance metrics at ZERO violations across the entire live Atlas dataset (#50)", () => {
+  it("detects multi-precinct primary sharing when a single profile claims two distinct precincts (ADR-0030 Criterion 5)", () => {
+    const jogu = spots.find((s) => s.id === "spot-kamado-jinja-jogu")!;
+    const gegu = spots.find((s) => s.id === "spot-kamado-jinja-gegu")!;
+    const joguProfile = resolveSpotStratigraphyProfile(jogu)!;
+    const sharedMultiPrecinctProfile = {
+      ...joguProfile,
+      id: "stratigraphy-synthetic-shared-multi-precinct",
+      primarySpotIds: [jogu.id, gegu.id],
+      targetSpotIds: [jogu.id, gegu.id],
+    };
+
+    const report = auditStratumGovernance({
+      spots: [jogu, gegu],
+      claims,
+      profiles: [sharedMultiPrecinctProfile],
+    });
+    expect(report.multiPrecinctPrimaryViolations).toHaveLength(1);
+    expect(report.multiPrecinctPrimaryViolations[0]?.profileId).toBe(
+      "stratigraphy-synthetic-shared-multi-precinct",
+    );
+    expect(report.multiPrecinctPrimaryViolations[0]?.spotIds).toEqual(
+      expect.arrayContaining([jogu.id, gegu.id]),
+    );
+  });
+
+  it("prevents Category-C claimedOrigin legends from triggering L1/L2 ancient strata (ADR-0030 Criterion 6)", () => {
+    const gegu = spots.find((s) => s.id === "spot-kamado-jinja-gegu")!;
+    const geguProfile = resolveSpotStratigraphyProfile(gegu)!;
+    expect(geguProfile.claimedOrigin.sourceCategory).toBe("C");
+    expect(geguProfile.claimedOrigin.statement).toContain("神功皇后");
+
+    const claimsById = buildClaimsByIdMap(claims);
+    const report = getSpotStratumDetailReport(gegu, CHRONOLOGICAL_STRATA, { claimsById });
+    const matchedCodes = report.matchedLayers.map((l) => l.code);
+    expect(matchedCodes).not.toContain("animism");
+    expect(matchedCodes).not.toContain("ancient-state");
+    expect(matchedCodes).toEqual(
+      expect.arrayContaining(["ritsuryo", "syncretism", "modern-reconstruction"]),
+    );
+  });
+
+  it("locks all 7 ADR-0030 governance metrics at ZERO violations across the entire live Atlas dataset (#50)", () => {
     const report = auditStratumGovernance({ spots, claims });
     expect(report.calendarYearViolations).toEqual([]);
     expect(report.umbrellaClaimBleedViolations).toEqual([]);
     expect(report.kindMismatchViolations).toEqual([]);
     expect(report.unsafeRegexRuleViolations).toEqual([]);
     expect(report.archetypeSubstringViolations).toEqual([]);
+    expect(report.multiPrecinctPrimaryViolations).toEqual([]);
+    expect(report.categoryCClaimedOriginAncientViolations).toEqual([]);
   });
 
   it("verifies horizontal cleanup of L1 spot_kind and L4 umbrella Claim false positives across Atlas (#50)", () => {

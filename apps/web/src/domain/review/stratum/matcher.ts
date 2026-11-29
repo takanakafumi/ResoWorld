@@ -136,6 +136,11 @@ export function detectSpotStratumMatch(
       !isAncientStratum || profile?.historicalNature !== "C_LATER_RECONSTITUTION";
 
     if (profile && isPrimarySiteForStratigraphy(spot, profile) && allowProfileForStratum) {
+      const isAncientPrimaryStratum =
+        stratum.code === "animism" || stratum.code === "ancient-state";
+      const allowClaimedOrigin =
+        !(isAncientPrimaryStratum && profile.claimedOrigin.sourceCategory === "C");
+
       const profileSections: Array<{ statement: string; sourceTitle?: string }> = [
         {
           statement: profile.oldestAttestedRecord.statement,
@@ -145,10 +150,14 @@ export function detectSpotStratumMatch(
           statement: profile.archaeologyAndNaturalTarget.statement,
           sourceTitle: "考古・自然祭祀景観",
         },
-        {
-          statement: profile.claimedOrigin.statement,
-          sourceTitle: "由緒・社伝",
-        },
+        ...(allowClaimedOrigin
+          ? [
+              {
+                statement: profile.claimedOrigin.statement,
+                sourceTitle: "由緒・社伝",
+              },
+            ]
+          : []),
         {
           statement: profile.summary,
           sourceTitle: "祭祀史要約",

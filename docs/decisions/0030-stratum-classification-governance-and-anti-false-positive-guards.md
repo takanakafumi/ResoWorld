@@ -27,7 +27,7 @@ ResoWorld の時代地層（STRATUM：L1 先史自然崇拝 〜 L5 近世藩政�
 
 ## 2. Decision (決定内容)
 
-LENS における ADR-0029（[`taxonomy-governance.ts`](../../apps/web/src/domain/lenses/taxonomy-governance.ts)）と対になる形で、STRATUM にも **4つの統治基準** と純粋ドメイン監査器 [`auditStratumGovernance`](../../apps/web/src/domain/review/stratum-governance.ts) を制定し、CI 不変条件テスト（[`stratum-governance-invariants.test.ts`](../../apps/web/src/domain/review/stratum-governance-invariants.test.ts)）で違反 0 件を継続的に強制する。
+LENS における ADR-0029（[`taxonomy-governance.ts`](../../apps/web/src/domain/lenses/taxonomy-governance.ts)）と対になる形で、STRATUM にも **6つの統治基準** と純粋ドメイン監査器 [`auditStratumGovernance`](../../apps/web/src/domain/review/stratum-governance.ts) を制定し、CI 不変条件テスト（[`stratum-governance-invariants.test.ts`](../../apps/web/src/domain/review/stratum-governance-invariants.test.ts)）で違反 0 件を継続的に強制する。
 
 ### 基準 1: 構造化 `calendar` 年代レンジ優先評価（`STRATUM_CALENDAR_YEAR_BOUNDS`）
 
@@ -59,13 +59,27 @@ LENS における ADR-0029（[`taxonomy-governance.ts`](../../apps/web/src/domai
 
 ### 基準 4: ルール辞書・全地点の CI 継続自動監査（`auditStratumGovernance`）
 
-[`auditStratumGovernance`](../../apps/web/src/domain/review/stratum-governance.ts) が以下 5 項目を機械的に監査し、CI で 0 違反を保証する：
+[`auditStratumGovernance`](../../apps/web/src/domain/review/stratum-governance.ts) が以下 7 項目を機械的に監査し、CI および正規取り込みパイプライン（[`ingestTravelogue`](../../apps/web/src/domain/imports/ingest-travelogue.ts)）で 0 違反を保証する：
 
 1. `calendarYearViolations`: `calendar` 年代レンジと矛盾する地層マッチの検出
 2. `umbrellaClaimBleedViolations`: 広域まとめ Claim による他地点汚染の検出
 3. `kindMismatchViolations`: 非先史遺構（古墳・官衙・歌碑・城跡等）の L1 `spot_kind` 誤流入および近世城郭の L4 誤流入の検出
 4. `unsafeRegexRuleViolations`: `STRATUM_EVIDENCE_RULES` 内の境界未保護短語（裸の `祇園`・`山城` 等）の静的検出
 5. `archetypeSubstringViolations`: 名称・地域アーキタイプ部分一致による近世城郭・古代山城の L4 誤流入検出
+6. `multiPrecinctPrimaryViolations`: 同一の `SacredSiteStratigraphyProfile` が物理的に異なる複数拠点（上宮／下宮、奥宮／里宮など異名称または 500m 超離間）に主座適用されていないかの検出
+7. `categoryCClaimedOriginAncientViolations`: 史料カテゴリ C（近世縁起・現代掲示）の `claimedOrigin` 記述が L1/L2 古層を誤発火させていないかの検出
+
+### 基準 5: 複数拠点聖域の単一主座原則と独立プロファイル分離（Multi-Precinct Sanctuary Separation）
+
+上宮／下宮・奥宮／里宮・山頂祭祀場／山麓神宮寺のように空間的・機能的に分化した聖域複合体を取り込む際は、以下を遵守する：
+
+1. **単一主座ルール**: 同一 `SacredSiteStratigraphyProfile` の `primarySpotIds` に物理的に異なる複数拠点を含めない（同一の `historical_source` 層が両拠点へコピーされ、偽の対称性が生じるのを防ぐ）。
+2. **一次史料・発掘調査に基づく従属拠点監査**: 下宮・里宮等を推測で単純な 1 層衛星へ落とさず、発掘調査報告・国史跡解説・一次史料（六国史・延喜式・平安日記・中世文書）によって拠点固有の時代地層を検証する。
+3. **独立サブプロファイルの策定**: 従属拠点にも固有の複数時代遺構が確認される場合（例：宝満宮竈門神社下宮＝内山／大山寺跡の奈良神宮寺瓦・平安後期礎石群・鎌倉期5間4面堂宇遺構・明治神仏分離＝L3〜L5 の 3 層）、上宮プロファイル（L1〜L5 の 5 層）とは別の独立 `SacredSiteStratigraphyProfile` として定義する。
+
+### 基準 6: 史料カテゴリ C（近世縁起・現代掲示）による L1/L2 古層誤発火の遮断
+
+[`detectSpotStratumMatch`](../../apps/web/src/domain/review/stratum/matcher.ts) において、`profile.claimedOrigin.sourceCategory === "C"`（近世縁起・現代境内掲示）の記述は、プロファイルカード上の文化的伝承としては保持しつつ、**L1（`animism`）・L2（`ancient-state`）の `historical_source` 自動根拠からは構造的に除外**する。これにより、山麓境内掲示に記された神功皇后伝承や巨岩伝承の語彙だけで古層が誤成立する事態を型・エンジンレベルで防止する。
 
 ---
 
@@ -73,6 +87,7 @@ LENS における ADR-0029（[`taxonomy-governance.ts`](../../apps/web/src/domai
 
 - ガバナンス監査モジュール: [`apps/web/src/domain/review/stratum-governance.ts`](../../apps/web/src/domain/review/stratum-governance.ts)
 - 自動不変条件テスト: [`apps/web/src/domain/review/stratum-governance-invariants.test.ts`](../../apps/web/src/domain/review/stratum-governance-invariants.test.ts)
-- 段階適用 Issue:
+- 段階適用履歴:
   - `#49`: ADR-0030 制定・原則㉗追記・監査エンジンおよびテスト基盤の導入
   - `#50`: 判定エンジン改修（`calendar` 数値整合・`isUmbrellaCrossSpotClaim`・L1 `spot_kind` 厳格化）と全185地点の監査違反ゼロ固定
+  - `2026-11-29`（宝満山・竈門神社監査）: 基準 5（複数拠点聖域の単一主座原則・独立サブプロファイル分離）および基準 6（史料カテゴリ C の L1/L2 誤発火遮断）を追補し、7 項目 CI 自動監査および `travelogue-ingest` スキルへ統合

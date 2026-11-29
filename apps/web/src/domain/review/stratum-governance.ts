@@ -1,4 +1,10 @@
 import type { Claim } from "@/domain/knowledge/schema";
+import type { SacredSiteStratigraphyProfile } from "@/domain/knowledge/source-evaluation";
+import {
+  SACRED_SITE_STRATIGRAPHY_PROFILES,
+  isPrimarySiteForStratigraphy,
+  resolveSpotStratigraphyProfile,
+} from "@/domain/knowledge/stratigraphy-profiles";
 import {
   CHRONOLOGICAL_STRATA,
   NON_PREHISTORIC_L1_KIND_BLOCK_TOKENS,
@@ -66,12 +72,30 @@ export type ArchetypeSubstringViolation = {
   matchedToken: string;
 };
 
+export type MultiPrecinctPrimaryViolation = {
+  profileId: string;
+  spotIds: string[];
+  spotNames: string[];
+  maxDistanceMeters: number;
+  reason: string;
+};
+
+export type CategoryCClaimedOriginAncientViolation = {
+  spotId: string;
+  spotName: string;
+  profileId: string;
+  stratumCode: StratumCode;
+  matchedToken: string;
+};
+
 export type StratumGovernanceReport = {
   calendarYearViolations: CalendarYearViolation[];
   umbrellaClaimBleedViolations: UmbrellaClaimBleedViolation[];
   kindMismatchViolations: KindMismatchViolation[];
   unsafeRegexRuleViolations: UnsafeRegexRuleViolation[];
   archetypeSubstringViolations: ArchetypeSubstringViolation[];
+  multiPrecinctPrimaryViolations: MultiPrecinctPrimaryViolation[];
+  categoryCClaimedOriginAncientViolations: CategoryCClaimedOriginAncientViolation[];
 };
 
 export type StratumGovernanceAuditInput = {
@@ -79,17 +103,40 @@ export type StratumGovernanceAuditInput = {
   claims: readonly Claim[];
   strata?: readonly StratumLayer[];
   rules?: typeof STRATUM_EVIDENCE_RULES;
+  profiles?: readonly SacredSiteStratigraphyProfile[];
 };
+
+const MULTI_PRECINCT_SEPARATION_THRESHOLD_METERS = 500;
+
+function haversineDistanceMeters(
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number,
+): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6_371_000 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+function normalizePrecinctName(name: string): string {
+  return name.replace(/[\s　・]/g, "").trim();
+}
 
 /**
  * ADR-0030: STRATUM 時代地層判定の純粋ガバナンス監査器。
- * 全スポットおよびルール辞書を走査し、5カテゴリの構造的誤判定リスクを検出する。
+ * 全スポット・プロファイル・ルール辞書を走査し、7カテゴリの構造的誤判定リスクを検出する。
  */
 export function auditStratumGovernance(
   input: StratumGovernanceAuditInput,
 ): StratumGovernanceReport {
   const strata = input.strata ?? CHRONOLOGICAL_STRATA;
   const rules = input.rules ?? STRATUM_EVIDENCE_RULES;
+  const profiles = input.profiles ?? SACRED_SITE_STRATIGRAPHY_PROFILES;
   const claimsById = buildClaimsByIdMap(input.claims);
   const memberships = getSpotStratumMemberships(input.spots, strata, { claimsById });
 
@@ -98,11 +145,14 @@ export function auditStratumGovernance(
   const kindMismatchViolations: KindMismatchViolation[] = [];
   const unsafeRegexRuleViolations: UnsafeRegexRuleViolation[] = [];
   const archetypeSubstringViolations: ArchetypeSubstringViolation[] = [];
+  const multiPrecinctPrimaryViolations: MultiPrecinctPrimaryViolation[] = [];
+  const categoryCClaimedOriginAncientViolations: CategoryCClaimedOriginAncientViolation[] = [];
 
-  // 1–3, 5: スポット別判定根拠の監査
+  // 1–3, 5, 7: スポット別判定根拠の監査
   for (const spot of input.spots) {
     const membership = memberships.get(spot.id);
     if (!membership?.details) continue;
+    const spotProfile = resolveSpotStratigraphyProfile(spot);
 
     for (const detail of membership.details) {
       if (!detail.matched || !detail.basis) continue;
@@ -170,6 +220,61 @@ export function auditStratumGovernance(
           matchedToken: detail.basis.matchedToken,
         });
       }
+
+      // (7) 史料カテゴリ C（近世縁起・現代掲示）による L1/L2 古層誤発火の監査
+      if (
+        (code === "animism" || code === "ancient-state") &&
+        detail.basis.kind === "historical_source" &&
+        detail.basis.sourceTitle === "由緒・社伝" &&
+        spotProfile?.claimedOrigin.sourceCategory === "C"
+      ) {
+        categoryCClaimedOriginAncientViolations.push({
+          spotId: spot.id,
+          spotName: spot.name,
+          profileId: spotProfile.id,
+          stratumCode: code,
+          matchedToken: detail.basis.matchedToken,
+        });
+      }
+    }
+  }
+
+  // (6) 複数拠点聖域の単一主座原則（ADR-0030 基準5）
+  // 同一プロファイルが物理的に異なる複数拠点（上宮／下宮、奥宮／里宮など異名称または 500m 超離間）の
+  // 主座として同時適用されていないかを機械的に監査する。
+  for (const profile of profiles) {
+    const matchedPrimaries = input.spots.filter((spot) =>
+      isPrimarySiteForStratigraphy(spot, profile),
+    );
+    if (matchedPrimaries.length < 2) continue;
+
+    const distinctNames = new Set(
+      matchedPrimaries.map((s) => normalizePrecinctName(s.name)),
+    );
+    let maxDistanceMeters = 0;
+    for (let i = 0; i < matchedPrimaries.length; i++) {
+      for (let j = i + 1; j < matchedPrimaries.length; j++) {
+        const a = matchedPrimaries[i]!;
+        const b = matchedPrimaries[j]!;
+        const d = haversineDistanceMeters(a.latitude, a.longitude, b.latitude, b.longitude);
+        if (d > maxDistanceMeters) maxDistanceMeters = d;
+      }
+    }
+
+    if (
+      distinctNames.size > 1 ||
+      maxDistanceMeters > MULTI_PRECINCT_SEPARATION_THRESHOLD_METERS
+    ) {
+      multiPrecinctPrimaryViolations.push({
+        profileId: profile.id,
+        spotIds: matchedPrimaries.map((s) => s.id),
+        spotNames: matchedPrimaries.map((s) => s.name),
+        maxDistanceMeters: Math.round(maxDistanceMeters),
+        reason:
+          distinctNames.size > 1
+            ? `同一プロファイル(${profile.id})が複数名称の拠点(${matchedPrimaries.map((s) => s.name).join(" / ")})に主座適用されています。拠点別に独立プロファイルへ分離するか衛星扱いとしてください`
+            : `同一プロファイル(${profile.id})が ${Math.round(maxDistanceMeters)}m 離れた複数地点に主座適用されています`,
+      });
     }
   }
 
@@ -212,5 +317,7 @@ export function auditStratumGovernance(
     kindMismatchViolations,
     unsafeRegexRuleViolations,
     archetypeSubstringViolations,
+    multiPrecinctPrimaryViolations,
+    categoryCClaimedOriginAncientViolations,
   };
 }

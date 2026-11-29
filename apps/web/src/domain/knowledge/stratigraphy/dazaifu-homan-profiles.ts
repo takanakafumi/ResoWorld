@@ -117,7 +117,7 @@ export const DAZAIFU_HOMAN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
     currentDeities: "玉依姫命（主祭神）、神功皇后・応神天皇（相殿）",
     claimedOrigin: {
       statement:
-        "『竈門山宝満大菩薩記』（鎌倉期）では神亀元年（724年）に上宮・下宮・十所王子社が併せて草創されたと伝え、山麓境内掲示では大宰府鬼門鎮護の方除信仰や「再会の木」伝承を掲げる。",
+        "『竈門山宝満大菩薩記』（鎌倉期）では神亀元年（724年）に上宮・下宮・十所王子社が併せて草創されたと伝え、山麓境内掲示では大宰府鬼門鎮護の方除信仰や神功皇后「再会の木」伝承を掲げる。",
       sourceTitle: "『竈門山宝満大菩薩記』・下宮境内掲示「竈門神社と方除信仰」",
       sourceCategory: "C",
       certaintyTier: "B",
