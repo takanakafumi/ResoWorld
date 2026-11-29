@@ -35,14 +35,7 @@ const DATA_MODULE_PATTERNS: readonly RegExp[] = [
  * 既存の大規模 TS/TSX ファイルに対するラチェット上限（現在値ベースで固定）。
  * 分割完了ごとに上限を引き下げ、DEFAULT_TS_MAX_LINES 以下になったらテーブルから削除すること。
  */
-const LEGACY_TS_LINE_RATCHETS: Readonly<Record<string, number>> = {
-  "app/review/sequence-route-lens.tsx": 910,
-  "app/review/comparison-matrix-lens.tsx": 825,
-  "app/review/faction-network-lens.tsx": 735,
-  "app/review/stratigraphy-profile-card.tsx": 715,
-  "app/review/use-lens-zoom-pan.tsx": 675,
-  "app/review/genealogy-tree-lens.tsx": 675,
-};
+const LEGACY_TS_LINE_RATCHETS: Readonly<Record<string, number>> = {};
 
 /**
  * 既存の大規模 CSS ファイルに対するラチェット上限。

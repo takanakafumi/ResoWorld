@@ -20,10 +20,9 @@ import type {
 } from "@/domain/review/types";
 
 import styles from "./atlas.module.css";
-import { LensSourceDetails } from "./lens-source-details";
+import { GenealogyTreeInspector } from "./genealogy-tree-inspector";
 import { useLensZoomPan, LensZoomControls } from "./use-lens-zoom-pan";
 import { StructuralThesisBanner } from "./structural-thesis-banner";
-import { StructuralGuideContextPanel } from "./structural-guide-context-panel";
 
 type LensNode = LensKnowledgePack["entities"][number];
 
@@ -488,178 +487,23 @@ export function GenealogyTreeLens({
         </div>
 
         {/* Split-Stage Tabbed Inspector (Solves Issue A: View Fragmentation) */}
-        <div className={styles.lensInspectorContainer}>
-          <div className={styles.lensInspectorTabs}>
-            <button
-              type="button"
-              className={styles.lensInspectorTabBtn}
-              data-active={inspectorTab === "node"}
-              onClick={() => setInspectorTab("node")}
-            >
-              🎯 {activeNode ? activeNode.label : "ノード詳細"}
-            </button>
-            <button
-              type="button"
-              className={styles.lensInspectorTabBtn}
-              data-active={inspectorTab === "context"}
-              onClick={() => setInspectorTab("context")}
-            >
-              📖 テーマ解説
-            </button>
-            <button
-              type="button"
-              className={styles.lensInspectorTabBtn}
-              data-active={inspectorTab === "sources"}
-              onClick={() => setInspectorTab("sources")}
-            >
-              📚 典拠・史料 ({selectedAssertions.length})
-            </button>
-          </div>
-
-          <div className={styles.lensInspectorTabBody}>
-            {inspectorTab === "node" && activeNode ? (() => {
-              const activeNodeMeta = getEntityKindMeta(activeNode.kind, activeNode);
-              return (
-              <div>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
-                  <span
-                    style={{
-                      color: activeNodeMeta.color,
-                      backgroundColor: activeNodeMeta.bg,
-                      borderColor: activeNodeMeta.border,
-                    }}
-                  >
-                    {activeNodeMeta.icon} {activeNodeMeta.label}
-                  </span>
-                  <strong style={{ fontSize: "14px", color: "var(--gold)" }}>{activeNode.label}</strong>
-                  {activeNode.aliases && activeNode.aliases.length > 0 ? (
-                    <small style={{ color: "var(--muted)", fontSize: "11px" }}>
-                      別名: {activeNode.aliases.join(" / ")}
-                    </small>
-                  ) : null}
-                </div>
-
-                {activeNode.description ? (
-                  <p style={{ margin: "4px 0 8px", fontSize: "12px", lineHeight: "1.5", color: "var(--ink)" }}>
-                    {activeNode.description}
-                  </p>
-                ) : null}
-
-                {/* Direct Lineage Relationships */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "6px", margin: "8px 0" }}>
-                  {activeNodeLineage.parents.length > 0 ? (
-                    <div style={{ fontSize: "11px" }}>
-                      <span style={{ color: "var(--gold)", fontWeight: 600 }}>⬆️ 親・師匠：</span>
-                      {activeNodeLineage.parents.map((p) => (
-                        <button
-                          key={p.id}
-                          type="button"
-                          onClick={() => selectNode(p.id)}
-                          style={{
-                            background: "transparent",
-                            border: "none",
-                            color: "var(--aqua)",
-                            cursor: "pointer",
-                            textDecoration: "underline",
-                            margin: "0 4px",
-                            fontSize: "11px",
-                          }}
-                        >
-                          {p.label}
-                        </button>
-                      ))}
-                    </div>
-                  ) : null}
-
-                  {activeNodeLineage.children.length > 0 ? (
-                    <div style={{ fontSize: "11px" }}>
-                      <span style={{ color: "var(--aqua)", fontWeight: 600 }}>⬇️ 子・門下生：</span>
-                      {activeNodeLineage.children.map((c) => (
-                        <button
-                          key={c.id}
-                          type="button"
-                          onClick={() => selectNode(c.id)}
-                          style={{
-                            background: "transparent",
-                            border: "none",
-                            color: "var(--aqua)",
-                            cursor: "pointer",
-                            textDecoration: "underline",
-                            margin: "0 4px",
-                            fontSize: "11px",
-                          }}
-                        >
-                          {c.label}
-                        </button>
-                      ))}
-                    </div>
-                  ) : null}
-
-                  {activeNodeLineage.places.length > 0 ? (
-                    <div style={{ fontSize: "11px" }}>
-                      <span style={{ color: "var(--muted)", fontWeight: 600 }}>🏛️ 奉斎・史跡：</span>
-                      {activeNodeLineage.places.map((pl) => (
-                        <span key={pl.id} style={{ margin: "0 4px", color: "var(--foreground)" }}>
-                          {pl.label}
-                        </span>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-
-                {/* Spot Connection Callout */}
-                {activeLink && activeLink.spotIds.length > 0 ? (
-                  <div className={styles.factionSpotBox} style={{ marginTop: "10px" }}>
-                    <span className={styles.factionSpotTitle}>📍 関連する現地スポット（地図で確認）</span>
-                    <div className={styles.factionSpotList}>
-                      {activeLink.spotIds.map((sId) => {
-                        const spot = spots.find((s) => s.id === sId);
-                        if (!spot) return null;
-                        const isSelected = spot.id === selectedSpotId;
-
-                        return (
-                          <button
-                            key={spot.id}
-                            type="button"
-                            className={styles.factionSpotItem}
-                            data-active={isSelected}
-                            onClick={() => onSelectSpot(spot.id)}
-                            title={`${spot.name}を地図上でフォーカス`}
-                          >
-                            <div className={styles.factionSpotItemMain}>
-                              <span className={styles.factionSpotItemName}>📍 {spot.name}</span>
-                              <small className={styles.factionSpotItemMeta}>{spot.region} · {spot.kind}</small>
-                            </div>
-                            <span className={styles.factionSpotItemAction}>地図で見る ↗</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ) : null}
-
-                {isCandidateSelected ? (
-                  <div className={styles.candidateFocusNotice}>
-                    <strong>🎯 候補地探索と一致</strong>
-                    <p>選択中の未訪問候補は、この系譜の構成要素として位置付けられています。</p>
-                  </div>
-                ) : null}
-              </div>
-              );
-            })() : inspectorTab === "node" ? (
-              <p style={{ color: "var(--muted)", fontSize: "12px", margin: 0 }}>
-                図上のノードをクリックすると、ここに人物・神格・拠点の詳細と探索接続が表示されます。
-              </p>
-            ) : inspectorTab === "context" ? (
-              <StructuralGuideContextPanel
-                topic={topic}
-                projectionTitle={topic.label || projection.title}
-              />
-            ) : (
-              <LensSourceDetails pack={pack} assertions={selectedAssertions} />
-            )}
-          </div>
-        </div>
+        <GenealogyTreeInspector
+          inspectorTab={inspectorTab}
+          onChangeTab={setInspectorTab}
+          activeNode={activeNode}
+          activeNodeLineage={activeNodeLineage}
+          activeLink={activeLink}
+          spots={spots}
+          selectedSpotId={selectedSpotId}
+          onSelectSpot={onSelectSpot}
+          onSelectNode={selectNode}
+          isCandidateSelected={isCandidateSelected}
+          topic={topic}
+          projectionTitle={topic.label || projection.title}
+          pack={pack}
+          selectedAssertions={selectedAssertions}
+          styles={styles}
+        />
       </div>
     </aside>
   );
