@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import publishedDataset from "@/data/published-review-dataset.json";
-import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-profiles";
+import {
+  isPrimarySiteForStratigraphy,
+  resolveSpotStratigraphyProfile,
+} from "@/domain/knowledge/stratigraphy-profiles";
 import { resolveEntityVisitState } from "@/domain/lens-packs/entity-visit-state";
 import { registeredLensKnowledgePacks } from "@/domain/lens-packs/knowledge-registry";
 import { auditLensTopicGovernance } from "@/domain/lenses/taxonomy-governance";
@@ -77,24 +80,38 @@ describe("2026-11-29 Mt. Homan & Kamado Jinja Travelogue Ingestion Semantic Inva
     expect(liveFrontiers.some((f) => f.targetPlaceId === "place-kamado-jinja")).toBe(false);
   });
 
-  it("classifies Kamado Jinja (gegu & jogu) as A_BEDROCK_CONTINUITY multi-stratum sanctuaries and Mikasa-no-Yu as 0-layer modern_infrastructure", () => {
+  it("classifies Kamado Jogu (summit) as A_BEDROCK_CONTINUITY primary sanctuary, keeps Gegu (foothills) free of historical_source leakage, and classifies Mikasa-no-Yu as 0-layer", () => {
     const gegu = spots.find((s) => s.id === "spot-kamado-jinja-gegu")!;
     const jogu = spots.find((s) => s.id === "spot-kamado-jinja-jogu")!;
     const onsen = spots.find((s) => s.id === "spot-mikasa-no-yu")!;
 
-    for (const sanctuary of [gegu, jogu]) {
-      const profile = resolveSpotStratigraphyProfile(sanctuary);
-      expect(profile?.id).toBe("stratigraphy-kamado-homan");
-      expect(profile?.historicalNature).toBe("A_BEDROCK_CONTINUITY");
-      expect(profile?.formationModel).toBe("accumulated");
+    const joguProfile = resolveSpotStratigraphyProfile(jogu);
+    expect(joguProfile?.id).toBe("stratigraphy-kamado-homan");
+    expect(joguProfile?.historicalNature).toBe("A_BEDROCK_CONTINUITY");
+    expect(joguProfile?.formationModel).toBe("accumulated");
+    expect(isPrimarySiteForStratigraphy(jogu, joguProfile!)).toBe(true);
 
-      const report = getSpotStratumDetailReport(sanctuary, CHRONOLOGICAL_STRATA, {
-        claimsById,
-        connections: dataset.atlas?.connections ?? [],
-      });
-      expect(report.isMultiLayered).toBe(true);
-      expect(report.matchedCount).toBeGreaterThanOrEqual(4);
-    }
+    const joguReport = getSpotStratumDetailReport(jogu, CHRONOLOGICAL_STRATA, {
+      claimsById,
+      connections: dataset.atlas?.connections ?? [],
+    });
+    expect(joguReport.isMultiLayered).toBe(true);
+    expect(joguReport.matchedCount).toBeGreaterThanOrEqual(4);
+
+    // Gegu (foothills) still resolves the 7-item profile card for reference, but is a satellite (no historical_source leakage)
+    const geguProfile = resolveSpotStratigraphyProfile(gegu);
+    expect(geguProfile?.id).toBe("stratigraphy-kamado-homan");
+    expect(isPrimarySiteForStratigraphy(gegu, geguProfile!)).toBe(false);
+
+    const geguReport = getSpotStratumDetailReport(gegu, CHRONOLOGICAL_STRATA, {
+      claimsById,
+      connections: dataset.atlas?.connections ?? [],
+    });
+    expect(
+      geguReport.details.every((d) => d.basis?.kind !== "historical_source"),
+      "Foothills lower shrine must not inherit summit historical_source strata",
+    ).toBe(true);
+    expect(geguReport.matchedCount).toBeLessThan(joguReport.matchedCount);
 
     const onsenReport = getSpotStratumDetailReport(onsen, CHRONOLOGICAL_STRATA, {
       claimsById,

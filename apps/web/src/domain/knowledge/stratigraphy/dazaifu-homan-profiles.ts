@@ -8,17 +8,13 @@ import type { SacredSiteStratigraphyProfile } from "../source-evaluation";
 export const DAZAIFU_HOMAN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraphyProfile[] = [
   {
     id: "stratigraphy-kamado-homan",
-    primarySpotIds: ["spot-kamado-jinja-gegu", "spot-kamado-jinja-jogu"],
-    primarySpotNames: [
-      "宝満宮 竈門神社（下宮）",
-      "宝満宮 竈門神社（上宮・宝満山山頂）",
-      "竈門神社",
-    ],
-    targetSpotIds: ["spot-kamado-jinja-gegu", "spot-kamado-jinja-jogu"],
+    primarySpotIds: ["spot-kamado-jinja-jogu"],
+    primarySpotNames: ["宝満宮 竈門神社（上宮・宝満山山頂）"],
+    targetSpotIds: ["spot-kamado-jinja-jogu", "spot-kamado-jinja-gegu"],
     targetRegion: "太宰府・宝満山",
     spotNames: [
-      "宝満宮 竈門神社（下宮）",
       "宝満宮 竈門神社（上宮・宝満山山頂）",
+      "宝満宮 竈門神社（下宮）",
       "宝満宮竈門神社",
       "竈門神社",
     ],
