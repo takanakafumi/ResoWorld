@@ -534,26 +534,23 @@ describe("MAP Candidate to LENS Node Synchronization", () => {
     expect(liveFrontiers.some((f) => f.targetPlaceId === "koshoji-kofun")).toBe(false);
     expect(liveFrontiers.some((f) => f.targetPlaceId === "sugu-okamoto-site")).toBe(false);
 
-    // 4. Kamado Shrine anchored by Goryo Homan Shrine
-    const kamadoFrontier = liveFrontiers.find((f) => f.targetPlaceId === "place-kamado-jinja");
-    expect(kamadoFrontier).toBeDefined();
-    expect(kamadoFrontier?.targetName).toBe("竈門神社");
-    expect(kamadoFrontier?.topicId).toBe("shikinaisha-network-preset");
+    // 4. Kamado Shrine (visited 2026-11-29) is now deterministically promoted to visited and excluded from unvisited liveFrontiers (Principle 14)
+    expect(atlas.spots.some((s: any) => s.id === "spot-kamado-jinja-gegu")).toBe(true);
+    expect(liveFrontiers.some((f) => f.targetPlaceId === "place-kamado-jinja")).toBe(false);
 
     const shikinaishaTopic = registeredLensTopics.find((t) => t.id === "shikinaisha-network-preset")!;
     expect(shikinaishaTopic).toBeDefined();
     const shikinaishaProj = projectLensPreset(shikinaishaTopic.pack, shikinaishaTopic.presetId);
     expect(shikinaishaProj.nodes.some((n) => n.id === "place-kamado-jinja")).toBe(true);
 
-    // 5. Verify Map Marker Projection renders them as interactive candidate markers
+    // 5. Verify Map Marker Projection renders remaining unvisited frontiers as interactive candidate markers
     const candidateMarkers = projectMapMarkers({
       spots: atlas.spots,
-      suggestions: [onoFrontier!, kiiFrontier!, ushikubiFrontier!, kamadoFrontier!],
+      suggestions: [onoFrontier!, kiiFrontier!, ushikubiFrontier!],
     });
     expect(candidateMarkers.some((m) => m.id === onoFrontier!.id && m.isVisible)).toBe(true);
     expect(candidateMarkers.some((m) => m.id === kiiFrontier!.id && m.isVisible)).toBe(true);
     expect(candidateMarkers.some((m) => m.id === ushikubiFrontier!.id && m.isVisible)).toBe(true);
-    expect(candidateMarkers.some((m) => m.id === kamadoFrontier!.id && m.isVisible)).toBe(true);
   });
 });
 

@@ -606,6 +606,26 @@
       "connectionIds": [
         "itinerary-chikuho-iizuka-keisen-2026-11-28"
       ]
+    },
+    {
+      "id": "journey-homan-kamado-2026-11-29",
+      "label": "宝満山・竈門神社踏査（2026年11月29日）",
+      "documentIds": [
+        "document-f131bf9e60cf00f4"
+      ],
+      "spotIds": [
+        "spot-kamado-jinja-gegu",
+        "spot-homan-akanoi",
+        "spot-homan-kameishibo-rock-hotel",
+        "spot-homan-chugu-ato",
+        "spot-homan-bateiseki",
+        "spot-homan-kongobyoekutsu",
+        "spot-kamado-jinja-jogu",
+        "spot-mikasa-no-yu"
+      ],
+      "connectionIds": [
+        "itinerary-homan-kamado-2026-11-29"
+      ]
     }
   ],
   "spots": [
@@ -3824,6 +3844,117 @@
         "claim-chikuho-daibu-03",
         "claim-chikuho-daibu-04",
         "claim-chikuho-daibu-05"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-kamado-jinja-gegu",
+      "name": "宝満宮 竈門神社（下宮）",
+      "region": "太宰府・宝満山",
+      "kind": "神社",
+      "latitude": 33.5289,
+      "longitude": 130.5524,
+      "claimIds": [
+        "claim-homan-gegu-stone-steps",
+        "claim-homan-gegu-tamayorihime-syncretism"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-homan-akanoi",
+      "name": "閼伽の井（宝満山七合目）",
+      "region": "太宰府・宝満山",
+      "kind": "霊泉・祭祀遺構",
+      "latitude": 33.5356,
+      "longitude": 130.5632,
+      "claimIds": [
+        "claim-homan-akanoi-ritual-water",
+        "claim-homan-akanoi-prebuddhist-question"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-homan-kameishibo-rock-hotel",
+      "name": "西院谷・亀石坊跡（岩窟ホテル跡）",
+      "region": "太宰府・宝満山",
+      "kind": "修験僧坊跡・近代石造遺構",
+      "latitude": 33.5363,
+      "longitude": 130.5643,
+      "claimIds": [
+        "claim-homan-kameishibo-rock-hotel-stratigraphy"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-homan-chugu-ato",
+      "name": "宝満山 中宮跡",
+      "region": "太宰府・宝満山",
+      "kind": "神仏習合伽藍跡",
+      "latitude": 33.5376,
+      "longitude": 130.566,
+      "claimIds": [
+        "claim-homan-chugu-syncretic-complex",
+        "claim-homan-chugu-haibutsu-kishaku"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-homan-bateiseki",
+      "name": "馬蹄石（宝満山八合目）",
+      "region": "太宰府・宝満山",
+      "kind": "巨岩・祭祀伝承遺構",
+      "latitude": 33.5385,
+      "longitude": 130.5672,
+      "claimIds": [
+        "claim-homan-bateiseki-engi-legend"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-homan-kongobyoekutsu",
+      "name": "金剛兵衛窟",
+      "region": "太宰府・宝満山",
+      "kind": "岩窟祭祀遺構",
+      "latitude": 33.5391,
+      "longitude": 130.5681,
+      "claimIds": [
+        "claim-homan-kongobyoekutsu-cave-worship"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-kamado-jinja-jogu",
+      "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+      "region": "太宰府・宝満山",
+      "kind": "神社・山頂祭祀遺跡",
+      "latitude": 33.5398,
+      "longitude": 130.569,
+      "claimIds": [
+        "claim-homan-jogu-summit-sanctuary",
+        "claim-homan-jogu-dazaifu-panoramic-vista",
+        "claim-homan-jogu-geopolitical-hypothesis",
+        "claim-homan-jogu-five-layer-stratigraphy",
+        "claim-homan-jogu-archaeology-followup"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-mikasa-no-yu",
+      "name": "健康ランド みかさの湯",
+      "region": "太宰府・宝満山",
+      "kind": "温泉・入浴施設",
+      "latitude": 33.5246,
+      "longitude": 130.5268,
+      "claimIds": [
+        "claim-mikasa-no-yu-post-climb"
       ],
       "positionStatus": "confirmed",
       "mapRole": "visited-place"
@@ -8102,6 +8233,91 @@
             "claim-chikuho-museum-01",
             "claim-chikuho-ozuka-01",
             "claim-chikuho-daibu-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "itinerary-homan-kamado-2026-11-29",
+      "connectionKind": "itinerary",
+      "initialStatus": "confirmed",
+      "eyebrow": "2026-11-29 現地踏査行程",
+      "title": "宝満山・竈門神社 立体登拝ルート（下宮→七合目→中宮跡→八合目→上宮→みかさの湯）",
+      "summary": "2026年11月29日の現地踏査行程。宝満宮竈門神社（下宮）から正面登山道を登り、七合目の閼伽の井・西院谷（亀石坊跡／岩窟ホテル跡）・中宮跡、八合目の馬蹄石・金剛兵衛窟を経て標高829.6mの山頂上宮に到達。大野城・大宰府・水城・博多湾を一望する地理的構造を確認し、下山後にみかさの湯で行程を終えた。",
+      "spotIds": [
+        "spot-kamado-jinja-gegu",
+        "spot-homan-akanoi",
+        "spot-homan-kameishibo-rock-hotel",
+        "spot-homan-chugu-ato",
+        "spot-homan-bateiseki",
+        "spot-homan-kongobyoekutsu",
+        "spot-kamado-jinja-jogu",
+        "spot-mikasa-no-yu"
+      ],
+      "claimIds": [
+        "claim-homan-gegu-stone-steps",
+        "claim-homan-akanoi-ritual-water",
+        "claim-homan-kameishibo-rock-hotel-stratigraphy",
+        "claim-homan-chugu-syncretic-complex",
+        "claim-homan-bateiseki-engi-legend",
+        "claim-homan-kongobyoekutsu-cave-worship",
+        "claim-homan-jogu-summit-sanctuary",
+        "claim-mikasa-no-yu-post-climb"
+      ],
+      "concepts": [
+        "山岳祭祀",
+        "神仏習合",
+        "宝満山修験",
+        "廃仏毀釈",
+        "大宰府防衛網",
+        "分水嶺・水分信仰"
+      ],
+      "facets": [
+        {
+          "id": "itinerary",
+          "label": "現地訪問行程",
+          "weight": 5
+        },
+        {
+          "id": "religion",
+          "label": "山岳祭祀・修験道",
+          "weight": 4
+        },
+        {
+          "id": "politics",
+          "label": "大宰府防衛・地政学",
+          "weight": 4
+        }
+      ],
+      "lensId": "itinerary",
+      "topicId": null,
+      "displayMode": "line",
+      "eras": [
+        {
+          "id": "era-homan-kamado-2026-11-29",
+          "label": "先史〜現代（2026年11月29日踏査）",
+          "range": "2026-11-29",
+          "mapLabel": "宝満山・竈門神社踏査",
+          "mapLayer": "present",
+          "spotIds": [
+            "spot-kamado-jinja-gegu",
+            "spot-homan-akanoi",
+            "spot-homan-kameishibo-rock-hotel",
+            "spot-homan-chugu-ato",
+            "spot-homan-bateiseki",
+            "spot-homan-kongobyoekutsu",
+            "spot-kamado-jinja-jogu",
+            "spot-mikasa-no-yu"
+          ],
+          "claimIds": [
+            "claim-homan-gegu-stone-steps",
+            "claim-homan-akanoi-ritual-water",
+            "claim-homan-kameishibo-rock-hotel-stratigraphy",
+            "claim-homan-chugu-syncretic-complex",
+            "claim-homan-bateiseki-engi-legend",
+            "claim-homan-kongobyoekutsu-cave-worship",
+            "claim-homan-jogu-summit-sanctuary",
+            "claim-mikasa-no-yu-post-climb"
           ]
         }
       ]

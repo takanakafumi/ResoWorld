@@ -408,6 +408,17 @@
       "observedAt": "2026-11-28",
       "documentedAt": "2026-11-28",
       "dateStatus": "known"
+    },
+    {
+      "id": "document-f131bf9e60cf00f4",
+      "title": "宝満山・竈門神社探索記録 ― 山岳祭祀・修験道・古代大宰府の地理的構造 ―",
+      "path": "旅行記/宝満山・竈門神社探索記録_2026-11-29.md",
+      "sha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+      "authorType": "user-authored",
+      "privacy": "private",
+      "observedAt": "2026-11-29",
+      "documentedAt": "2026-11-29",
+      "dateStatus": "known"
     }
   ],
   "claims": [
@@ -59589,6 +59600,850 @@
         }
       ],
       "createdAt": "2026-11-28T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-gegu-stone-steps",
+      "statement": "宝満宮竈門神社（下宮）を起点とする正面登山道には延々と石段が整備されており、修験者・寺社関係者・地域住民・参詣者が何世代にもわたり山を宗教的な移動空間として維持してきた営みの痕跡が確認できる。",
+      "subject": {
+        "id": "spot-kamado-jinja-gegu",
+        "name": "宝満宮 竈門神社（下宮）",
+        "type": "Place"
+      },
+      "predicate": "has_pilgrimage_infrastructure",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "宝満山正面登山道石段",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "中世〜現代",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-kamado-jinja-gegu",
+          "name": "宝満宮 竈門神社（下宮）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 35,
+            "endLine": 51,
+            "quote": "最初に訪れたのは宝満宮竈門神社。\n\n宝満山は標高829.6m。今回は正面登山道から山頂を目指した。\n\n登山道は想像以上に石段が多く、かなりの登山者で渋滞していた。\n\n### 石段から感じたこと\n\n特に印象的だったのは、山中に延々と続く石段。\n\n自然の山に、これだけ大量の石を運び、加工し、積み上げて道を作った人々がいた。\n\nしかも、それは一時的な工事ではない。修験者、寺社関係者、地域の人々、参詣者など、何世代もの人間が維持してきた可能性がある。\n\n石段は単なる登山設備ではなく、山を宗教的な移動空間として整備してきた人間の営みの痕跡でもある。\n\n今回の探索では、山岳信仰を建物や祭神だけでなく、人間が山に手を加えてきた痕跡から見ることができた。",
+            "passageSha256": "be17d7f889cb8ee96ff55d86ba405ed07d5adb13fb286b6e61ac5dcd200fc473"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-gegu-tamayorihime-syncretism",
+      "statement": "現在の竈門神社の玉依姫信仰と、かつての十一面観音を本地仏とする神仏習合体系との関係は、社殿・祭祀・玉依姫信仰のそれぞれの成立年代を分けて検証すべき重層的変遷の結果として位置づけられる。",
+      "subject": {
+        "id": "spot-kamado-jinja-gegu",
+        "name": "宝満宮 竈門神社（下宮）",
+        "type": "Place"
+      },
+      "predicate": "exhibits_syncretic_transition",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "玉依姫命・十一面観音習合体系",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "synthesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "interpretive"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "古代〜近代",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-kamado-jinja-gegu",
+          "name": "宝満宮 竈門神社（下宮）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 259,
+            "endLine": 267,
+            "quote": "今回の馬蹄石の縁起では、玉依姫は山中に長く鎮座していた神として登場する。\n\n一方で、仏教・修験の物語では金剛神へと姿を変える。\n\n現在の竈門神社の祭神である玉依姫信仰と、かつての十一面観音を本地仏とする神仏習合の体系。\n\nこの二つの関係を考えると、現在の上宮は長い宗教的変遷の結果として理解する必要がある。\n\nただし、現在の社殿の建築年代、上宮の祭祀の成立年代、玉依姫信仰の成立年代は、それぞれ別に確認すべき課題である。",
+            "passageSha256": "d0b68cbab9a6c496da905a03e2401d8d2bcc83094c122dd693fddf5204fc6caa"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-akanoi-ritual-water",
+      "statement": "七合目の「閼伽の井」は、現地案内板によれば宝満山の神仏へ奉献する閼伽香水を深夜丑の刻に汲み、密教の灌頂や祭典・般若心経読経に用いる霊泉として位置づけられている。",
+      "subject": {
+        "id": "spot-homan-akanoi",
+        "name": "閼伽の井（宝満山七合目）",
+        "type": "Place"
+      },
+      "predicate": "serves_as_ritual_spring",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "閼伽香水・密教灌頂儀礼",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "中世〜近世",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-homan-akanoi",
+          "name": "閼伽の井（宝満山七合目）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 59,
+            "endLine": 81,
+            "quote": "現地案内板の文字起こし。\n\n> 閼伽（あか）の井宝満山の神仏に奉献する清浄な水を閼伽香水と言います。 山中の灌頂（かんちょう）や祭典・儀式等には閼伽の井より深夜丑の刻に浄泉を汲み使用されております。 般若心経を読経し閼伽香水を供えて心願をお祈りしたら、その霊験たちどころに顕れたと言う（神聖な）霊泉であります。宝満宮 竈門神社\n\n### 観察と考察\n\n閼伽とは、仏教において仏前に供える清浄な水のこと。\n\n案内板には以下の要素が記されていた。\n\n* 神仏への奉献\n\n* 密教の灌頂\n\n* 深夜丑の刻の採水\n\n* 般若心経の読経\n\n* 閼伽香水による祈願\n\nここでは水場が単なる生活資源ではなく、神仏に供える儀礼的な水を得る場所になっている。\n\n興味深いのは、自然の湧水という存在に、仏教・密教・修験の儀礼体系が重なっていること。",
+            "passageSha256": "27678bf72ee405d134a1756412d0d463a697a61dee2f5a8a4decf951e45c9f3c"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-akanoi-prebuddhist-question",
+      "statement": "閼伽の井の水場信仰そのものが仏教伝来以前の自然信仰に遡るかは未確認であり、自然の湧水への信仰と後世の閼伽水という意味づけは分けて検証する必要がある。",
+      "subject": {
+        "id": "spot-homan-akanoi",
+        "name": "閼伽の井（宝満山七合目）",
+        "type": "Place"
+      },
+      "predicate": "raises_stratigraphic_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "水場信仰の仏教以前遡及",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "先史〜古代",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-homan-akanoi",
+          "name": "閼伽の井（宝満山七合目）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 83,
+            "endLine": 83,
+            "quote": "ただし、水場そのものの信仰が仏教伝来以前に遡るかは未確認。古い自然環境への信仰と、後世の閼伽水という意味づけは分けて考える必要がある。",
+            "passageSha256": "1817c23743c7df5cdd8502a7a188b820eb5efa575d1dc5ca5dc1e2d6178ed5dc"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-kameishibo-rock-hotel-stratigraphy",
+      "statement": "七合目・西院谷のかつての宝満山修験僧坊「亀石坊跡」の上に、1940年（昭和15年）の紀元2600年記念事業として松屋百貨店社長が計画し未完成のまま中断した石造宿泊施設遺構（岩窟ホテル跡）と記念石柱が重層している。",
+      "subject": {
+        "id": "spot-homan-kameishibo-rock-hotel",
+        "name": "西院谷・亀石坊跡（岩窟ホテル跡）",
+        "type": "Place"
+      },
+      "predicate": "overlies_medieval_temple_quarters",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "亀石坊跡・岩窟ホテル跡（1940年）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "1940年（昭和15年）",
+        "startYear": 1940,
+        "endYear": 1940,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-homan-kameishibo-rock-hotel",
+          "name": "西院谷・亀石坊跡（岩窟ホテル跡）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 89,
+            "endLine": 115,
+            "quote": "閼伽の井と同じ七合目付近にある西院谷。\n\nここには、かつて宝満山修験の僧坊の一つである亀石坊が置かれていたとされる。\n\nその場所に、昭和期の石造建築遺構が重なっている。\n\n### 岩窟ホテル跡\n\n* 1940年（昭和15年）、紀元2600年記念事業として建設計画が始まった。\n\n* 当時の福岡市・松屋百貨店社長が80人収容の石造宿泊施設を計画。\n\n* 完成に至らず中断し、現在は未完成の遺構として残る。\n\n* 手前の石柱も紀元2600年記念事業に伴うものとされる。\n\n### 層序としての面白さ\n\nここは非常に興味深い場所だった。\n\n中世〜近世の修験者の生活・修行拠点の上に、昭和15年という近代国家の記念事業が重なっている。\n\n石造建築の外観だけを見ると古い中世の遺構にも見えるが、実際には近代の建築計画の痕跡。\n\n古く見えることと、歴史的に古いことは別である。\n\nこれは、これまで神社の由緒や祭祀の変遷を調べてきた際にも重要視してきた視点と共通する。",
+            "passageSha256": "a40b1329782d9b887d8292e61720a86d47cdfb876d39db3f9f8bdc900de17ef1"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-chugu-syncretic-complex",
+      "statement": "太宰府市案内板によれば、中宮跡には本地仏・十一面観音を祀る大講堂を中心に法華塔・九重塔・黒田光之寄進の鳥居・小祠が建ち並び、山伏の修法の中心地として神仏習合の宗教体系が構成されていた。",
+      "subject": {
+        "id": "spot-homan-chugu-ato",
+        "name": "宝満山 中宮跡",
+        "type": "Place"
+      },
+      "predicate": "hosted_syncretic_shugendo_center",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "大講堂（十一面観音）・法華塔・九重塔・黒田光之寄進鳥居",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "中世〜近世",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-homan-chugu-ato",
+          "name": "宝満山 中宮跡",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 127,
+            "endLine": 146,
+            "quote": "> 中宮跡宝満山に修験道が〔判読困難〕ころ、この場所は〔判読困難〕、この山の本地仏十一面観音をまつる大講堂を中心に、〔判読困難〕、法華塔、九重塔、黒田光之寄進の鳥居〔判読困難〕などの小祠が建ち並び、山伏の修法の中心地であったが、明治初年の廃仏毀釈によりとりこわされ、茅野となった。太宰府市\n\n判読できない箇所は補完せず、現地記録のままとした。\n\n### 3-2. かつての中宮の構成\n\n案内板から読み取れる施設は次のとおり。\n\n| 施設    | 宗教的な意味           |\n| ----- | ---------------- |\n| 大講堂   | 十一面観音を本地仏とする中心施設 |\n| 法華塔   | 法華経に関係する信仰・供養    |\n| 九重塔   | 仏教的な供養・顕彰        |\n| 鳥居    | 神祇的な要素           |\n| 小祠    | 個別の祭祀施設          |\n| 山伏の修法 | 修験道の宗教実践         |\n\nここで重要なのは、十一面観音を中心とする仏教施設と鳥居や小祠が同じ場所に存在していたこと。\n\n神社と寺院が単に隣り合っていたのではなく、山全体が神仏習合の宗教体系として構成されていたことがうかがえる。",
+            "passageSha256": "211182ed9a3cf898575a7e4dd54d7ec72aeb8045fc7a0f6fbc3a8a2734d80e44"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-chugu-haibutsu-kishaku",
+      "statement": "中宮跡の仏教伽藍は明治初年の廃仏毀釈によって取り壊されて一度「茅野」となり、現在は自然岩盤前の切り石基壇上に石祠2基と石碑状石造物が並ぶ再構成後の祭祀空間が確認できる（個別石造物の建立年代は未確認）。",
+      "subject": {
+        "id": "spot-homan-chugu-ato",
+        "name": "宝満山 中宮跡",
+        "type": "Place"
+      },
+      "predicate": "experienced_meiji_discontinuity",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "明治初年廃仏毀釈・石祠石碑群",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "近世〜近代",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-homan-chugu-ato",
+          "name": "宝満山 中宮跡",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 148,
+            "endLine": 164,
+            "quote": "### 3-3. 廃仏毀釈による断絶\n\n明治初年の廃仏毀釈によって、仏教伽藍は破却され、案内板によれば一度「茅野」となった。\n\nこれは宗教施設の名称変更などではなく、山中の宗教空間そのものの解体だった。\n\n現在見られる石碑や石祠群は、そうした断絶後の信仰・顕彰の痕跡と考えられる。\n\nただし、個々の石造物の建立年代は未確認であり、すべてを廃仏毀釈後のものと断定しない。\n\n### 現地の石碑・石祠群\n\n自然岩盤の前に切り石の基壇が設けられ、その上に石祠2基と、中央に丸みのある頭頂部を持つ石碑状の石造物が並んでいた。\n\n自然の岩盤と人工的な祭祀施設が組み合わされた空間である。\n\nここでも自然地形に人間が手を加え、宗教的な意味を持つ場所にしていることが確認できた。",
+            "passageSha256": "54646443ed48b02cd64a97ad0b9825b9531881678bd1910d55b7005cb3eaf3b8"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-bateiseki-engi-legend",
+      "statement": "八合目・馬蹄石の案内板（昭和63年・宝満山修験寄贈、碑文は博多聖福寺・仙厓和尚の書）には、天武天皇白鳳2年（673年）に心蓮上人の前に現れた玉依姫が金剛神に変身し九頭の龍馬で飛び去った際の蹄跡とする縁起が記されているが、673年という年代は江戸時代前半成立の『竈門山宝満宮伝記』系統の近世縁起として史料批判的に区別すべきである。",
+      "subject": {
+        "id": "spot-homan-bateiseki",
+        "name": "馬蹄石（宝満山八合目）",
+        "type": "Place"
+      },
+      "predicate": "records_early_modern_origin_legend",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "心蓮上人・玉依姫・金剛神変身譚（馬蹄石縁起）",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "近世",
+        "precision": "period"
+      },
+      "places": [
+        {
+          "entityId": "spot-homan-bateiseki",
+          "name": "馬蹄石（宝満山八合目）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Tradition",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 176,
+            "endLine": 208,
+            "quote": "> 馬蹄石（ばていせき）玉姫降神すれば則ち山谷鳴りて震動す。心蓮座に登〔れば〕則ち天華飛びて繽紛（ひんぷん）たり。天武天皇白鳳二年（六七三〔年〕）二月十日の辰の刻に法相宗の僧でこの山の開山であ〔る〕心蓮上人が宝満山に籠り樒（しきみ）閼伽の水を持って修行し〔て〕いたところ俄に山谷が震動し何んともいえない香り〔が〕漂い忽然と貴婦人が現われ「私は玉依姫なり。現〔世を〕守り民を鎮護するためにこの山中に居ること年久〔し〕」と告げたかと思うとたちまち雲霧がおこり貴〔婦人〕は姿を変えて金剛神となり九頭の龍馬に駕して飛〔び去っ〕た。その時の龍馬の蹄のあとが、大岩の上のくぼ〔みで〕あると言い伝えている。碑文は、博多聖福寺、第百二十三世住職、仙厓の書。この他に仙厓和尚の筆はここから約〔数〕米下方の竈門岩に「仙竈」と大きく刻まれている。昭和六十三年三月 寄贈 宝満山修験\n\n### 伝承の構造\n\nこの縁起には、複数の宗教的要素が組み合わされている。\n\n* 心蓮上人による山中での修行。\n\n* 玉依姫の出現。\n\n* 玉依姫による山の鎮護の宣言。\n\n* 金剛神への変身。\n\n* 九頭の龍馬に乗って飛び去る。\n\n* 岩のくぼみを龍馬の蹄跡とする。\n\n特に興味深いのは、玉依姫が金剛神に変身する点。\n\n神と仏教的な守護神を別々の存在として扱うのではなく、変身譚によって統合している。\n\n自然岩のくぼみという具体的な地形に、神の出現と移動の物語が結びついている点も重要。\n\nただし、673年という年代は縁起上の設定であり、この時点で現在の伝承や祭祀が成立していたことを直接証明するものではない。\n\nこの縁起は、江戸時代前半成立とされる『竈門山宝満宮伝記』などにみられる近世縁起の系統として整理しておく。\n\n### 仙厓和尚との関係\n\n案内板によれば、碑文は博多・聖福寺の住職であった仙厓和尚の書。\n\nここには、近世の縁起、仙厓の書、昭和63年の宝満山修験による案内板寄贈という、異なる時代の文化的な層が重なっている。",
+            "passageSha256": "131adb4d2dbc633048c3d5f2b3ed870e53ed96671f743c2df442e45f66729ac3"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-kongobyoekutsu-cave-worship",
+      "statement": "金剛兵衛窟は巨大な花崗岩の割れ目の奥に石積みの基壇と複数の石仏を安置し、線香・蝋燭立てや平成21年（2009年）「満願成就」石柱が確認されることから、明治の伽藍破却後も岩場を対象とする個人信仰・修験が現代まで再構成され継続している。",
+      "subject": {
+        "id": "spot-homan-kongobyoekutsu",
+        "name": "金剛兵衛窟",
+        "type": "Place"
+      },
+      "predicate": "hosts_continuing_cave_ritual",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "花崗岩岩窟石仏群・満願成就石柱（2009年）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "中世〜現代",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-homan-kongobyoekutsu",
+          "name": "金剛兵衛窟",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 214,
+            "endLine": 245,
+            "quote": "巨大な花崗岩の割れ目の奥に、石積みの基壇が設けられ、複数の石仏が安置されていた。\n\n手前には「金剛兵衛窟」と記された白い標柱。右脇には線香・蝋燭立ても設置されていた。\n\nこれは自然の岩の裂け目を利用した岩窟祭祀の空間である。\n\n注目したいのは、\n\n* 自然の岩盤が空間の境界を作っている。\n\n* 石積みによって人工的な祭祀空間が形成されている。\n\n* 石仏が複数安置されている。\n\n* 現在も線香や蝋燭による祈りの場として使われている。\n\nという点。\n\n馬蹄石が岩の形状に神の物語を結びつけた場所だとすれば、金剛兵衛窟は岩の内部を宗教的な空間として利用した場所といえる。\n\n### 4-3. 現代まで続く信仰\n\n周辺の石柱には次の刻字が確認された。\n\n| 石柱  | 判読内容               |\n| --- | ------------------ |\n| 左   | 千願一路〔以下判読困難〕       |\n| 右   | 平成二十一年七月三日／満願成就 凡人 |\n\nさらに、馬蹄石の案内板は昭和63年（1988年）に宝満山修験によって寄贈されたもの。\n\n明治初年に山中の仏教伽藍が破却された後も、岩場や石仏を対象とする信仰が、近代・現代に再構成されながら継続していることが分かる。",
+            "passageSha256": "337404013e7e49b6b31a64a7927adb1408073e6e7d536df0e94ecda13451910d"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-jogu-summit-sanctuary",
+      "statement": "標高829.6mの宝満山山頂に鎮座する竈門神社上宮は単独の神社ではなく、水場・僧坊・中宮・巨岩・岩窟と自然地形に対応して配置された山全体の宗教景観の到達点として構成されている。",
+      "subject": {
+        "id": "spot-kamado-jinja-jogu",
+        "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+        "type": "Place"
+      },
+      "predicate": "crowns_mountain_sacred_landscape",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "宝満山立体祭祀空間（水場・中宮・巨岩・山頂上宮）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "synthesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "synthesis"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "古代〜現代",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-kamado-jinja-jogu",
+          "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 251,
+            "endLine": 265,
+            "quote": "ついに山頂、標高829.6mの上宮に到達。\n\nここまでの登山道とは対照的に、山頂には立派な社殿が構えられていた。\n\n今回の探索では、上宮を単独の神社として見るよりも、山全体に展開する宗教空間の到達点として見ることができた。\n\n### 上宮で考えたこと\n\n今回の馬蹄石の縁起では、玉依姫は山中に長く鎮座していた神として登場する。\n\n一方で、仏教・修験の物語では金剛神へと姿を変える。\n\n現在の竈門神社の祭神である玉依姫信仰と、かつての十一面観音を本地仏とする神仏習合の体系。\n\nこの二つの関係を考えると、現在の上宮は長い宗教的変遷の結果として理解する必要がある。",
+            "passageSha256": "6676da9327ccdf1cd6c2b3876e1c319fc8b2142adf7a9ae5756f8d303f40ad63"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-jogu-dazaifu-panoramic-vista",
+      "statement": "宝満山山頂（竈門神社上宮）から、白村江の戦い（663年）後に整備された大野城（四王寺山）・大宰府政庁跡周辺・水城方面、さらに筑紫平野・博多湾・志賀島・糸島方面までが一つの地理的構造として一望できることを実踏で確認した。",
+      "subject": {
+        "id": "spot-kamado-jinja-jogu",
+        "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+        "type": "Place"
+      },
+      "predicate": "overlooks_dazaifu_defense_and_maritime_corridor",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "大野城・大宰府政庁・水城・筑紫平野・博多湾・志賀島・糸島",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "663〜665年（白村江の戦い後・水城/大野城築造期）",
+        "startYear": 663,
+        "endYear": 665,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kamado-jinja-jogu",
+          "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 289,
+            "endLine": 322,
+            "quote": "今回の探索で最も大きな気づきの一つ。\n\n山頂から、大野城のある四王寺山、大宰府政庁跡周辺、水城の方向、筑紫平野、博多湾方面、志賀島、糸島方面まで広く見渡せた。\n\nこれまで博物館や史跡で個別に見てきた場所が、一つの地理的な構造としてつながった。\n\n### 6-1. 白村江の戦い後の防衛体制\n\n663年、白村江の戦いで倭・百済遺民連合軍が唐・新羅連合軍に敗北。\n\nその後、北部九州では対外防衛体制が整備された。\n\n| 年代   | 施設        | 役割              |\n| ---- | --------- | --------------- |\n| 664年 | 水城        | 博多湾側からの侵入を防ぐ防衛線 |\n| 665年 | 大野城       | 四王寺山に築かれた古代山城   |\n| その後  | 大宰府の整備・展開 | 九州の行政・軍事・外交の拠点  |\n\n水城、大野城、大宰府政庁跡の位置関係を山頂から眺めることで、大宰府がどのような地理的条件の中に置かれていたかを実感できた。\n\n### 6-2. 見渡せる地域の意味\n\n| 景観       | 歴史的な意味             |\n| -------- | ------------------ |\n| 大野城・四王寺山 | 白村江の戦い後の防衛拠点       |\n| 大宰府政庁周辺  | 行政・軍事・外交の中心        |\n| 水城方面     | 博多湾側からの侵入を防ぐ防衛線    |\n| 筑紫平野     | 農業生産・人口・内陸交通の基盤    |\n| 博多湾・志賀島  | 海上交通・対外交流          |\n| 糸島方面     | 伊都国以来の対外交流・海上交通の歴史 |\n\n特に志賀島方面が見えることは、以前訪れた志賀島の金印公園や志賀海神社、阿曇氏・海人集団の活動を考えるうえでも興味深い。\n\n宝満山は内陸の大宰府に近接しながら、海上交通につながる広い地域を見渡せる場所にある。",
+            "passageSha256": "9f52e824c296f4ee2e240b12051941d388055cdbd4eb951a88217d6413d05801"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-jogu-geopolitical-hypothesis",
+      "statement": "仮説として、宝満山は大宰府の東北に位置し防衛拠点・平野・博多湾を一望する地理的卓越性を持つことが山岳祭祀の展開と大宰府との宗教的関係の重要基盤となったと考えられるが、防衛施設整備と山岳信仰の成立年代は切り分けて検証する必要がある。",
+      "subject": {
+        "id": "spot-kamado-jinja-jogu",
+        "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+        "type": "Place"
+      },
+      "predicate": "proposes_geopolitical_sacred_hypothesis",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "宝満山・大宰府地政学的祭祀関係仮説",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "hypothesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "hypothetical"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "古墳〜飛鳥・奈良",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-kamado-jinja-jogu",
+          "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 326,
+            "endLine": 344,
+            "quote": "今回、現地での眺望から感じたのは、宝満山が大宰府の地理的構造と密接に関係する位置にあるということ。\n\nここから、竈門神社と大宰府の関係について、次の仮説が考えられる。\n\n仮説：宝満山は、大宰府の政治・軍事・交通の中心地に近接する重要な山岳であり、その地理的卓越性が山岳祭祀の展開や大宰府との宗教的関係を考えるうえで重要だった。\n\n考えるべき要素は3つ。\n\n* 地理的要因：大宰府の東北に位置し、周辺の平野や交通空間を広く見渡せる。\n\n* 政治的要因：古代大宰府という重要な政治・軍事拠点に近接する。\n\n* 宗教的要因：水場、巨岩、岩窟、山頂など、山全体に祭祀空間が展開している。\n\nただし、眺望や地理的重要性だけで、宝満山の祭祀が大宰府によって成立したとは言えない。\n\nまた、白村江の戦い後の防衛施設整備と、宝満山の山岳信仰の成立は、年代を分けて検証する必要がある。\n\nそれでも、今回の山頂からの景観は、竈門神社と大宰府の歴史的関係を考えるうえで、重要な地理的根拠を実感できるものだった。",
+            "passageSha256": "d75de90d4e9c31a7f645d1109c27f48d68a8098e16d91683c7665a8a89061054"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-jogu-five-layer-stratigraphy",
+      "statement": "宝満山の宗教景観は、自然地形（水場・花崗岩・岩窟・山頂）を基盤に、山岳信仰・仏教/神仏習合・修験道・近代の廃仏毀釈と国家的記念事業・現代登拝文化まで断絶と再構成を繰り返す重層構造を示す。",
+      "subject": {
+        "id": "spot-kamado-jinja-jogu",
+        "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+        "type": "Place"
+      },
+      "predicate": "demonstrates_five_layer_stratigraphy",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "宝満山L1〜L5重層祭祀構造",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "synthesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "synthesis"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "先史〜現代",
+        "precision": "mixed"
+      },
+      "places": [
+        {
+          "entityId": "spot-kamado-jinja-jogu",
+          "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 348,
+            "endLine": 378,
+            "quote": "今回の観察を、時代と空間の両面から整理する。\n\n| 層   | 時代・内容     | 現地で確認したもの              |\n| --- | --------- | ---------------------- |\n| L1  | 自然地形・自然環境 | 水場、花崗岩、岩窟、山頂           |\n| L2  | 山岳への信仰    | 岩や水に結びつく祭祀の可能性         |\n| L3  | 仏教・神仏習合   | 閼伽水、十一面観音、法華塔、九重塔      |\n| L4  | 修験道の展開    | 僧坊、山伏の修法、岩窟、登拝道        |\n| L5  | 近代の再編     | 廃仏毀釈、岩窟ホテル計画、現代の石碑・案内板 |\n\n※L1〜L5は今回の探索を整理するための分析上の分類であり、確定した成立年代順ではない。\n\n### 宝満山の宗教空間の特徴\n\n今回、特に印象的だったのは、宗教施設が山頂だけに集中していないこと。\n\n* 水場には水の儀礼がある。\n\n* 谷には僧坊がある。\n\n* 中宮には大講堂や仏塔がある。\n\n* 岩のくぼみには神の出現譚がある。\n\n* 岩窟には石仏群がある。\n\n* 山頂には上宮がある。\n\nつまり、山の自然地形に対応して、異なる宗教的機能が配置されている。\n\n宝満山は、山全体が一つの宗教的な景観として形成されてきた場所と考えられる。",
+            "passageSha256": "f716d6c81b32e71703e541b464d9e5fb816b928d6fba184609f4fbe6c4dabeae"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-jogu-archaeology-followup",
+      "statement": "今後の検証課題として、仏教・修験道以前の古代祭祀を示す考古学的調査成果と『竈門山宝満宮伝記』等の縁起、玉依姫信仰の初出史料、心蓮上人の開山伝承と史実の切り分けを照合する必要がある。",
+      "subject": {
+        "id": "spot-kamado-jinja-jogu",
+        "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+        "type": "Place"
+      },
+      "predicate": "defines_archaeological_followup",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "宝満山考古資料・玉依姫初出史料照合",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "古代〜近世",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-kamado-jinja-jogu",
+          "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 418,
+            "endLine": 430,
+            "quote": "今回の探索で、次の研究課題が明確になった。\n\n| 調査テーマ    | 確認したいこと                |\n| -------- | ---------------------- |\n| 宝満山の古代祭祀 | 仏教・修験道以前の祭祀を示す考古資料はあるか |\n| 玉依姫信仰    | いつ、どのような史料から確認できるか     |\n| 心蓮上人     | 開山伝承と史実をどこまで区別できるか     |\n| 大宰府との関係  | 古代大宰府の祭祀・国家的祈願との接点はあるか |\n| 中宮の成立    | 十一面観音を本地仏とする体系の成立年代    |\n| 廃仏毀釈     | 破却された施設と、その後の祭祀の再編     |\n| 修験道      | 亀石坊など僧坊の配置・活動・組織構造     |\n\n特に、宝満山の考古学的調査成果と『竈門山宝満宮伝記』などの縁起を照合したい。",
+            "passageSha256": "174a461279cb21fbd5ea50153200c3d06b1b7d6c72cbc2f342358e8335deffe5"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-mikasa-no-yu-post-climb",
+      "statement": "宝満山・竈門神社の往復登拝と下宮境内観察を終えた後、「みかさの湯」で入浴して当日のフィールドワークを終了した。",
+      "subject": {
+        "id": "spot-mikasa-no-yu",
+        "name": "健康ランド みかさの湯",
+        "type": "Place"
+      },
+      "predicate": "concluded_fieldwork_at",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "健康ランド みかさの湯",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "現代（2026年現地踏査）",
+        "precision": "period"
+      },
+      "places": [
+        {
+          "entityId": "spot-mikasa-no-yu",
+          "name": "健康ランド みかさの湯",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-f131bf9e60cf00f4",
+            "documentSha256": "f131bf9e60cf00f4d15b48cea66001ad0b5f95da034cb972a79ba031a6770f1a",
+            "startLine": 13,
+            "endLine": 13,
+            "quote": "最後は「みかさの湯」で入浴して探索を終了した。",
+            "passageSha256": "76d3d62f788443427b1ed6ecfbb73f9e4aa4d25dcedea39194d4151242e8fdd1"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
     }
   ],
   "atlas": {
@@ -60198,6 +61053,26 @@
         ],
         "connectionIds": [
           "itinerary-chikuho-iizuka-keisen-2026-11-28"
+        ]
+      },
+      {
+        "id": "journey-homan-kamado-2026-11-29",
+        "label": "宝満山・竈門神社踏査（2026年11月29日）",
+        "documentIds": [
+          "document-f131bf9e60cf00f4"
+        ],
+        "spotIds": [
+          "spot-kamado-jinja-gegu",
+          "spot-homan-akanoi",
+          "spot-homan-kameishibo-rock-hotel",
+          "spot-homan-chugu-ato",
+          "spot-homan-bateiseki",
+          "spot-homan-kongobyoekutsu",
+          "spot-kamado-jinja-jogu",
+          "spot-mikasa-no-yu"
+        ],
+        "connectionIds": [
+          "itinerary-homan-kamado-2026-11-29"
         ]
       }
     ],
@@ -63417,6 +64292,117 @@
           "claim-chikuho-daibu-03",
           "claim-chikuho-daibu-04",
           "claim-chikuho-daibu-05"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place"
+      },
+      {
+        "id": "spot-kamado-jinja-gegu",
+        "name": "宝満宮 竈門神社（下宮）",
+        "region": "太宰府・宝満山",
+        "kind": "神社",
+        "latitude": 33.5289,
+        "longitude": 130.5524,
+        "claimIds": [
+          "claim-homan-gegu-stone-steps",
+          "claim-homan-gegu-tamayorihime-syncretism"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place"
+      },
+      {
+        "id": "spot-homan-akanoi",
+        "name": "閼伽の井（宝満山七合目）",
+        "region": "太宰府・宝満山",
+        "kind": "霊泉・祭祀遺構",
+        "latitude": 33.5356,
+        "longitude": 130.5632,
+        "claimIds": [
+          "claim-homan-akanoi-ritual-water",
+          "claim-homan-akanoi-prebuddhist-question"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place"
+      },
+      {
+        "id": "spot-homan-kameishibo-rock-hotel",
+        "name": "西院谷・亀石坊跡（岩窟ホテル跡）",
+        "region": "太宰府・宝満山",
+        "kind": "修験僧坊跡・近代石造遺構",
+        "latitude": 33.5363,
+        "longitude": 130.5643,
+        "claimIds": [
+          "claim-homan-kameishibo-rock-hotel-stratigraphy"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place"
+      },
+      {
+        "id": "spot-homan-chugu-ato",
+        "name": "宝満山 中宮跡",
+        "region": "太宰府・宝満山",
+        "kind": "神仏習合伽藍跡",
+        "latitude": 33.5376,
+        "longitude": 130.566,
+        "claimIds": [
+          "claim-homan-chugu-syncretic-complex",
+          "claim-homan-chugu-haibutsu-kishaku"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place"
+      },
+      {
+        "id": "spot-homan-bateiseki",
+        "name": "馬蹄石（宝満山八合目）",
+        "region": "太宰府・宝満山",
+        "kind": "巨岩・祭祀伝承遺構",
+        "latitude": 33.5385,
+        "longitude": 130.5672,
+        "claimIds": [
+          "claim-homan-bateiseki-engi-legend"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place"
+      },
+      {
+        "id": "spot-homan-kongobyoekutsu",
+        "name": "金剛兵衛窟",
+        "region": "太宰府・宝満山",
+        "kind": "岩窟祭祀遺構",
+        "latitude": 33.5391,
+        "longitude": 130.5681,
+        "claimIds": [
+          "claim-homan-kongobyoekutsu-cave-worship"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place"
+      },
+      {
+        "id": "spot-kamado-jinja-jogu",
+        "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
+        "region": "太宰府・宝満山",
+        "kind": "神社・山頂祭祀遺跡",
+        "latitude": 33.5398,
+        "longitude": 130.569,
+        "claimIds": [
+          "claim-homan-jogu-summit-sanctuary",
+          "claim-homan-jogu-dazaifu-panoramic-vista",
+          "claim-homan-jogu-geopolitical-hypothesis",
+          "claim-homan-jogu-five-layer-stratigraphy",
+          "claim-homan-jogu-archaeology-followup"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place"
+      },
+      {
+        "id": "spot-mikasa-no-yu",
+        "name": "健康ランド みかさの湯",
+        "region": "太宰府・宝満山",
+        "kind": "温泉・入浴施設",
+        "latitude": 33.5246,
+        "longitude": 130.5268,
+        "claimIds": [
+          "claim-mikasa-no-yu-post-climb"
         ],
         "positionStatus": "confirmed",
         "mapRole": "visited-place"
@@ -67695,6 +68681,91 @@
               "claim-chikuho-museum-01",
               "claim-chikuho-ozuka-01",
               "claim-chikuho-daibu-01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "itinerary-homan-kamado-2026-11-29",
+        "connectionKind": "itinerary",
+        "initialStatus": "confirmed",
+        "eyebrow": "2026-11-29 現地踏査行程",
+        "title": "宝満山・竈門神社 立体登拝ルート（下宮→七合目→中宮跡→八合目→上宮→みかさの湯）",
+        "summary": "2026年11月29日の現地踏査行程。宝満宮竈門神社（下宮）から正面登山道を登り、七合目の閼伽の井・西院谷（亀石坊跡／岩窟ホテル跡）・中宮跡、八合目の馬蹄石・金剛兵衛窟を経て標高829.6mの山頂上宮に到達。大野城・大宰府・水城・博多湾を一望する地理的構造を確認し、下山後にみかさの湯で行程を終えた。",
+        "spotIds": [
+          "spot-kamado-jinja-gegu",
+          "spot-homan-akanoi",
+          "spot-homan-kameishibo-rock-hotel",
+          "spot-homan-chugu-ato",
+          "spot-homan-bateiseki",
+          "spot-homan-kongobyoekutsu",
+          "spot-kamado-jinja-jogu",
+          "spot-mikasa-no-yu"
+        ],
+        "claimIds": [
+          "claim-homan-gegu-stone-steps",
+          "claim-homan-akanoi-ritual-water",
+          "claim-homan-kameishibo-rock-hotel-stratigraphy",
+          "claim-homan-chugu-syncretic-complex",
+          "claim-homan-bateiseki-engi-legend",
+          "claim-homan-kongobyoekutsu-cave-worship",
+          "claim-homan-jogu-summit-sanctuary",
+          "claim-mikasa-no-yu-post-climb"
+        ],
+        "concepts": [
+          "山岳祭祀",
+          "神仏習合",
+          "宝満山修験",
+          "廃仏毀釈",
+          "大宰府防衛網",
+          "分水嶺・水分信仰"
+        ],
+        "facets": [
+          {
+            "id": "itinerary",
+            "label": "現地訪問行程",
+            "weight": 5
+          },
+          {
+            "id": "religion",
+            "label": "山岳祭祀・修験道",
+            "weight": 4
+          },
+          {
+            "id": "politics",
+            "label": "大宰府防衛・地政学",
+            "weight": 4
+          }
+        ],
+        "lensId": "itinerary",
+        "topicId": null,
+        "displayMode": "line",
+        "eras": [
+          {
+            "id": "era-homan-kamado-2026-11-29",
+            "label": "先史〜現代（2026年11月29日踏査）",
+            "range": "2026-11-29",
+            "mapLabel": "宝満山・竈門神社踏査",
+            "mapLayer": "present",
+            "spotIds": [
+              "spot-kamado-jinja-gegu",
+              "spot-homan-akanoi",
+              "spot-homan-kameishibo-rock-hotel",
+              "spot-homan-chugu-ato",
+              "spot-homan-bateiseki",
+              "spot-homan-kongobyoekutsu",
+              "spot-kamado-jinja-jogu",
+              "spot-mikasa-no-yu"
+            ],
+            "claimIds": [
+              "claim-homan-gegu-stone-steps",
+              "claim-homan-akanoi-ritual-water",
+              "claim-homan-kameishibo-rock-hotel-stratigraphy",
+              "claim-homan-chugu-syncretic-complex",
+              "claim-homan-bateiseki-engi-legend",
+              "claim-homan-kongobyoekutsu-cave-worship",
+              "claim-homan-jogu-summit-sanctuary",
+              "claim-mikasa-no-yu-post-climb"
             ]
           }
         ]
