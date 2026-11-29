@@ -419,6 +419,17 @@
       "observedAt": "2026-11-29",
       "documentedAt": "2026-11-29",
       "dateStatus": "known"
+    },
+    {
+      "id": "document-390e57aa151719cc",
+      "title": "宝満山・竈門神社探索記録（構造化メモ・下宮境内観察補遺）",
+      "path": "旅行記/宝満山・竈門神社探索記録_構造化メモ_2026-11-29.md",
+      "sha256": "390e57aa151719cc0aa2f719d1c880bc510bdc1adacf3dcf6dfb3479953aa140",
+      "authorType": "user-authored",
+      "privacy": "private",
+      "observedAt": "2026-11-29",
+      "documentedAt": "2026-11-29",
+      "dateStatus": "known"
     }
   ],
   "claims": [
@@ -60444,6 +60455,62 @@
         }
       ],
       "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-homan-gegu-precinct-hoyoke",
+      "statement": "下山後に観察した山麓・竈門神社下宮境内では、愛敬の岩・五穀社（主祭神・豊受大神）・招霊の木・再会の木および境内掲示「竈門神社と方除信仰（令和8年 八方除年表）」が確認され、大宰府鬼門鎮護伝承を根拠とした近現代の「方除・八方除」「良縁」信仰への再編・展開が把握できる。",
+      "subject": {
+        "id": "spot-kamado-jinja-gegu",
+        "name": "宝満宮 竈門神社（下宮）",
+        "type": "Place"
+      },
+      "predicate": "presents_modern_hoyoke_and_enmusubi_reorganization",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "下宮境内（愛敬の岩・五穀社・再会の木・方除信仰掲示）",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "近世〜現代",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-kamado-jinja-gegu",
+          "name": "宝満宮 竈門神社（下宮）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-390e57aa151719cc",
+            "documentSha256": "390e57aa151719cc0aa2f719d1c880bc510bdc1adacf3dcf6dfb3479953aa140",
+            "startLine": 7,
+            "endLine": 24,
+            "quote": "* 山麓（下宮境内）：愛敬の岩、五穀社（主祭神・豊受大神）、招霊（おがたま）の木、再会（さいかち）の木、境内掲示「竈門神社と方除信仰（令和8年 八方除年表）」\n2. 垂直層序（STRATUM）による空間・遺構の整理\n【L1】原初自然・地形基盤\n * 水分（みくまり）の山と花崗岩の巨岩群：北の玄界灘（博多湾）側と南の有明海（筑紫平野）側へ注ぐ河川を分ける分水嶺に位置し、中腹から山頂にかけて巨大な花崗岩の露頭・岩盤が連続する。\n * 自然岩を核とする祭祀空間：山頂の巨岩盤上に鎮座する上宮社殿および隣接する拝礼岩、八合目の巨岩帯（竈門岩・袖すり岩・馬蹄石）、岩陰の裂け目（金剛兵衛窟）、さらには下宮境内の「愛敬の岩」に至るまで、自然の岩盤・巨石そのものが信仰の物理的基盤となっている。\n【L2】古代国家祭祀と防衛ラインの連動（一次史料・考古学的知見）\n * 律令制下の国家的祭祀：『続日本後紀』承和7年（840年）条の神階授与や『延喜式』神名帳（名神大社）の記載に加え、上宮背後の岩棚や竈門岩周辺の発掘調査では、8世紀後半〜10世紀を主体とする土師器・須恵器・皇朝十二銭・滑石製品・奈良三彩などの祭祀遺物が出土しており、律令国家による公的祭祀の実修が裏付けられている。\n * 入唐僧の参籠と対外航路：渡唐前の最澄や円仁が参籠して航海安全を祈願した記録が残り、博多湾・玄界灘の対外航路と結びついた霊山として位置づけられていた。\n【L3〜L4】中世〜近世の神仏習合・修験道と縁起の重層化\n * 参道・水場・伽藍の構築：自然石を積み上げた参道石段、三合目の旧堂跡（休み堂跡）の造成面、七合目の霊泉「閼伽の井」（灌頂や祭典に用いる聖水としての伝承）、そして本地仏・十一面観音を祀る大講堂・法華塔・九重塔・黒田光之寄進の鳥居が建ち並んでいた「中宮跡」により、山全体が立体的な仏教・修験空間として整備された。\n * 巨岩への開山縁起の付与（社伝・近世縁起レベル）：天武天皇白鳳2年（673年）に開山・心蓮上人の前に現れた玉依姫が金剛神へ姿を変え、九頭の龍馬に駕して飛び去ったとする開山譚（江戸時代前半成立の『竈門山宝満宮伝記』系統の縁起）が、岩上のくぼみ「馬蹄石」や岩陰に石仏を祀る「金剛兵衛窟」に結びつけられている。\n * 近世における巨岩の復元と刻字：文化3年（1816年）に倒れていた竈門岩の1本を復元し、博多・聖福寺の仙厓和尚の揮毫で「仙竈」と刻んだ記録にみられるように、修験坊（仲谷坊）・町人・禅僧が関わる形で聖地の維持が行われた。\n【L5】近代の断絶と現代までの再編\n * 廃仏毀釈による破却と再構成：明治初年の廃仏毀釈によって中宮跡の仏教諸堂は取り壊されて一度「茅野」となり、のちに広場内の大型石碑や自然岩盤前の石積基壇上の石祠群へと祭祀形態が再編された。\n * 昭和戦前期の未完遺構（岩窟ホテル跡）：七合目・西院谷（旧亀石坊跡）の平坦地上には、昭和15年（1940年）の紀元二千六百年記念事業として着工され未完のまま廃墟化した石造宿泊施設遺構と記念石柱が重層している。\n * 戦後〜現代の登拝継続と祈願の再解釈：\n   * 山中では昭和63年（1988年）に「宝満山修験」によって馬蹄石の案内板が寄贈され、平成21年（2009年）にも登拝者による「満願成就」の石柱が立てられるなど、岩場を対象とした修験・個人登拝が継続している。\n   * 山麓の下宮では、神功皇后が山頂にサイカチを植えて再会を祈念したとする伝承（「再会の木」）や記紀神話（「招霊の木」）、さらには大宰府政庁の鬼門（東北）鎮護の伝承を根拠とした「方除・八方除」「良縁」の信仰へと整理・展開されている。",
+            "passageSha256": "7380e5a8bea66d7d1758d05097655fd424b473cc4c1b1377acb99555f3424a4d"
+          }
+        }
+      ],
+      "createdAt": "2026-11-29T12:00:00Z"
     }
   ],
   "atlas": {
@@ -61059,7 +61126,8 @@
         "id": "journey-homan-kamado-2026-11-29",
         "label": "宝満山・竈門神社踏査（2026年11月29日）",
         "documentIds": [
-          "document-f131bf9e60cf00f4"
+          "document-f131bf9e60cf00f4",
+          "document-390e57aa151719cc"
         ],
         "spotIds": [
           "spot-kamado-jinja-gegu",
@@ -64305,7 +64373,8 @@
         "longitude": 130.5524,
         "claimIds": [
           "claim-homan-gegu-stone-steps",
-          "claim-homan-gegu-tamayorihime-syncretism"
+          "claim-homan-gegu-tamayorihime-syncretism",
+          "claim-homan-gegu-precinct-hoyoke"
         ],
         "positionStatus": "confirmed",
         "mapRole": "visited-place"

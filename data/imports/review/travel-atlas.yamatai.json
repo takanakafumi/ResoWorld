@@ -611,7 +611,8 @@
       "id": "journey-homan-kamado-2026-11-29",
       "label": "宝満山・竈門神社踏査（2026年11月29日）",
       "documentIds": [
-        "document-f131bf9e60cf00f4"
+        "document-f131bf9e60cf00f4",
+        "document-390e57aa151719cc"
       ],
       "spotIds": [
         "spot-kamado-jinja-gegu",
@@ -3857,7 +3858,8 @@
       "longitude": 130.5524,
       "claimIds": [
         "claim-homan-gegu-stone-steps",
-        "claim-homan-gegu-tamayorihime-syncretism"
+        "claim-homan-gegu-tamayorihime-syncretism",
+        "claim-homan-gegu-precinct-hoyoke"
       ],
       "positionStatus": "confirmed",
       "mapRole": "visited-place"
