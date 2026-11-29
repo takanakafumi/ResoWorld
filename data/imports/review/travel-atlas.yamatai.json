@@ -108,7 +108,7 @@
         "spot-kyushu-history-museum",
         "spot-chikushino-history-museum",
         "spot-umi-history-folklore-museum",
-        "spot-quick-85d68993513f4aa2",
+        "spot-umi-hachimangu",
         "spot-quick-7f78b183ba010594"
       ],
       "connectionIds": [
@@ -2280,22 +2280,6 @@
       "positionStatus": "confirmed"
     },
     {
-      "id": "spot-quick-85d68993513f4aa2",
-      "name": "宇美八幡宮",
-      "region": "福岡県",
-      "kind": "神社・祭祀",
-      "latitude": 33.5684,
-      "longitude": 130.5108,
-      "claimIds": [
-        "claim-manual-85d68993513f4aa2",
-        "claim-f194d5a3911fee85efeb",
-        "claim-744fa82462eb0cff37ac",
-        "claim-9727169149d96a98d53a"
-      ],
-      "mapRole": "visited-place",
-      "positionStatus": "confirmed"
-    },
-    {
       "id": "spot-quick-7f78b183ba010594",
       "name": "大聖院",
       "region": "広島県",
@@ -3003,7 +2987,11 @@
         "claim-fukuoka-016",
         "claim-fukuoka-017",
         "claim-fukuoka-018",
-        "claim-fukuoka-020"
+        "claim-fukuoka-020",
+        "claim-manual-85d68993513f4aa2",
+        "claim-f194d5a3911fee85efeb",
+        "claim-744fa82462eb0cff37ac",
+        "claim-9727169149d96a98d53a"
       ],
       "mapRole": "visited-place",
       "positionStatus": "confirmed"

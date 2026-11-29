@@ -201,8 +201,8 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       label: "宇美八幡宮",
       aliases: ["宇美八幡宮", "宇美 八幡宮", "糟屋 宇美八幡宮"],
       description: "福岡県糟屋郡宇美町宇美。神功皇后が三韓渡航からの帰途、応神天皇を出産した聖地『宇美』に鎮座する安産信仰の総本社。国の天然記念物『湯蓋の森』『衣掛の森』のクスノキ巨樹が聳える。",
-      primarySpotId: "spot-quick-85d68993513f4aa2",
-      coordinates: { latitude: 33.5684, longitude: 130.5108 },
+      primarySpotId: "spot-umi-hachimangu",
+      coordinates: { latitude: 33.5678, longitude: 130.5123 },
     },
     {
       id: "umi-obiegaura-okumiya",

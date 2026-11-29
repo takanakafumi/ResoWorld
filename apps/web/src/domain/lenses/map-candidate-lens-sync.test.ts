@@ -18,7 +18,6 @@ describe("MAP Candidate to LENS Node Synchronization", () => {
   const preVisitSpots = atlas.spots.filter(
     (s: any) =>
       s.id !== "spot-shikaumi-jinja" &&
-      s.id !== "spot-quick-85d68993513f4aa2" &&
       s.id !== "spot-umi-hachimangu" &&
       s.id !== "spot-umi-obiegaura-okumiya" &&
       s.id !== "spot-kashii-gu",
@@ -34,11 +33,7 @@ describe("MAP Candidate to LENS Node Synchronization", () => {
     });
     expect(atlas.spots.some((s: any) => s.id === "spot-shikaumi-jinja" && s.name === "志賀海神社")).toBe(true);
     expect(
-      atlas.spots.some(
-        (s: any) =>
-          (s.id === "spot-quick-85d68993513f4aa2" || s.id === "spot-umi-hachimangu") &&
-          s.name === "宇美八幡宮",
-      ),
+      atlas.spots.some((s: any) => s.id === "spot-umi-hachimangu" && s.name === "宇美八幡宮"),
     ).toBe(true);
     expect(atlas.spots.some((s: any) => s.id === "spot-kashii-gu")).toBe(true);
     expect(liveSuggestions.some((s) => s.targetPlaceId === "shikaumi-shrine")).toBe(false);
@@ -352,8 +347,8 @@ describe("MAP Candidate to LENS Node Synchronization", () => {
     expect(umiLensScene.camera.mode).toBe("point");
     if (umiLensScene.camera.mode === "point") {
       expect(umiLensScene.camera.label).toBe("宇美八幡宮");
-      expect(umiLensScene.camera.point.latitude).toBeCloseTo(33.5684, 3);
-      expect(umiLensScene.camera.point.longitude).toBeCloseTo(130.5108, 3);
+      expect(umiLensScene.camera.point.latitude).toBeCloseTo(33.5678, 3);
+      expect(umiLensScene.camera.point.longitude).toBeCloseTo(130.5123, 3);
       expect(umiLensScene.camera.panCamera).toBe(true);
     }
 

@@ -106,8 +106,6 @@ export type StratumGovernanceAuditInput = {
   profiles?: readonly SacredSiteStratigraphyProfile[];
 };
 
-const MULTI_PRECINCT_SEPARATION_THRESHOLD_METERS = 500;
-
 function haversineDistanceMeters(
   lat1: number,
   lon1: number,
@@ -239,9 +237,9 @@ export function auditStratumGovernance(
     }
   }
 
-  // (6) 複数拠点聖域の単一主座原則（ADR-0030 基準5）
-  // 同一プロファイルが物理的に異なる複数拠点（上宮／下宮、奥宮／里宮など異名称または 500m 超離間）の
-  // 主座として同時適用されていないかを機械的に監査する。
+  // (6) 単一主座原則（ADR-0030 基準5）
+  // 同一プロファイルが複数の実在スポット（上宮／下宮・奥宮／里宮、または同名重複スポット）に
+  // 主座として同時適用されていないかを厳格に監査する（ゼロ許容）。
   for (const profile of profiles) {
     const matchedPrimaries = input.spots.filter((spot) =>
       isPrimarySiteForStratigraphy(spot, profile),
@@ -261,21 +259,16 @@ export function auditStratumGovernance(
       }
     }
 
-    if (
-      distinctNames.size > 1 ||
-      maxDistanceMeters > MULTI_PRECINCT_SEPARATION_THRESHOLD_METERS
-    ) {
-      multiPrecinctPrimaryViolations.push({
-        profileId: profile.id,
-        spotIds: matchedPrimaries.map((s) => s.id),
-        spotNames: matchedPrimaries.map((s) => s.name),
-        maxDistanceMeters: Math.round(maxDistanceMeters),
-        reason:
-          distinctNames.size > 1
-            ? `同一プロファイル(${profile.id})が複数名称の拠点(${matchedPrimaries.map((s) => s.name).join(" / ")})に主座適用されています。拠点別に独立プロファイルへ分離するか衛星扱いとしてください`
-            : `同一プロファイル(${profile.id})が ${Math.round(maxDistanceMeters)}m 離れた複数地点に主座適用されています`,
-      });
-    }
+    multiPrecinctPrimaryViolations.push({
+      profileId: profile.id,
+      spotIds: matchedPrimaries.map((s) => s.id),
+      spotNames: matchedPrimaries.map((s) => s.name),
+      maxDistanceMeters: Math.round(maxDistanceMeters),
+      reason:
+        distinctNames.size > 1
+          ? `同一プロファイル(${profile.id})が複数名称の拠点(${matchedPrimaries.map((s) => s.name).join(" / ")})に主座適用されています。拠点別に独立プロファイルへ分離するか衛星扱いとしてください`
+          : `同一プロファイル(${profile.id})が複数の実在スポット(${matchedPrimaries.map((s) => s.id).join(", ")})に重複主座適用されています`,
+    });
   }
 
   // (4) ルール辞書の危険短語・無境界部分一致の静的監査

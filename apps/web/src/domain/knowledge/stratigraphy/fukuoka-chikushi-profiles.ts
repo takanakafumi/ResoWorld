@@ -799,11 +799,10 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
   // 16. 戸上神社（門司）
   {
     id: "stratigraphy-umi-hachimangu",
-    primarySpotIds: ["spot-umi-hachimangu", "spot-quick-85d68993513f4aa2"],
+    primarySpotIds: ["spot-umi-hachimangu"],
     primarySpotNames: ["宇美八幡宮"],
     targetSpotIds: [
       "spot-umi-hachimangu",
-      "spot-quick-85d68993513f4aa2",
       "spot-umi-obiegaura-okumiya",
     ],
     targetRegion: "宇美",

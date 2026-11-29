@@ -169,10 +169,9 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
     });
 
     it("prevents ungrounded inflation (such as spurious Shikinaisha/ritsuryo attribution) on spots like Umi Hachimangu (Rule 21)", () => {
-      const fullUmi = spots.find((s) => s.id === "spot-umi-hachimangu");
-      const quickUmi = spots.find((s) => s.id === "spot-quick-85d68993513f4aa2");
-      const umi = fullUmi ?? quickUmi;
+      const umi = spots.find((s) => s.id === "spot-umi-hachimangu");
       expect(umi).toBeDefined();
+      expect(spots.filter((s) => s.name === "宇美八幡宮")).toHaveLength(1);
 
       const report = getSpotStratumDetailReport(umi!, CHRONOLOGICAL_STRATA, {
         claimsById,
