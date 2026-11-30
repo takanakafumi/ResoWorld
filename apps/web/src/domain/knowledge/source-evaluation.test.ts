@@ -331,6 +331,8 @@ describe("source evaluation & stratigraphy profile domain", () => {
     expect(() => HistoricalNatureLabelSchema.parse("INVALID")).toThrow();
 
     expect(HISTORICAL_NATURE_META.A_BEDROCK_CONTINUITY.label).toContain("古層継承");
+    expect(HISTORICAL_NATURE_META.B_BEDROCK_CANDIDATE.label).toContain("古層伝承地");
+    expect(HISTORICAL_NATURE_META.B_BEDROCK_CANDIDATE.label).not.toContain("古層候補");
     expect(HISTORICAL_NATURE_META.C_LATER_RECONSTITUTION.label).toContain("後世再構成");
 
     expect(LandscapeFormationModelSchema.parse("accumulated")).toBe("accumulated");

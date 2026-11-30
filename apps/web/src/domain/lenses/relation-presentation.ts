@@ -1,13 +1,10 @@
-export type RelationFamilyCategory =
-  | "lineage"
-  | "conflict"
-  | "alliance"
-  | "enshrinement"
-  | "governance"
-  | "spatial"
-  | "mentorship"
-  | "patronage"
-  | "context";
+import {
+  LENS_RELATION_FAMILY_TO_PRESENTATION,
+  type LensRelationFamily,
+  type RelationFamilyCategory,
+} from "@/domain/ontology/core-ontology";
+
+export type { RelationFamilyCategory };
 
 export interface RelationMeta {
   label: string;
@@ -28,6 +25,7 @@ const PREDICATE_META_MAP: Record<string, Partial<RelationMeta>> = {
   descendant_of: { label: "後裔・末裔", shortLabel: "後裔", family: "lineage", color: "#fbbf24", icon: "👑" },
   succession: { label: "皇統・継承", shortLabel: "継承", family: "lineage", color: "#fbbf24", icon: "👑" },
   claimed_origin_of: { label: "始祖・起源主張", shortLabel: "始祖", family: "lineage", color: "#fbbf24", icon: "👑" },
+  origin_of: { label: "起源・発祥", shortLabel: "起源", family: "lineage", color: "#fbbf24", icon: "🌱" },
   born_at: { label: "生誕地", shortLabel: "生誕", family: "lineage", color: "#fbbf24", icon: "🌱" },
   buried_at: { label: "墓所・奥津城", shortLabel: "墓所", family: "lineage", color: "#fbbf24", icon: "🪦" },
 
@@ -46,12 +44,16 @@ const PREDICATE_META_MAP: Record<string, Partial<RelationMeta>> = {
   cooperated_with: { label: "協力・連携", shortLabel: "協力", family: "alliance", color: "#34d399", icon: "🤝" },
   mediated_and_attested: { label: "調停・誓約見届", shortLabel: "見届", family: "alliance", color: "#34d399", icon: "📜" },
   communicated_with: { label: "通交・接触", shortLabel: "通交", family: "alliance", color: "#34d399", icon: "🕊️" },
+  member_of: { label: "所属・構成", shortLabel: "所属", family: "alliance", color: "#34d399", icon: "🧩" },
+  contributes_to: { label: "寄与・参画", shortLabel: "寄与", family: "alliance", color: "#34d399", icon: "🤝" },
+  culturally_connected_with: { label: "文化連関・交流", shortLabel: "交流", family: "alliance", color: "#34d399", icon: "🔗" },
 
   // 4. Enshrinement & Ritual (Purple / Magenta)
   enshrined_at: { label: "祭祀・鎮座", shortLabel: "奉斎", family: "enshrinement", color: "#c084fc", icon: "⛩️" },
   dedicated_to: { label: "奉納・祈願", shortLabel: "奉納", family: "enshrinement", color: "#c084fc", icon: "⛩️" },
   yielded: { label: "国譲り・隠退", shortLabel: "譲歩", family: "enshrinement", color: "#c084fc", icon: "⛩️" },
   consecrated: { label: "神聖視・禁足", shortLabel: "神聖", family: "enshrinement", color: "#c084fc", icon: "✨" },
+  auxiliary_shrine_of: { label: "摂社・末社・従属宮", shortLabel: "従属宮", family: "enshrinement", color: "#c084fc", icon: "⛩️" },
 
   // 5. Governance & Diplomatic (Violet)
   ruled: { label: "統治・領有", shortLabel: "統治", family: "governance", color: "#a78bfa", icon: "🏛️" },
@@ -61,6 +63,9 @@ const PREDICATE_META_MAP: Record<string, Partial<RelationMeta>> = {
   visited_as_envoy: { label: "使節訪問", shortLabel: "使節", family: "governance", color: "#a78bfa", icon: "📜" },
   conferred_title_on: { label: "冊封・金印下賜", shortLabel: "冊封", family: "governance", color: "#a78bfa", icon: "🏅" },
   established_as_ruler: { label: "共立・擁立", shortLabel: "共立", family: "governance", color: "#a78bfa", icon: "👑" },
+  defends: { label: "防衛・鎮護", shortLabel: "防衛", family: "governance", color: "#a78bfa", icon: "🛡️" },
+  represented: { label: "代表・象徴", shortLabel: "代表", family: "governance", color: "#a78bfa", icon: "🏛️" },
+  assembled: { label: "結集・動員", shortLabel: "結集", family: "governance", color: "#a78bfa", icon: "🚩" },
 
   // 6. Mentorship & Ideology (Amber)
   educated: { label: "師匠 ➔ 門下生", shortLabel: "師弟", family: "mentorship", color: "#f59e0b", icon: "📖" },
@@ -71,79 +76,104 @@ const PREDICATE_META_MAP: Record<string, Partial<RelationMeta>> = {
   patronized: { label: "庇護・寄進", shortLabel: "庇護", family: "patronage", color: "#38bdf8", icon: "🏛️" },
   funded: { label: "造営・援助", shortLabel: "造営", family: "patronage", color: "#38bdf8", icon: "🏛️" },
   established: { label: "創設・勧請", shortLabel: "創設", family: "patronage", color: "#38bdf8", icon: "🏛️" },
+  constructed: { label: "築造・造営", shortLabel: "築造", family: "patronage", color: "#38bdf8", icon: "🏗️" },
   rebuilt: { label: "再興・再建", shortLabel: "再建", family: "patronage", color: "#38bdf8", icon: "🏛️" },
 
-  // 8. Spatial & Maritime (Sky Blue)
+  // 8. Spatial, Maritime & Route (Sky Blue)
   located_on: { label: "所在・島嶼", shortLabel: "所在", family: "spatial", color: "#67e8f9", icon: "📍" },
   associated_with: { label: "ゆかり・関連", shortLabel: "ゆかり", family: "spatial", color: "#67e8f9", icon: "🔗" },
   used_base_at: { label: "拠点・在留", shortLabel: "拠点", family: "spatial", color: "#67e8f9", icon: "⚓" },
   originated_from: { label: "本源・起源地", shortLabel: "本源", family: "spatial", color: "#67e8f9", icon: "🌊" },
+  connects_to: { label: "経路・航路接続", shortLabel: "接続", family: "spatial", color: "#67e8f9", icon: "⛵" },
+  followed_by: { label: "行程次点", shortLabel: "次点", family: "spatial", color: "#67e8f9", icon: "➡️" },
+  route_model_continues_to: { label: "仮説ルート延伸", shortLabel: "延伸", family: "spatial", color: "#67e8f9", strokeDasharray: "4 3", icon: "🧭" },
+  anchors_maritime_region: { label: "海域拠点・要衝", shortLabel: "海域拠点", family: "spatial", color: "#67e8f9", icon: "⚓" },
+  distributed_to: { label: "流通・供給", shortLabel: "流通", family: "spatial", color: "#67e8f9", icon: "📦" },
+
+  // 9. Identification, Classification & Comparison (Context)
+  identified_with: { label: "比定・同一視", shortLabel: "比定", family: "context", color: "#93c5fd", strokeDasharray: "4 3", icon: "🧭" },
+  classified_as: { label: "類型分類", shortLabel: "分類", family: "context", color: "#94a3b8", icon: "🏷️" },
+  exemplifies: { label: "代表事例・具現", shortLabel: "具現", family: "context", color: "#94a3b8", icon: "🏷️" },
+  compares_with: { label: "構造比較", shortLabel: "比較", family: "context", color: "#f472b6", strokeDasharray: "4 3", icon: "⚖️" },
+  compared_with: { label: "構造比較", shortLabel: "比較", family: "context", color: "#f472b6", strokeDasharray: "4 3", icon: "⚖️" },
+  contrasted_with: { label: "対照・対比", shortLabel: "対比", family: "context", color: "#f472b6", strokeDasharray: "4 3", icon: "⚖️" },
 };
+
+function buildMetaFromColor(params: {
+  label: string;
+  shortLabel: string;
+  family: RelationFamilyCategory;
+  color: string;
+  icon: string;
+  strokeDasharray?: string;
+}): RelationMeta {
+  return {
+    label: params.label,
+    shortLabel: params.shortLabel,
+    family: params.family,
+    color: params.color,
+    bg: `color-mix(in srgb, ${params.color} 16%, transparent)`,
+    border: `color-mix(in srgb, ${params.color} 40%, transparent)`,
+    strokeDasharray: params.strokeDasharray,
+    icon: params.icon,
+  };
+}
 
 export function getRelationMeta(predicate: string, relationFamily?: string): RelationMeta {
   const direct = PREDICATE_META_MAP[predicate];
   if (direct && direct.label && direct.shortLabel && direct.family && direct.color && direct.icon) {
-    return {
+    return buildMetaFromColor({
       label: direct.label,
       shortLabel: direct.shortLabel,
       family: direct.family,
       color: direct.color,
-      bg: `color-mix(in srgb, ${direct.color} 16%, transparent)`,
-      border: `color-mix(in srgb, ${direct.color} 40%, transparent)`,
-      strokeDasharray: direct.strokeDasharray,
       icon: direct.icon,
-    };
+      strokeDasharray: direct.strokeDasharray,
+    });
   }
 
-  // Fallback by relationFamily
+  // Canonical ontology family lookup (covers all 13 LensRelationFamily values deterministically)
+  if (relationFamily && relationFamily in LENS_RELATION_FAMILY_TO_PRESENTATION) {
+    const ontologyDefault = LENS_RELATION_FAMILY_TO_PRESENTATION[relationFamily as LensRelationFamily];
+    return buildMetaFromColor({
+      label: ontologyDefault.label,
+      shortLabel: ontologyDefault.shortLabel,
+      family: ontologyDefault.presentationFamily,
+      color: ontologyDefault.color,
+      icon: ontologyDefault.icon,
+      strokeDasharray: ontologyDefault.strokeDasharray,
+    });
+  }
+
+  // Legacy presentation-family aliases
   switch (relationFamily) {
     case "lineage":
-    case "genealogy":
-      return {
+      return buildMetaFromColor({
         label: "神統・系譜",
         shortLabel: "直系",
         family: "lineage",
         color: "#fbbf24",
-        bg: "rgba(251, 191, 36, 0.16)",
-        border: "rgba(251, 191, 36, 0.4)",
         icon: "👑",
-      };
+      });
     case "conflict":
     case "tension":
-      return {
+      return buildMetaFromColor({
         label: "対立・交戦",
         shortLabel: "対立",
         family: "conflict",
         color: "#f87171",
-        bg: "rgba(248, 113, 113, 0.16)",
-        border: "rgba(248, 113, 113, 0.4)",
         strokeDasharray: "4 3",
         icon: "⚔️",
-      };
-    case "enshrinement":
-    case "ritual":
-      return {
-        label: "祭祀・奉斎",
-        shortLabel: "奉斎",
-        family: "enshrinement",
-        color: "#c084fc",
-        bg: "rgba(192, 132, 252, 0.16)",
-        border: "rgba(192, 132, 252, 0.4)",
-        icon: "⛩️",
-      };
+      });
     case "political":
     case "governance":
-      return {
+      return buildMetaFromColor({
         label: "統治・使節",
         shortLabel: "統治",
         family: "governance",
         color: "#a78bfa",
-        bg: "rgba(167, 139, 250, 0.16)",
-        border: "rgba(167, 139, 250, 0.4)",
         icon: "🏛️",
-      };
-    case "association":
-    case "historical-context":
+      });
     default:
       return {
         label: predicate.replace(/_/g, " "),

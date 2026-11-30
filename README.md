@@ -11,8 +11,8 @@ ResoWorldは、自分の旅行記・現地観察・疑問・仮説を、時間�
 
 1. **垂直地層断面（STRATUM）**: 原初アニミズムから近代国家再編まで、列島聖地に重なる全5層の歴史的堆積（重層度）を地図上でフラットに重畳・可視化
 2. **水平テーマ探索（LENS）**: 海上交通・宗像氏、神功皇后伝承、出雲国津神、八幡信仰・神仏習合、幕末維新などのテーマ別関係図
-3. **聖地7項目層序プロファイル & 2軸史料評価**: 15大聖地の祭祀史7項目分解、地域間6観点比較、一次史料（A）から社伝（C）までの客観的批判
-4. **根拠駆動・バイアス防止（ADR-0018）**: 恣意的な神社格付けやテーマ汚染を排除し、すべて現地観察・旅行記Claimから演繹される判定ガード
+3. **聖地7項目層序プロファイル & 2軸史料評価**: 列島各地の重層聖域の祭祀史7項目分解、地域間6観点比較、一次史料（A）から社伝（B）・要検証文献（C）までの客観的批判
+4. **根拠駆動・バイアス防止（ADR-0018 / ADR-0030）**: 恣意的な神社格付けやテーマ汚染を排除し、すべて現地観察・旅行記Claimと史料批判から演繹される判定ガード
 
 ## 探索モデル
 
@@ -24,7 +24,7 @@ ResoWorldは、自分の旅行記・現地観察・疑問・仮説を、時間�
    ├─ 📜 祭祀景観の地層 (STRATUM) ※デフォルト
    │     ├─ 全5層の時代スタック重畳（L1先史〜L5近代）
    │     ├─ 重層度（1層〜5層）に応じた金色の光輪オーラ・バッジ
-   │     ├─ 聖地15拠点の祭祀史7項目層序プロファイル
+   │     ├─ 重層聖域の祭祀史7項目層序プロファイル
    │     └─ 地域間6観点比較・史料A/B/C確度評価
    │
    └─ 🔍 テーマ探索 (LENS)
@@ -52,6 +52,7 @@ ResoWorldは、自分の旅行記・現地観察・疑問・仮説を、時間�
 仕様・設計ドキュメント（`docs/`）と、着想・考え方検討・初期ドラフト（`ref/`）を明確に分離して管理しています。
 
 ### 📐 仕様・設計ドキュメント (`docs/`)
+- **[コア・オントロジー憲章（全体索引・概念・直交軸・ADR対応）](./docs/ontology.md)**
 - [コア体験定義](./docs/core-experience.md)
 - [データ・構造設計ポリシー](./docs/data-structure-policy.md)
 - [史料分類・確度評価・祭祀史階層 設計ポリシー](./docs/source-evaluation-and-stratigraphy-policy.md)
@@ -90,6 +91,10 @@ ResoWorldは、自分の旅行記・現地観察・疑問・仮説を、時間�
   - [ADR-0024: 地図カメラナビゲーション階層原則とLENSトピック選択UX不変条件](./docs/decisions/0024-camera-navigation-and-lens-topic-ux-invariants.md)
   - [ADR-0025: 空間認知の3階層モデル（Macro/Meso/Micro）と単一インスペクター・視覚的直交UI設計規範](./docs/decisions/0025-spatial-ui-interaction-policy.md)
   - [ADR-0026: 地層判定ホワイトリストの完全撤廃・空間スケール二分法（Regional/National）・探索候補地Claim再バインド基盤](./docs/decisions/0026-objective-stratum-invariants-dual-scale-and-claim-rebinding.md)
+  - [ADR-0027: 空間関係性の3大認知プリミティブおよびマルチパネルGUI物理封じ込め不変条件](./docs/decisions/0027-spatial-relational-primitives-and-containment-invariants.md)
+  - [ADR-0028: 地図線分の空間的適格性・厳格トピックスコープ・浮動UI対称性規範](./docs/decisions/0028-map-line-legitimacy-strict-scoping-and-ui-symmetry.md)
+  - [ADR-0029: 5大LENSの意味境界・トピック設計基準およびガバナンス自動化](./docs/decisions/0029-lens-topic-semantic-taxonomy-and-governance.md)
+  - [ADR-0030: STRATUM 時代地層判定ガバナンスと誤判定防止の仕組み化](./docs/decisions/0030-stratum-classification-governance-and-anti-false-positive-guards.md)
 
 
 ### 💡 コンセプト原案・考え方検討資料 (`ref/`)

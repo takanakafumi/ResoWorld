@@ -83,7 +83,7 @@ export const CERTAINTY_TIER_META: Record<
 /**
  * 聖域の歴史的性格ラベル（Historical Nature Label: A/B/C/U）
  * - A_BEDROCK_CONTINUITY: 古層継承（当地における古い祭祀の存在を示す考古・同時代根拠あり）
- * - B_BEDROCK_CANDIDATE: 古層候補（古層の手がかりはあるが成立年代・継承関係が未確定）
+ * - B_BEDROCK_CANDIDATE: 古層伝承地（古層の手がかりはあるが成立年代・継承関係が未確定。原則⑯により「古層候補」表記を廃止）
  * - C_LATER_RECONSTITUTION: 後世再構成（勧請・移転、または近現代の構想に基づく新造・再構成を確認）
  * - U_UNDETERMINED: 判定保留（情報不足。推定で補わない）
  */
@@ -108,8 +108,8 @@ export const HISTORICAL_NATURE_META: Record<
   },
   B_BEDROCK_CANDIDATE: {
     code: "B_BEDROCK_CANDIDATE",
-    shortLabel: "性格B: 古層候補",
-    label: "古層候補 (Bedrock Candidate)",
+    shortLabel: "性格B: 古層伝承地",
+    label: "古層伝承地 (Probable Ancient Bedrock)",
     description:
       "古い祭祀の可能性を示す材料（地名・古木・山岳景観・伝承）はあるが、成立年代または継承関係が未確定。",
   },
@@ -333,7 +333,7 @@ export const SacredSiteStratigraphyProfileSchema = z.object({
     routeAndPoliticalContext: z.string().trim().min(1),
     certaintyTier: CertaintyTierSchema,
   }),
-  /** 聖域の歴史的性格ラベル（A:古層継承 / B:古層候補 / C:後世再構成 / U:判定保留） */
+  /** 聖域の歴史的性格ラベル（A:古層継承 / B:古層伝承地 / C:後世再構成 / U:判定保留） */
   historicalNature: HistoricalNatureLabelSchema.optional(),
   /** 宗教景観の形成動態モデル（累積型 / 構想先行型 / 再編型 / 複合型 / 保留） */
   formationModel: LandscapeFormationModelSchema.optional(),
