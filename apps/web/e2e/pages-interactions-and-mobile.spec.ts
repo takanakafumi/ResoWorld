@@ -1,0 +1,142 @@
+import { expect, test, type Page } from "@playwright/test";
+
+async function stubExternalMapTiles(page: Page) {
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) => {
+    const url = route.request().url();
+    if (url.includes("tile.openstreetmap.org") || url.includes("cyberjapandata.gsi.go.jp")) {
+      const emptyPng = Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+        "base64",
+      );
+      return route.fulfill({ status: 200, contentType: "image/png", body: emptyPng });
+    }
+    return route.abort();
+  });
+}
+
+test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mobile Symmetry", () => {
+  test("Desktop: Composite Sanctuary Lv.3 1-click sibling navigation and Escape dismissal in STRATUM", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    await stubExternalMapTiles(page);
+    await page.goto("./review", { waitUntil: "domcontentloaded" });
+
+    // Wait for STRATUM DOM markers to mount and dispatch click directly on Jogu marker
+    // (at wide zoom Mt. Homan's 7 dense summit/slope pins overlap visually)
+    const joguMarker = page.locator('button[data-spot-id="spot-kamado-jinja-jogu"]');
+    await expect(joguMarker).toBeAttached({ timeout: 20_000 });
+    await joguMarker.evaluate((el: HTMLElement) => el.click());
+
+    const stratumInspector = page.locator('aside[aria-label="選択した地点の時代地層情報"]');
+    await expect(stratumInspector).toBeVisible({ timeout: 10_000 });
+    await expect(stratumInspector).toContainText("宝満宮 竈門神社（上宮・宝満山山頂）");
+
+    // Ontology Lv.3 SanctuaryComplexCard displays complex and sibling precincts
+    const complexCard = stratumInspector.locator('[data-testid="sanctuary-complex-card"]');
+    await expect(complexCard).toBeVisible();
+    await expect(complexCard).toContainText("宝満山・竈門神社 聖域群");
+
+    // 1-click jump from Upper Shrine (Jogu) to Lower Shrine (Gegu)
+    const geguChip = complexCard.locator('[data-sanctuary-member-id="spot-kamado-jinja-gegu"]');
+    await expect(geguChip).toBeVisible();
+    await geguChip.click();
+
+    await expect(stratumInspector).toContainText("宝満宮 竈門神社（下宮）");
+    await expect(complexCard.locator('[data-sanctuary-member-id="spot-kamado-jinja-gegu"]')).toHaveAttribute(
+      "aria-current",
+      "location",
+    );
+
+    // Floating inspector supersedes eraRail / markers and dismisses cleanly via Escape (ADR-0028)
+    await page.keyboard.press("Escape");
+    await expect(stratumInspector).toBeHidden({ timeout: 10_000 });
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("Desktop: LENS perspective & topic switching (religion -> Homan Shugendo, politics -> Defense) renders cleanly", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    await stubExternalMapTiles(page);
+    await page.goto("./review", { waitUntil: "domcontentloaded" });
+
+    const lensTab = page.getByRole("tab", { name: /LENS/ });
+    await expect(lensTab).toBeVisible({ timeout: 20_000 });
+    await lensTab.click();
+    await expect(page.locator("main[data-mode='lens']")).toBeVisible();
+
+    const lensNav = page.getByRole("navigation", { name: "探索を見直すレンズ" });
+    await lensNav.getByRole("button", { name: "宗教", exact: true }).click();
+
+    const shugendoTopicTab = page.getByRole("tab", { name: /宝満山・英彦山・若杉山/ }).first();
+    await expect(shugendoTopicTab).toBeVisible({ timeout: 10_000 });
+    await shugendoTopicTab.click();
+    await expect(shugendoTopicTab).toHaveAttribute("aria-selected", "true");
+
+    await expect(page.locator("svg").first()).toBeVisible({ timeout: 10_000 });
+
+    await lensNav.getByRole("button", { name: "政治・社会", exact: true }).click();
+    await expect
+      .poll(async () => page.locator('button[data-kind="visited"]').count(), { timeout: 10_000 })
+      .toBeGreaterThan(0);
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("Mobile (390x844): Version badge visible, zero horizontal overflow, quick-selection card open & close symmetry", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await stubExternalMapTiles(page);
+    await page.goto("./review", { waitUntil: "domcontentloaded" });
+
+    // Version badge must remain visible on mobile viewports (Architecture Invariant 8)
+    const versionBadge = page.locator("header").getByText(/^v-[0-9a-f]{7}$/i);
+    await expect(versionBadge).toBeVisible({ timeout: 20_000 });
+
+    // Mode tabs and stratum navigation fit cleanly inside mobile viewport without horizontal overflow
+    const modeTablist = page.getByRole("tablist", { name: "探索モード切り替え" });
+    await expect(modeTablist).toBeVisible({ timeout: 15_000 });
+    const tablistBox = await modeTablist.boundingBox();
+    expect(tablistBox).not.toBeNull();
+    expect(tablistBox!.x + tablistBox!.width).toBeLessThanOrEqual(392);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(2);
+
+    // Selecting a spot marker opens the mobile quick-selection card within viewport bounds
+    const joguMarker = page.locator('button[data-spot-id="spot-kamado-jinja-jogu"]');
+    await expect(joguMarker).toBeAttached({ timeout: 15_000 });
+    await joguMarker.evaluate((el: HTMLElement) => el.click());
+
+    const mobileCard = page.locator('div[aria-label="選択中の地点・接続クイック情報"]');
+    await expect(mobileCard).toBeVisible({ timeout: 10_000 });
+    await expect(mobileCard).toContainText("宝満宮 竈門神社（上宮・宝満山山頂）");
+
+    const cardBox = await mobileCard.boundingBox();
+    expect(cardBox).not.toBeNull();
+    expect(cardBox!.x).toBeGreaterThanOrEqual(-1);
+    expect(cardBox!.x + cardBox!.width).toBeLessThanOrEqual(392);
+    expect(cardBox!.height).toBeGreaterThan(40);
+
+    // Close button cleanly dismisses spot selection and returns mobile card to empty prompt (ADR-0028 symmetry)
+    const closeBtn = mobileCard.locator('button[aria-label="地点の選択を閉じる"]');
+    await closeBtn.scrollIntoViewIfNeeded();
+    await expect(closeBtn).toBeVisible();
+    await closeBtn.click();
+    await expect(closeBtn).toBeHidden({ timeout: 10_000 });
+    await expect(mobileCard).toContainText("地図上のピンをタップすると");
+
+    expect(pageErrors).toEqual([]);
+  });
+});

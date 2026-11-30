@@ -21,7 +21,7 @@ const executablePath = resolveChromeExecutable();
 
 export default defineConfig({
   testDir: "./e2e",
-  testMatch: /pages-tri-mode-smoke\.spec\.ts/,
+  testMatch: /pages-.*\.spec\.ts/,
   timeout: 45_000,
   retries: process.env.CI ? 1 : 0,
   use: {
