@@ -155,4 +155,64 @@ describe("2026-11-29 Mt. Homan & Kamado Jinja Travelogue Ingestion Semantic Inva
     expect(lensReport.unregisteredPresetViolations).toEqual([]);
     expect(lensReport.invalidScopeClusterRefs).toEqual([]);
   });
+
+  it("connects Mt. Homan across Dazaifu Defense, Chikuzen Shugendo, and Shikinaisha LENS networks and surfaces Hikosan & Kubotesan as live Frontiers", () => {
+    const defensePack = registeredLensKnowledgePacks.find(
+      (entry) => entry.pack.id === "ancient-defense-network",
+    )?.pack;
+    const homanDefenseNode = defensePack?.entities.find(
+      (e) => e.id === "place-homan-kamado-jogu",
+    );
+    expect(homanDefenseNode?.primarySpotId).toBe("spot-kamado-jinja-jogu");
+    expect(resolveEntityVisitState(homanDefenseNode!, undefined, spots).isVisited).toBe(true);
+
+    const syncretismPack = registeredLensKnowledgePacks.find(
+      (entry) => entry.pack.id === "kunisaki-usa-syncretism-network",
+    )?.pack;
+    for (const [entityId, expectedSpotId] of [
+      ["homan-kamado-jogu", "spot-kamado-jinja-jogu"],
+      ["homan-chugu-ato", "spot-homan-chugu-ato"],
+      ["homan-kamado-gegu", "spot-kamado-jinja-gegu"],
+      ["wakasugi-taiso-gegu", "spot-taiso-jinja-gegu"],
+      ["wakasugi-homan-shinguji", "spot-homan-shinguji"],
+    ] as const) {
+      const entity = syncretismPack?.entities.find((e) => e.id === entityId);
+      expect(entity?.primarySpotId).toBe(expectedSpotId);
+      expect(resolveEntityVisitState(entity!, undefined, spots).isVisited).toBe(true);
+    }
+
+    const shikinaishaPack = registeredLensKnowledgePacks.find(
+      (entry) => entry.pack.id === "shikinaisha-chikuzen-buzen",
+    )?.pack;
+    for (const [entityId, expectedSpotId] of [
+      ["place-kamado-jinja", "spot-kamado-jinja-gegu"],
+      ["place-chikushi-jinja", "spot-entity-20c6c6a47c1356d70583"],
+      ["place-kora-taisha-shikinaisha", "spot-kora-taisha"],
+    ] as const) {
+      const entity = shikinaishaPack?.entities.find((e) => e.id === entityId);
+      expect(entity?.primarySpotId).toBe(expectedSpotId);
+      expect(resolveEntityVisitState(entity!, undefined, spots).isVisited).toBe(true);
+    }
+
+    // Unvisited Kyushu Shugendo capitals (Hikosan & Kubotesan) surface deterministically as Frontier suggestions
+    const liveFrontiers = knowledgeVisitFrontierSuggestionsForVisitedSpots(spots);
+    expect(
+      liveFrontiers.some(
+        (f) =>
+          f.targetPlaceId === "hiko-san-shugendo" &&
+          f.topicId === "chikuzen-homan-shugendo-preset",
+      ),
+    ).toBe(true);
+    expect(
+      liveFrontiers.some(
+        (f) =>
+          f.targetPlaceId === "kubote-san-shugendo" &&
+          f.topicId === "chikuzen-homan-shugendo-preset",
+      ),
+    ).toBe(true);
+    // Visited Mt. Homan nodes never leak back into Frontier suggestions
+    expect(liveFrontiers.some((f) => f.targetPlaceId === "place-homan-kamado-jogu")).toBe(false);
+    expect(liveFrontiers.some((f) => f.targetPlaceId === "homan-kamado-jogu")).toBe(false);
+    expect(liveFrontiers.some((f) => f.targetPlaceId === "homan-kamado-gegu")).toBe(false);
+  });
 });

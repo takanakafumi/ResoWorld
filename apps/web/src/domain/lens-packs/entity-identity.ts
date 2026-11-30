@@ -9,6 +9,39 @@ export function normalizeLensEntityName(value: string) {
   return normalized;
 }
 
+const GENERIC_PARENTHETICAL_TOKENS = new Set<string>([
+  "上宮",
+  "下宮",
+  "中宮",
+  "中宮跡",
+  "本宮",
+  "奥宮",
+  "奥の院",
+  "奥院",
+  "里宮",
+  "元宮",
+  "古宮",
+  "頓宮",
+  "若宮",
+  "離宮",
+  "分宮",
+  "分社",
+  "摂社",
+  "末社",
+  "本殿",
+  "拝殿",
+  "奉幣殿",
+  "遥拝所",
+  "山頂",
+  "山麓",
+  "境内",
+  "遺跡",
+  "古墳",
+  "古墳群",
+  "資料館",
+  "博物館",
+]);
+
 export function extractEntityCandidateNames(value: string): string[] {
   const cached = candidateNamesCache.get(value);
   if (cached !== undefined) return cached;
@@ -22,7 +55,10 @@ export function extractEntityCandidateNames(value: string): string[] {
   }
 
   const base = parenMatch[1].trim();
-  const subs = parenMatch[2].split(/[・･,、/]/).map((s) => s.trim()).filter((s) => s.length > 0);
+  const subs = parenMatch[2]
+    .split(/[・･,、/]/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0 && !GENERIC_PARENTHETICAL_TOKENS.has(s));
   const result = [trimmed, base, ...subs];
   candidateNamesCache.set(value, result);
   return result;

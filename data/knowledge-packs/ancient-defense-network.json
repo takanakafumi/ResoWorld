@@ -215,6 +215,23 @@
         "latitude": 33.677538,
         "longitude": 130.732713
       }
+    },
+    {
+      "id": "place-homan-kamado-jogu",
+      "kind": "place",
+      "label": "宝満山（竈門神社上宮）",
+      "aliases": [
+        "宝満宮 竈門神社（上宮・宝満山山頂）",
+        "宝満山山頂",
+        "竈門神社上宮",
+        "宝満山"
+      ],
+      "description": "筑前国御笠郡（福岡県太宰府市・宝満山山頂 標高829.6m）。大宰府政庁の東北（鬼門）に聳え、大野城（四王寺山）・水城・大宰府条坊・筑紫平野・博多湾を一望する分水嶺霊峰。8世紀後半〜10世紀前半の「上宮」銘墨書土器・皇朝十二銭45枚・奈良三彩が出土し、軍事山城網と表裏一体をなす国家型山頂祭祀拠点。",
+      "coordinates": {
+        "latitude": 33.5398,
+        "longitude": 130.569
+      },
+      "primarySpotId": "spot-kamado-jinja-jogu"
     }
   ],
   "sources": [
@@ -240,6 +257,18 @@
       "publishedAt": "0797",
       "reviewStatus": "reviewed",
       "note": "文武二年（698年）大野城・基肄城・鞠智城修復の記載。"
+    },
+    {
+      "id": "shoku-nihon-koki-homan",
+      "kind": "classical-text",
+      "title": "続日本後紀（承和7年条）・国史跡「宝満山」発掘調査報告",
+      "authors": [
+        "藤原良房ほか",
+        "太宰府市教育委員会"
+      ],
+      "publishedAt": "0869",
+      "reviewStatus": "reviewed",
+      "note": "承和7年（840年）竈門神への神階授与および山頂上宮岩棚の8〜10世紀国家型祭祀遺物（皇朝十二銭45枚・奈良三彩・上宮銘墨書土器）。"
     }
   ],
   "viewpoints": [
@@ -690,6 +719,26 @@
       "confidence": "high",
       "reviewStatus": "reviewed",
       "note": "遠賀川中流域の列石線（約2.3km）と水門遺構により、大宰府〜米の山峠〜豊前国府を結ぶ律令古官道と遠賀川水運を扼する内陸防衛拠点。"
+    },
+    {
+      "id": "guards-homan-kamado-jogu",
+      "subjectId": "place-homan-kamado-jogu",
+      "predicate": "defends",
+      "objectId": "polity-dazaifu",
+      "relationFamily": "association",
+      "nature": "reviewed-reference",
+      "viewpointIds": [
+        "dazaifu-national-defense"
+      ],
+      "sourceIds": [
+        "shoku-nihon-koki-homan"
+      ],
+      "historicalTime": null,
+      "sourceTime": null,
+      "evidenceBasis": "unspecified",
+      "confidence": "high",
+      "reviewStatus": "reviewed",
+      "note": "大宰府東北の霊峰山頂（標高829.6m）から大野城・水城・大宰府条坊・博多湾を一望し、8〜10世紀の国家型山頂祭祀（皇朝十二銭・奈良三彩・上宮銘墨書土器）で鎮護を担った精神的・地政学的要衝。"
     }
   ],
   "presets": [
@@ -697,11 +746,12 @@
       "id": "dazaifu-defense-preset",
       "label": "白村江後の古代国防・山城ネットワーク",
       "lensType": "relationship",
-      "description": "663年の白村江敗戦を機に築造された水城・朝鮮式山城群の空間配置と、大宰府および畿内防衛の構造。",
+      "description": "663年の白村江敗戦を機に築造された水城・朝鮮式山城群と、東北から防衛線全体を見渡す宝満山（竈門神社上宮）国家祭祀の空間配置。",
       "rootEntityIds": [
         "polity-dazaifu",
         "place-mizuki",
         "place-ono-jo",
+        "place-homan-kamado-jogu",
         "place-dazaifu-kyakukan",
         "place-enoki-sha-minamikan",
         "place-ito-jo",
@@ -719,8 +769,8 @@
       "mapConnections": [
         {
           "id": "dazaifu-core-defense-network",
-          "label": "大宰府直轄防衛ライン（水城・大野城・基肄城）",
-          "description": "平野を遮断する水城土塁、背後の四王寺山に聳える大野城、南方を扼する基山基肄城による大宰府の三位一体要塞群。",
+          "label": "大宰府直轄防衛ライン（水城・大野城・基肄城・宝満山）",
+          "description": "平野を遮断する水城土塁、背後の四王寺山に聳える大野城、南方を扼する基山基肄城、さらに東北から防衛線全体と博多湾を一望する宝満山（竈門神社上宮）による大宰府の軍事×国家祭祀防衛圏。",
           "displayMode": "focus-only",
           "contextEntityIds": [
             "polity-yamato-court",
@@ -729,7 +779,8 @@
           "placeEntityIds": [
             "place-ono-jo",
             "place-mizuki",
-            "place-kii-jo"
+            "place-kii-jo",
+            "place-homan-kamado-jogu"
           ],
           "pointFocusEntityIds": {},
           "assertionIds": [
@@ -738,7 +789,8 @@
             "built-ono-jo",
             "defends-ono-jo",
             "built-kii-jo",
-            "defends-kii-jo"
+            "defends-kii-jo",
+            "guards-homan-kamado-jogu"
           ],
           "appearance": {
             "color": "#dc2626",
@@ -754,12 +806,16 @@
               "reason": "筑前国（福岡県太宰府市・大野城市）。防壁・水門。664年築城（天智天皇（大和王権））。白村江の敗戦翌年に大宰府前面の平野部を遮断するために築かれた全長約1.2km・高さ約10mの巨大土塁と水門跡。であり、大宰府直轄防衛ライン（水城・大野城・基肄城）の空間配置を検証する上で欠かせない結節点であるため。"
             },
             "place-ono-jo": {
-              "question": "大野城跡の現地において、大宰府直轄防衛ライン（水城・大野城・基肄城）に関連する地形的特徴や防衛・交通要衝としての痕跡をどのように確認できるか？",
-              "reason": "筑前国（福岡県宇美町・太宰府市）。朝鮮式山城。665年築城（百済亡命貴族（憶礼福留・四比福夫）指導）。水城背後の四王寺山に築かれた朝鮮式山城。総延長8kmを超える土塁・石塁と門跡・礎石群が残る大宰府の最終防衛拠点。であり、大宰府直轄防衛ライン（水城・大野城・基肄城）の空間配置を検証する上で欠かせない結節点であるため。"
+              "question": "宝満山山頂から見下ろした四王寺山・大野城跡の現地において、大宰府直轄防衛ライン（水城・大野城・基肄城・宝満山）をなす総延長8km超の土塁・石塁・城門・礎石群と視界連動をどのように確認できるか？",
+              "reason": "宝満山上宮から博多湾・水城・大宰府と一体で俯瞰した四王寺山上の朝鮮式山城（665年築城）であり、大宰府直轄防衛ラインの軍事的実態を現地踏査で検証する最優先候補であるため。"
             },
             "place-kii-jo": {
-              "question": "基肄城跡の現地において、大宰府直轄防衛ライン（水城・大野城・基肄城）に関連する地形的特徴や防衛・交通要衝としての痕跡をどのように確認できるか？",
-              "reason": "肥前国（佐賀県基山町・福岡県筑紫野市）。朝鮮式山城。665年築城（百済亡命貴族指導）。大宰府南方の基山山頂に築かれた朝鮮式山城。大宰府と有明海・肥後方面の交通を扼する南の守りの要塞。であり、大宰府直轄防衛ライン（水城・大野城・基肄城）の空間配置を検証する上で欠かせない結節点であるため。"
+              "question": "大宰府南方の基山山頂に築かれた基肄城跡において、有明海・筑紫平野方面の視界と水城・大野城・宝満山を結ぶ南北防衛軸をどのように確認できるか？",
+              "reason": "肥前国（佐賀県基山町・福岡県筑紫野市）。朝鮮式山城（665年築城）。大宰府と有明海・肥後方面の交通を扼する南の要塞であり、北東の宝満山・大野城と対になる空間配置を検証するため。"
+            },
+            "place-homan-kamado-jogu": {
+              "question": "宝満山山頂（竈門神社上宮）から大野城・水城・大宰府政庁・博多湾が一望できる地形は、律令国家の山頂祭祀と大宰府防衛体制のどのような一体性を示すか？",
+              "reason": "8〜10世紀の国家型山頂祭祀遺物（皇朝十二銭45枚・奈良三彩・上宮銘墨書土器）が出土した分水嶺霊峰であり、軍事山城網と対をなす東北鎮護の拠点であるため。"
             }
           }
         },

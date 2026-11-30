@@ -270,13 +270,14 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
           {
             id: "dazaifu-core",
             label: "大宰府防衛中枢",
-            description: "水城土塁・大野城・基肄城による大宰府直轄防衛ラインと客館・南館の外交都市軸",
+            description: "水城土塁・大野城・基肄城・宝満山（竈門神社上宮）による大宰府直轄防衛・東北鎮護ラインと客館・南館の外交都市軸",
             connectionIds: ["dazaifu-core-defense-network", "dazaifu-urban-diplomacy-axis"],
             nodeIds: [
               "polity-dazaifu",
               "place-mizuki",
               "place-ono-jo",
               "place-kii-jo",
+              "place-homan-kamado-jogu",
               "place-dazaifu-kyakukan",
               "place-enoki-sha-minamikan",
             ],
@@ -285,7 +286,7 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
           {
             id: "national-defense-line",
             label: "西海道・瀬戸内広域防衛網",
-            description: "対馬金田城から怡土城（高祖山）・雷山神籠石・鞠智城、讃岐屋嶋城・河内高安城に至る広域防衛ライン",
+            description: "対馬金田城から怡土城（高祖山）・雷山神籠石・大宰府・宝満山・鞠智城、讃岐屋嶋城・河内高安城に至る広域防衛ライン",
             connectionIds: [
               "dazaifu-core-defense-network",
               "dazaifu-urban-diplomacy-axis",
@@ -298,6 +299,7 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
               "place-mizuki",
               "place-ono-jo",
               "place-kii-jo",
+              "place-homan-kamado-jogu",
               "place-dazaifu-kyakukan",
               "place-enoki-sha-minamikan",
               "place-kaneda-jo",
@@ -320,6 +322,7 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
               "place-mizuki",
               "place-ono-jo",
               "place-kii-jo",
+              "place-homan-kamado-jogu",
               "place-dazaifu-kyakukan",
               "place-enoki-sha-minamikan",
               "place-ito-jo",

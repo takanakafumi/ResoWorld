@@ -30,7 +30,7 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         presetId: "religion-syncretism",
         perspectiveId: "religion",
         label: "神仏習合と八幡大菩薩・修験山岳信仰",
-        description: "宇佐・国東・宮島・朝倉に見られる神宮寺・八幡信仰と密教・修験山岳信仰の重層を見る",
+        description: "宇佐・国東・宝満山・英彦山・宮島・朝倉に見られる神宮寺・八幡信仰と密教・修験山岳信仰の重層を見る",
         focus: "syncretism",
         spatialScale: "regional",
         archetype: "stratum",
@@ -77,6 +77,19 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         label: "宇佐八幡と六郷満山の神仏習合・山岳修行網",
         description:
           "八幡総本宮・宇佐神宮を中核に、両子寺・熊野磨崖仏・富貴寺の六郷満山寺院群や筑紫の神仏併祀空間（浄心院）へ広がる神仏習合の求心構造",
+        focus: "syncretism",
+        archetype: "hub-spoke",
+        renderer: "pack-relationship",
+        features: ["structural", "narrative"],
+        spatialScale: "regional",
+      },
+      {
+        id: "chikuzen-homan-shugendo-preset",
+        presetId: "chikuzen-homan-shugendo-preset",
+        perspectiveId: "religion",
+        label: "宝満山・英彦山・若杉山の修験霊山網と形成モデル対比",
+        description:
+          "宝満山山頂上宮（5層）を求心核に、中宮跡・下宮大山寺跡・英彦山・求菩提山の九州修験網と若杉山（太祖神社・1994年造成宝満神宮寺）を対比する",
         focus: "syncretism",
         archetype: "hub-spoke",
         renderer: "pack-relationship",

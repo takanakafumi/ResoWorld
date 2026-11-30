@@ -89,7 +89,7 @@
         "宝満宮 竈門神社（上宮・宝満山山頂）",
         "筑前国御笠郡 竈門神社"
       ],
-      "description": "筑前国御笠郡座。名神大。大宰府の鬼門・宝満山に鎮座し大宰府の守護と航海安全を祈願した霊峰。",
+      "description": "筑前国御笠郡座。名神大。『続日本後紀』840年神階授与・円仁『入唐求法巡礼行記』847年大山寺転経・『延喜式』名神大社。山頂上宮の8〜10世紀国家型祭祀遺物（皇朝十二銭45枚・奈良三彩・上宮銘墨書土器）と山麓下宮・神宮寺大山寺跡の二層で大宰府東北鎮護と遣唐使渡海安全を担った霊峰。",
       "coordinates": {
         "latitude": 33.5289,
         "longitude": 130.5524
@@ -104,6 +104,57 @@
         "玉依姫命"
       ],
       "description": "竈門神社の主祭神"
+    },
+    {
+      "id": "place-chikushi-jinja",
+      "kind": "place",
+      "label": "筑紫神社",
+      "aliases": [
+        "筑紫神社",
+        "筑前国御笠郡 筑紫神社",
+        "筑紫宮"
+      ],
+      "description": "筑前国御笠郡座。名神大。竈門神社とともに御笠郡を代表する二大名神大社であり、大宰府南方の筑紫野・原田方面を扼し『筑後国風土記』逸文の「筑紫神」伝承を伝える古社。",
+      "coordinates": {
+        "latitude": 33.4570984,
+        "longitude": 130.5428982
+      },
+      "primarySpotId": "spot-entity-20c6c6a47c1356d70583"
+    },
+    {
+      "id": "deity-chikushi-jinja",
+      "kind": "deity",
+      "label": "白日別神（筑紫神）",
+      "aliases": [
+        "白日別神",
+        "筑紫神"
+      ],
+      "description": "筑紫神社の主祭神"
+    },
+    {
+      "id": "place-kora-taisha-shikinaisha",
+      "kind": "place",
+      "label": "高良玉垂命神社（高良大社）",
+      "aliases": [
+        "高良大社",
+        "高良玉垂命神社",
+        "筑後国三井郡 高良玉垂命神社"
+      ],
+      "description": "筑後国三井郡座。名神大・筑後国一宮。筑後平野を見下ろす高良山（神籠石山城）上に鎮座し、宝満山・筑紫神社とともに筑紫平野〜有明海側の律令国家祭祀網を構成。",
+      "coordinates": {
+        "latitude": 33.301585,
+        "longitude": 130.565908
+      },
+      "primarySpotId": "spot-kora-taisha"
+    },
+    {
+      "id": "deity-kora-taisha-shikinaisha",
+      "kind": "deity",
+      "label": "高良玉垂命",
+      "aliases": [
+        "高良玉垂命"
+      ],
+      "description": "高良玉垂命神社（高良大社）の主祭神"
     },
     {
       "id": "place-usa-jingu",
@@ -301,7 +352,47 @@
       "evidenceBasis": "unspecified",
       "confidence": "high",
       "reviewStatus": "reviewed",
-      "note": "延喜式神名帳記載：筑前国 竈門神社（名神大）"
+      "note": "延喜式神名帳記載：筑前国御笠郡 竈門神社（名神大）。山頂上宮8〜10世紀国家祭祀遺物・山麓下宮大山寺跡。"
+    },
+    {
+      "id": "enshrine-chikushi-jinja",
+      "subjectId": "deity-chikushi-jinja",
+      "predicate": "enshrined_at",
+      "objectId": "place-chikushi-jinja",
+      "relationFamily": "enshrinement",
+      "nature": "reviewed-reference",
+      "viewpointIds": [
+        "shikinaisha-maritime-rites"
+      ],
+      "sourceIds": [
+        "engishiki-jimmyocho"
+      ],
+      "historicalTime": null,
+      "sourceTime": null,
+      "evidenceBasis": "unspecified",
+      "confidence": "high",
+      "reviewStatus": "reviewed",
+      "note": "延喜式神名帳記載：筑前国御笠郡 筑紫神社（名神大）。竈門神社と対をなす御笠郡の名神大社。"
+    },
+    {
+      "id": "enshrine-kora-taisha-shikinaisha",
+      "subjectId": "deity-kora-taisha-shikinaisha",
+      "predicate": "enshrined_at",
+      "objectId": "place-kora-taisha-shikinaisha",
+      "relationFamily": "enshrinement",
+      "nature": "reviewed-reference",
+      "viewpointIds": [
+        "shikinaisha-maritime-rites"
+      ],
+      "sourceIds": [
+        "engishiki-jimmyocho"
+      ],
+      "historicalTime": null,
+      "sourceTime": null,
+      "evidenceBasis": "unspecified",
+      "confidence": "high",
+      "reviewStatus": "reviewed",
+      "note": "延喜式神名帳記載：筑後国三井郡 高良玉垂命神社（名神大・筑後国一宮）。"
     },
     {
       "id": "enshrine-usa-jingu",
@@ -392,7 +483,10 @@
       "description": "延喜式神名帳に記された名神大社と祭神の関係および古代交通回廊の配置。",
       "rootEntityIds": [
         "place-shikaga-jinja",
-        "place-munakata-taisha"
+        "place-munakata-taisha",
+        "place-kamado-jinja",
+        "place-chikushi-jinja",
+        "place-kora-taisha-shikinaisha"
       ],
       "relationFamilies": [
         "enshrinement"
@@ -405,14 +499,16 @@
       "mapConnections": [
         {
           "id": "chikuzen-buzen-maritime-network",
-          "label": "玄界灘・周防灘海上守護回廊",
-          "description": "志賀海神社（海人族・阿曇氏）、宗像大社（宗像三女神）、住吉神社（大和王権渡航神）、宇佐神宮（八幡大神）を結ぶ玄界灘から瀬戸内西端への祭祀ネットワーク。",
+          "label": "玄界灘・大宰府圏・周防灘 式内名神大社網",
+          "description": "玄界灘・博多湾の志賀海神社・宗像大社・住吉神社、大宰府東北鬼門の竈門神社と南門の筑紫神社（御笠郡二大名神大社）、筑後国一宮の高良玉垂命神社、周防灘西岸の宇佐神宮を結ぶ北部九州の名神大社配置。",
           "displayMode": "focus-only",
           "contextEntityIds": [
             "deity-shikaga-jinja",
             "deity-munakata-taisha",
             "deity-sumiyoshi-jinja-chikuzen",
             "deity-kamado-jinja",
+            "deity-chikushi-jinja",
+            "deity-kora-taisha-shikinaisha",
             "deity-usa-jingu"
           ],
           "placeEntityIds": [
@@ -420,6 +516,8 @@
             "place-munakata-taisha",
             "place-sumiyoshi-jinja-chikuzen",
             "place-kamado-jinja",
+            "place-chikushi-jinja",
+            "place-kora-taisha-shikinaisha",
             "place-usa-jingu"
           ],
           "pointFocusEntityIds": {},
@@ -428,6 +526,8 @@
             "enshrine-munakata-taisha",
             "enshrine-sumiyoshi-jinja-chikuzen",
             "enshrine-kamado-jinja",
+            "enshrine-chikushi-jinja",
+            "enshrine-kora-taisha-shikinaisha",
             "enshrine-usa-jingu"
           ],
           "appearance": {
@@ -452,8 +552,16 @@
               "reason": "筑前国那珂郡座。名神大。博多湾奥の冷泉津に臨み大和王権の遣唐使・朝鮮半島渡航を祈願した一大拠点。であり、玄界灘・周防灘海上守護回廊の空間配置を検証する上で欠かせない結節点であるため。"
             },
             "place-kamado-jinja": {
-              "question": "竈門神社（祭神: 玉依姫命）の鎮座地において、玄界灘・周防灘海上守護回廊に関連する地形的特徴や古代祭祀の痕跡をどのように確認できるか？",
-              "reason": "筑前国御笠郡座。名神大。大宰府の鬼門・宝満山に鎮座し大宰府の守護と航海安全を祈願した霊峰。であり、玄界灘・周防灘海上守護回廊の空間配置を検証する上で欠かせない結節点であるため。"
+              "question": "筑前国御笠郡の名神大社・竈門神社（下宮大山寺跡・上宮山頂）は、大宰府東北鎮護と遣唐使・入唐僧の渡海安全祈願をどのように担ったか？",
+              "reason": "『続日本後紀』840年・円仁847年・『延喜式』名神大社に連なり、山頂8〜10世紀祭祀遺物と山麓神宮寺跡の二層で実踏検証できる大宰府圏中核聖域であるため。"
+            },
+            "place-chikushi-jinja": {
+              "question": "竈門神社と同じ御笠郡の名神大社・筑紫神社は、大宰府南方の境界守護と地域共同体祭祀（粥占）をどのように担ったか？",
+              "reason": "筑前国御笠郡の二大名神大社の一角であり、東北の宝満山竈門神社と南北で対をなす大宰府圏の式内社配置を読み解く要衝であるため。"
+            },
+            "place-kora-taisha-shikinaisha": {
+              "question": "筑後国三井郡の名神大社・高良玉垂命神社（高良大社）は、高良山神籠石と筑後平野を見下ろす立地で律令祭祀網の南縁をどう支えたか？",
+              "reason": "宝満山と同じく山岳立地・神仏習合・明治神仏分離を経験した名神大社であり、筑前〜筑後の律令期大社配置を対比検証できるため。"
             },
             "place-usa-jingu": {
               "question": "古代の祭祀ネットワークに沿った道筋や神社の配置はどのように見えるか確認したい",

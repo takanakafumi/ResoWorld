@@ -213,6 +213,13 @@ describe("seed lens knowledge packs", () => {
         "religion-044",
         "religion-045",
         "religion-046",
+        "religion-049",
+        "religion-050",
+        "religion-051",
+        "religion-052",
+        "religion-053",
+        "religion-054",
+        "religion-055",
       ]),
     );
   });

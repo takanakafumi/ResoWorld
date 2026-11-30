@@ -47,4 +47,10 @@ describe("lensEntityNamesMatch", () => {
     expect(lensEntityNamesMatch("宗像大社 辺津宮", "宗像大社 中津宮")).toBe(false);
     expect(lensEntityNamesMatch("宗像大社 辺津宮", "宗像大社 沖津宮遥拝所")).toBe(false);
   });
+
+  it("does not falsely match unrelated shrines sharing generic parenthetical precinct qualifiers (上宮/下宮/中宮跡)", () => {
+    expect(lensEntityNamesMatch("英彦山神宮（奉幣殿・上宮）", "撃鼓神社（下宮・上宮）")).toBe(false);
+    expect(lensEntityNamesMatch("求菩提山（国玉神社・中宮跡）", "宝満山（中宮跡）")).toBe(false);
+    expect(lensEntityNamesMatch("竈門神社（下宮）", "太祖神社（下宮）")).toBe(false);
+  });
 });
