@@ -175,3 +175,203 @@
   border-color: rgba(110, 231, 183, 0.45);
   color: #6ee7b7;
 }
+
+/* Extracted from atlas.module.css (CSS Wave-3) */
+
+.mobileLensLauncher,
+.mobileBottomNav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :global(main[data-mobile-tab="map"]) .mobileLensLauncher {
+        display: none !important;
+      }
+
+  :global(main[data-mobile-tab="lens"]) .mobileLensLauncher {
+        display: block;
+        padding: 16px 12px;
+      }
+
+  .mobileLensLauncherCard {
+        background: rgba(10, 26, 26, 0.92);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+      }
+
+  .mobileLensLauncherCard > span {
+        color: var(--gold);
+        font-family: var(--font-geist-mono), monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+
+  .mobileLensLauncherCard > h2 {
+        font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 17px;
+        margin: 0;
+      }
+
+  .mobileLensLauncherCard > p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+        margin: 0;
+      }
+
+  .mobileLensLauncherStratumBtn {
+        background: linear-gradient(135deg, rgba(42, 32, 14, 0.95), rgba(18, 32, 32, 0.92));
+        border: 1px solid rgba(213, 180, 109, 0.6);
+        border-radius: 8px;
+        color: #f0cf80;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 14px;
+        text-align: left;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+        transition: background-color 80ms ease, border-color 80ms ease, transform 80ms ease;
+      }
+
+  .mobileLensLauncherStratumBtn:active {
+        background: linear-gradient(135deg, rgba(62, 48, 20, 0.98), rgba(28, 48, 48, 0.95)) !important;
+        border-color: var(--gold) !important;
+        transform: scale(0.97);
+      }
+
+  .mobileLensLauncherStratumBtn strong {
+        font-size: 13px;
+      }
+
+  .mobileLensLauncherStratumBtn small {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 11px;
+      }
+
+  .mobileLensLauncherGrid {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: 1fr 1fr;
+      }
+
+  .mobileLensLauncherGrid button {
+        background: rgba(104, 199, 189, 0.1);
+        border: 1px solid rgba(104, 199, 189, 0.35);
+        border-radius: 7px;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        min-height: 40px;
+        padding: 8px 10px;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+        transition: background-color 80ms ease, border-color 80ms ease, transform 80ms ease;
+      }
+
+  .mobileLensLauncherGrid button:active {
+        background: rgba(104, 199, 189, 0.28) !important;
+        border-color: var(--aqua) !important;
+        color: #fff !important;
+        transform: scale(0.95);
+      }
+
+  :global(main[data-mobile-tab="spot"]) .mobileLensLauncher {
+        display: none !important;
+      }
+
+  .mobileBottomNav {
+        align-items: stretch;
+        background: rgba(5, 17, 17, 0.98);
+        border-top: 1px solid rgba(104, 199, 189, 0.35);
+        bottom: 0;
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.55);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        left: 0;
+        padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+        position: fixed;
+        right: 0;
+        transform: translateZ(0);
+        will-change: transform;
+        z-index: 50;
+      }
+
+  .mobileBottomNav button {
+        align-items: center;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        color: var(--muted);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        justify-content: center;
+        min-height: 52px;
+        min-width: 0;
+        padding: 4px 6px;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+        transition: background-color 80ms ease, border-color 80ms ease, transform 80ms ease;
+      }
+
+  .mobileBottomNav button:active {
+        background: rgba(104, 199, 189, 0.28) !important;
+        border-color: rgba(104, 199, 189, 0.7) !important;
+        color: #fff !important;
+        transform: scale(0.93);
+      }
+
+  :global(main[data-mode="stratum"]) .mobileBottomNav button:active {
+        background: rgba(213, 180, 109, 0.32) !important;
+        border-color: rgba(213, 180, 109, 0.8) !important;
+        color: #f0cf80 !important;
+        transform: scale(0.93);
+      }
+
+  .mobileBottomNav button[data-active="true"] {
+        background: rgba(104, 199, 189, 0.14);
+        border-color: rgba(104, 199, 189, 0.45);
+        color: #fff;
+      }
+
+  :global(main[data-mode="stratum"]) .mobileBottomNav button[data-active="true"] {
+        background: rgba(213, 180, 109, 0.16);
+        border-color: rgba(213, 180, 109, 0.5);
+        color: #f0cf80;
+      }
+
+  .mobileNavIcon {
+        font-size: 15px;
+        line-height: 1.1;
+      }
+
+  .mobileBottomNav button strong {
+        font-size: 11px;
+        font-weight: 650;
+        line-height: 1.2;
+      }
+
+  .mobileBottomNav button small {
+        color: var(--aqua);
+        font-size: 9.5px;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+  :global(main[data-mode="stratum"]) .mobileBottomNav button small {
+        color: var(--gold);
+      }
+}

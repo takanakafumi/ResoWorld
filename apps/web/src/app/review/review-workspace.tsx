@@ -16,6 +16,7 @@ import type {
 } from "@/domain/review/types";
 
 import styles from "./review.module.css";
+import detailStyles from "./review-graph-detail.module.css";
 
 type StoredReviewDraft = {
   statuses: Record<string, ReviewStatus>;
@@ -409,7 +410,7 @@ export function ReviewWorkspace({ dataset, initialClaimId }: { dataset: ReviewDa
             <span><i data-kind="confirmed" />確認済み</span>
             <span><i data-kind="review" />未確認</span>
           </div>
-          <div className={styles.graphCanvas}>
+          <div className={detailStyles.graphCanvas}>
             <svg viewBox="0 0 760 480" role="img" aria-label="根拠のあるClaimから構成したEntity関係図">
               {graph.edges.map((edge) => {
                 const source = positions.get(edge.sourceId);
@@ -419,7 +420,7 @@ export function ReviewWorkspace({ dataset, initialClaimId }: { dataset: ReviewDa
                 return (
                   <g
                     key={edge.id}
-                    className={styles.graphEdge}
+                    className={detailStyles.graphEdge}
                     data-selected={selected}
                     data-status={edge.status}
                     role="button"
@@ -451,15 +452,15 @@ export function ReviewWorkspace({ dataset, initialClaimId }: { dataset: ReviewDa
                 const position = positions.get(node.id);
                 if (!position) return null;
                 return (
-                  <g key={node.id} className={styles.graphNode} transform={`translate(${position.x} ${position.y})`}>
+                  <g key={node.id} className={detailStyles.graphNode} transform={`translate(${position.x} ${position.y})`}>
                     <circle r="28" />
-                    <text y="-39" className={styles.nodeType}>{node.type}</text>
+                    <text y="-39" className={detailStyles.nodeType}>{node.type}</text>
                     <text y="4">{compactLabel(node.label, 11)}</text>
                   </g>
                 );
               })}
             </svg>
-            <div className={styles.graphHint}>
+            <div className={detailStyles.graphHint}>
               <span>線を選ぶ</span>
               <strong>→</strong>
               <span>Claimを読む</span>
@@ -484,16 +485,16 @@ export function ReviewWorkspace({ dataset, initialClaimId }: { dataset: ReviewDa
 
           {selectedClaim ? (
             <div className={styles.detailBody}>
-              <p className={styles.claimKind}>{claimKindLabels[selectedClaim.claimKind]}</p>
+              <p className={detailStyles.claimKind}>{claimKindLabels[selectedClaim.claimKind]}</p>
               <h3>{selectedClaim.statement}</h3>
 
-              <div className={styles.relationFormula}>
+              <div className={detailStyles.relationFormula}>
                 <strong>{selectedClaim.subject.name}</strong>
                 <span>{selectedClaim.predicate}</span>
                 <strong>{selectedObject}</strong>
               </div>
 
-              <dl className={styles.factGrid}>
+              <dl className={detailStyles.factGrid}>
                 <div>
                   <dt>根拠の性質</dt>
                   <dd data-accent="nature">
@@ -514,7 +515,7 @@ export function ReviewWorkspace({ dataset, initialClaimId }: { dataset: ReviewDa
                 </div>
               </dl>
 
-              <section className={styles.entitySection}>
+              <section className={detailStyles.entitySection}>
                 <div className={styles.sectionLabel}>
                   <span>ENTITY CANDIDATES</span>
                   <span>{proposals.length} saved</span>
@@ -543,7 +544,7 @@ export function ReviewWorkspace({ dataset, initialClaimId }: { dataset: ReviewDa
                 </button>
               </section>
 
-              <section className={styles.reviewActions}>
+              <section className={detailStyles.reviewActions}>
                 <div className={styles.sectionLabel}>
                   <span>HUMAN REVIEW</span>
                   <span>このブラウザに保存</span>

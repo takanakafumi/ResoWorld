@@ -22,20 +22,10 @@ import {
   AtlasMobileBottomNav,
   AtlasMobileLensLauncher,
   AtlasMobileSelectionCard,
-  type AtlasWorkspaceMobileClassNames,
 } from "./atlas-workspace-mobile";
 import { SuggestionDrawer, LensContinuationQueue } from "./exploration-suggestions";
 import { recognitionLensDefinitions, useAtlasWorkspace, type RecognitionLensDefinition } from "./use-atlas-workspace";
 import styles from "./atlas.module.css";
-
-const MOBILE_WORKSPACE_CLASS_NAMES: AtlasWorkspaceMobileClassNames = {
-  mobileLensLauncher: styles.mobileLensLauncher,
-  mobileLensLauncherCard: styles.mobileLensLauncherCard,
-  mobileLensLauncherStratumBtn: styles.mobileLensLauncherStratumBtn,
-  mobileLensLauncherGrid: styles.mobileLensLauncherGrid,
-  mobileBottomNav: styles.mobileBottomNav,
-  mobileNavIcon: styles.mobileNavIcon,
-};
 
 const lensNameMap: Record<string, string> = {
   mythology: "神話",
@@ -434,7 +424,6 @@ export function AtlasWorkspace({
 
           {/* スマホ用：地図直下の選択中地点・候補・接続クイックバー */}
           <AtlasMobileSelectionCard
-            classes={MOBILE_WORKSPACE_CLASS_NAMES}
             lensNameMap={lensNameMap}
             selectedSuggestion={ws.selectedSuggestion}
             selectedSuggestionSpots={ws.selectedSuggestionSpots}
@@ -521,7 +510,6 @@ export function AtlasWorkspace({
           </div>
         ) : (
           <AtlasMobileLensLauncher
-            classes={MOBILE_WORKSPACE_CLASS_NAMES}
             availableLenses={ws.availableRecognitionLenses}
             onSelectStratumMode={() => ws.handleSelectMode("stratum")}
             onSelectRecognitionLens={handleSelectRecognitionLens}
@@ -598,7 +586,6 @@ export function AtlasWorkspace({
 
       {/* スマホ専用：画面下部の3タブ固定ナビゲーション */}
       <AtlasMobileBottomNav
-        classes={MOBILE_WORKSPACE_CLASS_NAMES}
         activeMobileTab={activeMobileTab}
         displaySpotCount={ws.displaySpots.length}
         explorationMode={ws.explorationMode}

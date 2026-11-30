@@ -1,0 +1,230 @@
+.graphCanvas {
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.graphCanvas::before {
+  background: radial-gradient(circle, rgba(104, 199, 189, 0.08), transparent 64%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.graphCanvas svg {
+  display: block;
+  height: calc(100% - 42px);
+  min-height: 360px;
+  overflow: visible;
+  width: 100%;
+}
+
+.graphEdge {
+  cursor: pointer;
+  outline: none;
+}
+
+.graphEdge line {
+  stroke: rgba(104, 199, 189, 0.3);
+  stroke-width: 1.2;
+  transition: stroke 160ms ease, stroke-width 160ms ease;
+}
+
+.graphEdge rect {
+  fill: #0c2827;
+  stroke: rgba(104, 199, 189, 0.22);
+}
+
+.graphEdge text {
+  fill: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-minimum);
+  text-anchor: middle;
+}
+
+.graphEdge:hover line,
+.graphEdge:focus line,
+.graphEdge[data-selected="true"] line {
+  stroke: var(--gold);
+  stroke-width: 2.4;
+}
+
+.graphEdge[data-selected="true"] rect {
+  fill: rgba(61, 49, 24, 0.96);
+  stroke: rgba(213, 180, 109, 0.65);
+}
+
+.graphEdge[data-selected="true"] text { fill: var(--gold); }
+.graphEdge[data-status="rejected"] line { stroke: rgba(217, 130, 120, 0.5); stroke-dasharray: 4 5; }
+
+.graphNode circle {
+  fill: rgba(11, 35, 34, 0.96);
+  stroke: rgba(104, 199, 189, 0.48);
+  stroke-width: 1.5;
+}
+
+.graphNode text {
+  fill: var(--ink);
+  font-size: var(--font-caption);
+  text-anchor: middle;
+}
+
+.graphNode .nodeType {
+  fill: var(--aqua);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-minimum);
+  letter-spacing: 0.08em;
+}
+
+.graphHint {
+  align-items: center;
+  bottom: 12px;
+  color: var(--faint);
+  display: flex;
+  font-size: var(--font-caption);
+  gap: 8px;
+  justify-content: center;
+  left: 0;
+  letter-spacing: 0.05em;
+  position: absolute;
+  right: 0;
+}
+
+.graphHint strong { color: var(--gold); }
+
+.claimKind {
+  color: var(--aqua);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-caption);
+  letter-spacing: 0.1em;
+  margin: 0 0 11px;
+}
+
+.relationFormula {
+  background: rgba(6, 19, 19, 0.74);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: 1fr;
+  padding: 12px;
+}
+
+.relationFormula strong {
+  font-size: 11px;
+}
+
+.relationFormula span {
+  color: var(--gold);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-caption);
+}
+
+.factGrid {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: 1fr 1fr;
+  margin: 17px 0;
+}
+
+.factGrid div {
+  background: rgba(11, 34, 33, 0.7);
+  min-height: 70px;
+  padding: 10px;
+}
+
+.factGrid dt {
+  color: var(--faint);
+  font-size: var(--font-minimum);
+  margin-bottom: 7px;
+}
+
+.factGrid dd {
+  font-size: var(--font-caption);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.factGrid dd[data-accent="nature"] { color: var(--aqua); }
+.factGrid dd[data-accent="origin"] { color: var(--gold); }
+
+.entitySection,
+.reviewActions {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+
+.entitySection > button {
+  align-items: center;
+  background: rgba(8, 25, 25, 0.76);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 7px;
+  padding: 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.entitySection > button[data-active="true"] {
+  background: rgba(213, 180, 109, 0.08);
+  border-color: rgba(213, 180, 109, 0.38);
+}
+
+.entitySection > button > span {
+  color: var(--gold);
+  font-size: 19px;
+}
+
+.entitySection strong,
+.entitySection small {
+  display: block;
+}
+
+.entitySection strong { font-size: var(--font-caption); }
+.entitySection small { color: var(--faint); font-size: var(--font-minimum); margin-top: 3px; }
+
+.reviewActions {
+  margin-top: 17px;
+}
+
+.reviewActions > div:last-child {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.reviewActions button {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: var(--font-caption);
+  min-height: 34px;
+}
+
+.reviewActions button[data-action="confirm"]:hover { border-color: var(--aqua); color: var(--aqua); }
+.reviewActions button[data-action="review"]:hover { border-color: var(--gold); color: var(--gold); }
+.reviewActions button[data-action="reject"]:hover { border-color: #d98278; color: #d98278; }
+
+@media (max-width: 1180px) {
+  .claimKind,
+  .relationFormula {
+    grid-column: 1;
+  }
+
+  .factGrid,
+  .entitySection,
+  .reviewActions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 780px) {
+  .factGrid { margin: 17px 0; }
+}

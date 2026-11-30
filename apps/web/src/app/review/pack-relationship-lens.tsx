@@ -15,6 +15,7 @@ import { matchLensNodeForCandidate, resolveSpotForLensNode } from "@/domain/lens
 import { getRelationMeta, getTopicStructuralThesis } from "@/domain/lenses/relation-presentation";
 
 import styles from "./atlas.module.css";
+import localStyles from "./pack-relationship-lens.module.css";
 import { LensSourceDetails } from "./lens-source-details";
 import { useLensZoomPan, LensZoomControls } from "./use-lens-zoom-pan";
 import { StructuralThesisBanner } from "./structural-thesis-banner";
@@ -238,8 +239,8 @@ function ProjectedRelationshipLens({
         <div><span className={styles.panelIndex}>LENS</span><h2>{lensLabel}</h2></div>
         <span>PACK {projection.packVersion} / {projection.status.toUpperCase()}</span>
       </div>
-      <div className={styles.genealogyBody + " " + styles.bakumatsuLensBody}>
-        <div className={styles.lensContext}>
+      <div className={styles.genealogyBody + " " + localStyles.bakumatsuLensBody}>
+        <div className={localStyles.lensContext}>
           <span>外部知識 × 自分の探索</span>
           <strong>{topicLabel || projection.title}</strong>
           <p>{topicDescription || projection.description}</p>
@@ -250,7 +251,7 @@ function ProjectedRelationshipLens({
           topic={{ id: topicId, label: topicLabel, description: topicDescription }}
         />
         {timelineEntries.length > 0 ? (
-          <ol className={styles.lensTimeline} aria-label={projection.title + "の時系列"}>
+          <ol className={localStyles.lensTimeline} aria-label={projection.title + "の時系列"}>
             {timelineEntries.map((entry) => (
               <li key={entry.assertionIds.join("-")}>
                 <span>{entry.timeLabel}</span>
@@ -281,7 +282,7 @@ function ProjectedRelationshipLens({
           </div>
 
           <svg
-            className={`${styles.genealogyGraph} ${styles.bakumatsuGraph} ${styles.lensGraphSvg}`}
+            className={`${localStyles.genealogyGraph} ${localStyles.bakumatsuGraph} ${styles.lensGraphSvg}`}
             viewBox={"0 0 720 " + graphHeight}
             role="img"
             aria-label={projection.title + "の関係図"}
@@ -295,7 +296,7 @@ function ProjectedRelationshipLens({
                 const relMeta = getRelationMeta(edge.predicate, edge.relationFamily);
                 const curve = "M" + (from.x + 56) + " " + from.y + " C" + ((from.x + to.x) / 2) + " " + from.y + " " + ((from.x + to.x) / 2) + " " + to.y + " " + (to.x - 56) + " " + to.y;
                 return (
-                  <g key={edge.id} className={styles.bakumatsuEdge} data-family={edge.relationFamily} data-connected={connected}>
+                  <g key={edge.id} className={localStyles.bakumatsuEdge} data-family={edge.relationFamily} data-connected={connected}>
                     <path
                       d={curve}
                       style={{
@@ -323,7 +324,7 @@ function ProjectedRelationshipLens({
                   <g
                     key={node.id}
                     transform={"translate(" + point.x + " " + point.y + ")"}
-                    className={styles.genealogyNode}
+                    className={localStyles.genealogyNode}
                     data-kind={node.kind}
                     data-active={node.id === activeNodeId || selectedFromMap}
                     data-candidate-active={isCandidateActive ? "true" : undefined}
@@ -356,38 +357,38 @@ function ProjectedRelationshipLens({
                     <rect x="-58" y="-26" width="116" height="52" rx="7" />
                     {isCandidateActive ? (
                       <g transform="translate(0, -32)">
-                        <rect x="-44" y="-10" width="88" height="18" rx="9" className={styles.candidateBadgeRect} />
-                        <text y="2" textAnchor="middle" className={styles.candidateBadgeText}>⚑ MAP選択中</text>
+                        <rect x="-44" y="-10" width="88" height="18" rx="9" className={localStyles.candidateBadgeRect} />
+                        <text y="2" textAnchor="middle" className={localStyles.candidateBadgeText}>⚑ MAP選択中</text>
                       </g>
                     ) : null}
                     <text y="-2" textAnchor="middle">{node.label}</text>
-                    <text y="15" textAnchor="middle" className={styles.genealogyNodeSub}>{kindLabels[node.kind] ?? node.kind}</text>
+                    <text y="15" textAnchor="middle" className={localStyles.genealogyNodeSub}>{kindLabels[node.kind] ?? node.kind}</text>
                   </g>
                 );
               })}
             </g>
           </svg>
         </div>
-        <section className={styles.lensNodeDetail} aria-label="選択した関係の説明">
+        <section className={localStyles.lensNodeDetail} aria-label="選択した関係の説明">
           <div>
             <span>{selectedNode ? kindLabels[selectedNode.kind] ?? "知識要素" : "知識要素"}</span>
             <strong>{selectedNode?.label ?? projection.title}</strong>
           </div>
 
           {isCandidateSelected && selectedSuggestion ? (
-            <div className={styles.lensCandidateCallout}>
-              <div className={styles.lensCandidateHeader}>
-                <span className={styles.lensCandidateBadge}>⚑ MAP探索候補と連動中</span>
-                <strong className={styles.lensCandidateTarget}>{selectedSuggestion.targetName}</strong>
+            <div className={localStyles.lensCandidateCallout}>
+              <div className={localStyles.lensCandidateHeader}>
+                <span className={localStyles.lensCandidateBadge}>⚑ MAP探索候補と連動中</span>
+                <strong className={localStyles.lensCandidateTarget}>{selectedSuggestion.targetName}</strong>
               </div>
-              <div className={styles.lensCandidateBody}>
-                <p className={styles.lensCandidateReason}>
-                  <span className={styles.lensCandidateLabel}>このLENSでの位置づけ・候補理由：</span>
+              <div className={localStyles.lensCandidateBody}>
+                <p className={localStyles.lensCandidateReason}>
+                  <span className={localStyles.lensCandidateLabel}>このLENSでの位置づけ・候補理由：</span>
                   {selectedSuggestion.reason}
                 </p>
                 {selectedSuggestion.question ? (
-                  <p className={styles.lensCandidateQuestion}>
-                    <span className={styles.lensCandidateLabel}>探索の問い：</span>
+                  <p className={localStyles.lensCandidateQuestion}>
+                    <span className={localStyles.lensCandidateLabel}>探索の問い：</span>
                     {selectedSuggestion.question}
                   </p>
                 ) : null}
@@ -402,14 +403,14 @@ function ProjectedRelationshipLens({
           </p>
 
           {connectedEntities.length > 0 ? (
-            <div className={styles.lensConnectedEntities}>
+            <div className={localStyles.lensConnectedEntities}>
               <span className={styles.microLabel}>このLENSでの接続先：</span>
-              <div className={styles.lensConnectedEntityList}>
+              <div className={localStyles.lensConnectedEntityList}>
                 {connectedEntities.map((entity) => (
                   <button
                     key={entity.id}
                     type="button"
-                    className={styles.lensConnectedEntityButton}
+                    className={localStyles.lensConnectedEntityButton}
                     data-hovered={hoveredNodeIds?.has(entity.id) || internalHoveredNodeId === entity.id ? "true" : undefined}
                     onClick={() => selectNode(entity.id)}
                     onPointerEnter={(event) => {
@@ -470,7 +471,7 @@ function ProjectedRelationshipLens({
           })() : null}
 
           {(selectedLink?.claimIds.length ?? 0) > 0 ? (
-            <ul className={styles.lensClaimList}>
+            <ul className={localStyles.lensClaimList}>
               {selectedLink!.claimIds.slice(0, 3).map((claimId) => {
                 const claim = claims.find((candidate) => candidate.id === claimId);
                 return claim ? (

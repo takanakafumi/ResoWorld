@@ -21,7 +21,6 @@
 .panelIndex,
 .step,
 .microLabel,
-.connectionStory > p,
 .evidenceHeading span {
   font-family: var(--font-geist-mono), monospace;
   letter-spacing: .12em;
@@ -143,143 +142,6 @@
   margin-bottom: 2px;
 }
 
-.connectionDrawer {
-  background: rgba(8, 24, 24, .98);
-  border-top: 1px solid rgba(213, 180, 109, .25);
-  display: grid;
-  grid-template-columns: minmax(250px, .62fr) minmax(680px, 1.7fr);
-  min-height: 0;
-  overflow: hidden;
-}
-
-.connectionStory {
-  border-right: 1px solid var(--line);
-  overflow-y: auto;
-  padding: 22px;
-}
-
-.connectionStoryTopRow {
-  align-items: center;
-  display: flex;
-  gap: 10px;
-  justify-content: space-between;
-  margin: 0 0 8px;
-}
-
-.connectionStoryTopRow > p {
-  color: var(--gold);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: var(--font-minimum);
-  letter-spacing: .12em;
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.connectionDrawerClose {
-  background: rgba(104, 199, 189, .08);
-  border: 1px solid rgba(104, 199, 189, .32);
-  border-radius: 999px;
-  color: var(--ink);
-  cursor: pointer;
-  flex-shrink: 0;
-  font-size: var(--font-minimum);
-  line-height: 1;
-  padding: 5px 10px;
-}
-
-.connectionDrawerClose:hover {
-  background: rgba(104, 199, 189, .16);
-  border-color: var(--aqua);
-}
-
-.connectionStory > p:first-child {
-  color: var(--gold);
-  font-size: var(--font-minimum);
-  margin: 0 0 8px;
-}
-
-.connectionStory h2 {
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.45;
-  margin: 0 0 11px;
-}
-
-.connectionStory > p:last-child {
-  color: var(--muted);
-  font-size: var(--font-caption);
-  line-height: 1.75;
-  margin: 0;
-}
-
-.connectionFacts {
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  grid-column: 2;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  min-height: 108px;
-}
-
-.connectionFacts > section {
-  align-items: flex-start;
-  border-right: 1px solid var(--line);
-  display: flex;
-  gap: 10px;
-  padding: 14px;
-}
-
-.connectionFacts > section:last-child {
-  border-right: 0;
-}
-
-.factIcon {
-  color: var(--gold);
-  font-size: 17px;
-}
-
-.connectionFacts h3 {
-  color: var(--muted);
-  font-size: var(--font-minimum);
-  font-weight: 500;
-  letter-spacing: .08em;
-  margin: 1px 0 8px;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.chips span,
-.chips button {
-  background: rgba(104, 199, 189, .06);
-  border: 1px solid rgba(104, 199, 189, .2);
-  border-radius: 99px;
-  color: var(--ink);
-  font: inherit;
-  font-size: var(--font-minimum);
-  padding: 5px 7px;
-}
-
-.chips button {
-  cursor: pointer;
-}
-
-.chips button:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-.evidenceStrip {
-  display: grid;
-  grid-column: 2;
-  grid-template-columns: 140px minmax(0, 1fr);
-  min-height: 0;
-  overflow: hidden;
-}
-
 .evidenceHeading {
   border-right: 1px solid var(--line);
   display: flex;
@@ -352,248 +214,107 @@
   justify-content: center;
 }
 
-.primaryForce {
-  align-items: center;
-  background: color-mix(in srgb, var(--connection-color) 11%, transparent);
-  border-left: 3px solid var(--connection-color);
-  display: grid;
-  gap: 1px;
-  grid-template-columns: 1fr auto;
-  margin: 0 0 10px;
-  padding: 7px 9px;
-}
-
-.primaryForce span {
-  color: var(--faint);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: var(--font-minimum);
-  grid-column: 1 / -1;
-  letter-spacing: .12em;
-}
-
-.primaryForce strong {
-  color: var(--connection-color);
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.primaryForce small {
-  color: var(--muted);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: var(--font-minimum);
-}
-
-.eraFact {
-  display: grid;
-  gap: 2px;
-}
-
-.eraFact strong {
-  color: var(--connection-color);
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.eraFact span,
-.eraFact small {
-  color: var(--muted);
-  font-size: var(--font-minimum);
-}
-
-.eraFact small {
-  color: var(--faint);
-}
-
 @media (max-width: 1120px) {
-
-
   .page {
-      grid-template-rows: none;
-    }
+        grid-template-rows: none;
+      }
 
   .atlasGrid {
-      grid-template-columns: minmax(560px, 1.5fr) minmax(280px, .7fr);
-    }
-
-  .connectionDrawer {
-      grid-template-columns: 280px 1fr;
-      min-height: 310px;
-    }
-
-  .connectionFacts {
-      grid-template-columns: 1fr 1fr;
-    }
-
-  .connectionFacts > section:last-child {
-      grid-column: 1 / -1;
-      border-top: 1px solid var(--line);
-    }
+        grid-template-columns: minmax(560px, 1.5fr) minmax(280px, .7fr);
+      }
 }
 
 @media (max-width: 760px) {
-
-
   .page {
-      display: block;
-    }
+        display: block;
+      }
 
   .atlasGrid {
-      display: block;
-      height: auto;
-    }
+        display: block;
+        height: auto;
+      }
 
   .mapPanel {
-      border-right: 0;
-      height: 520px;
-    }
+        border-right: 0;
+        height: 520px;
+      }
 
   .spotPanel {
-      border-top: 1px solid var(--line);
-    }
-
-  .connectionDrawer {
-      display: block;
-    }
-
-  .connectionStory {
-      border-right: 0;
-    }
-
-  .connectionFacts {
-      display: block;
-    }
-
-  .connectionFacts > section {
-      border-bottom: 1px solid var(--line);
-      border-right: 0;
-    }
-
-  .evidenceStrip {
-      display: block;
-    }
+        border-top: 1px solid var(--line);
+      }
 
   .evidenceHeading {
-      border-bottom: 1px solid var(--line);
-      border-right: 0;
-    }
+        border-bottom: 1px solid var(--line);
+        border-right: 0;
+      }
 
   .evidenceCards {
-      grid-auto-columns: 82vw;
-    }
+        grid-auto-columns: 82vw;
+      }
 }
 
 @media (max-width: 760px) {
-
-
   .mapSpotInspector,
   .mapSuggestionInspector {
-      bottom: 12px !important;
-      left: 12px !important;
-      max-height: calc(100% - 96px) !important;
-      max-width: none;
-      right: 12px !important;
-      top: auto !important;
-      width: auto !important;
-    }
+        bottom: 12px !important;
+        left: 12px !important;
+        max-height: calc(100% - 96px) !important;
+        max-width: none;
+        right: 12px !important;
+        top: auto !important;
+        width: auto !important;
+      }
 }
 
 @media (min-width: 761px) {
-
-
   .page {
-      grid-template-rows: none;
-    }
-
-  .connectionDrawer {
-      grid-template-columns: clamp(280px, 24vw, 330px) minmax(0, 1fr);
-      grid-template-rows: auto minmax(360px, 1fr);
-      min-height: 500px;
-      overflow: visible;
-    }
-
-  .connectionStory {
-      grid-row: 1 / 3;
-    }
-
-  .connectionFacts {
-      grid-column: 2;
-      grid-row: 1;
-      grid-template-columns: 1.1fr 1fr 1.25fr;
-      min-height: 84px;
-    }
-
-  .connectionFacts > section {
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      padding: 10px 12px;
-    }
-
-  .connectionFacts > section:last-child {
-      border-top: 0;
-      grid-column: auto;
-    }
-
-  .connectionFacts h3 {
-      margin-bottom: 6px;
-    }
-
-  .evidenceStrip {
-      display: grid;
-      grid-column: 2;
-      grid-row: 2;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto minmax(0, 1fr);
-      min-height: 360px;
-      overflow: hidden;
-    }
+        grid-template-rows: none;
+      }
 
   .evidenceHeading {
-      align-items: baseline;
-      border-bottom: 1px solid var(--line);
-      border-right: 0;
-      flex-direction: row;
-      gap: 14px;
-      justify-content: flex-start;
-      min-height: 54px;
-      padding: 11px 16px;
-    }
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        border-right: 0;
+        flex-direction: row;
+        gap: 14px;
+        justify-content: flex-start;
+        min-height: 54px;
+        padding: 11px 16px;
+      }
 
   .evidenceHeading span {
-      margin-bottom: 0;
-    }
+        margin-bottom: 0;
+      }
 
   .evidenceHeading strong {
-      font-size: 15px;
-    }
+        font-size: 15px;
+      }
 
   .evidenceCards {
-      align-content: start;
-      grid-auto-columns: unset;
-      grid-auto-flow: row;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
+        align-content: start;
+        grid-auto-columns: unset;
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
 
   .evidenceCards article {
-      border-bottom: 1px solid var(--line);
-      min-height: 158px;
-      padding: 16px;
-    }
+        border-bottom: 1px solid var(--line);
+        min-height: 158px;
+        padding: 16px;
+      }
 
   .evidenceCards p {
-      font-size: 12px;
-      line-height: 1.72;
-    }
+        font-size: 12px;
+        line-height: 1.72;
+      }
 
   .evidenceCards blockquote {
-      font-size: var(--font-caption);
-      line-height: 1.72;
-      margin-top: 10px;
-    }
+        font-size: var(--font-caption);
+        line-height: 1.72;
+        margin-top: 10px;
+      }
 }
 
 .suggestionQuestion {
@@ -829,36 +550,9 @@
 }
 
 @media (max-width: 760px) {
-
-
   .suggestionDrawer {
-      display: block;
-    }
-}
-
-.evidenceStrip:not([open]) {
-  display: block;
-  min-height: 0;
-}
-
-.evidenceStrip summary {
-  cursor: pointer;
-  list-style: none;
-}
-
-.evidenceStrip summary::-webkit-details-marker {
-  display: none;
-}
-
-.evidenceStrip summary::after {
-  color: var(--aqua);
-  content: "▼ 史料根拠を開く";
-  font-size: var(--font-caption);
-  margin-top: 8px;
-}
-
-.evidenceStrip[open] summary::after {
-  content: "▲ 閉じる";
+        display: block;
+      }
 }
 
 /* ==========================================================================
@@ -1022,15 +716,6 @@
   display: none;
 }
 
-.lensColumn {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  height: 100%;
-  min-height: 0;
-  min-width: 0;
-  overflow: hidden;
-}
-
 .genealogyPanel {
   background:
     radial-gradient(circle at 50% 38%, rgba(104, 199, 189, .09), transparent 42%),
@@ -1055,40 +740,6 @@
   padding: 16px 18px 18px;
   scrollbar-color: rgba(104, 199, 189, .3) transparent;
   scrollbar-width: thin;
-}
-
-.lensContext span,
-.lensNodeDetail span {
-  color: var(--aqua);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: var(--font-minimum);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
-.lensContext strong {
-  display: block;
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.55;
-  margin-top: 5px;
-}
-
-.lensContext p {
-  color: var(--muted);
-  font-size: var(--font-caption);
-  line-height: 1.65;
-  margin: 5px 0 0;
-}
-
-.genealogyGraph {
-  aspect-ratio: var(--lens-graph-aspect, 560 / 485);
-  display: block;
-  flex: 0 0 auto;
-  height: auto;
-  min-height: 300px;
-  width: 100%;
 }
 
 .lensGraphViewport {
@@ -1120,70 +771,10 @@
   box-shadow: none;
 }
 
-.lensGraphViewport[data-expanded="true"] .lensZoomControls {
-  top: 16px;
-  right: 16px;
-  padding: 6px 12px;
-  gap: 8px;
-}
-
-.lensGraphViewport[data-expanded="true"] .lensZoomControls button {
-  font-size: 16px;
-  padding: 4px 8px;
-}
-
-.lensGraphViewport[data-expanded="true"] .lensZoomControls span {
-  font-size: 13px;
-  min-width: 48px;
-}
-
 .lensGraphSvg {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.lensZoomControls {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: rgba(9, 29, 28, 0.88);
-  border: 1px solid rgba(104, 199, 189, 0.35);
-  border-radius: 6px;
-  padding: 3px 6px;
-  backdrop-filter: blur(6px);
-  z-index: 10;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-
-.lensZoomControls button {
-  background: transparent;
-  border: none;
-  color: var(--ink);
-  cursor: pointer;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 3px 6px;
-  border-radius: 4px;
-  transition: background 0.15s ease, color 0.15s ease;
-  line-height: 1;
-}
-
-.lensZoomControls button:hover {
-  background: rgba(104, 199, 189, 0.18);
-  color: var(--aqua);
-}
-
-.lensZoomControls span {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
-  color: var(--gold);
-  min-width: 38px;
-  text-align: center;
 }
 
 .lensZoomHint {
@@ -1208,245 +799,34 @@
 }
 
 @media (hover: none) and (pointer: coarse) {
-
-
   .lensZoomHintDesktop {
-      display: none;
-    }
+        display: none;
+      }
 
   .lensZoomHintMobile {
-      display: inline;
-    }
-}
-
-.genealogyNode {
-  cursor: pointer;
-  outline: none;
-}
-
-.genealogyNode rect {
-  fill: rgba(9, 29, 28, .95);
-  stroke: rgba(104, 199, 189, .36);
-  stroke-width: 1.2;
-  transition: fill .16s ease, stroke .16s ease, transform .16s ease;
-}
-
-.genealogyNode text {
-  fill: var(--ink);
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-  font-size: 13px;
-  pointer-events: none;
-}
-
-.genealogyNodeSub {
-  fill: var(--muted) !important;
-  font-family: var(--font-geist-mono), monospace !important;
-  font-size: var(--font-minimum) !important;
-}
-
-.genealogyNode[data-kind="source"] rect {
-  fill: rgba(154, 178, 174, .06);
-  stroke-dasharray: 4 4;
-}
-
-.genealogyNode[data-kind="place"] rect {
-  stroke: rgba(213, 180, 109, .72);
-}
-
-.genealogyNode:hover rect,
-.genealogyNode:focus-visible rect,
-.genealogyNode[data-active="true"] rect {
-  fill: rgba(104, 199, 189, .14);
-  stroke: var(--aqua);
-  stroke-width: 2.4;
-  animation: lensNodePulseAqua 2.2s ease-in-out infinite;
-}
-
-.genealogyNode[data-connected="true"] rect {
-  stroke: rgba(213, 180, 109, .72);
-}
-
-.genealogyNode[data-visited="true"] rect {
-  filter: drop-shadow(0 0 8px rgba(213, 180, 109, .34));
-}
-
-.genealogyNode[data-candidate-active="true"] rect,
-.genealogyNode[data-candidate-active="true"] circle {
-  fill: rgba(155, 114, 207, 0.22);
-  stroke: #c288f5;
-  stroke-width: 2.4;
-  filter: drop-shadow(0 0 10px rgba(194, 136, 245, 0.65));
-}
-
-.lensColumn button[data-candidate-active="true"] {
-  border-color: #c288f5 !important;
-  background-color: rgba(155, 114, 207, 0.16) !important;
-  box-shadow: 0 0 12px rgba(194, 136, 245, 0.45) !important;
-}
-
-.candidateBadgeRect {
-  fill: #9b72cf;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
-}
-
-.candidateBadgeText {
-  fill: #ffffff;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  pointer-events: none;
-}
-
-.lensNodeDetail {
-  background: rgba(104, 199, 189, .055);
-  border: 1px solid rgba(104, 199, 189, .2);
-  border-radius: 7px;
-  padding: 12px 14px;
-}
-
-.lensCandidateCallout {
-  margin-top: 10px;
-  margin-bottom: 12px;
-  padding: 10px 12px;
-  background: rgba(155, 114, 207, 0.12);
-  border: 1px solid rgba(194, 136, 245, 0.35);
-  border-radius: 7px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.lensCandidateHeader {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.lensCandidateBadge {
-  display: inline-block;
-  padding: 2px 7px;
-  background: #9b72cf;
-  color: #ffffff;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.lensCandidateTarget {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #eed6ff;
-}
-
-.lensCandidateBody {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
-.lensCandidateReason {
-  margin: 0;
-  color: var(--ink);
-}
-
-.lensCandidateQuestion {
-  margin: 0;
-  color: var(--aqua);
-  font-style: italic;
-}
-
-.lensCandidateLabel {
-  font-weight: 600;
-  color: var(--faint);
-  display: inline;
-  margin-right: 4px;
-}
-
-.lensConnectedEntities {
-  margin-top: 8px;
-  margin-bottom: 8px;
-}
-
-.lensConnectedEntityList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
-}
-
-.lensConnectedEntityButton {
-  background: rgba(104, 199, 189, 0.12);
-  border: 1px solid rgba(104, 199, 189, 0.3);
-  border-radius: 4px;
-  color: var(--aqua);
-  font-size: 12px;
-  padding: 3px 8px;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.lensConnectedEntityButton:hover {
-  background: rgba(104, 199, 189, 0.25);
-  border-color: var(--aqua);
-}
-
-.lensNodeDetail > div {
-  align-items: baseline;
-  display: flex;
-  gap: 10px;
-}
-
-.lensNodeDetail strong {
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.lensNodeDetail p {
-  color: var(--muted);
-  font-size: var(--font-caption);
-  line-height: 1.65;
-  margin: 7px 0 0;
-}
-
-.lensNodeDetail small {
-  color: var(--gold);
-  display: block;
-  font-size: var(--font-minimum);
-  margin-top: 6px;
+        display: inline;
+      }
 }
 
 @media (max-width: 1120px) and (min-width: 761px) {
-
-
   .atlasGridWithLens {
-      grid-template-columns: minmax(320px, 0.7fr) minmax(480px, 1.3fr);
-    }
+        grid-template-columns: minmax(320px, 0.7fr) minmax(480px, 1.3fr);
+      }
 
   .atlasGridLensBalanced {
-      grid-template-columns: minmax(360px, 1fr) minmax(400px, 1fr);
-    }
+        grid-template-columns: minmax(360px, 1fr) minmax(400px, 1fr);
+      }
 }
 
 @media (max-width: 760px) {
-
-
   .genealogyPanel {
-      border-top: 1px solid var(--line);
-      min-height: 620px;
-    }
+        border-top: 1px solid var(--line);
+        min-height: 620px;
+      }
 }
 
 .routeLensBody {
   display: block;
-}
-
-.routeLensBody .lensNodeDetail {
-  margin-top: 14px;
 }
 
 .mapLibreShell,
@@ -1517,59 +897,6 @@
 }
 
 /* ADR-0025 Principle 2: Meso-to-Micro drilldown (constituent spot tags) */
-
-.lensTimeline {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lensTimeline li {
-  position: relative;
-  min-width: 0;
-  padding: 10px 11px 10px 14px;
-  border: 1px solid rgba(217, 180, 95, 0.18);
-  border-radius: 6px;
-  background: rgba(217, 180, 95, 0.045);
-}
-
-.lensTimeline li::before {
-  position: absolute;
-  top: 13px;
-  left: 6px;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--gold);
-  content: "";
-}
-
-.lensTimeline span,
-.lensTimeline strong,
-.lensTimeline small {
-  display: block;
-}
-
-.lensTimeline span {
-  color: var(--gold);
-  font-size: var(--font-minimum);
-}
-
-.lensTimeline strong {
-  margin-top: 4px;
-  font-size: var(--font-caption);
-  line-height: 1.4;
-}
-
-.lensTimeline small {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: var(--font-minimum);
-  line-height: 1.35;
-}
 
 /* 勢力圏・領域ポリゴン（displayMode: "hull" / "perimeter"）の半透明面・境界線スタイル */
 
@@ -2227,41 +1554,6 @@
   z-index: 20 !important;
 }
 
-.lensClaimList {
-  border-left: 2px solid rgba(213, 180, 109, .45);
-  color: var(--ink);
-  display: grid;
-  font-size: var(--font-caption);
-  gap: 5px;
-  list-style: none;
-  margin: 9px 0 0;
-  padding: 0 0 0 10px;
-}
-
-.lensClaimList a {
-  color: inherit;
-  display: grid;
-  gap: 3px;
-  text-decoration: none;
-}
-
-.lensClaimList a:hover {
-  color: var(--gold);
-}
-
-.lensClaimList a span {
-  color: var(--aqua);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: var(--font-minimum);
-}
-
-.lensClaimList li::before {
-  color: var(--gold);
-  content: "YOUR RECORD · ";
-  font-family: var(--font-geist-mono), monospace;
-  font-size: var(--font-minimum);
-}
-
 .mapSpotMarker[data-position-status="candidate"] {
   background: rgba(48, 38, 15, .95);
   border-color: var(--gold);
@@ -2275,66 +1567,6 @@
 .mapSpotMarker[data-position-status="rejected"] {
   filter: grayscale(1);
   opacity: .34;
-}
-
-.bakumatsuLensBody { gap: 14px; }
-
-.bakumatsuGraph {
-  --lens-graph-aspect: 720 / 455;
-  min-height: 360px;
-}
-
-.bakumatsuEdge path {
-  fill: none;
-  opacity: .38;
-  stroke: var(--muted);
-  stroke-width: 2;
-}
-
-.bakumatsuEdge[data-family="influence"] path { stroke: var(--aqua); }
-
-.bakumatsuEdge[data-family="historical-context"] path { stroke: var(--gold); stroke-dasharray: 5 4; }
-
-.bakumatsuEdge[data-family="association"] path { stroke: #d7a6ff; }
-
-.bakumatsuEdge[data-connected="true"] path { opacity: 1; stroke-width: 3; }
-
-.bakumatsuEdge text {
-  fill: var(--ink);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: var(--font-minimum);
-  paint-order: stroke;
-  stroke: #071818;
-  stroke-width: 4px;
-}
-
-.bakumatsuGraph .genealogyNode[data-visited="true"] rect {
-  filter: drop-shadow(0 0 6px rgba(104, 199, 189, .42));
-  stroke: var(--aqua);
-}
-
-@container (min-width: 640px) {
-  .bakumatsuLensBody {
-    align-items: start;
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(250px, .75fr);
-  }
-
-  .bakumatsuLensBody > .lensContext {
-    grid-column: 1 / -1;
-  }
-
-  .bakumatsuLensBody > .genealogyGraph {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .bakumatsuLensBody > .lensNodeDetail {
-    grid-column: 2;
-    grid-row: 2 / span 2;
-    position: sticky;
-    top: 0;
-  }
 }
 
 .connectionLayerButton[data-variant="suggestion"][data-active="true"] {
@@ -2980,20 +2212,13 @@
    Smartphone / Mobile Layout Components (Default Hidden on Desktop)
    ========================================================================== */
 
-.mobileLensLauncher,
-.mobileBottomNav {
-  display: none;
-}
-
 @media (max-width: 768px) {
-
-
   .page {
-      display: block;
-      min-height: 100dvh;
-      overflow-x: hidden;
-      padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
-    }
+        display: block;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      }
 
   /* 1. Compact Header Bars */
 
@@ -3002,382 +2227,132 @@
   /* 4. Main Grid & 3-Tab Mobile View Switching */
 
   .atlasGrid,
-    .atlasGridWithLens,
-    .atlasGridLensBalanced {
-      display: block;
-      height: auto;
-    }
+  .atlasGridWithLens,
+  .atlasGridLensBalanced {
+        display: block;
+        height: auto;
+      }
 
   .companionPanelContainer {
-      display: block;
-      height: auto;
-    }
+        display: block;
+        height: auto;
+      }
 
   /* Map Header Toolbar on Mobile */
 
   .panelHeader {
-      flex-wrap: wrap;
-      gap: 5px;
-      min-height: 38px;
-      padding: 5px 10px;
-    }
-
-  
-
-  
-
-  
-
-  
+        flex-wrap: wrap;
+        gap: 5px;
+        min-height: 38px;
+        padding: 5px 10px;
+      }
 
   /* Tab: MAP (地図ビュー) */
 
   .page[data-mobile-tab="map"] .mapPanel {
-      border-right: 0;
-      display: flex;
-      flex-direction: column;
-      height: auto;
-      position: relative;
-      visibility: visible;
-    }
+        border-right: 0;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        position: relative;
+        visibility: visible;
+      }
 
   .page[data-mobile-tab="map"] .mapCanvas {
-      flex: 0 0 auto;
-      height: clamp(370px, 57dvh, 510px);
-    }
+        flex: 0 0 auto;
+        height: clamp(370px, 57dvh, 510px);
+      }
 
   /* 非mapタブ時：mapPanelを0x0非表示(display:none)にせず、画面外へ退避。
-       これによりWebGLコンテキストの破棄・再生成や再ラスタライズを防止し、
-       タブ切り替えのフリーズを根絶する */
+         これによりWebGLコンテキストの破棄・再生成や再ラスタライズを防止し、
+         タブ切り替えのフリーズを根絶する */
 
   .page:not([data-mobile-tab="map"]) .mapPanel {
-      height: clamp(370px, 57dvh, 510px) !important;
-      left: -9999px !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-      position: absolute !important;
-      top: 0 !important;
-      visibility: hidden !important;
-      width: 100vw !important;
-      z-index: -10 !important;
-    }
+        height: clamp(370px, 57dvh, 510px) !important;
+        left: -9999px !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        position: absolute !important;
+        top: 0 !important;
+        visibility: hidden !important;
+        width: 100vw !important;
+        z-index: -10 !important;
+      }
 
   .page[data-mobile-tab="map"] .stratumPanel,
-    .page[data-mobile-tab="map"] .lensColumn,
-    .page[data-mobile-tab="map"] .mobileLensLauncher,
-    .page[data-mobile-tab="map"] .spotPanel,
-    .page[data-mobile-tab="map"] .suggestionDrawer,
-    .page[data-mobile-tab="map"] .connectionDrawer,
-    .page[data-mobile-tab="map"] .emptyState {
-      display: none !important;
-    }
+  .page[data-mobile-tab="map"] .spotPanel,
+  .page[data-mobile-tab="map"] .suggestionDrawer,
+  .page[data-mobile-tab="map"] .emptyState {
+        display: none !important;
+      }
 
   /* Mobile Quick Selection Card below Map */
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
 
   /* Tab: LENS / STRATUM (地層・知識レンズビュー) */
 
   .page[data-mobile-tab="lens"] .spotPanel,
-    .page[data-mobile-tab="lens"] .suggestionDrawer,
-    .page[data-mobile-tab="lens"] .connectionDrawer,
-    .page[data-mobile-tab="lens"] .emptyState {
-      display: none !important;
-    }
+  .page[data-mobile-tab="lens"] .suggestionDrawer,
+  .page[data-mobile-tab="lens"] .emptyState {
+        display: none !important;
+      }
 
   .page[data-mobile-tab="lens"] .stratumPanel {
-      border-right: 0;
-      display: flex;
-      overflow: visible;
-    }
-
-  .page[data-mobile-tab="lens"] .lensColumn {
-      display: block;
-      overflow: visible;
-    }
+        border-right: 0;
+        display: flex;
+        overflow: visible;
+      }
 
   .page[data-mobile-tab="lens"] .genealogyPanel {
-      grid-template-rows: auto auto;
-      min-height: 0;
-      overflow: visible;
-    }
+        grid-template-rows: auto auto;
+        min-height: 0;
+        overflow: visible;
+      }
 
   .page[data-mobile-tab="lens"] .genealogyBody {
-      overflow: visible;
-      padding: 12px;
-    }
+        overflow: visible;
+        padding: 12px;
+      }
 
   .page[data-mobile-tab="lens"] .lensGraphViewport {
-      height: 380px;
-      min-height: 320px;
-    }
-
-  .page[data-mobile-tab="lens"] .mobileLensLauncher {
-      display: block;
-      padding: 16px 12px;
-    }
-
-  .mobileLensLauncherCard {
-      background: rgba(10, 26, 26, 0.92);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 16px;
-    }
-
-  .mobileLensLauncherCard > span {
-      color: var(--gold);
-      font-family: var(--font-geist-mono), monospace;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-    }
-
-  .mobileLensLauncherCard > h2 {
-      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 17px;
-      margin: 0;
-    }
-
-  .mobileLensLauncherCard > p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.55;
-      margin: 0;
-    }
-
-  .mobileLensLauncherStratumBtn {
-      background: linear-gradient(135deg, rgba(42, 32, 14, 0.95), rgba(18, 32, 32, 0.92));
-      border: 1px solid rgba(213, 180, 109, 0.6);
-      border-radius: 8px;
-      color: #f0cf80;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 12px 14px;
-      text-align: left;
-      touch-action: manipulation;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: background-color 80ms ease, border-color 80ms ease, transform 80ms ease;
-    }
-
-  .mobileLensLauncherStratumBtn:active {
-      background: linear-gradient(135deg, rgba(62, 48, 20, 0.98), rgba(28, 48, 48, 0.95)) !important;
-      border-color: var(--gold) !important;
-      transform: scale(0.97);
-    }
-
-  .mobileLensLauncherStratumBtn strong {
-      font-size: 13px;
-    }
-
-  .mobileLensLauncherStratumBtn small {
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 11px;
-    }
-
-  .mobileLensLauncherGrid {
-      display: grid;
-      gap: 8px;
-      grid-template-columns: 1fr 1fr;
-    }
-
-  .mobileLensLauncherGrid button {
-      background: rgba(104, 199, 189, 0.1);
-      border: 1px solid rgba(104, 199, 189, 0.35);
-      border-radius: 7px;
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
-      min-height: 40px;
-      padding: 8px 10px;
-      touch-action: manipulation;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: background-color 80ms ease, border-color 80ms ease, transform 80ms ease;
-    }
-
-  .mobileLensLauncherGrid button:active {
-      background: rgba(104, 199, 189, 0.28) !important;
-      border-color: var(--aqua) !important;
-      color: #fff !important;
-      transform: scale(0.95);
-    }
+        height: 380px;
+        min-height: 320px;
+      }
 
   /* Tab: SPOT (地点詳細・7項目・史料根拠ビュー) */
 
-  .page[data-mobile-tab="spot"] .stratumPanel,
-    .page[data-mobile-tab="spot"] .lensColumn,
-    .page[data-mobile-tab="spot"] .mobileLensLauncher {
-      display: none !important;
-    }
+  .page[data-mobile-tab="spot"] .stratumPanel {
+        display: none !important;
+      }
 
   .page[data-mobile-tab="spot"] .spotPanel,
-    .page[data-mobile-tab="spot"] .spotPanelHidden {
-      border-top: 0;
-      display: block !important;
-      overflow: visible;
-    }
+  .page[data-mobile-tab="spot"] .spotPanelHidden {
+        border-top: 0;
+        display: block !important;
+        overflow: visible;
+      }
 
   /* Mobile Responsive Inner Grids */
 
   /* Fixed Bottom Navigation Bar for Smartphone */
 
-  .mobileBottomNav {
-      align-items: stretch;
-      background: rgba(5, 17, 17, 0.98);
-      border-top: 1px solid rgba(104, 199, 189, 0.35);
-      bottom: 0;
-      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.55);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      left: 0;
-      padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
-      position: fixed;
-      right: 0;
-      transform: translateZ(0);
-      will-change: transform;
-      z-index: 50;
-    }
-
-  .mobileBottomNav button {
-      align-items: center;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      justify-content: center;
-      min-height: 52px;
-      min-width: 0;
-      padding: 4px 6px;
-      touch-action: manipulation;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: background-color 80ms ease, border-color 80ms ease, transform 80ms ease;
-    }
-
-  .mobileBottomNav button:active {
-      background: rgba(104, 199, 189, 0.28) !important;
-      border-color: rgba(104, 199, 189, 0.7) !important;
-      color: #fff !important;
-      transform: scale(0.93);
-    }
-
-  .page[data-mode="stratum"] .mobileBottomNav button:active {
-      background: rgba(213, 180, 109, 0.32) !important;
-      border-color: rgba(213, 180, 109, 0.8) !important;
-      color: #f0cf80 !important;
-      transform: scale(0.93);
-    }
-
-  .mobileBottomNav button[data-active="true"] {
-      background: rgba(104, 199, 189, 0.14);
-      border-color: rgba(104, 199, 189, 0.45);
-      color: #fff;
-    }
-
-  .page[data-mode="stratum"] .mobileBottomNav button[data-active="true"] {
-      background: rgba(213, 180, 109, 0.16);
-      border-color: rgba(213, 180, 109, 0.5);
-      color: #f0cf80;
-    }
-
-  .mobileNavIcon {
-      font-size: 15px;
-      line-height: 1.1;
-    }
-
-  .mobileBottomNav button strong {
-      font-size: 11px;
-      font-weight: 650;
-      line-height: 1.2;
-    }
-
-  .mobileBottomNav button small {
-      color: var(--aqua);
-      font-size: 9.5px;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-  .page[data-mode="stratum"] .mobileBottomNav button small {
-      color: var(--gold);
-    }
-
   /* Mobile Map Controls & Overlay Compacting */
 
   .mapProviderBadge {
-      display: none;
-    }
+        display: none;
+      }
 
   .mapCameraBadge {
-      left: 10px;
-      max-width: calc(100% - 60px);
-      padding: 4px 7px;
-      top: 10px;
-    }
-
-  
-
-  
-
-  
-
-  
+        left: 10px;
+        max-width: calc(100% - 60px);
+        padding: 4px 7px;
+        top: 10px;
+      }
 
   .mapLibreCanvas :global(.maplibregl-ctrl-bottom-right) {
-      bottom: 42px;
-      right: 6px;
-      z-index: 4;
-    }
+        bottom: 42px;
+        right: 6px;
+        z-index: 4;
+      }
 }
 
 /* ==========================================================================
@@ -3905,54 +2880,6 @@
 
 /* Vertical Transit Route Spine & Hypothesis Fork Styles */
 
-.routePhaseTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 6px 4px 12px;
-}
-
-.routePhaseTab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  cursor: pointer;
-  font-size: 11.5px;
-  font-weight: 600;
-  transition: all 0.2s ease;
-  user-select: none;
-}
-
-.routePhaseTab:hover {
-  filter: brightness(1.15);
-  border-color: rgba(255, 255, 255, 0.25);
-}
-
-.routePhaseTab[data-active="true"] {
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
-  font-weight: 700;
-}
-
-.routePhaseIndicator {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  box-shadow: 0 0 6px currentColor;
-}
-
-.routePhaseLabel {
-  letter-spacing: 0.02em;
-}
-
-.routePhaseCount {
-  font-size: 10px;
-  opacity: 0.75;
-}
-
 /* Hypothesis Fork Container */
 
 /* Lens Inspector Tabs & Panel (Split Stage Architecture) */
@@ -4144,8 +3071,7 @@
 
 /* Right Panel Node & Chip Hover Sync Highlighting */
 
-.stratumSpotChip[data-hovered="true"],
-.lensConnectedEntityButton[data-hovered="true"] {
+.stratumSpotChip[data-hovered="true"] {
   border-color: var(--gold, #d5b46d) !important;
   background: rgba(213, 180, 109, 0.18) !important;
   box-shadow:
@@ -4153,8 +3079,7 @@
     0 0 14px rgba(213, 180, 109, 0.32) !important;
 }
 
-.topologyNodeG[data-hovered="true"] .topologyNodeRect,
-.genealogyNode[data-hovered="true"] rect {
+.topologyNodeG[data-hovered="true"] .topologyNodeRect {
   stroke: var(--aqua, #68c7bd) !important;
   stroke-width: 2.6px !important;
   filter: drop-shadow(0 0 10px rgba(104, 199, 189, 0.85));

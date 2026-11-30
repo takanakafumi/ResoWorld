@@ -1,0 +1,383 @@
+.connectionStory > p {
+  font-family: var(--font-geist-mono), monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.connectionDrawer {
+  background: rgba(8, 24, 24, .98);
+  border-top: 1px solid rgba(213, 180, 109, .25);
+  display: grid;
+  grid-template-columns: minmax(250px, .62fr) minmax(680px, 1.7fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.connectionStory {
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.connectionStoryTopRow {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+
+.connectionStoryTopRow > p {
+  color: var(--gold);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-minimum);
+  letter-spacing: .12em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.connectionDrawerClose {
+  background: rgba(104, 199, 189, .08);
+  border: 1px solid rgba(104, 199, 189, .32);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: var(--font-minimum);
+  line-height: 1;
+  padding: 5px 10px;
+}
+
+.connectionDrawerClose:hover {
+  background: rgba(104, 199, 189, .16);
+  border-color: var(--aqua);
+}
+
+.connectionStory > p:first-child {
+  color: var(--gold);
+  font-size: var(--font-minimum);
+  margin: 0 0 8px;
+}
+
+.connectionStory h2 {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 0 0 11px;
+}
+
+.connectionStory > p:last-child {
+  color: var(--muted);
+  font-size: var(--font-caption);
+  line-height: 1.75;
+  margin: 0;
+}
+
+.connectionFacts {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 108px;
+}
+
+.connectionFacts > section {
+  align-items: flex-start;
+  border-right: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+}
+
+.connectionFacts > section:last-child {
+  border-right: 0;
+}
+
+.factIcon {
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.connectionFacts h3 {
+  color: var(--muted);
+  font-size: var(--font-minimum);
+  font-weight: 500;
+  letter-spacing: .08em;
+  margin: 1px 0 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chips span,
+.chips button {
+  background: rgba(104, 199, 189, .06);
+  border: 1px solid rgba(104, 199, 189, .2);
+  border-radius: 99px;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--font-minimum);
+  padding: 5px 7px;
+}
+
+.chips button {
+  cursor: pointer;
+}
+
+.chips button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.evidenceStrip {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: 140px minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.primaryForce {
+  align-items: center;
+  background: color-mix(in srgb, var(--connection-color) 11%, transparent);
+  border-left: 3px solid var(--connection-color);
+  display: grid;
+  gap: 1px;
+  grid-template-columns: 1fr auto;
+  margin: 0 0 10px;
+  padding: 7px 9px;
+}
+
+.primaryForce span {
+  color: var(--faint);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-minimum);
+  grid-column: 1 / -1;
+  letter-spacing: .12em;
+}
+
+.primaryForce strong {
+  color: var(--connection-color);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.primaryForce small {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-minimum);
+}
+
+.eraFact {
+  display: grid;
+  gap: 2px;
+}
+
+.eraFact strong {
+  color: var(--connection-color);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.eraFact span,
+.eraFact small {
+  color: var(--muted);
+  font-size: var(--font-minimum);
+}
+
+.eraFact small {
+  color: var(--faint);
+}
+
+.evidenceStrip:not([open]) {
+  display: block;
+  min-height: 0;
+}
+
+.evidenceStrip summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.evidenceStrip summary::-webkit-details-marker {
+  display: none;
+}
+
+.evidenceStrip summary::after {
+  color: var(--aqua);
+  content: "▼ 史料根拠を開く";
+  font-size: var(--font-caption);
+  margin-top: 8px;
+}
+
+.evidenceStrip[open] summary::after {
+  content: "▲ 閉じる";
+}
+
+@media (max-width: 1120px) {
+  .connectionDrawer {
+        grid-template-columns: 280px 1fr;
+        min-height: 310px;
+      }
+
+  .connectionFacts {
+        grid-template-columns: 1fr 1fr;
+      }
+
+  .connectionFacts > section:last-child {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--line);
+      }
+}
+
+@media (max-width: 760px) {
+  .connectionDrawer {
+        display: block;
+      }
+
+  .connectionStory {
+        border-right: 0;
+      }
+
+  .connectionFacts {
+        display: block;
+      }
+
+  .connectionFacts > section {
+        border-bottom: 1px solid var(--line);
+        border-right: 0;
+      }
+
+  .evidenceStrip {
+        display: block;
+      }
+}
+
+@media (min-width: 761px) {
+  .connectionDrawer {
+        grid-template-columns: clamp(280px, 24vw, 330px) minmax(0, 1fr);
+        grid-template-rows: auto minmax(360px, 1fr);
+        min-height: 500px;
+        overflow: visible;
+      }
+
+  .connectionStory {
+        grid-row: 1 / 3;
+      }
+
+  .connectionFacts {
+        grid-column: 2;
+        grid-row: 1;
+        grid-template-columns: 1.1fr 1fr 1.25fr;
+        min-height: 84px;
+      }
+
+  .connectionFacts > section {
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        padding: 10px 12px;
+      }
+
+  .connectionFacts > section:last-child {
+        border-top: 0;
+        grid-column: auto;
+      }
+
+  .connectionFacts h3 {
+        margin-bottom: 6px;
+      }
+
+  .evidenceStrip {
+        display: grid;
+        grid-column: 2;
+        grid-row: 2;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        min-height: 360px;
+        overflow: hidden;
+      }
+}
+
+@media (max-width: 768px) {
+  :global(main[data-mobile-tab="map"]) .connectionDrawer {
+        display: none !important;
+      }
+
+  :global(main[data-mobile-tab="lens"]) .connectionDrawer {
+        display: none !important;
+      }
+}
+
+.drawerEvidenceHeading {
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px;
+}
+
+.drawerEvidenceHeading span {
+  color: var(--aqua);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-minimum);
+  letter-spacing: 0.12em;
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+
+.drawerEvidenceHeading strong {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.drawerEvidenceCards {
+  display: grid;
+  gap: 1px;
+  grid-auto-columns: minmax(230px, 1fr);
+  grid-auto-flow: column;
+  overflow-x: auto;
+  scrollbar-color: rgba(104, 199, 189, 0.28) transparent;
+  scrollbar-width: thin;
+}
+
+.drawerEvidenceCards article {
+  background: rgba(11, 34, 33, 0.62);
+  border-right: 1px solid var(--line);
+  padding: 12px;
+}
+
+.drawerEvidenceCards article > div {
+  color: var(--aqua);
+  display: flex;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-minimum);
+  justify-content: space-between;
+}
+
+.drawerEvidenceCards article > div span:last-child {
+  color: var(--gold);
+}
+
+.drawerEvidenceCards p {
+  font-size: var(--font-caption);
+  line-height: 1.55;
+  margin: 8px 0;
+}
+
+.drawerEvidenceCards blockquote {
+  border-left: 1px solid rgba(213, 180, 109, 0.5);
+  color: var(--faint);
+  font-size: var(--font-minimum);
+  line-height: 1.55;
+  margin: 0;
+  padding-left: 8px;
+}

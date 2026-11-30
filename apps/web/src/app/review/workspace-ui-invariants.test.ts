@@ -108,11 +108,15 @@ describe("Workspace UI Invariants (ADR-0021 & Anti-Fragility Protections)", () =
     });
 
     it("verifies ADR-0027 Zero-Blowout layout containment in CSS", async () => {
-      // Read atlas.module.css to enforce containment boundary invariants
+      // Read all colocated CSS modules in app/review to enforce containment boundary invariants
       const fs = await import("fs");
       const path = await import("path");
-      const cssPath = path.resolve(__dirname, "atlas.module.css");
-      const cssContent = fs.readFileSync(cssPath, "utf-8");
+      const cssContent = fs
+        .readdirSync(__dirname)
+        .filter((name) => name.endsWith(".module.css"))
+        .sort()
+        .map((name) => fs.readFileSync(path.resolve(__dirname, name), "utf-8"))
+        .join("\n");
 
       // Critical selectors that MUST have min-width: 0 and overflow containment
       const criticalSelectors = [
@@ -356,8 +360,12 @@ describe("Workspace UI Invariants (ADR-0021 & Anti-Fragility Protections)", () =
     it("ensures map marker root elements never declare CSS transforms or transitions on transform", async () => {
       const fs = await import("node:fs");
       const path = await import("node:path");
-      const cssPath = path.resolve(__dirname, "./atlas.module.css");
-      const css = fs.readFileSync(cssPath, "utf8");
+      const css = fs
+        .readdirSync(__dirname)
+        .filter((name) => name.endsWith(".module.css"))
+        .sort()
+        .map((name) => fs.readFileSync(path.resolve(__dirname, name), "utf8"))
+        .join("\n");
 
       // Target marker selectors attached directly to MapLibre marker root elements
       const markerRootPatterns = [

@@ -1,0 +1,29 @@
+.lensColumn {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.lensColumn button[data-candidate-active="true"] {
+  border-color: #c288f5 !important;
+  background-color: rgba(155, 114, 207, 0.16) !important;
+  box-shadow: 0 0 12px rgba(194, 136, 245, 0.45) !important;
+}
+
+@media (max-width: 768px) {
+  :global(main[data-mobile-tab="map"]) .lensColumn {
+        display: none !important;
+      }
+
+  :global(main[data-mobile-tab="lens"]) .lensColumn {
+        display: block;
+        overflow: visible;
+      }
+
+  :global(main[data-mobile-tab="spot"]) .lensColumn {
+        display: none !important;
+      }
+}

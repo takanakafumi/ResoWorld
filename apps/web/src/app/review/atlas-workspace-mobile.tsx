@@ -12,19 +12,9 @@ import type {
 import type { RecognitionLensDefinition } from "./atlas-recognition-bar";
 import mobileStyles from "./atlas-workspace-mobile.module.css";
 
-export type AtlasWorkspaceMobileClassNames = {
-  mobileLensLauncher: string;
-  mobileLensLauncherCard: string;
-  mobileLensLauncherStratumBtn: string;
-  mobileLensLauncherGrid: string;
-  mobileBottomNav: string;
-  mobileNavIcon: string;
-};
-
 type MobileTab = "map" | "lens" | "spot";
 
 export function AtlasMobileSelectionCard({
-  classes,
   lensNameMap,
   selectedSuggestion,
   selectedSuggestionSpots,
@@ -42,7 +32,6 @@ export function AtlasMobileSelectionCard({
   onSelectSpotWithCamera,
   onSelectMobileTab,
 }: {
-  classes: AtlasWorkspaceMobileClassNames;
   lensNameMap: Readonly<Record<string, string>>;
   selectedSuggestion?: ReviewExplorationSuggestion;
   selectedSuggestionSpots: readonly ReviewAtlasSpot[];
@@ -292,19 +281,17 @@ export function AtlasMobileSelectionCard({
 }
 
 export function AtlasMobileLensLauncher({
-  classes,
   availableLenses,
   onSelectStratumMode,
   onSelectRecognitionLens,
 }: {
-  classes: AtlasWorkspaceMobileClassNames;
   availableLenses: readonly RecognitionLensDefinition[];
   onSelectStratumMode: () => void;
   onSelectRecognitionLens: (lens: RecognitionLensDefinition) => void;
 }) {
   return (
-    <aside className={classes.mobileLensLauncher} aria-label="レンズ・地層モード選択">
-      <div className={classes.mobileLensLauncherCard}>
+    <aside className={mobileStyles.mobileLensLauncher} aria-label="レンズ・地層モード選択">
+      <div className={mobileStyles.mobileLensLauncherCard}>
         <span>MOBILE EXPLORATION · 視点を選択</span>
         <h2>知識レンズまたは時代地層を選択</h2>
         <p>
@@ -312,13 +299,13 @@ export function AtlasMobileLensLauncher({
         </p>
         <button
           type="button"
-          className={classes.mobileLensLauncherStratumBtn}
+          className={mobileStyles.mobileLensLauncherStratumBtn}
           onClick={onSelectStratumMode}
         >
           <strong>📜 祭祀景観の地層断面 (STRATUM) を開く</strong>
           <small>L1〜L5の時代断面・表層動態4象限・主要聖域の7項目分解・地域6観点・史料A/B/C比較</small>
         </button>
-        <div className={classes.mobileLensLauncherGrid}>
+        <div className={mobileStyles.mobileLensLauncherGrid}>
           {availableLenses
             .filter((l) => l.id !== "overview")
             .map((lens) => (
@@ -337,7 +324,6 @@ export function AtlasMobileLensLauncher({
 }
 
 export function AtlasMobileBottomNav({
-  classes,
   activeMobileTab,
   displaySpotCount,
   explorationMode,
@@ -346,7 +332,6 @@ export function AtlasMobileBottomNav({
   activeMobileTargetName,
   onSelectMobileTab,
 }: {
-  classes: AtlasWorkspaceMobileClassNames;
   activeMobileTab: MobileTab;
   displaySpotCount: number;
   explorationMode: "lens" | "stratum";
@@ -356,13 +341,13 @@ export function AtlasMobileBottomNav({
   onSelectMobileTab: (tab: MobileTab) => void;
 }) {
   return (
-    <nav className={classes.mobileBottomNav} aria-label="スマホ表示切替ナビゲーション">
+    <nav className={mobileStyles.mobileBottomNav} aria-label="スマホ表示切替ナビゲーション">
       <button
         type="button"
         data-active={activeMobileTab === "map" ? "true" : undefined}
         onClick={() => onSelectMobileTab("map")}
       >
-        <span className={classes.mobileNavIcon}>🗺️</span>
+        <span className={mobileStyles.mobileNavIcon}>🗺️</span>
         <strong>地図</strong>
         <small>{displaySpotCount}地点</small>
       </button>
@@ -371,7 +356,7 @@ export function AtlasMobileBottomNav({
         data-active={activeMobileTab === "lens" ? "true" : undefined}
         onClick={() => onSelectMobileTab("lens")}
       >
-        <span className={classes.mobileNavIcon}>
+        <span className={mobileStyles.mobileNavIcon}>
           {explorationMode === "stratum" ? "📜" : "🔍"}
         </span>
         <strong>{explorationMode === "stratum" ? "地層・7項目" : "知識レンズ"}</strong>
@@ -390,7 +375,7 @@ export function AtlasMobileBottomNav({
         data-active={activeMobileTab === "spot" ? "true" : undefined}
         onClick={() => onSelectMobileTab("spot")}
       >
-        <span className={classes.mobileNavIcon}>📍</span>
+        <span className={mobileStyles.mobileNavIcon}>📍</span>
         <strong>地点・根拠</strong>
         <small>{activeMobileTargetName}</small>
       </button>

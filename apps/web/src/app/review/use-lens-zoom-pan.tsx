@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import styles from "./atlas.module.css";
+import styles from "./use-lens-zoom-pan.module.css";
 import {
   calculateCenterOnPan,
   calculateInertiaStep,

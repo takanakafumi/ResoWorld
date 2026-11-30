@@ -1,7 +1,7 @@
 "use client";
 
 import type { TopicScopeCluster } from "@/domain/lens-packs/knowledge-registry";
-import styles from "./atlas.module.css";
+import styles from "./scope-cluster-tabs.module.css";
 
 export function ScopeClusterTabs({
   scopeClusters,

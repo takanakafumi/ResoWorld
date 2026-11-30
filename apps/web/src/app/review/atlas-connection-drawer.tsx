@@ -2,7 +2,7 @@
 
 import type { ReviewAtlasConnection, ReviewAtlasEra, ReviewAtlasSpot, ReviewDataset } from "@/domain/review/types";
 import { dominantFacet, FacetCloud } from "./atlas-lenses";
-import styles from "./atlas.module.css";
+import styles from "./atlas-connection-drawer.module.css";
 
 const natureLabels: Record<string, string> = {
   Observation: "現地観察",
@@ -108,11 +108,11 @@ export function AtlasConnectionDrawer({
       </div>
 
       <details className={styles.evidenceStrip}>
-        <summary className={styles.evidenceHeading}>
+        <summary className={styles.drawerEvidenceHeading}>
           <span>PRIMARY EVIDENCE / 史料根拠（{selectedClaims.length}件の言明）</span>
           <strong>なぜ、そう言えるのか</strong>
         </summary>
-        <div className={styles.evidenceCards}>
+        <div className={styles.drawerEvidenceCards}>
           {selectedClaims.length === 0 ? (
             <p style={{ padding: "16px", color: "var(--muted)", fontSize: "0.85rem" }}>
               直接紐づく言明（Claims）は登録されていません。

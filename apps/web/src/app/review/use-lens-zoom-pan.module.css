@@ -1,0 +1,59 @@
+:global([data-expanded="true"]) .lensZoomControls {
+  top: 16px;
+  right: 16px;
+  padding: 6px 12px;
+  gap: 8px;
+}
+
+:global([data-expanded="true"]) .lensZoomControls button {
+  font-size: 16px;
+  padding: 4px 8px;
+}
+
+:global([data-expanded="true"]) .lensZoomControls span {
+  font-size: 13px;
+  min-width: 48px;
+}
+
+.lensZoomControls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(9, 29, 28, 0.88);
+  border: 1px solid rgba(104, 199, 189, 0.35);
+  border-radius: 6px;
+  padding: 3px 6px;
+  backdrop-filter: blur(6px);
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.lensZoomControls button {
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 4px;
+  transition: background 0.15s ease, color 0.15s ease;
+  line-height: 1;
+}
+
+.lensZoomControls button:hover {
+  background: rgba(104, 199, 189, 0.18);
+  color: var(--aqua);
+}
+
+.lensZoomControls span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  color: var(--gold);
+  min-width: 38px;
+  text-align: center;
+}

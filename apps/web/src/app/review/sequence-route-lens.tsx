@@ -31,6 +31,7 @@ import type {
 
 import styles from "./atlas.module.css";
 import localStyles from "./sequence-route-lens.module.css";
+import phaseStyles from "./scope-cluster-tabs.module.css";
 import {
   SequenceRouteHypothesisForks,
   SequenceRouteWaypointInspector,
@@ -425,7 +426,7 @@ export function SequenceRouteLens({
 
         {/* Route Phase Selector Tabs (複数区間・フェーズが存在する場合の汎用切替UI) */}
         {allLineConnections.length > 1 ? (
-          <div className={styles.routePhaseTabs} role="tablist" aria-label="行程区間・フェーズ切替">
+          <div className={phaseStyles.routePhaseTabs} role="tablist" aria-label="行程区間・フェーズ切替">
             {allLineConnections.map((conn) => {
               const isSelected = primaryConnection?.id === conn.id;
               const color = conn.appearance?.color ?? "var(--aqua)";
@@ -435,7 +436,7 @@ export function SequenceRouteLens({
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  className={styles.routePhaseTab}
+                  className={phaseStyles.routePhaseTab}
                   data-active={isSelected}
                   style={{
                     borderColor: isSelected ? color : "rgba(255, 255, 255, 0.12)",
@@ -451,11 +452,11 @@ export function SequenceRouteLens({
                   }}
                 >
                   <span
-                    className={styles.routePhaseIndicator}
+                    className={phaseStyles.routePhaseIndicator}
                     style={{ backgroundColor: color }}
                   />
-                  <span className={styles.routePhaseLabel}>{conn.label}</span>
-                  <small className={styles.routePhaseCount}>
+                  <span className={phaseStyles.routePhaseLabel}>{conn.label}</span>
+                  <small className={phaseStyles.routePhaseCount}>
                     ({conn.placeEntityIds.length}拠点)
                   </small>
                 </button>
