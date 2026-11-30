@@ -1,5 +1,6 @@
 import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-profiles";
-import { AREA_KINDS, resolveNonStratumReason } from "@/domain/review/stratum-types";
+import { SITE_CATEGORY_META, resolveSiteCategory } from "@/domain/ontology/site-category";
+import { resolveNonStratumReason } from "@/domain/review/stratum-types";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
 
 export type MapSpotCategory =
@@ -28,29 +29,12 @@ export const mapSpotCategoryDefinitions: Array<{
   { id: "other", label: "その他", icon: "・", color: "#68c7bd" },
 ];
 
-export function mapSpotPresentation(spot: Pick<ReviewAtlasSpot, "name" | "kind">) {
-  const value = `${spot.kind} ${spot.name}`;
-
-  // 1. 広域地域・行政区域（完全一致による安全な判定・ルール⑪）
-  if (AREA_KINDS.has(spot.kind)) {
-    return mapSpotCategoryDefinitions.find(({ id }) => id === "area")!;
-  }
-
-  // 2. 博物館・資料館・祈念館
-  const category: MapSpotCategory = /博物館|資料館|歴史館|記念館|祈念館|ミュージアム/.test(value) || spot.kind === "memorial"
-    ? "museum"
-    : /遺跡|古墳|墳墓|王墓|貝塚/.test(value)
-      ? "archaeology"
-      : /神社|大社|神宮|沖津宮|中津宮|辺津宮|奥宮|元宮|・宮|宮\b/.test(value) || /海中島嶼聖域/.test(spot.kind)
-        ? "shrine"
-        : /寺院|寺\b|院\b|磨崖仏|仏閣/.test(value)
-          ? "temple"
-          : /史跡|城跡|城址|屋敷|生家|旧宅|塾|反射炉|造船所跡|墓所|墓\b/.test(value)
-            ? "historic"
-            : /自然|景観|海岸|浜|山|滝|洞窟|千畳敷|島嶼|沖ノ島|絶海/.test(value)
-              ? "nature"
-              : "other";
-  return mapSpotCategoryDefinitions.find(({ id }) => id === category)!;
+export function mapSpotPresentation(
+  spot: Pick<ReviewAtlasSpot, "name" | "kind" | "siteCategory">,
+) {
+  const siteCategory = resolveSiteCategory(spot);
+  const mapCategory = SITE_CATEGORY_META[siteCategory].mapCategory;
+  return mapSpotCategoryDefinitions.find(({ id }) => id === mapCategory)!;
 }
 
 /**
@@ -233,7 +217,8 @@ export function resolveSpotEpistemicNature(spot: ReviewAtlasSpot): SpotEpistemic
   }
 
   // 4. 広域地域・地理コンテキスト
-  if (nonStratumReason === "area_context" || AREA_KINDS.has(spot.kind)) {
+  const siteCategory = resolveSiteCategory(spot);
+  if (nonStratumReason === "area_context" || siteCategory === "area_region") {
     return "area_context";
   }
 
@@ -253,14 +238,11 @@ export function resolveSpotEpistemicNature(spot: ReviewAtlasSpot): SpotEpistemic
     return "later_reconstitution";
   }
 
-  // 7. 種別による古層考古・神社のフォールバック
-  if (/遺跡|古墳|墳墓|王墓|貝塚|窯跡群|官衙/.test(`${spot.kind} ${spot.name}`)) {
+  // 7. SiteCategory SSOT による古層考古・神社・寺院の決定論的フォールバック（原則⑪: === のみ）
+  if (siteCategory === "archaeological_site" || siteCategory === "shrine") {
     return "probable_ancient";
   }
-  if (/神社|神宮|大社|元宮|奥宮|沖津宮|中津宮|辺津宮|宮\b/.test(`${spot.kind} ${spot.name}`) || /海中島嶼聖域/.test(spot.kind)) {
-    return "probable_ancient";
-  }
-  if (/寺院|寺\b|院\b|磨崖仏/.test(`${spot.kind} ${spot.name}`)) {
+  if (siteCategory === "temple") {
     return "later_reconstitution";
   }
 

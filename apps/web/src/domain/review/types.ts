@@ -1,4 +1,5 @@
 import type { Claim } from "@/domain/knowledge/schema";
+import type { SiteCategory } from "@/domain/ontology/site-category";
 import type { DataTransportPolicy } from "@/domain/transport/policy";
 
 export type ReviewDocument = {
@@ -11,6 +12,8 @@ export type ReviewAtlasSpot = {
   name: string;
   region: string;
   kind: string;
+  /** Ontology Lv.2: 物理・機能的ロケーションの統制分類（機械判定SSOT） */
+  siteCategory?: SiteCategory;
   latitude: number;
   longitude: number;
   claimIds: string[];

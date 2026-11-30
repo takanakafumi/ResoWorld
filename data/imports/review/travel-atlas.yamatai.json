@@ -635,6 +635,7 @@
       "name": "宗像大社 辺津宮",
       "region": "宗像",
       "kind": "神社・祭祀",
+      "siteCategory": "shrine",
       "latitude": 33.831,
       "longitude": 130.514,
       "claimIds": [
@@ -652,6 +653,7 @@
       "name": "新原・奴山古墳群",
       "region": "宗像",
       "kind": "古墳群",
+      "siteCategory": "archaeological_site",
       "latitude": 33.802,
       "longitude": 130.492,
       "claimIds": [
@@ -668,6 +670,7 @@
       "name": "大分県立歴史博物館",
       "region": "宇佐",
       "kind": "博物館",
+      "siteCategory": "museum",
       "latitude": 33.532,
       "longitude": 131.35,
       "claimIds": [
@@ -682,6 +685,7 @@
       "name": "宇佐神宮",
       "region": "宇佐",
       "kind": "神社・八幡信仰",
+      "siteCategory": "shrine",
       "latitude": 33.525,
       "longitude": 131.377,
       "claimIds": [
@@ -702,6 +706,7 @@
       "name": "安心院温泉",
       "region": "宇佐",
       "kind": "生活圏・温泉",
+      "siteCategory": "infrastructure",
       "latitude": 33.433,
       "longitude": 131.354,
       "claimIds": [
@@ -715,6 +720,7 @@
       "name": "御許山・大元神社",
       "region": "宇佐",
       "kind": "山岳祭祀・磐座",
+      "siteCategory": "shrine",
       "latitude": 33.477,
       "longitude": 131.382,
       "claimIds": [
@@ -731,6 +737,7 @@
       "name": "熊野磨崖仏",
       "region": "国東",
       "kind": "磨崖仏・神社",
+      "siteCategory": "temple",
       "latitude": 33.472,
       "longitude": 131.526,
       "claimIds": [
@@ -748,6 +755,7 @@
       "name": "両子寺",
       "region": "国東",
       "kind": "寺院・山岳霊場",
+      "siteCategory": "temple",
       "latitude": 33.586,
       "longitude": 131.57,
       "claimIds": [
@@ -770,6 +778,7 @@
       "name": "萩",
       "region": "山口県 · 萩市",
       "kind": "地域・行政区域",
+      "siteCategory": "area_region",
       "latitude": 34.4074815,
       "longitude": 131.399194,
       "claimIds": [
@@ -796,6 +805,7 @@
       "name": "下関",
       "region": "山口県 · 下関市",
       "kind": "地域・行政区域",
+      "siteCategory": "area_region",
       "latitude": 33.9577116,
       "longitude": 130.9415455,
       "claimIds": [
@@ -811,6 +821,7 @@
       "name": "山口",
       "region": "山口県 · 山口市",
       "kind": "地域・行政区域",
+      "siteCategory": "area_region",
       "latitude": 34.1781317,
       "longitude": 131.4737077,
       "claimIds": [
@@ -827,6 +838,7 @@
       "name": "福岡",
       "region": "福岡県 · 福岡市",
       "kind": "地域・行政区域",
+      "siteCategory": "area_region",
       "latitude": 33.5898988,
       "longitude": 130.4017509,
       "claimIds": [
@@ -840,6 +852,7 @@
       "name": "長門",
       "region": "山口県 · 長門市",
       "kind": "地域・行政区域",
+      "siteCategory": "area_region",
       "latitude": 34.3708941,
       "longitude": 131.1821587,
       "claimIds": [
@@ -863,6 +876,7 @@
       "name": "長門湯本",
       "region": "山口県 · 長門市",
       "kind": "温泉街・観光拠点",
+      "siteCategory": "infrastructure",
       "latitude": 34.3344883,
       "longitude": 131.1725893,
       "claimIds": [
@@ -885,6 +899,7 @@
       "name": "唐戸市場",
       "region": "山口県 · 下関市",
       "kind": "地域市場・観光拠点",
+      "siteCategory": "infrastructure",
       "latitude": 33.9566245,
       "longitude": 130.945817,
       "claimIds": [
@@ -901,6 +916,7 @@
       "name": "関門橋",
       "region": "山口県 · 下関市",
       "kind": "橋・交通インフラ",
+      "siteCategory": "infrastructure",
       "latitude": 33.9616722,
       "longitude": 130.9588007,
       "claimIds": [
@@ -914,6 +930,7 @@
       "name": "恵美須ヶ鼻造船所跡",
       "region": "山口県 · 萩市",
       "kind": "造船所跡・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.430493,
       "longitude": 131.4121753,
       "claimIds": [
@@ -927,6 +944,7 @@
       "name": "東行記念館",
       "region": "山口県 · 下関市",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 34.085972,
       "longitude": 131.071271,
       "claimIds": [
@@ -941,6 +959,7 @@
       "name": "萩反射炉",
       "region": "山口県 · 萩市",
       "kind": "産業遺構・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.4282032,
       "longitude": 131.4182792,
       "claimIds": [
@@ -954,6 +973,7 @@
       "name": "明倫館",
       "region": "山口県 · 萩市",
       "kind": "藩校跡・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.4095497,
       "longitude": 131.3991098,
       "claimIds": [
@@ -968,6 +988,7 @@
       "name": "萩城跡・指月公園",
       "region": "山口県 · 萩市",
       "kind": "城跡・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.417841,
       "longitude": 131.383438,
       "claimIds": [
@@ -981,6 +1002,7 @@
       "name": "松下村塾",
       "region": "山口県 · 萩市",
       "kind": "史跡・私塾",
+      "siteCategory": "historic_site",
       "latitude": 34.412172,
       "longitude": 131.417347,
       "claimIds": [
@@ -994,6 +1016,7 @@
       "name": "吉田松陰幽囚ノ旧宅",
       "region": "山口県 · 萩市",
       "kind": "旧宅・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.412186,
       "longitude": 131.417614,
       "claimIds": [
@@ -1007,6 +1030,7 @@
       "name": "伊藤博文旧宅",
       "region": "山口県 · 萩市",
       "kind": "旧宅・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.411043,
       "longitude": 131.418108,
       "claimIds": [
@@ -1020,6 +1044,7 @@
       "name": "木戸孝允旧宅（桂小五郎旧宅）",
       "region": "山口県 · 萩市",
       "kind": "旧宅・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.4123,
       "longitude": 131.394719,
       "claimIds": [
@@ -1033,6 +1058,7 @@
       "name": "高杉晋作誕生地",
       "region": "山口県 · 萩市",
       "kind": "旧宅・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.411689,
       "longitude": 131.393019,
       "claimIds": [
@@ -1046,6 +1072,7 @@
       "name": "伊都国歴史博物館",
       "region": "福岡県 · 糸島市",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.536327,
       "longitude": 130.251445,
       "claimIds": [
@@ -1066,6 +1093,7 @@
       "name": "高祖神社",
       "region": "福岡県 · 糸島市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.5447583,
       "longitude": 130.2603861,
       "claimIds": [
@@ -1090,6 +1118,7 @@
       "name": "熊野神社",
       "region": "福岡県 · 春日市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.5376,
       "longitude": 130.4487,
       "claimIds": [
@@ -1108,6 +1137,7 @@
       "name": "光正寺古墳",
       "region": "福岡県 · 宇美町",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.577858,
       "longitude": 130.4999756,
       "claimIds": [
@@ -1125,6 +1155,7 @@
       "name": "三雲南小路遺跡",
       "region": "福岡県 · 糸島市",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.536668,
       "longitude": 130.24155,
       "claimIds": [
@@ -1143,6 +1174,7 @@
       "name": "平原遺跡",
       "region": "福岡県 · 糸島市",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.5423172,
       "longitude": 130.2284282,
       "claimIds": [
@@ -1168,6 +1200,7 @@
       "name": "細石神社",
       "region": "福岡県 · 糸島市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.536993,
       "longitude": 130.242402,
       "claimIds": [
@@ -1187,6 +1220,7 @@
       "name": "須玖岡本遺跡群",
       "region": "福岡県 · 春日市",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.537733,
       "longitude": 130.449405,
       "claimIds": [
@@ -1201,6 +1235,7 @@
       "name": "筑紫神社",
       "region": "福岡県 · 筑紫野市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.4570984,
       "longitude": 130.5428982,
       "claimIds": [
@@ -1234,6 +1269,7 @@
       "name": "奴国の丘歴史公園",
       "region": "福岡県 · 春日市",
       "kind": "遺跡・歴史公園",
+      "siteCategory": "archaeological_site",
       "latitude": 33.538049,
       "longitude": 130.451086,
       "claimIds": [
@@ -1247,6 +1283,7 @@
       "name": "三雲・井原遺跡",
       "region": "福岡県 · 糸島市",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.5366,
       "longitude": 130.2368,
       "claimIds": [
@@ -1260,6 +1297,7 @@
       "name": "高祖山",
       "region": "福岡県",
       "kind": "山・地形",
+      "siteCategory": "natural_landmark",
       "latitude": 33.5481045,
       "longitude": 130.2686054,
       "claimIds": [
@@ -1278,6 +1316,7 @@
       "name": "宇美町",
       "region": "福岡県",
       "kind": "地域・行政区域",
+      "siteCategory": "area_region",
       "latitude": 33.5677324,
       "longitude": 130.5110964,
       "claimIds": [
@@ -1295,6 +1334,7 @@
       "name": "筑紫野市",
       "region": "福岡県",
       "kind": "地域・行政区域",
+      "siteCategory": "area_region",
       "latitude": 33.4874888,
       "longitude": 130.5258812,
       "claimIds": [
@@ -1319,6 +1359,7 @@
       "name": "松陰記念館（道の駅 萩往還）",
       "region": "山口県 · 萩市",
       "kind": "記念館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 34.369873,
       "longitude": 131.412862,
       "claimIds": [
@@ -1332,6 +1373,7 @@
       "name": "萩博物館",
       "region": "山口県 · 萩市",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 34.4133774,
       "longitude": 131.3905976,
       "claimIds": [
@@ -1345,6 +1387,7 @@
       "name": "菊ヶ浜",
       "region": "山口県 · 萩市",
       "kind": "海岸・景勝地",
+      "siteCategory": "natural_landmark",
       "latitude": 34.4180523,
       "longitude": 131.3934947,
       "claimIds": [
@@ -1358,6 +1401,7 @@
       "name": "松陰神社",
       "region": "山口県 · 萩市",
       "kind": "神社・史跡",
+      "siteCategory": "shrine",
       "latitude": 34.4121191,
       "longitude": 131.418288,
       "claimIds": [
@@ -1371,6 +1415,7 @@
       "name": "旧湯川家屋敷",
       "region": "山口県 · 萩市",
       "kind": "武家屋敷・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.397115,
       "longitude": 131.410223,
       "claimIds": [
@@ -1384,6 +1429,7 @@
       "name": "道の駅 萩しーまーと",
       "region": "山口県 · 萩市",
       "kind": "地域市場・道の駅",
+      "siteCategory": "infrastructure",
       "latitude": 34.4262374,
       "longitude": 131.4145241,
       "claimIds": [
@@ -1397,6 +1443,7 @@
       "name": "菊屋家住宅",
       "region": "山口県 · 萩市",
       "kind": "商家・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.41296497120487,
       "longitude": 131.3938058060861,
       "claimIds": [
@@ -1410,6 +1457,7 @@
       "name": "旧久保田家住宅",
       "region": "山口県 · 萩市",
       "kind": "商家・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.413159,
       "longitude": 131.393652,
       "claimIds": [
@@ -1423,6 +1471,7 @@
       "name": "道の駅 センザキッチン",
       "region": "山口県 · 長門市",
       "kind": "地域交流・道の駅",
+      "siteCategory": "infrastructure",
       "latitude": 34.38796,
       "longitude": 131.203631,
       "claimIds": [
@@ -1436,6 +1485,7 @@
       "name": "長門市くじら資料館",
       "region": "山口県 · 長門市",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 34.41030383012215,
       "longitude": 131.19653901720085,
       "claimIds": [
@@ -1449,6 +1499,7 @@
       "name": "千畳敷",
       "region": "山口県 · 長門市",
       "kind": "展望地・自然",
+      "siteCategory": "natural_landmark",
       "latitude": 34.4143977,
       "longitude": 131.0903847,
       "claimIds": [
@@ -1462,6 +1513,7 @@
       "name": "大寧寺",
       "region": "山口県 · 長門市",
       "kind": "寺院・史跡",
+      "siteCategory": "temple",
       "latitude": 34.328222,
       "longitude": 131.162833,
       "claimIds": [
@@ -1475,6 +1527,7 @@
       "name": "豊田ホタルの里ミュージアム",
       "region": "山口県 · 下関市",
       "kind": "博物館・自然資料館",
+      "siteCategory": "museum",
       "latitude": 34.1981711,
       "longitude": 131.0783834,
       "claimIds": [
@@ -1488,6 +1541,7 @@
       "name": "道の駅 蛍街道西ノ市",
       "region": "山口県 · 下関市",
       "kind": "地域交流・道の駅",
+      "siteCategory": "infrastructure",
       "latitude": 34.1977102,
       "longitude": 131.0769176,
       "claimIds": [
@@ -1501,6 +1555,7 @@
       "name": "東行庵・高杉晋作墓所",
       "region": "山口県 · 下関市",
       "kind": "墓所・史跡",
+      "siteCategory": "historic_site",
       "latitude": 34.085844,
       "longitude": 131.071011,
       "claimIds": [
@@ -1514,6 +1569,7 @@
       "name": "山村別館",
       "region": "山口県 · 長門湯本",
       "kind": "宿泊・温泉",
+      "siteCategory": "infrastructure",
       "latitude": 34.3309006,
       "longitude": 131.1729193,
       "claimIds": [
@@ -1527,6 +1583,7 @@
       "name": "奴国の丘歴史資料館",
       "region": "福岡県 · 春日市",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.5380115,
       "longitude": 130.4516875,
       "claimIds": [
@@ -1544,6 +1601,7 @@
       "name": "九州歴史資料館",
       "region": "福岡県 · 小郡市",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.4390489,
       "longitude": 130.5577143,
       "claimIds": [
@@ -1566,6 +1624,7 @@
       "name": "筑紫野市歴史博物館（ふるさと館ちくしの）",
       "region": "福岡県 · 筑紫野市",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.490747,
       "longitude": 130.51925,
       "claimIds": [
@@ -1580,6 +1639,7 @@
       "name": "宇美町立歴史民俗資料館",
       "region": "福岡県 · 宇美町",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.5696920733425,
       "longitude": 130.50637607569593,
       "claimIds": [
@@ -1594,6 +1654,7 @@
       "name": "大己貴神社",
       "region": "福岡県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.4434996,
       "longitude": 130.6540467,
       "claimIds": [
@@ -1623,6 +1684,7 @@
       "name": "平塚川添遺跡公園体験学習館",
       "region": "福岡県",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.3958428,
       "longitude": 130.6501853,
       "claimIds": [
@@ -1636,6 +1698,7 @@
       "name": "平塚川添遺跡",
       "region": "福岡県",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.3958428,
       "longitude": 130.6501853,
       "claimIds": [
@@ -1661,6 +1724,7 @@
       "name": "浄心院",
       "region": "福岡県",
       "kind": "寺院",
+      "siteCategory": "temple",
       "latitude": 33.391648,
       "longitude": 130.649947,
       "claimIds": [
@@ -1676,6 +1740,7 @@
       "name": "美奈宜神社",
       "region": "福岡県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.3742878,
       "longitude": 130.6736592,
       "claimIds": [
@@ -1696,6 +1761,7 @@
       "name": "甘木歴史資料館",
       "region": "福岡県",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.41423,
       "longitude": 130.659904,
       "claimIds": [
@@ -1711,6 +1777,7 @@
       "name": "卑弥呼の湯",
       "region": "福岡県",
       "kind": "温泉・入浴施設",
+      "siteCategory": "infrastructure",
       "latitude": 33.4160398,
       "longitude": 130.6599156,
       "claimIds": [
@@ -1724,6 +1791,7 @@
       "name": "宮島口",
       "region": "広島県",
       "kind": "station",
+      "siteCategory": "infrastructure",
       "latitude": 34.3123127,
       "longitude": 132.3029382,
       "claimIds": [
@@ -1738,6 +1806,7 @@
       "name": "厳島神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.2965274,
       "longitude": 132.3190065,
       "claimIds": [
@@ -1762,6 +1831,7 @@
       "name": "荒胡子神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.2969473,
       "longitude": 132.3207579,
       "claimIds": [
@@ -1777,6 +1847,7 @@
       "name": "大元神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.2946714,
       "longitude": 132.314085,
       "claimIds": [
@@ -1808,6 +1879,7 @@
       "name": "御山神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.27767,
       "longitude": 132.31853,
       "claimIds": [
@@ -1832,6 +1904,7 @@
       "name": "弥山山頂",
       "region": "広島県",
       "kind": "山・地形",
+      "siteCategory": "natural_landmark",
       "latitude": 34.279592,
       "longitude": 132.319611,
       "claimIds": [
@@ -1846,6 +1919,7 @@
       "name": "駒ヶ林",
       "region": "広島県",
       "kind": "山・地形",
+      "siteCategory": "natural_landmark",
       "latitude": 34.281433,
       "longitude": 132.314392,
       "claimIds": [
@@ -1859,6 +1933,7 @@
       "name": "滝宮神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.2900151,
       "longitude": 132.3194663,
       "claimIds": [
@@ -1873,6 +1948,7 @@
       "name": "粟島神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.2934427,
       "longitude": 132.3191408,
       "claimIds": [
@@ -1887,6 +1963,7 @@
       "name": "三翁神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.2964235,
       "longitude": 132.3210688,
       "claimIds": [
@@ -1902,6 +1979,7 @@
       "name": "神戸市立博物館",
       "region": "兵庫県",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 34.6868664,
       "longitude": 135.1925375,
       "claimIds": [
@@ -1918,6 +1996,7 @@
       "name": "神戸ポートミュージアム・átoa",
       "region": "兵庫県",
       "kind": "museum",
+      "siteCategory": "museum",
       "latitude": 34.6836417,
       "longitude": 135.1963231,
       "claimIds": [
@@ -1931,6 +2010,7 @@
       "name": "味処 秀",
       "region": "広島県",
       "kind": "restaurant",
+      "siteCategory": "infrastructure",
       "latitude": 34.488052,
       "longitude": 133.364023,
       "claimIds": [
@@ -1944,6 +2024,7 @@
       "name": "福山のカラオケスナック",
       "region": "広島県",
       "kind": "bar",
+      "siteCategory": "infrastructure",
       "latitude": 34.48851,
       "longitude": 133.36502,
       "claimIds": [
@@ -1959,6 +2040,7 @@
       "name": "広島県立歴史博物館",
       "region": "広島県",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 34.489241,
       "longitude": 133.361545,
       "claimIds": [
@@ -1975,6 +2057,7 @@
       "name": "備後護国神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.492524,
       "longitude": 133.360548,
       "claimIds": [
@@ -1989,6 +2072,7 @@
       "name": "福山市人権平和資料館",
       "region": "広島県",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 34.492025,
       "longitude": 133.36551,
       "claimIds": [
@@ -2003,6 +2087,7 @@
       "name": "福山城",
       "region": "広島県",
       "kind": "castle",
+      "siteCategory": "historic_site",
       "latitude": 34.491428,
       "longitude": 133.361138,
       "claimIds": [
@@ -2018,6 +2103,7 @@
       "name": "鞆の浦",
       "region": "広島県",
       "kind": "historic_harbor",
+      "siteCategory": "historic_site",
       "latitude": 34.382833,
       "longitude": 133.38312,
       "claimIds": [
@@ -2037,6 +2123,7 @@
       "name": "いろは丸展示館",
       "region": "広島県",
       "kind": "museum",
+      "siteCategory": "museum",
       "latitude": 34.381242,
       "longitude": 133.383528,
       "claimIds": [
@@ -2050,6 +2137,7 @@
       "name": "福山市鞆の浦歴史民俗資料館",
       "region": "広島県",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 34.383618,
       "longitude": 133.380942,
       "claimIds": [
@@ -2064,6 +2152,7 @@
       "name": "沼名前神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.383515,
       "longitude": 133.37684,
       "claimIds": [
@@ -2078,6 +2167,7 @@
       "name": "小烏神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.38421,
       "longitude": 133.382215,
       "claimIds": [
@@ -2092,6 +2182,7 @@
       "name": "福山駅",
       "region": "広島県",
       "kind": "station",
+      "siteCategory": "infrastructure",
       "latitude": 34.489025,
       "longitude": 133.361845,
       "claimIds": [
@@ -2105,6 +2196,7 @@
       "name": "正一位五社大明神",
       "region": "広島県",
       "kind": "shrine",
+      "siteCategory": "shrine",
       "latitude": 34.38392,
       "longitude": 133.3815,
       "claimIds": [
@@ -2118,6 +2210,7 @@
       "name": "広島駅前大橋南",
       "region": "広島県",
       "kind": "hotel",
+      "siteCategory": "infrastructure",
       "latitude": 34.39485,
       "longitude": 132.47352,
       "claimIds": [
@@ -2131,6 +2224,7 @@
       "name": "広島駅",
       "region": "広島県",
       "kind": "station",
+      "siteCategory": "infrastructure",
       "latitude": 34.397712,
       "longitude": 132.475318,
       "claimIds": [
@@ -2145,6 +2239,7 @@
       "name": "常太郎",
       "region": "広島県",
       "kind": "restaurant",
+      "siteCategory": "infrastructure",
       "latitude": 34.39082,
       "longitude": 132.46453,
       "claimIds": [
@@ -2160,6 +2255,7 @@
       "name": "音戸温泉",
       "region": "広島県",
       "kind": "温泉・入浴施設",
+      "siteCategory": "infrastructure",
       "latitude": 34.39051,
       "longitude": 132.46602,
       "claimIds": [
@@ -2174,6 +2270,7 @@
       "name": "流川・薬研堀周辺",
       "region": "広島県",
       "kind": "commercial_district",
+      "siteCategory": "infrastructure",
       "latitude": 34.39105,
       "longitude": 132.46505,
       "claimIds": [
@@ -2187,6 +2284,7 @@
       "name": "白神社",
       "region": "広島県",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 34.39074,
       "longitude": 132.45523,
       "claimIds": [
@@ -2212,6 +2310,7 @@
       "name": "広島平和記念資料館",
       "region": "広島県",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 34.39173,
       "longitude": 132.45224,
       "claimIds": [
@@ -2227,6 +2326,7 @@
       "name": "国立広島原爆死没者追悼平和祈念館",
       "region": "広島県",
       "kind": "追悼祈念館・学術展示",
+      "siteCategory": "museum",
       "latitude": 34.39265,
       "longitude": 132.45332,
       "claimIds": [
@@ -2240,6 +2340,7 @@
       "name": "平和記念公園レストハウス",
       "region": "広島県",
       "kind": "rest_house",
+      "siteCategory": "infrastructure",
       "latitude": 34.39384,
       "longitude": 132.45331,
       "claimIds": [
@@ -2253,6 +2354,7 @@
       "name": "原爆ドーム",
       "region": "広島県",
       "kind": "memorial",
+      "siteCategory": "museum",
       "latitude": 34.395528,
       "longitude": 132.453611,
       "claimIds": [
@@ -2271,6 +2373,7 @@
       "name": "バッケンモーツアルトカフェ",
       "region": "広島県",
       "kind": "cafe",
+      "siteCategory": "infrastructure",
       "latitude": 34.39401,
       "longitude": 132.45201,
       "claimIds": [
@@ -2284,6 +2387,7 @@
       "name": "大聖院",
       "region": "広島県",
       "kind": "神社・祭祀",
+      "siteCategory": "temple",
       "latitude": 34.294,
       "longitude": 132.3168,
       "claimIds": [
@@ -2297,6 +2401,7 @@
       "name": "和白・大神神社",
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.6896,
       "longitude": 130.4358,
       "claimIds": [
@@ -2311,6 +2416,7 @@
       "name": "和白四社神社・塩浜",
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・製塩遺構",
+      "siteCategory": "shrine",
       "latitude": 33.6865,
       "longitude": 130.4285,
       "claimIds": [
@@ -2325,6 +2431,7 @@
       "name": "三苫・綿津見神社",
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・神仏習合",
+      "siteCategory": "shrine",
       "latitude": 33.7028,
       "longitude": 130.4342,
       "claimIds": [
@@ -2338,6 +2445,7 @@
       "name": "奈多・志式神社",
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・海浜祭祀",
+      "siteCategory": "shrine",
       "latitude": 33.6822,
       "longitude": 130.4075,
       "claimIds": [
@@ -2357,6 +2465,7 @@
       "name": "大嶽神社",
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・岩盤丘陵古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.6668,
       "longitude": 130.3452,
       "claimIds": [
@@ -2371,6 +2480,7 @@
       "name": "志賀海神社",
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・阿曇氏総本宮",
+      "siteCategory": "shrine",
       "latitude": 33.6692,
       "longitude": 130.3128,
       "claimIds": [
@@ -2403,6 +2513,7 @@
       "name": "中津宮古墳",
       "region": "福岡県 · 福岡市東区",
       "kind": "海人首長墓・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.6738,
       "longitude": 130.2981,
       "claimIds": [
@@ -2417,6 +2528,7 @@
       "name": "勝馬 沖津宮（沖津島）",
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・海中島嶼聖域",
+      "siteCategory": "shrine",
       "latitude": 33.6845,
       "longitude": 130.2872,
       "claimIds": [
@@ -2430,6 +2542,7 @@
       "name": "八田天満貴船神社",
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・八神水神祭祀",
+      "siteCategory": "shrine",
       "latitude": 33.6383,
       "longitude": 130.4578,
       "claimIds": [
@@ -2443,6 +2556,7 @@
       "name": "部木八幡神社・部木古墳群",
       "region": "福岡県 · 糟屋郡久山町",
       "kind": "神社・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.6432,
       "longitude": 130.4892,
       "claimIds": [
@@ -2457,6 +2571,7 @@
       "name": "大隈御霊神社",
       "region": "福岡県 · 糟屋郡粕屋町",
       "kind": "神社・神仏習合",
+      "siteCategory": "shrine",
       "latitude": 33.6214,
       "longitude": 130.4876,
       "claimIds": [
@@ -2470,6 +2585,7 @@
       "name": "黒殿神社・丸山城跡",
       "region": "福岡県 · 糟屋郡粕屋町",
       "kind": "城跡・史跡",
+      "siteCategory": "historic_site",
       "latitude": 33.6228,
       "longitude": 130.4895,
       "claimIds": [
@@ -2483,6 +2599,7 @@
       "name": "和田八幡宮（刻線の石）",
       "region": "福岡県 · 糟屋郡篠栗町",
       "kind": "神社・神仏習合",
+      "siteCategory": "shrine",
       "latitude": 33.6262,
       "longitude": 130.5142,
       "claimIds": [
@@ -2497,6 +2614,7 @@
       "name": "津波黒御霊神社",
       "region": "福岡県 · 糟屋郡篠栗町",
       "kind": "神社・祭祀",
+      "siteCategory": "shrine",
       "latitude": 33.6288,
       "longitude": 130.5218,
       "claimIds": [
@@ -2510,6 +2628,7 @@
       "name": "木寄神社",
       "region": "福岡県 · 糟屋郡久山町",
       "kind": "神社・祭祀",
+      "siteCategory": "shrine",
       "latitude": 33.6468,
       "longitude": 130.5112,
       "claimIds": [
@@ -2523,6 +2642,7 @@
       "name": "乙宮神社・乙宮古墳群",
       "region": "福岡県 · 糟屋郡久山町",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.6495,
       "longitude": 130.5168,
       "claimIds": [
@@ -2537,6 +2657,7 @@
       "name": "伊野天照皇大神宮",
       "region": "福岡県 · 糟屋郡久山町",
       "kind": "神宮",
+      "siteCategory": "shrine",
       "latitude": 33.6716,
       "longitude": 130.5172,
       "claimIds": [
@@ -2551,6 +2672,7 @@
       "name": "山田邑斎宮",
       "region": "福岡県 · 糟屋郡久山町",
       "kind": "神社・祭祀",
+      "siteCategory": "shrine",
       "latitude": 33.6582,
       "longitude": 130.5021,
       "claimIds": [
@@ -2564,6 +2686,7 @@
       "name": "審神者神社",
       "region": "福岡県 · 糟屋郡久山町",
       "kind": "神社・祭祀",
+      "siteCategory": "shrine",
       "latitude": 33.6565,
       "longitude": 130.4998,
       "claimIds": [
@@ -2577,6 +2700,7 @@
       "name": "六所宮跡",
       "region": "福岡県 · 糟屋郡久山町",
       "kind": "史跡",
+      "siteCategory": "historic_site",
       "latitude": 33.6558,
       "longitude": 130.5009,
       "claimIds": [
@@ -2590,6 +2714,7 @@
       "name": "下原大歳神社（大歳宮）",
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・農耕石祠祭祀",
+      "siteCategory": "shrine",
       "latitude": 33.6708,
       "longitude": 130.4567,
       "claimIds": [
@@ -2603,6 +2728,7 @@
       "name": "鷲尾大権現",
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・神仏習合・修験",
+      "siteCategory": "shrine",
       "latitude": 33.6779,
       "longitude": 130.4608,
       "claimIds": [
@@ -2616,6 +2742,7 @@
       "name": "下原猿田彦石塔・庚申塚",
       "region": "福岡県 · 福岡市東区",
       "kind": "石塔・街道境界祭祀",
+      "siteCategory": "historic_site",
       "latitude": 33.674,
       "longitude": 130.458,
       "claimIds": [
@@ -2629,6 +2756,7 @@
       "name": "小山田斎宮",
       "region": "福岡県 · 古賀市",
       "kind": "神社・斎宮伝承地",
+      "siteCategory": "shrine",
       "latitude": 33.7138,
       "longitude": 130.5073,
       "claimIds": [
@@ -2642,6 +2770,7 @@
       "name": "愛鷹神社",
       "region": "福岡県 · 古賀市",
       "kind": "神社・海幸山幸・鮭信仰",
+      "siteCategory": "shrine",
       "latitude": 33.7076,
       "longitude": 130.5052,
       "claimIds": [
@@ -2656,6 +2785,7 @@
       "name": "大山祇神社（谷山山の神）",
       "region": "福岡県 · 古賀市",
       "kind": "神社・山の神祭祀",
+      "siteCategory": "shrine",
       "latitude": 33.7077,
       "longitude": 130.5053,
       "claimIds": [
@@ -2669,6 +2799,7 @@
       "name": "谷山八幡宮",
       "region": "福岡県 · 古賀市",
       "kind": "神社・八幡宮・地域共存",
+      "siteCategory": "shrine",
       "latitude": 33.7128,
       "longitude": 130.5022,
       "claimIds": [
@@ -2682,6 +2813,7 @@
       "name": "国史跡 船原古墳",
       "region": "福岡県 · 古賀市",
       "kind": "遺跡・国史跡・金銅製馬具",
+      "siteCategory": "archaeological_site",
       "latitude": 33.7147,
       "longitude": 130.5025,
       "claimIds": [
@@ -2696,6 +2828,7 @@
       "name": "薬王寺白鬚神社",
       "region": "福岡県 · 古賀市",
       "kind": "神社・白鬚信仰・温泉奥",
+      "siteCategory": "shrine",
       "latitude": 33.7181,
       "longitude": 130.5139,
       "claimIds": [
@@ -2709,6 +2842,7 @@
       "name": "古賀神社",
       "region": "福岡県 · 古賀市",
       "kind": "神社・村社合祀",
+      "siteCategory": "shrine",
       "latitude": 33.7299,
       "longitude": 130.4688,
       "claimIds": [
@@ -2722,6 +2856,7 @@
       "name": "皇石宮・皇石神社",
       "region": "福岡県 · 古賀市",
       "kind": "神社・神功皇石・巨石磐座",
+      "siteCategory": "shrine",
       "latitude": 33.7241,
       "longitude": 130.4656,
       "claimIds": [
@@ -2737,6 +2872,7 @@
       "name": "皇石神社 沖の井戸（御供井）",
       "region": "福岡県 · 古賀市",
       "kind": "史跡・御饌水井戸・祭祀水利",
+      "siteCategory": "historic_site",
       "latitude": 33.723,
       "longitude": 130.4605,
       "claimIds": [
@@ -2750,6 +2886,7 @@
       "name": "粕屋町立歴史資料館",
       "region": "福岡県 · 粕屋町",
       "kind": "博物館・歴史資料館・古代遺跡展示",
+      "siteCategory": "museum",
       "latitude": 33.6137,
       "longitude": 130.476,
       "claimIds": [
@@ -2765,6 +2902,7 @@
       "name": "須恵町立歴史民俗資料館",
       "region": "福岡県 · 須恵町",
       "kind": "博物館・民俗資料館・窯業生活文化",
+      "siteCategory": "museum",
       "latitude": 33.5917,
       "longitude": 130.5245,
       "claimIds": [
@@ -2779,6 +2917,7 @@
       "name": "宝満神宮寺・根本山 宝満堂",
       "region": "福岡県 · 須恵町",
       "kind": "寺院・宗教施設・現代宗教景観（構想先行型）",
+      "siteCategory": "modern_religious",
       "latitude": 33.59,
       "longitude": 130.5247,
       "claimIds": [
@@ -2794,6 +2933,7 @@
       "name": "太祖神社 下宮（太祖宮）",
       "region": "福岡県 · 篠栗町",
       "kind": "神社・若杉山麓祭祀・太祖神楽",
+      "siteCategory": "shrine",
       "latitude": 33.6115,
       "longitude": 130.5209,
       "claimIds": [
@@ -2812,6 +2952,7 @@
       "name": "淡島神社（門司）",
       "region": "福岡県 · 北九州市門司区",
       "kind": "神社・生活信仰・医薬安産・針供養",
+      "siteCategory": "shrine",
       "latitude": 33.9152,
       "longitude": 130.9626,
       "claimIds": [
@@ -2828,6 +2969,7 @@
       "name": "和布刈神社",
       "region": "福岡県 · 北九州市門司区",
       "kind": "神社・関門海峡海上祭祀・和布刈神事・瀬織津姫",
+      "siteCategory": "shrine",
       "latitude": 33.9609,
       "longitude": 130.9623,
       "claimIds": [
@@ -2848,6 +2990,7 @@
       "name": "甲宗八幡宮",
       "region": "福岡県 · 北九州市門司区",
       "kind": "神社・中世門司関文書・武家支配・宗像三女神合祀・楠原踊",
+      "siteCategory": "shrine",
       "latitude": 33.9528,
       "longitude": 130.9678,
       "claimIds": [
@@ -2866,6 +3009,7 @@
       "name": "戸上神社（本宮・上宮遥拝）",
       "region": "福岡県 · 北九州市門司区",
       "kind": "神社・戸上山岳祭祀・海中神像伝承・英彦山修験・満隆寺観音信仰",
+      "siteCategory": "shrine",
       "latitude": 33.9015,
       "longitude": 130.944,
       "claimIds": [
@@ -2884,6 +3028,7 @@
       "name": "板付遺跡弥生館",
       "region": "福岡県 · 福岡市博多区",
       "kind": "弥生集落遺跡",
+      "siteCategory": "archaeological_site",
       "latitude": 33.5638,
       "longitude": 130.4578,
       "claimIds": [
@@ -2899,6 +3044,7 @@
       "name": "大野城市歴史資料展示室",
       "region": "福岡県 · 大野城市",
       "kind": "歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.5358,
       "longitude": 130.4815,
       "claimIds": [
@@ -2914,6 +3060,7 @@
       "name": "善一田古墳群",
       "region": "福岡県 · 大野城市",
       "kind": "古墳群",
+      "siteCategory": "archaeological_site",
       "latitude": 33.5135,
       "longitude": 130.4832,
       "claimIds": [
@@ -2930,6 +3077,7 @@
       "name": "水城（水城跡・東門官道・水城館）",
       "region": "福岡県 · 太宰府市・大野城市",
       "kind": "古代防衛施設・関門・古代官道",
+      "siteCategory": "archaeological_site",
       "latitude": 33.5186,
       "longitude": 130.5056,
       "claimIds": [
@@ -2952,6 +3100,7 @@
       "name": "姿見井・衣掛天満宮",
       "region": "福岡県 · 太宰府市",
       "kind": "神社・伝承井戸",
+      "siteCategory": "shrine",
       "latitude": 33.5198,
       "longitude": 130.5095,
       "claimIds": [
@@ -2967,6 +3116,7 @@
       "name": "御陵寶満神社",
       "region": "福岡県 · 大野城市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.5292,
       "longitude": 130.4891,
       "claimIds": [
@@ -2981,6 +3131,7 @@
       "name": "宇美八幡宮",
       "region": "福岡県 · 糟屋郡宇美町",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.5678,
       "longitude": 130.5123,
       "claimIds": [
@@ -3001,6 +3152,7 @@
       "name": "宇美八幡宮 奥宮（御胞衣ヶ浦）",
       "region": "福岡県 · 糟屋郡宇美町",
       "kind": "奥宮・古代産育祭祀地",
+      "siteCategory": "shrine",
       "latitude": 33.5652,
       "longitude": 130.5158,
       "claimIds": [
@@ -3016,6 +3168,7 @@
       "name": "九州国立博物館",
       "region": "福岡県 · 太宰府市石坂",
       "kind": "博物館・文化施設",
+      "siteCategory": "museum",
       "latitude": 33.5186,
       "longitude": 130.5401,
       "claimIds": [
@@ -3033,6 +3186,7 @@
       "name": "太宰府天満宮",
       "region": "福岡県 · 太宰府市宰府",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.5215,
       "longitude": 130.5348,
       "claimIds": [
@@ -3049,6 +3203,7 @@
       "name": "天開稲荷社 奥の院",
       "region": "福岡県 · 太宰府市宰府",
       "kind": "神社・奥の院",
+      "siteCategory": "shrine",
       "latitude": 33.5244,
       "longitude": 130.5367,
       "claimIds": [
@@ -3064,6 +3219,7 @@
       "name": "太宰府天満宮 志賀社",
       "region": "福岡県 · 太宰府市宰府",
       "kind": "神社・境内社",
+      "siteCategory": "shrine",
       "latitude": 33.5212,
       "longitude": 130.534,
       "claimIds": [
@@ -3079,6 +3235,7 @@
       "name": "大宰府客館跡",
       "region": "福岡県 · 太宰府市朱雀",
       "kind": "古代官衙遺跡・迎賓施設",
+      "siteCategory": "archaeological_site",
       "latitude": 33.5133,
       "longitude": 130.521,
       "claimIds": [
@@ -3093,6 +3250,7 @@
       "name": "榎社（府の南館・神幸式御旅所）",
       "region": "福岡県 · 太宰府市朱雀",
       "kind": "神社・古代官舎跡",
+      "siteCategory": "shrine",
       "latitude": 33.5108,
       "longitude": 130.5222,
       "claimIds": [
@@ -3110,6 +3268,7 @@
       "name": "王城神社",
       "region": "福岡県 · 太宰府市通古賀",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.5098,
       "longitude": 130.5117,
       "claimIds": [
@@ -3128,6 +3287,7 @@
       "name": "金印公園",
       "region": "福岡県 · 福岡市東区志賀島",
       "kind": "史跡・記念公園",
+      "siteCategory": "historic_site",
       "latitude": 33.6669,
       "longitude": 130.3015,
       "claimIds": [
@@ -3144,6 +3304,7 @@
       "name": "蒙古塚（首切塚）",
       "region": "福岡県 · 福岡市東区志賀島",
       "kind": "中世戦跡・供養塔",
+      "siteCategory": "historic_site",
       "latitude": 33.6841,
       "longitude": 130.3087,
       "claimIds": [
@@ -3159,6 +3320,7 @@
       "name": "筑前国一宮 住吉神社",
       "region": "福岡県 · 福岡市博多区住吉",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.5861,
       "longitude": 130.4142,
       "claimIds": [
@@ -3187,6 +3349,7 @@
       "name": "博多住吉神社 境内 志賀神社",
       "region": "福岡県 · 福岡市博多区住吉",
       "kind": "神社・境内社",
+      "siteCategory": "shrine",
       "latitude": 33.5858,
       "longitude": 130.414,
       "claimIds": [
@@ -3202,6 +3365,7 @@
       "name": "香椎宮（香椎廟）",
       "region": "福岡県 · 福岡市東区香椎",
       "kind": "神社・勅祭社",
+      "siteCategory": "shrine",
       "latitude": 33.6558,
       "longitude": 130.4533,
       "claimIds": [
@@ -3221,6 +3385,7 @@
       "name": "香椎宮 頓宮",
       "region": "福岡県 · 福岡市東区香椎",
       "kind": "神社・御旅所",
+      "siteCategory": "shrine",
       "latitude": 33.6552,
       "longitude": 130.4439,
       "claimIds": [
@@ -3237,6 +3402,7 @@
       "name": "香椎潟 万葉歌碑",
       "region": "福岡県 · 福岡市東区香椎",
       "kind": "記念碑・文学遺跡",
+      "siteCategory": "archaeological_site",
       "latitude": 33.6551,
       "longitude": 130.444,
       "claimIds": [
@@ -3253,6 +3419,7 @@
       "name": "濱男神社",
       "region": "福岡県 · 福岡市東区香椎浜",
       "kind": "神社・境外末社",
+      "siteCategory": "shrine",
       "latitude": 33.6588,
       "longitude": 130.4372,
       "claimIds": [
@@ -3269,6 +3436,7 @@
       "name": "御島神社（香椎浜海上の鳥居）",
       "region": "福岡県 · 福岡市東区香椎浜",
       "kind": "神社・海上祭祀",
+      "siteCategory": "shrine",
       "latitude": 33.6608,
       "longitude": 130.4328,
       "claimIds": [
@@ -3285,6 +3453,7 @@
       "name": "古宮大明神社・訶志比宮址（沙庭斎場・棺掛椎）",
       "region": "福岡県 · 福岡市東区香椎",
       "kind": "神社・宮址伝承地",
+      "siteCategory": "shrine",
       "latitude": 33.6563,
       "longitude": 130.4565,
       "claimIds": [
@@ -3303,6 +3472,7 @@
       "name": "巻尾神社",
       "region": "福岡県 · 福岡市東区香椎",
       "kind": "神社・末社",
+      "siteCategory": "shrine",
       "latitude": 33.6575,
       "longitude": 130.4552,
       "claimIds": [
@@ -3318,6 +3488,7 @@
       "name": "福岡市博物館",
       "region": "福岡県 · 福岡市早良区百道浜",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.5897,
       "longitude": 130.3531,
       "claimIds": [
@@ -3348,6 +3519,7 @@
       "name": "長崎歴史文化博物館",
       "region": "長崎県 · 長崎市",
       "kind": "博物館",
+      "siteCategory": "museum",
       "latitude": 32.7528,
       "longitude": 129.8828,
       "claimIds": [
@@ -3364,6 +3536,7 @@
       "name": "諏訪神社",
       "region": "長崎県 · 長崎市",
       "kind": "神社・都市鎮守",
+      "siteCategory": "shrine",
       "latitude": 32.7536,
       "longitude": 129.8856,
       "claimIds": [
@@ -3385,6 +3558,7 @@
       "name": "松森天満宮",
       "region": "長崎県 · 長崎市",
       "kind": "神社・天満宮",
+      "siteCategory": "shrine",
       "latitude": 32.7517,
       "longitude": 129.885,
       "claimIds": [
@@ -3405,6 +3579,7 @@
       "name": "出島（出島和蘭商館跡）",
       "region": "長崎県 · 長崎市",
       "kind": "史跡・対外交易拠点",
+      "siteCategory": "historic_site",
       "latitude": 32.7435,
       "longitude": 129.873,
       "claimIds": [
@@ -3420,6 +3595,7 @@
       "name": "祇園山古墳",
       "region": "福岡県 · 久留米市",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.303265,
       "longitude": 130.554293,
       "claimIds": [
@@ -3438,6 +3614,7 @@
       "name": "礫山古墳",
       "region": "福岡県 · 久留米市",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.302016,
       "longitude": 130.555104,
       "claimIds": [
@@ -3451,6 +3628,7 @@
       "name": "高良大社",
       "region": "福岡県 · 久留米市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.301585,
       "longitude": 130.565908,
       "claimIds": [
@@ -3476,6 +3654,7 @@
       "name": "高樹神社",
       "region": "福岡県 · 久留米市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.30598,
       "longitude": 130.55825,
       "claimIds": [
@@ -3492,6 +3671,7 @@
       "name": "高良山神籠石",
       "region": "福岡県 · 久留米市",
       "kind": "史跡・古代山城",
+      "siteCategory": "archaeological_site",
       "latitude": 33.303333,
       "longitude": 130.562222,
       "claimIds": [
@@ -3508,6 +3688,7 @@
       "name": "高良山奥の院（水分神社）",
       "region": "福岡県 · 久留米市",
       "kind": "神社・山岳霊場",
+      "siteCategory": "shrine",
       "latitude": 33.2986,
       "longitude": 130.5744,
       "claimIds": [
@@ -3523,6 +3704,7 @@
       "name": "伊勢天照御祖神社",
       "region": "福岡県 · 久留米市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.30268,
       "longitude": 130.56395,
       "claimIds": [
@@ -3536,6 +3718,7 @@
       "name": "高良山本坊跡（蓮台院御井寺跡）",
       "region": "福岡県 · 久留米市",
       "kind": "寺院跡",
+      "siteCategory": "temple",
       "latitude": 33.30465,
       "longitude": 130.56085,
       "claimIds": [
@@ -3551,6 +3734,7 @@
       "name": "安武八幡神社（安武町本村八幡宮）",
       "region": "福岡県 · 久留米市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.288314,
       "longitude": 130.483483,
       "claimIds": [
@@ -3566,6 +3750,7 @@
       "name": "御塚古墳",
       "region": "福岡県 · 久留米市",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.279081,
       "longitude": 130.477168,
       "claimIds": [
@@ -3580,6 +3765,7 @@
       "name": "権現塚古墳",
       "region": "福岡県 · 久留米市",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.280402,
       "longitude": 130.478024,
       "claimIds": [
@@ -3594,6 +3780,7 @@
       "name": "大善寺玉垂宮（旧大善寺）",
       "region": "福岡県 · 久留米市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.275715,
       "longitude": 130.474304,
       "claimIds": [
@@ -3610,6 +3797,7 @@
       "name": "広川町古墳公園資料館「こふんピア広川」",
       "region": "福岡県 · 八女郡広川町",
       "kind": "歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.238069,
       "longitude": 130.517848,
       "claimIds": [
@@ -3623,6 +3811,7 @@
       "name": "弘化谷古墳",
       "region": "福岡県 · 八女郡広川町",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.236566,
       "longitude": 130.519771,
       "claimIds": [
@@ -3636,6 +3825,7 @@
       "name": "石人山古墳",
       "region": "福岡県 · 八女郡広川町",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.237224,
       "longitude": 130.517441,
       "claimIds": [
@@ -3650,6 +3840,7 @@
       "name": "岩戸山歴史文化交流館「いわいの郷」",
       "region": "福岡県 · 八女市",
       "kind": "歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.231018,
       "longitude": 130.553341,
       "claimIds": [
@@ -3666,6 +3857,7 @@
       "name": "岩戸山古墳",
       "region": "福岡県 · 八女市",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.229848,
       "longitude": 130.552722,
       "claimIds": [
@@ -3679,6 +3871,7 @@
       "name": "吉田大神宮（松尾宮・大神宮跡）",
       "region": "福岡県 · 八女市",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.229458,
       "longitude": 130.552755,
       "claimIds": [
@@ -3693,6 +3886,7 @@
       "name": "八女民俗資料館（八女観光物産館ときめき）",
       "region": "福岡県 · 八女市",
       "kind": "歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.206906,
       "longitude": 130.556838,
       "claimIds": [
@@ -3706,6 +3900,7 @@
       "name": "童男山古墳群（童男山1号墳）",
       "region": "福岡県 · 八女市",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.225552,
       "longitude": 130.612416,
       "claimIds": [
@@ -3720,6 +3915,7 @@
       "name": "八女市健康増進施設「べんがら村」（磐井の湯）",
       "region": "福岡県 · 八女市",
       "kind": "温泉・入浴施設",
+      "siteCategory": "infrastructure",
       "latitude": 33.202723,
       "longitude": 130.566385,
       "claimIds": [
@@ -3733,6 +3929,7 @@
       "name": "與止日女神社",
       "region": "佐賀県 · 佐賀市大和町",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.32627,
       "longitude": 130.268321,
       "claimIds": [
@@ -3751,6 +3948,7 @@
       "name": "吉野ヶ里遺跡",
       "region": "佐賀県 · 吉野ヶ里町・神埼市",
       "kind": "弥生環濠集落遺跡",
+      "siteCategory": "archaeological_site",
       "latitude": 33.3270916,
       "longitude": 130.3842637,
       "claimIds": [
@@ -3775,6 +3973,7 @@
       "name": "撃鼓神社（下宮・上宮）",
       "region": "福岡県 · 飯塚市中",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.669478,
       "longitude": 130.67291,
       "claimIds": [
@@ -3792,6 +3991,7 @@
       "name": "飯塚市歴史資料館",
       "region": "福岡県 · 飯塚市柏の森",
       "kind": "博物館・歴史資料館",
+      "siteCategory": "museum",
       "latitude": 33.642745,
       "longitude": 130.69693,
       "claimIds": [
@@ -3809,6 +4009,7 @@
       "name": "王塚古墳・王塚装飾古墳館",
       "region": "福岡県 · 嘉穂郡桂川町寿命",
       "kind": "遺跡・古墳",
+      "siteCategory": "archaeological_site",
       "latitude": 33.58874,
       "longitude": 130.663931,
       "claimIds": [
@@ -3825,6 +4026,7 @@
       "name": "大分八幡宮（本殿・嶽宮・産湯井戸）",
       "region": "福岡県 · 飯塚市大分",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.584307,
       "longitude": 130.624883,
       "claimIds": [
@@ -3842,6 +4044,7 @@
       "name": "宝満宮 竈門神社（下宮）",
       "region": "太宰府・宝満山",
       "kind": "神社",
+      "siteCategory": "shrine",
       "latitude": 33.5289,
       "longitude": 130.5524,
       "claimIds": [
@@ -3857,6 +4060,7 @@
       "name": "閼伽の井（宝満山七合目）",
       "region": "太宰府・宝満山",
       "kind": "霊泉・祭祀遺構",
+      "siteCategory": "natural_landmark",
       "latitude": 33.5356,
       "longitude": 130.5632,
       "claimIds": [
@@ -3871,6 +4075,7 @@
       "name": "西院谷・亀石坊跡（岩窟ホテル跡）",
       "region": "太宰府・宝満山",
       "kind": "修験僧坊跡・近代石造遺構",
+      "siteCategory": "temple",
       "latitude": 33.5363,
       "longitude": 130.5643,
       "claimIds": [
@@ -3884,6 +4089,7 @@
       "name": "宝満山 中宮跡",
       "region": "太宰府・宝満山",
       "kind": "神仏習合伽藍跡",
+      "siteCategory": "temple",
       "latitude": 33.5376,
       "longitude": 130.566,
       "claimIds": [
@@ -3898,6 +4104,7 @@
       "name": "馬蹄石（宝満山八合目）",
       "region": "太宰府・宝満山",
       "kind": "巨岩・祭祀伝承遺構",
+      "siteCategory": "natural_landmark",
       "latitude": 33.5385,
       "longitude": 130.5672,
       "claimIds": [
@@ -3911,6 +4118,7 @@
       "name": "金剛兵衛窟",
       "region": "太宰府・宝満山",
       "kind": "岩窟祭祀遺構",
+      "siteCategory": "natural_landmark",
       "latitude": 33.5391,
       "longitude": 130.5681,
       "claimIds": [
@@ -3924,6 +4132,7 @@
       "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
       "region": "太宰府・宝満山",
       "kind": "神社・山頂祭祀遺跡",
+      "siteCategory": "archaeological_site",
       "latitude": 33.5398,
       "longitude": 130.569,
       "claimIds": [
@@ -3941,6 +4150,7 @@
       "name": "健康ランド みかさの湯",
       "region": "太宰府・宝満山",
       "kind": "温泉・入浴施設",
+      "siteCategory": "infrastructure",
       "latitude": 33.5246,
       "longitude": 130.5268,
       "claimIds": [

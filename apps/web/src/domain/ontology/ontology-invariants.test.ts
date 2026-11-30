@@ -8,7 +8,11 @@ import { HistoricalNatureLabelSchema } from "@/domain/knowledge/source-evaluatio
 import { SACRED_SITE_STRATIGRAPHY_PROFILES } from "@/domain/knowledge/stratigraphy-profiles";
 import { canonicalKnowledgePackTopicMappings } from "@/domain/lens-packs/knowledge-registry";
 import { LensEntityKindSchema, LensRelationFamilySchema } from "@/domain/lens-packs/schema";
-import { SPOT_EPISTEMIC_NATURE_DEFINITIONS } from "@/domain/map/spot-presentation";
+import {
+  SPOT_EPISTEMIC_NATURE_DEFINITIONS,
+  mapSpotPresentation,
+  resolveSpotEpistemicNature,
+} from "@/domain/map/spot-presentation";
 import type { ReviewDataset } from "@/domain/review/types";
 import { ADR_ONTOLOGY_INDEX } from "./adr-index";
 import {
@@ -20,6 +24,8 @@ import {
   LENS_ENTITY_KIND_TO_CLAIM_TYPE,
   LENS_RELATION_FAMILY_TO_PRESENTATION,
   ORTHOGONAL_AXIS_SPECIFICATIONS,
+  SITE_CATEGORY_META,
+  SiteCategorySchema,
 } from "./core-ontology";
 import { auditDomainOntology } from "./ontology-audit";
 
@@ -46,7 +52,7 @@ function collectExistingConceptFiles(): Set<string> {
   return existing;
 }
 
-describe("Domain Core Ontology Invariants (Ontology Lv.1)", () => {
+describe("Domain Core Ontology Invariants (Ontology Lv.1 & Lv.2)", () => {
   const dataset = publishedDataset as unknown as ReviewDataset;
   const adrFilesOnDisk = fs
     .readdirSync(DECISIONS_DIR)
@@ -143,11 +149,65 @@ describe("Domain Core Ontology Invariants (Ontology Lv.1)", () => {
     }
   });
 
-  it("Auditor detects synthetic ontology drift (unindexed ADR, missing source file, unknown concept ref)", () => {
+  it("Invariant O7 (Ontology Lv.2): 100% explicit valid SiteCategory across all live Atlas spots and zero name-substring misclassifications", () => {
+    expect(report.missingSiteCategorySpotIds).toEqual([]);
+    expect(report.invalidSiteCategorySpots).toEqual([]);
+    expect(report.telemetry.siteCategoryStats.explicitRate).toBe(100);
+
+    for (const category of SiteCategorySchema.options) {
+      expect(SITE_CATEGORY_META[category]).toBeDefined();
+      expect(report.telemetry.siteCategoryStats.distribution[category]).toBeGreaterThanOrEqual(1);
+    }
+
+    const spotByName = (name: string) => {
+      const found = dataset.atlas?.spots.find((s) => s.name === name);
+      expect(found, `Expected live spot "${name}"`).toBeDefined();
+      return found!;
+    };
+
+    // Real production misclassifications eliminated by Lv.2 SiteCategory SSOT
+    expect(mapSpotPresentation(spotByName("福山城")).id).toBe("historic");
+    expect(mapSpotPresentation(spotByName("福山駅")).id).toBe("other");
+    expect(mapSpotPresentation(spotByName("山村別館")).id).toBe("other");
+    expect(mapSpotPresentation(spotByName("いろは丸展示館")).id).toBe("museum");
+    expect(mapSpotPresentation(spotByName("正一位五社大明神")).id).toBe("shrine");
+    expect(mapSpotPresentation(spotByName("大聖院")).id).toBe("temple");
+    expect(mapSpotPresentation(spotByName("宝満山 中宮跡")).id).toBe("temple");
+    expect(mapSpotPresentation(spotByName("宝満神宮寺・根本山 宝満堂")).id).toBe("temple");
+    expect(resolveSpotEpistemicNature(spotByName("宝満神宮寺・根本山 宝満堂"))).toBe("modern_religious");
+
+    // 修験僧坊跡「西院谷・亀石坊跡（岩窟ホテル跡）」が「ホテル」部分一致で modern_infrastructure へ誤分類されないこと
+    const saiindani = spotByName("西院谷・亀石坊跡（岩窟ホテル跡）");
+    expect(saiindani.siteCategory).toBe("temple");
+    expect(mapSpotPresentation(saiindani).id).toBe("temple");
+    expect(resolveSpotEpistemicNature(saiindani)).not.toBe("modern_infrastructure");
+  });
+
+  it("Auditor detects synthetic ontology drift (unindexed ADR, missing source file, unknown concept ref, missing/invalid siteCategory)", () => {
     const synthetic = auditDomainOntology({
       adrFilesOnDisk: [...adrFilesOnDisk, "0099-unindexed-drift.md"],
       existingRepoFiles: new Set<string>(),
-      spots: [],
+      spots: [
+        {
+          id: "spot-synthetic-missing-cat",
+          name: "テスト神社",
+          region: "テスト",
+          kind: "神社",
+          latitude: 33.5,
+          longitude: 130.5,
+          claimIds: [],
+        },
+        {
+          id: "spot-synthetic-invalid-cat",
+          name: "テスト寺院",
+          region: "テスト",
+          kind: "寺院",
+          siteCategory: "not_a_category" as never,
+          latitude: 33.5,
+          longitude: 130.5,
+          claimIds: [],
+        },
+      ],
       claims: [],
       packs: [],
       stratigraphyProfiles: [],
@@ -168,6 +228,10 @@ describe("Domain Core Ontology Invariants (Ontology Lv.1)", () => {
     expect(synthetic.missingConceptSourceFiles.length).toBeGreaterThan(0);
     expect(synthetic.unmappedAdrConceptRefs).toEqual([
       { adrNumber: "ADR-0098", conceptId: "nonexistent-concept" },
+    ]);
+    expect(synthetic.missingSiteCategorySpotIds).toEqual(["spot-synthetic-missing-cat"]);
+    expect(synthetic.invalidSiteCategorySpots).toEqual([
+      { spotId: "spot-synthetic-invalid-cat", siteCategory: "not_a_category" },
     ]);
   });
 });

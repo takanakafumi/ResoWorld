@@ -1,6 +1,6 @@
-# ResoWorld コア・オントロジー憲章 (Core Ontology Charter — Lv.1)
+# ResoWorld コア・オントロジー憲章 (Core Ontology Charter — Lv.1 / Lv.2)
 
-> **正本（Executable SSOT）**: [`apps/web/src/domain/ontology/core-ontology.ts`](../apps/web/src/domain/ontology/core-ontology.ts) / [`adr-index.ts`](../apps/web/src/domain/ontology/adr-index.ts) / [`ontology-audit.ts`](../apps/web/src/domain/ontology/ontology-audit.ts)  
+> **正本（Executable SSOT）**: [`apps/web/src/domain/ontology/core-ontology.ts`](../apps/web/src/domain/ontology/core-ontology.ts) / [`site-category.ts`](../apps/web/src/domain/ontology/site-category.ts) / [`adr-index.ts`](../apps/web/src/domain/ontology/adr-index.ts) / [`ontology-audit.ts`](../apps/web/src/domain/ontology/ontology-audit.ts)  
 > **CI 検証**: [`apps/web/src/domain/ontology/ontology-invariants.test.ts`](../apps/web/src/domain/ontology/ontology-invariants.test.ts)
 
 本ドキュメントは、ResoWorld のコンセプト・データモデル・直交認識軸・全 ADR（0001–0030）・不変条件を **1 枚の軽量ドメインオントロジー（Lv.1）** として統合する索引・憲章である。RDF/OWL などの重量級セマンティックWeb基盤は採用せず、**TypeScript / Zod スキーマと CI 不変条件テストに直結した実行可能なオントロジー**として運用する。
@@ -107,16 +107,34 @@ ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）�
 
 ---
 
-## 6. Lv.1 導入で検証された効果と Lv.2 / Lv.3 への判断基準
+## 6. 段階導入で検証された効果（Lv.1 → Lv.2）と Lv.3 判断基準
 
 ### Lv.1 導入時に即時検知・是正された構造不整合
 1. **原則⑯の用語ドリフト検知・解消**: `HISTORICAL_NATURE_META.B_BEDROCK_CANDIDATE` に残存していた旧表記「古層候補」を自動検知し、「古層伝承地」へ統一＋CI ガード化。
 2. **LENS 関係ラベルの英語フォールバック根絶**: `LensRelationFamily`（13種）と `relation-presentation.ts`（旧6種のみ分岐）の乖離により全 Pack Assertion の **45.9%（275/599件）** が生英語 `snake_case` で表示されていた問題を、オントロジー全射辞書接続により **0%（100% 日本語意味ラベル化）** へ改善。
 3. **ADR / 仕様ドキュメントの孤立・陳腐化ゼロ化**: 全 30 ADR とコード参照先ファイルの実在性を CI で機械検証可能化。
 
-### 今後の段階拡張判断（`auditDomainOntology().telemetry` による定量判断）
-- **Lv.2（統制語彙の型昇格）**:
-  - `ReviewAtlasSpot.kind` の自由文字列分散（英語混在含む）を `siteCategory`（構造型）へ正規化するか
-  - `LensAssertion.predicate`（高頻度述語）の標準語彙カタログ化を進めるか
-- **Lv.3（複合聖域の階層関係）**:
-  - 複数スポットに跨る聖域群（上宮・中宮跡・下宮、沖津宮・中津宮・辺津宮等）に明示的 `part_of`（`parentComplexId`）を導入するか
+### Lv.2 導入（`SiteCategory` 9分類統制語彙）で検知・解消された実不具合
+113 種へ分散していた自由文字列 `ReviewAtlasSpot.kind` に対し、機械判定 SSOT として 9 分類の閉じた列挙型 [`SiteCategorySchema`](../apps/web/src/domain/ontology/site-category.ts) を導入し、全 210 スポットへ明示付与（100% カバレッジ・CI `Invariant O7` 強制）＋下流 4 モジュール（`spot-presentation.ts` / `stratum/eligibility.ts` / `entity-visit-state.ts` / `materialize-journey.ts` & `ingest-travelogue.ts`）を全面移行した。
+
+| `SiteCategory` | 地図カテゴリ | 地層適格 | 非地層デフォルト理由 | 役割 |
+| :--- | :--- | :---: | :--- | :--- |
+| `shrine` | `shrine` (`社`) | ○ | — | 神社・神宮・大社・摂末社・奥宮 |
+| `temple` | `temple` (`寺`) | ○ | — | 寺院・山岳霊場・修験僧坊跡・磨崖仏・伽藍跡 |
+| `archaeological_site` | `archaeology` (`遺`) | ○ | — | 遺跡・古墳・官衙・古代山城・古代防衛施設 |
+| `historic_site` | `historic` (`史`) | ○ | — | 近世城跡・旧宅・私塾・交易港・戦跡・石塔・歌碑 |
+| `museum` | `museum` (`館`) | × | `museum_archive` | 博物館・歴史資料館・記念館・祈念館・追悼遺構 |
+| `modern_religious` | `temple` (`寺`) | × | `modern_conception_religious` | 現代構想先行型宗教景観（宝満神宮寺等） |
+| `natural_landmark` | `nature` (`景`) | ○ | `scenic_landscape`（0層時） | 山頂・海岸・展望地・霊泉・巨岩・岩窟 |
+| `infrastructure` | `other` (`・`) | × | `modern_infrastructure` | 駅・港・橋・ホテル・温泉・道の駅・商業地区 |
+| `area_region` | `area` (`域`) | × | `area_context` | 市町村・広域地域の地理コンテキスト点 |
+
+**Lv.2 移行で解消された実プロダクション誤分類（代表例）**:
+- 名称の「山」部分一致による誤分類: `福山城`（`景 → 史`）、`福山駅`・`福山のカラオケスナック`・`山村別館`（`景 → ・`）、`宝満山 中宮跡`（`景 → 寺`）
+- 名称の「ホテル」部分一致による誤分類: `西院谷・亀石坊跡（岩窟ホテル跡）`（中世修験僧坊跡が `modern_infrastructure` 誤分類 → `temple` へ是正）
+- 英語 `kind` 未対応による欠落: `いろは丸展示館(museum)`（`・ → 館`）、`正一位五社大明神(shrine)`（`・ → 社`）、`鞆の浦(historic_harbor)`（`・ → 史`）
+- 複合名・寺院の誤分類: `宝満神宮寺`（`社 → 寺`）、`大聖院`（`社 → 寺`）、`水城`・`高良山神籠石`（`史 → 遺`）
+- 地層除外辞書（`NON_STRATUM_KINDS` vs `INFRASTRUCTURE_KINDS`）の二重管理ズレ: `長門湯本`・`唐戸市場`・`関門橋` の適格性判定を完全統一し、[`eligibility.ts`](../apps/web/src/domain/review/stratum/eligibility.ts) を 246 行 → 94 行へ削減
+
+### 今後の Lv.3 判断基準
+- **Lv.3（複合聖域の階層関係 `part_of`）**: 複数スポットに跨る聖域群（現在 14 プロファイル / 71 スポット）で UI 階層表示や自動集約の要件が具体化した時点で、`parentComplexId` 等の明示導入を検討する。

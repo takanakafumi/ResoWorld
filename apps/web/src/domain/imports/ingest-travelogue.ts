@@ -17,6 +17,7 @@ import {
   auditLensTopicGovernance,
   type LensTopicGovernanceReport,
 } from "@/domain/lenses/taxonomy-governance";
+import { SiteCategorySchema, inferSiteCategoryFromKindAndName } from "@/domain/ontology/site-category";
 import {
   auditStratumGovernance,
   type StratumGovernanceReport,
@@ -67,6 +68,7 @@ const TravelogueSpotSpecSchema = z.object({
       message:
         "spot.kind must describe objective physical reality only, without status words like 候補/要確認/未定 (Principle 9 & 11).",
     }),
+  siteCategory: SiteCategorySchema.optional(),
   latitude: z.number().min(-90).max(90),
   longitude: z.number().min(-180).max(180),
   addressState: z.string().trim().min(1).optional(),
@@ -415,6 +417,7 @@ export function ingestTravelogue(params: {
       name: spec.name,
       region: spec.region,
       kind: spec.kind,
+      siteCategory: spec.siteCategory ?? inferSiteCategoryFromKindAndName(spec.kind, spec.name),
       latitude: spec.latitude,
       longitude: spec.longitude,
       positionStatus: "confirmed" as const,

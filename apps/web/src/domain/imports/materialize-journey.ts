@@ -1,5 +1,6 @@
 import type { JourneyRegistrationDraft } from "./journey-candidate";
 import { journeyPlaceCandidateKey } from "./journey-candidate";
+import { inferSiteCategoryFromKindAndName } from "@/domain/ontology/site-category";
 import type { ReviewAtlas, ReviewAtlasSpot } from "@/domain/review/types";
 import type { Claim } from "@/domain/knowledge/schema";
 
@@ -97,11 +98,16 @@ export function materializeJourneyRegistration(atlas: ReviewAtlas, draft: Journe
   const resolvedSpots = draft.placeCandidates.flatMap((candidate) => {
     const resolution = draft.placeResolutions[journeyPlaceCandidateKey(candidate)];
     if (!resolution) return [];
+    const kind = inferSpotKind(
+      candidate.name,
+      claims.filter((claim) => candidate.claimIds.includes(claim.id)),
+    );
     return [{
       id: spotId(candidate, resolution.selected.id),
       name: candidate.name,
       region: spotRegion(resolution.selected.address),
-      kind: inferSpotKind(candidate.name, claims.filter((claim) => candidate.claimIds.includes(claim.id))),
+      kind,
+      siteCategory: inferSiteCategoryFromKindAndName(kind, candidate.name),
       latitude: resolution.selected.latitude,
       longitude: resolution.selected.longitude,
       claimIds: candidate.claimIds,

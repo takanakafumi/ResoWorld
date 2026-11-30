@@ -14,6 +14,18 @@ export {
   TOPIC_SPATIAL_SCALES,
   type OrthogonalAxisSpecification,
 } from "./orthogonal-axes";
+export {
+  AREA_KIND_TOKENS,
+  SITE_CATEGORY_META,
+  SiteCategorySchema,
+  inferSiteCategoryFromKindAndName,
+  isValidSiteCategory,
+  resolveSiteCategory,
+  type SiteCategory,
+  type SiteCategoryMapBucket,
+  type SiteCategoryMeta,
+  type SiteCategoryNonStratumReason,
+} from "./site-category";
 
 export type OntologyLayerId =
   | "experience-source"

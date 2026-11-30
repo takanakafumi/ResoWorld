@@ -1,3 +1,4 @@
+import { resolveSiteCategory } from "@/domain/ontology/site-category";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
 import type { LensExplorationLink } from "./exploration-links";
 import { lensEntityNamesMatch } from "./entity-identity";
@@ -30,13 +31,6 @@ export const CONCRETE_PLACE_ENTITY_KINDS = new Set([
   "ruins",
   "location",
   "site",
-]);
-
-const AREA_CONTEXT_SPOT_KINDS = new Set([
-  "地域（行政区域）",
-  "地域・行政区域",
-  "広域地域",
-  "行政区域",
 ]);
 
 export function isConcretePlaceEntityKind(kind?: string): boolean {
@@ -162,7 +156,7 @@ export function resolveAreaVisitedSpots(
   });
   if (matched.length === 0) return [];
   const concrete = matched.filter(
-    (spot) => !AREA_CONTEXT_SPOT_KINDS.has(spot.kind) && spot.kind !== "地域",
+    (spot) => resolveSiteCategory(spot) !== "area_region",
   );
   return concrete.length > 0 ? concrete : matched;
 }

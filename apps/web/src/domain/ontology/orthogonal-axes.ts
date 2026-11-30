@@ -29,6 +29,7 @@ import {
   type SpotEpistemicNature,
 } from "@/domain/map/spot-presentation";
 import { BASE_STRATA_DEFINITIONS } from "@/domain/review/stratum/model";
+import { SiteCategorySchema } from "./site-category";
 
 export type OrthogonalAxisSpecification = {
   id: string;
@@ -193,10 +194,20 @@ export const ORTHOGONAL_AXIS_SPECIFICATIONS: readonly OrthogonalAxisSpecificatio
     mustNotConflateWith: ["map-role"],
   },
   {
+    id: "site-category",
+    jaLabel: "物理・機能ロケーション統制分類 (Lv.2)",
+    enLabel: "SiteCategory",
+    question: "その地点は物理的・機能的に何の施設か（機械判定SSOT: 9分類）？",
+    values: SiteCategorySchema.options,
+    codeSymbol: "SiteCategorySchema",
+    sourceFile: "apps/web/src/domain/ontology/site-category.ts",
+    mustNotConflateWith: ["map-role", "position-status", "historical-nature", "spot-epistemic-nature"],
+  },
+  {
     id: "map-spot-category",
-    jaLabel: "物理施設カテゴリ",
+    jaLabel: "物理施設カテゴリ（地図アイコン）",
     enLabel: "MapSpotCategory",
-    question: "地図上の地点は物理的・機能的に何の施設（神社・遺跡・資料館等）か？",
+    question: "地図ピン上の視覚カテゴリ（社・寺・遺・史・館・景・域・他）のどれに対応するか？",
     values: mapSpotCategoryDefinitions.map((d) => d.id),
     codeSymbol: "mapSpotCategoryDefinitions",
     sourceFile: "apps/web/src/domain/map/spot-presentation.ts",

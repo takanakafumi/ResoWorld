@@ -16,6 +16,12 @@ import {
   CORE_ONTOLOGY_LAYERS,
   type OntologyConceptDefinition,
 } from "./core-ontology";
+import {
+  SiteCategorySchema,
+  isValidSiteCategory,
+  resolveSiteCategory,
+  type SiteCategory,
+} from "./site-category";
 
 export type AmbiguousTerminologyViolation = {
   registry: "HISTORICAL_NATURE_META" | "SPOT_EPISTEMIC_NATURE_DEFINITIONS";
@@ -26,6 +32,12 @@ export type AmbiguousTerminologyViolation = {
 };
 
 export type OntologyVocabularyTelemetry = {
+  siteCategoryStats: {
+    totalSpots: number;
+    explicitCount: number;
+    explicitRate: number;
+    distribution: Record<SiteCategory, number>;
+  };
   spotKindStats: {
     totalSpots: number;
     uniqueKinds: number;
@@ -60,6 +72,8 @@ export type DomainOntologyAuditReport = {
   unknownLayerRefs: Array<{ source: "concept" | "adr"; id: string; layer: string }>;
   ambiguousTerminologyViolations: AmbiguousTerminologyViolation[];
   untranslatedRelationFamilies: string[];
+  missingSiteCategorySpotIds: string[];
+  invalidSiteCategorySpots: Array<{ spotId: string; siteCategory: string }>;
   /** Empirical vocabulary maturity metrics guiding Lv.2/Lv.3 investment */
   telemetry: OntologyVocabularyTelemetry;
 };
@@ -191,10 +205,29 @@ export function auditDomainOntology(
     }
   }
 
-  // Empirical Vocabulary Telemetry
+  // Ontology Lv.2: SiteCategory governance & distribution
+  const missingSiteCategorySpotIds: string[] = [];
+  const invalidSiteCategorySpots: Array<{ spotId: string; siteCategory: string }> = [];
+  const siteCategoryDistribution = Object.fromEntries(
+    SiteCategorySchema.options.map((c) => [c, 0]),
+  ) as Record<SiteCategory, number>;
+  let explicitSiteCategoryCount = 0;
+
   const spotKindCounts = new Map<string, number>();
   for (const spot of input.spots) {
     spotKindCounts.set(spot.kind, (spotKindCounts.get(spot.kind) ?? 0) + 1);
+    if (spot.siteCategory === undefined) {
+      missingSiteCategorySpotIds.push(spot.id);
+    } else if (!isValidSiteCategory(spot.siteCategory)) {
+      invalidSiteCategorySpots.push({
+        spotId: spot.id,
+        siteCategory: String(spot.siteCategory),
+      });
+    } else {
+      explicitSiteCategoryCount++;
+    }
+    const resolvedCategory = resolveSiteCategory(spot);
+    siteCategoryDistribution[resolvedCategory]++;
   }
   const englishMixedKinds = [...spotKindCounts.keys()]
     .filter((k) => ENGLISH_ONLY_KIND_PATTERN.test(k.trim()))
@@ -241,7 +274,18 @@ export function auditDomainOntology(
     unknownLayerRefs,
     ambiguousTerminologyViolations,
     untranslatedRelationFamilies,
+    missingSiteCategorySpotIds,
+    invalidSiteCategorySpots,
     telemetry: {
+      siteCategoryStats: {
+        totalSpots: input.spots.length,
+        explicitCount: explicitSiteCategoryCount,
+        explicitRate:
+          input.spots.length > 0
+            ? Number(((explicitSiteCategoryCount / input.spots.length) * 100).toFixed(1))
+            : 100,
+        distribution: siteCategoryDistribution,
+      },
       spotKindStats: {
         totalSpots: input.spots.length,
         uniqueKinds: spotKindCounts.size,
