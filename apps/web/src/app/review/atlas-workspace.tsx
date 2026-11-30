@@ -381,6 +381,7 @@ export function AtlasWorkspace({
                 surfaceResolution={ws.surfaceHorizonIndex.bySpotId.get(ws.selectedSpot.id)}
                 activeArtifactOverlay={activeArtifactOverlay}
                 onSelectArtifactOverlay={setActiveArtifactOverlay}
+                onSelectSpot={ws.selectSpot}
                 onSelectLens={(lensId, topicId) => {
                   handleSelectRecognitionLens(lensId, topicId);
                 }}
@@ -396,6 +397,7 @@ export function AtlasWorkspace({
                 selectedConnectionId={ws.selectedConnection?.id}
                 activeArtifactOverlay={activeArtifactOverlay}
                 onSelectArtifactOverlay={setActiveArtifactOverlay}
+                onSelectSpot={ws.selectSpot}
                 onClose={() => {
                   ws.setSpotInspectorOpen(false);
                   ws.dispatchSelection({ type: "clear-focus", preserveCamera: true });

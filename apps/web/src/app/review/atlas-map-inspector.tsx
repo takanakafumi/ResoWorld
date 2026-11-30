@@ -4,8 +4,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReviewAtlasConnection, ReviewAtlasSpot, ReviewDataset } from "@/domain/review/types";
 import { resolveCrossTopicPortals } from "@/domain/lens-packs/cross-topic-portals";
 import { resolveSpotDeityContext } from "@/domain/knowledge/shrine-deity-registry";
+import {
+  HISTORICAL_NATURE_META,
+  type HistoricalNatureLabel,
+} from "@/domain/knowledge/source-evaluation";
 import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-profiles";
 import { resolveSpotArtifactOverlays, type ArtifactOverlayId } from "@/domain/archaeology/artifact-overlay-types";
+import { SanctuaryComplexCard } from "./sanctuary-complex-card";
 import { useDraggablePanel } from "./use-draggable-panel";
 import styles from "./atlas.module.css";
 
@@ -16,22 +21,11 @@ const connectionKindLabels: Record<ReviewAtlasConnection["connectionKind"], stri
   itinerary: "旅行記に残る訪問順",
 };
 
-const historicalNatureLabels: Record<string, { label: string; color: string; desc: string }> = {
-  A_BEDROCK_CONTINUITY: {
-    label: "自然基層直結型 (ラベルA)",
-    color: "var(--teal, #5bb2d6)",
-    desc: "山岳・海洋・磐座など自然地形の古層祭祀が現代まで連続する原初聖域",
-  },
-  B_HISTORICAL_REORGANIZATION: {
-    label: "中世近世再編型 (ラベルB)",
-    color: "var(--gold, #d5b46d)",
-    desc: "武家権力・神仏習合・江戸期覚書・明治合祀など歴史的再編を経た複合聖域",
-  },
-  C_FOLK_COMPASSION: {
-    label: "民間受容・生活信仰型 (ラベルC)",
-    color: "var(--purple, #b794d4)",
-    desc: "国家神話の枠外で、庶民の病気平癒・安産・女性生活文化に根ざした信仰地",
-  },
+const historicalNatureColors: Record<HistoricalNatureLabel, string> = {
+  A_BEDROCK_CONTINUITY: "var(--teal, #5bb2d6)",
+  B_BEDROCK_CANDIDATE: "var(--gold, #d5b46d)",
+  C_LATER_RECONSTITUTION: "var(--purple, #b794d4)",
+  U_UNDETERMINED: "var(--muted, #94a3b8)",
 };
 
 export type AtlasMapInspectorProps = {
@@ -40,6 +34,7 @@ export type AtlasMapInspectorProps = {
   spotConnections: readonly ReviewAtlasConnection[];
   selectedConnectionId?: string;
   onClose: () => void;
+  onSelectSpot?: (spotId: string) => void;
   onSelectConnection: (connection: ReviewAtlasConnection) => void;
   onSelectLens?: (lensId: string, topicId?: string) => void;
   onReturnToOverview: () => void;
@@ -53,6 +48,7 @@ export function AtlasMapInspector({
   spotConnections,
   selectedConnectionId,
   onClose,
+  onSelectSpot,
   onSelectConnection,
   onSelectLens,
   onReturnToOverview,
@@ -95,7 +91,11 @@ export function AtlasMapInspector({
   );
 
   const natureBadge = stratProfile?.historicalNature
-    ? historicalNatureLabels[stratProfile.historicalNature]
+    ? {
+        label: HISTORICAL_NATURE_META[stratProfile.historicalNature].shortLabel,
+        desc: HISTORICAL_NATURE_META[stratProfile.historicalNature].description,
+        color: historicalNatureColors[stratProfile.historicalNature],
+      }
     : undefined;
 
   return (
@@ -154,6 +154,8 @@ export function AtlasMapInspector({
           {natureBadge.label}
         </div>
       ) : null}
+
+      <SanctuaryComplexCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
 
       {/* 主祭神・神格情報 */}
       {deityContext ? (

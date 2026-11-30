@@ -23,6 +23,7 @@ import {
   StratigraphyProfileCard,
 } from "./stratigraphy-profile-card";
 import { StratigraphicColumnCard } from "./stratigraphic-column-card";
+import { SanctuaryComplexCard } from "./sanctuary-complex-card";
 import { AtlasLensDirectory } from "./atlas-lens-directory";
 import type { StratumResolutionContext } from "@/domain/review/stratum-types";
 import type { SurfaceHorizonResolution } from "@/domain/knowledge/surface-horizon";
@@ -360,6 +361,8 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
           <p className={localStyles.spotLead}>
             この場所で得た記録を起点に、別の時代・場所・概念へ線を伸ばします。
           </p>
+
+          <SanctuaryComplexCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
 
           {(() => {
             const deityContext = resolveSpotDeityContext(selectedSpot);

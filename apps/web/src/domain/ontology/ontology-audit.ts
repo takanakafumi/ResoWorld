@@ -17,6 +17,11 @@ import {
   type OntologyConceptDefinition,
 } from "./core-ontology";
 import {
+  SANCTUARY_COMPLEXES,
+  SanctuaryComplexSchema,
+  type SanctuaryComplex,
+} from "./sanctuary-complex";
+import {
   SiteCategorySchema,
   isValidSiteCategory,
   resolveSiteCategory,
@@ -31,12 +36,22 @@ export type AmbiguousTerminologyViolation = {
   forbiddenToken: string;
 };
 
+export type SanctuaryComplexViolation = {
+  complexId: string;
+  kind: "schema_invalid" | "dangling_spot_id" | "duplicate_spot_membership" | "duplicate_complex_id";
+  detail: string;
+};
+
 export type OntologyVocabularyTelemetry = {
   siteCategoryStats: {
     totalSpots: number;
     explicitCount: number;
     explicitRate: number;
     distribution: Record<SiteCategory, number>;
+  };
+  sanctuaryComplexStats: {
+    totalComplexes: number;
+    totalMemberSpots: number;
   };
   spotKindStats: {
     totalSpots: number;
@@ -74,7 +89,8 @@ export type DomainOntologyAuditReport = {
   untranslatedRelationFamilies: string[];
   missingSiteCategorySpotIds: string[];
   invalidSiteCategorySpots: Array<{ spotId: string; siteCategory: string }>;
-  /** Empirical vocabulary maturity metrics guiding Lv.2/Lv.3 investment */
+  sanctuaryComplexViolations: SanctuaryComplexViolation[];
+  /** Empirical vocabulary maturity metrics */
   telemetry: OntologyVocabularyTelemetry;
 };
 
@@ -87,6 +103,7 @@ export type DomainOntologyAuditInput = {
   stratigraphyProfiles: readonly SacredSiteStratigraphyProfile[];
   concepts?: readonly OntologyConceptDefinition[];
   adrIndex?: readonly AdrOntologyEntry[];
+  sanctuaryComplexes?: readonly SanctuaryComplex[];
 };
 
 const FORBIDDEN_AMBIGUOUS_UI_TOKENS = ["古層候補"] as const;
@@ -265,6 +282,55 @@ export function auditDomainOntology(
     if (count >= 2) multiTargetSpotProfiles++;
   }
 
+  // Ontology Lv.3: SanctuaryComplex part_of hierarchy integrity
+  const sanctuaryComplexes = input.sanctuaryComplexes ?? SANCTUARY_COMPLEXES;
+  const liveSpotIds = new Set(input.spots.map((s) => s.id));
+  const sanctuaryComplexViolations: SanctuaryComplexViolation[] = [];
+  const seenComplexIds = new Set<string>();
+  const spotOwnerComplex = new Map<string, string>();
+  let totalComplexMemberSpots = 0;
+
+  for (const complex of sanctuaryComplexes) {
+    if (seenComplexIds.has(complex.id)) {
+      sanctuaryComplexViolations.push({
+        complexId: complex.id,
+        kind: "duplicate_complex_id",
+        detail: `Duplicate SanctuaryComplex id: ${complex.id}`,
+      });
+    }
+    seenComplexIds.add(complex.id);
+
+    const parsedComplex = SanctuaryComplexSchema.safeParse(complex);
+    if (!parsedComplex.success) {
+      sanctuaryComplexViolations.push({
+        complexId: complex.id,
+        kind: "schema_invalid",
+        detail: parsedComplex.error.issues.map((i) => i.message).join("; "),
+      });
+    }
+
+    for (const member of complex.members) {
+      totalComplexMemberSpots++;
+      if (liveSpotIds.size > 0 && !liveSpotIds.has(member.spotId)) {
+        sanctuaryComplexViolations.push({
+          complexId: complex.id,
+          kind: "dangling_spot_id",
+          detail: `Member spotId "${member.spotId}" does not exist in live Atlas spots`,
+        });
+      }
+      const existingOwner = spotOwnerComplex.get(member.spotId);
+      if (existingOwner) {
+        sanctuaryComplexViolations.push({
+          complexId: complex.id,
+          kind: "duplicate_spot_membership",
+          detail: `Spot "${member.spotId}" belongs to multiple complexes: "${existingOwner}" and "${complex.id}"`,
+        });
+      } else {
+        spotOwnerComplex.set(member.spotId, complex.id);
+      }
+    }
+  }
+
   return {
     unindexedAdrFiles,
     missingAdrFiles,
@@ -276,6 +342,7 @@ export function auditDomainOntology(
     untranslatedRelationFamilies,
     missingSiteCategorySpotIds,
     invalidSiteCategorySpots,
+    sanctuaryComplexViolations,
     telemetry: {
       siteCategoryStats: {
         totalSpots: input.spots.length,
@@ -285,6 +352,10 @@ export function auditDomainOntology(
             ? Number(((explicitSiteCategoryCount / input.spots.length) * 100).toFixed(1))
             : 100,
         distribution: siteCategoryDistribution,
+      },
+      sanctuaryComplexStats: {
+        totalComplexes: sanctuaryComplexes.length,
+        totalMemberSpots: totalComplexMemberSpots,
       },
       spotKindStats: {
         totalSpots: input.spots.length,

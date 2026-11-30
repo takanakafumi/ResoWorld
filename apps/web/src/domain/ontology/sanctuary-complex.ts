@@ -1,0 +1,243 @@
+import { z } from "zod";
+
+/**
+ * Ontology Lv.3: 複合聖域の階層関係（SanctuaryComplex / part_of モデル）
+ *
+ * 山頂上宮・中宮跡・山麓下宮、本宮・奥宮・御旅所・境内摂社・旧別当寺院・神籠石など、
+ * 物理的に複数スポットへ分かれる単一の聖域群を `part_of`（構成要素）として明示宣言する。
+ *
+ * 設計不変条件:
+ * - 地層判定の独立性（ADR-0030 基準5）は完全に維持し、親聖域の層数を従属スポットへ漏洩させない。
+ * - 空間・UI 上では同一聖域群の兄弟スポットを O(1) 静的辞書から提示し、1クリックで往復できる。
+ */
+export const PrecinctRoleSchema = z.enum([
+  "primary_precinct",
+  "sub_precinct",
+  "auxiliary_shrine",
+  "ritual_site",
+  "historic_monument",
+]);
+
+export type PrecinctRole = z.infer<typeof PrecinctRoleSchema>;
+
+export const PRECINCT_ROLE_META: Readonly<
+  Record<PrecinctRole, { id: PrecinctRole; label: string; shortBadge: string }>
+> = {
+  primary_precinct: { id: "primary_precinct", label: "主座・本宮", shortBadge: "主座" },
+  sub_precinct: { id: "sub_precinct", label: "下宮・奥宮・別当区画", shortBadge: "主要区画" },
+  auxiliary_shrine: { id: "auxiliary_shrine", label: "境内社・摂末社", shortBadge: "摂末社" },
+  ritual_site: { id: "ritual_site", label: "斎場・磐座・霊泉遺構", shortBadge: "祭祀遺構" },
+  historic_monument: { id: "historic_monument", label: "聖域圏遺構・史跡", shortBadge: "関連遺構" },
+};
+
+export const SanctuaryMemberSpecSchema = z.object({
+  spotId: z.string().trim().min(1),
+  role: PrecinctRoleSchema,
+  roleLabel: z.string().trim().min(1),
+  shortName: z.string().trim().min(1),
+});
+
+export type SanctuaryMemberSpec = z.infer<typeof SanctuaryMemberSpecSchema>;
+
+export const SanctuaryComplexSchema = z
+  .object({
+    id: z.string().trim().regex(/^complex-[a-z0-9-]+$/),
+    name: z.string().trim().min(1),
+    region: z.string().trim().min(1),
+    primarySpotId: z.string().trim().min(1),
+    summary: z.string().trim().min(1),
+    members: z.array(SanctuaryMemberSpecSchema).min(2),
+  })
+  .superRefine((complex, ctx) => {
+    const primaryMembers = complex.members.filter((m) => m.role === "primary_precinct");
+    if (primaryMembers.length !== 1 || primaryMembers[0]?.spotId !== complex.primarySpotId) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["primarySpotId"],
+        message: `Complex "${complex.id}" must have exactly one primary_precinct member matching primarySpotId`,
+      });
+    }
+  });
+
+export type SanctuaryComplex = z.infer<typeof SanctuaryComplexSchema>;
+
+export const SANCTUARY_COMPLEXES: readonly SanctuaryComplex[] = [
+  {
+    id: "complex-homan-kamado",
+    name: "宝満山・竈門神社 聖域群",
+    region: "太宰府・宝満山",
+    primarySpotId: "spot-kamado-jinja-jogu",
+    summary: "山頂上宮を主座とし、中宮大講堂跡・修験僧坊跡・霊泉巨岩を経て山麓下宮へ連なる垂直山岳聖域。",
+    members: [
+      { spotId: "spot-kamado-jinja-jogu", role: "primary_precinct", roleLabel: "山頂上宮（主座）", shortName: "上宮（山頂）" },
+      { spotId: "spot-homan-chugu-ato", role: "sub_precinct", roleLabel: "中宮跡（大講堂跡）", shortName: "中宮跡" },
+      { spotId: "spot-kamado-jinja-gegu", role: "sub_precinct", roleLabel: "山麓下宮・大山寺跡", shortName: "下宮（山麓）" },
+      { spotId: "spot-homan-bateiseki", role: "ritual_site", roleLabel: "八合目巨岩伝承", shortName: "馬蹄石" },
+      { spotId: "spot-homan-kongobyoekutsu", role: "ritual_site", roleLabel: "岩窟祭祀遺構", shortName: "金剛兵衛窟" },
+      { spotId: "spot-homan-akanoi", role: "ritual_site", roleLabel: "七合目霊泉", shortName: "閼伽の井" },
+      { spotId: "spot-homan-kameishibo-rock-hotel", role: "historic_monument", roleLabel: "西院谷・修験僧坊跡", shortName: "西院谷・亀石坊跡" },
+    ],
+  },
+  {
+    id: "complex-kashii-gu",
+    name: "香椎宮 聖域群",
+    region: "福岡市東区・香椎",
+    primarySpotId: "spot-kashii-gu",
+    summary: "勅祭社香椎宮本宮を中心に、古宮址（沙庭斎場）・御旅所（頓宮）・海上鳥居の御島・境外末社を結ぶ海浜王権聖域。",
+    members: [
+      { spotId: "spot-kashii-gu", role: "primary_precinct", roleLabel: "本宮（香椎廟）", shortName: "香椎宮 本宮" },
+      { spotId: "spot-kashii-furumiya-shrine", role: "ritual_site", roleLabel: "古宮址・沙庭斎場", shortName: "古宮大明神社" },
+      { spotId: "spot-kashii-tongu", role: "sub_precinct", roleLabel: "御旅所（頓宮）", shortName: "香椎宮 頓宮" },
+      { spotId: "spot-mishima-shrine", role: "auxiliary_shrine", roleLabel: "海上祭祀末社", shortName: "御島神社" },
+      { spotId: "spot-hamao-shrine", role: "auxiliary_shrine", roleLabel: "境外末社", shortName: "濱男神社" },
+      { spotId: "spot-kashii-makioto-shrine", role: "auxiliary_shrine", roleLabel: "境外末社", shortName: "巻尾神社" },
+      { spotId: "spot-kashiigata-manyo-monument", role: "historic_monument", roleLabel: "万葉歌碑（香椎潟）", shortName: "香椎潟 万葉歌碑" },
+    ],
+  },
+  {
+    id: "complex-itsukushima-misen",
+    name: "厳島神社・弥山 聖域群",
+    region: "広島県・宮島",
+    primarySpotId: "spot-import-3048de44",
+    summary: "海上の厳島神社本社と霊峰弥山（御山神社・山頂磐座・駒ヶ林）・旧別当大聖院が一体を成す島嶼山岳聖域。",
+    members: [
+      { spotId: "spot-import-3048de44", role: "primary_precinct", roleLabel: "海上本社（主座）", shortName: "厳島神社 本社" },
+      { spotId: "spot-import-ce8f62f9", role: "sub_precinct", roleLabel: "奥宮（弥山中腹）", shortName: "御山神社" },
+      { spotId: "spot-quick-7f78b183ba010594", role: "sub_precinct", roleLabel: "旧別当寺院", shortName: "大聖院" },
+      { spotId: "spot-import-ce520293", role: "ritual_site", roleLabel: "霊峰山頂・磐座", shortName: "弥山山頂" },
+      { spotId: "spot-import-a754a46c", role: "ritual_site", roleLabel: "山岳巨岩・行場", shortName: "駒ヶ林" },
+    ],
+  },
+  {
+    id: "complex-kora-taisha",
+    name: "高良大社・高良山 聖域群",
+    region: "福岡県・久留米市",
+    primarySpotId: "spot-kora-taisha",
+    summary: "筑後国一宮高良大社を中心に、古代山城（神籠石）・奥の院水分社・中世本坊跡が重層する山岳聖域。",
+    members: [
+      { spotId: "spot-kora-taisha", role: "primary_precinct", roleLabel: "本宮（筑後一宮）", shortName: "高良大社" },
+      { spotId: "spot-kora-san-okunoin", role: "sub_precinct", roleLabel: "奥の院（水分神社）", shortName: "高良山奥の院" },
+      { spotId: "spot-kora-san-honbo-ato", role: "sub_precinct", roleLabel: "中世本坊跡（御井寺）", shortName: "高良山本坊跡" },
+      { spotId: "spot-kora-san-kogoishi", role: "historic_monument", roleLabel: "古代山城遺構", shortName: "高良山神籠石" },
+    ],
+  },
+  {
+    id: "complex-ino-yamada",
+    name: "伊野天照皇大神宮・山田邑斎宮 聖域群",
+    region: "福岡県・糟屋郡久山町",
+    primarySpotId: "spot-ino-tenshoko-daijingu",
+    summary: "「九州のお伊勢さま」伊野天照皇大神宮と、神功皇后斎宮伝承を伝える山田邑斎宮・審神者社・六所宮跡の複合聖域。",
+    members: [
+      { spotId: "spot-ino-tenshoko-daijingu", role: "primary_precinct", roleLabel: "本宮（主座）", shortName: "伊野天照皇大神宮" },
+      { spotId: "spot-yamada-saigu", role: "ritual_site", roleLabel: "斎宮伝承地", shortName: "山田邑斎宮" },
+      { spotId: "spot-saniwa-jinja", role: "ritual_site", roleLabel: "審神者伝承社", shortName: "審神者神社" },
+      { spotId: "spot-rokushogu-ato", role: "historic_monument", roleLabel: "旧社地遺構", shortName: "六所宮跡" },
+    ],
+  },
+  {
+    id: "complex-koseki-miya",
+    name: "皇石宮・小山田斎宮 聖域群",
+    region: "福岡県・古賀市",
+    primarySpotId: "spot-koseki-miya",
+    summary: "巨石磐座を擁する皇石宮を中心に、御饌水井戸（沖の井戸）・小山田斎宮・近接する船原古墳を含む古賀祭祀圏。",
+    members: [
+      { spotId: "spot-koseki-miya", role: "primary_precinct", roleLabel: "本宮・磐座（主座）", shortName: "皇石宮・皇石神社" },
+      { spotId: "spot-koseki-oki-no-ido", role: "ritual_site", roleLabel: "御饌水井戸", shortName: "沖の井戸（御供井）" },
+      { spotId: "spot-oyamada-saigu", role: "ritual_site", roleLabel: "斎宮伝承地", shortName: "小山田斎宮" },
+      { spotId: "spot-funabaru-kofun", role: "historic_monument", roleLabel: "隣接首長墓（国史跡）", shortName: "船原古墳" },
+    ],
+  },
+  {
+    id: "complex-shikaumi",
+    name: "志賀海神社・志賀島 聖域群",
+    region: "福岡県・福岡市東区",
+    primarySpotId: "spot-shikaumi-jinja",
+    summary: "阿曇氏総本宮志賀海神社と、玄界灘へ突き出す勝馬沖津宮・島内古墳祭祀の大嶽神社から成る海人族聖域。",
+    members: [
+      { spotId: "spot-shikaumi-jinja", role: "primary_precinct", roleLabel: "総本宮（主座）", shortName: "志賀海神社" },
+      { spotId: "spot-okitsumiya", role: "sub_precinct", roleLabel: "海中島嶼聖域（沖津宮）", shortName: "勝馬 沖津宮" },
+      { spotId: "spot-ohtake-shrine", role: "auxiliary_shrine", roleLabel: "島内丘陵古墳社", shortName: "大嶽神社" },
+    ],
+  },
+  {
+    id: "complex-dazaifu-tenmangu",
+    name: "太宰府天満宮 聖域群",
+    region: "福岡県・太宰府市",
+    primarySpotId: "spot-dazaifu-tenmangu",
+    summary: "菅原道真墓所上の本殿と、室町期重要文化財の境内摂社志賀社・奥の院天開稲荷社から成る境内複合体。",
+    members: [
+      { spotId: "spot-dazaifu-tenmangu", role: "primary_precinct", roleLabel: "本殿（主座）", shortName: "太宰府天満宮" },
+      { spotId: "spot-dazaifu-shiga-sha", role: "auxiliary_shrine", roleLabel: "境内摂社（国重文）", shortName: "境内 志賀社" },
+      { spotId: "spot-tenkai-inari-okunoin", role: "auxiliary_shrine", roleLabel: "奥の院末社", shortName: "天開稲荷社 奥の院" },
+    ],
+  },
+  {
+    id: "complex-sumiyoshi-hakata",
+    name: "筑前国一宮 住吉神社 聖域群",
+    region: "福岡県・福岡市博多区",
+    primarySpotId: "spot-sumiyoshi-hakata",
+    summary: "筑前国一宮住吉神社本宮と、境内に海神綿津見神を併祀する摂社志賀神社から成る博多湾航海神聖域。",
+    members: [
+      { spotId: "spot-sumiyoshi-hakata", role: "primary_precinct", roleLabel: "本宮（筑前一宮）", shortName: "住吉神社 本宮" },
+      { spotId: "spot-sumiyoshi-shiga-sha", role: "auxiliary_shrine", roleLabel: "境内摂社（海神併祀）", shortName: "境内 志賀神社" },
+    ],
+  },
+  {
+    id: "complex-umi-hachimangu",
+    name: "宇美八幡宮 聖域群",
+    region: "福岡県・糟屋郡宇美町",
+    primarySpotId: "spot-umi-hachimangu",
+    summary: "応神天皇降誕伝承の本宮と、産育伝承に連なる奥宮（御胞衣ヶ浦）の二宮構成。",
+    members: [
+      { spotId: "spot-umi-hachimangu", role: "primary_precinct", roleLabel: "本宮（主座）", shortName: "宇美八幡宮" },
+      { spotId: "spot-umi-obiegaura-okumiya", role: "sub_precinct", roleLabel: "奥宮（御胞衣ヶ浦）", shortName: "宇美八幡宮 奥宮" },
+    ],
+  },
+  {
+    id: "complex-usa-omoto",
+    name: "宇佐神宮・御許山 聖域群",
+    region: "大分県・宇佐",
+    primarySpotId: "usa-jingu",
+    summary: "八幡総本宮宇佐神宮と、三女神降臨の巨石磐座を擁する奥宮御許山大元神社の本宮―奥宮ペア。",
+    members: [
+      { spotId: "usa-jingu", role: "primary_precinct", roleLabel: "本宮（八幡総本宮）", shortName: "宇佐神宮" },
+      { spotId: "omoto-jinja", role: "sub_precinct", roleLabel: "奥宮・山頂磐座", shortName: "御許山・大元神社" },
+    ],
+  },
+  {
+    id: "complex-kunisaki-rokugo",
+    name: "国東・六郷満山 聖域群",
+    region: "大分県・国東半島",
+    primarySpotId: "futagoji",
+    summary: "六郷満山総持院の両子寺と、岩壁に刻まれた熊野磨崖仏が構成する宇佐系山岳神仏習合圏。",
+    members: [
+      { spotId: "futagoji", role: "primary_precinct", roleLabel: "総持院（主座）", shortName: "両子寺" },
+      { spotId: "kumano-magaibutsu", role: "ritual_site", roleLabel: "磨崖仏・岩屋霊場", shortName: "熊野磨崖仏" },
+    ],
+  },
+];
+
+export type SpotSanctuaryMembership = {
+  complex: SanctuaryComplex;
+  member: SanctuaryMemberSpec;
+};
+
+/**
+ * 事前実体化 O(1) ルックアップ辞書（原則⑥: Zero-Runtime Heavy Search）
+ */
+export const SANCTUARY_COMPLEX_BY_SPOT_ID: ReadonlyMap<string, SpotSanctuaryMembership> = (() => {
+  const map = new Map<string, SpotSanctuaryMembership>();
+  for (const complex of SANCTUARY_COMPLEXES) {
+    for (const member of complex.members) {
+      map.set(member.spotId, { complex, member });
+    }
+  }
+  return map;
+})();
+
+export function resolveSanctuaryComplexForSpot(
+  spotId: string | undefined,
+): SpotSanctuaryMembership | undefined {
+  if (!spotId) return undefined;
+  return SANCTUARY_COMPLEX_BY_SPOT_ID.get(spotId);
+}

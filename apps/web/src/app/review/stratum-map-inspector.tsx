@@ -15,6 +15,7 @@ import type { SurfaceHorizonResolution } from "@/domain/knowledge/surface-horizo
 import { useDraggablePanel } from "./use-draggable-panel";
 import { StratigraphicColumnCard, StratumIndicatorDots } from "./stratigraphic-column-card";
 import { StratigraphyProfileCard } from "./stratigraphy-profile-card";
+import { SanctuaryComplexCard } from "./sanctuary-complex-card";
 import styles from "./atlas.module.css";
 
 export type StratumMapInspectorProps = {
@@ -24,6 +25,7 @@ export type StratumMapInspectorProps = {
   stratumContext?: StratumResolutionContext;
   surfaceResolution?: SurfaceHorizonResolution;
   onClose: () => void;
+  onSelectSpot?: (spotId: string) => void;
   onSelectLens?: (lensId: string, topicId?: string) => void;
   activeArtifactOverlay?: ArtifactOverlayId;
   onSelectArtifactOverlay?: (overlayId: ArtifactOverlayId) => void;
@@ -41,6 +43,7 @@ export function StratumMapInspector({
   stratumContext,
   surfaceResolution,
   onClose,
+  onSelectSpot,
   onSelectLens,
   activeArtifactOverlay = "none",
   onSelectArtifactOverlay,
@@ -161,6 +164,9 @@ export function StratumMapInspector({
           gap: 10,
         }}
       >
+        {/* 複合聖域階層（Ontology Lv.3 part_of） */}
+        <SanctuaryComplexCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
+
         {/* 神社・主祭神・由緒情報（deityContext） */}
         {deityContext ? (
           <div

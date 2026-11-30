@@ -26,6 +26,19 @@ export {
   type SiteCategoryMeta,
   type SiteCategoryNonStratumReason,
 } from "./site-category";
+export {
+  PRECINCT_ROLE_META,
+  PrecinctRoleSchema,
+  SANCTUARY_COMPLEXES,
+  SANCTUARY_COMPLEX_BY_SPOT_ID,
+  SanctuaryComplexSchema,
+  SanctuaryMemberSpecSchema,
+  resolveSanctuaryComplexForSpot,
+  type PrecinctRole,
+  type SanctuaryComplex,
+  type SanctuaryMemberSpec,
+  type SpotSanctuaryMembership,
+} from "./sanctuary-complex";
 
 export type OntologyLayerId =
   | "experience-source"
@@ -222,6 +235,17 @@ export const CORE_ONTOLOGY_CONCEPTS: readonly OntologyConceptDefinition[] = [
     codeSymbol: "SacredSiteStratigraphyProfileSchema",
     sourceFile: "apps/web/src/domain/knowledge/source-evaluation.ts",
     governingAdrs: ["ADR-0018", "ADR-0019", "ADR-0023", "ADR-0030"],
+  },
+  {
+    id: "sanctuary-complex",
+    layer: "reference-knowledge",
+    jaLabel: "複合聖域階層 (part_of)",
+    enLabel: "SanctuaryComplex",
+    role: "source-of-truth",
+    definition: "上宮・中宮跡・下宮・奥宮・境内摂社など複数スポットに跨る単一聖域群の包含関係と役割をO(1)で保持するLv.3構造。",
+    codeSymbol: "SANCTUARY_COMPLEXES",
+    sourceFile: "apps/web/src/domain/ontology/sanctuary-complex.ts",
+    governingAdrs: ["ADR-0019", "ADR-0026", "ADR-0030"],
   },
   {
     id: "source-evaluation",

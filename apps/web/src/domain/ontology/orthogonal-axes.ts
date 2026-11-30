@@ -29,6 +29,7 @@ import {
   type SpotEpistemicNature,
 } from "@/domain/map/spot-presentation";
 import { BASE_STRATA_DEFINITIONS } from "@/domain/review/stratum/model";
+import { PrecinctRoleSchema } from "./sanctuary-complex";
 import { SiteCategorySchema } from "./site-category";
 
 export type OrthogonalAxisSpecification = {
@@ -202,6 +203,16 @@ export const ORTHOGONAL_AXIS_SPECIFICATIONS: readonly OrthogonalAxisSpecificatio
     codeSymbol: "SiteCategorySchema",
     sourceFile: "apps/web/src/domain/ontology/site-category.ts",
     mustNotConflateWith: ["map-role", "position-status", "historical-nature", "spot-epistemic-nature"],
+  },
+  {
+    id: "precinct-role",
+    jaLabel: "複合聖域内の境内役割 (Lv.3 part_of)",
+    enLabel: "PrecinctRole",
+    question: "複合聖域の中で、そのスポットは主座・主要区画・摂末社・祭祀遺構・関連遺構のどの役割か？",
+    values: PrecinctRoleSchema.options,
+    codeSymbol: "PrecinctRoleSchema",
+    sourceFile: "apps/web/src/domain/ontology/sanctuary-complex.ts",
+    mustNotConflateWith: ["stratum-code", "site-category"],
   },
   {
     id: "map-spot-category",

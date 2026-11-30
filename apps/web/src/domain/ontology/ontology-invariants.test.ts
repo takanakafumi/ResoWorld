@@ -5,7 +5,11 @@ import { describe, expect, it } from "vitest";
 import publishedDataset from "@/data/published-review-dataset.json";
 import { EntityTypeSchema } from "@/domain/knowledge/schema";
 import { HistoricalNatureLabelSchema } from "@/domain/knowledge/source-evaluation";
-import { SACRED_SITE_STRATIGRAPHY_PROFILES } from "@/domain/knowledge/stratigraphy-profiles";
+import {
+  SACRED_SITE_STRATIGRAPHY_PROFILES,
+  isPrimarySiteForStratigraphy,
+  resolveSpotStratigraphyProfile,
+} from "@/domain/knowledge/stratigraphy-profiles";
 import { canonicalKnowledgePackTopicMappings } from "@/domain/lens-packs/knowledge-registry";
 import { LensEntityKindSchema, LensRelationFamilySchema } from "@/domain/lens-packs/schema";
 import {
@@ -13,6 +17,13 @@ import {
   mapSpotPresentation,
   resolveSpotEpistemicNature,
 } from "@/domain/map/spot-presentation";
+import { auditStratumGovernance } from "@/domain/review/stratum-governance";
+import {
+  CHRONOLOGICAL_STRATA,
+  buildClaimsByIdMap,
+  getSpotStratumDetailReport,
+  resolveNonStratumReason,
+} from "@/domain/review/stratum-types";
 import type { ReviewDataset } from "@/domain/review/types";
 import { ADR_ONTOLOGY_INDEX } from "./adr-index";
 import {
@@ -24,8 +35,10 @@ import {
   LENS_ENTITY_KIND_TO_CLAIM_TYPE,
   LENS_RELATION_FAMILY_TO_PRESENTATION,
   ORTHOGONAL_AXIS_SPECIFICATIONS,
+  SANCTUARY_COMPLEXES,
   SITE_CATEGORY_META,
   SiteCategorySchema,
+  resolveSanctuaryComplexForSpot,
 } from "./core-ontology";
 import { auditDomainOntology } from "./ontology-audit";
 
@@ -183,7 +196,48 @@ describe("Domain Core Ontology Invariants (Ontology Lv.1 & Lv.2)", () => {
     expect(resolveSpotEpistemicNature(saiindani)).not.toBe("modern_infrastructure");
   });
 
-  it("Auditor detects synthetic ontology drift (unindexed ADR, missing source file, unknown concept ref, missing/invalid siteCategory)", () => {
+  it("Invariant O8 (Ontology Lv.3): Composite SanctuaryComplex part_of integrity, O(1) lookup, Sumiyoshi primary parity, and zero under_investigation spots", () => {
+    expect(report.sanctuaryComplexViolations).toEqual([]);
+    expect(SANCTUARY_COMPLEXES.length).toBeGreaterThanOrEqual(12);
+    expect(report.telemetry.sanctuaryComplexStats.totalMemberSpots).toBeGreaterThanOrEqual(40);
+
+    // O(1) lookup resolves Mt. Homan Kamado Jinja Upper / Middle / Lower shrines to the same complex
+    const homanJogu = resolveSanctuaryComplexForSpot("spot-kamado-jinja-jogu");
+    const homanGegu = resolveSanctuaryComplexForSpot("spot-kamado-jinja-gegu");
+    const homanChugu = resolveSanctuaryComplexForSpot("spot-homan-chugu-ato");
+    expect(homanJogu?.complex.id).toBe("complex-homan-kamado");
+    expect(homanGegu?.complex.id).toBe("complex-homan-kamado");
+    expect(homanChugu?.complex.id).toBe("complex-homan-kamado");
+    expect(homanJogu?.member.role).toBe("primary_precinct");
+    expect(homanGegu?.member.role).toBe("sub_precinct");
+
+    // 筑前国一宮 住吉神社 resolves as primary site for stratigraphy-sumiyoshi
+    const sumiyoshiSpot = dataset.atlas?.spots.find((s) => s.id === "spot-sumiyoshi-hakata");
+    expect(sumiyoshiSpot).toBeDefined();
+    const sumiyoshiProfile = resolveSpotStratigraphyProfile(sumiyoshiSpot!);
+    expect(sumiyoshiProfile?.id).toBe("stratigraphy-sumiyoshi");
+    expect(isPrimarySiteForStratigraphy(sumiyoshiSpot!, sumiyoshiProfile!)).toBe(true);
+
+    // Phase 1-A: Zero under_investigation spots remain across all live Atlas spots
+    const claimsById = buildClaimsByIdMap(dataset.claims);
+    const underInvestigationSpotIds = (dataset.atlas?.spots ?? [])
+      .filter((spot) => {
+        const rep = getSpotStratumDetailReport(spot, CHRONOLOGICAL_STRATA, { claimsById });
+        if (rep.matchedCount > 0) return false;
+        const prof = resolveSpotStratigraphyProfile(spot);
+        return resolveNonStratumReason(spot, prof) === "under_investigation";
+      })
+      .map((s) => `${s.id} (${s.name})`);
+    expect(underInvestigationSpotIds).toEqual([]);
+
+    const stratumReport = auditStratumGovernance({
+      spots: dataset.atlas?.spots ?? [],
+      claims: dataset.claims,
+    });
+    expect(stratumReport.multiPrecinctPrimaryViolations).toEqual([]);
+  });
+
+  it("Auditor detects synthetic ontology drift (unindexed ADR, missing source file, unknown concept ref, missing/invalid siteCategory, dangling complex member)", () => {
     const synthetic = auditDomainOntology({
       adrFilesOnDisk: [...adrFilesOnDisk, "0099-unindexed-drift.md"],
       existingRepoFiles: new Set<string>(),
@@ -211,6 +265,19 @@ describe("Domain Core Ontology Invariants (Ontology Lv.1 & Lv.2)", () => {
       claims: [],
       packs: [],
       stratigraphyProfiles: [],
+      sanctuaryComplexes: [
+        {
+          id: "complex-synthetic-bad",
+          name: "テスト複合聖域",
+          region: "テスト",
+          primarySpotId: "spot-nonexistent-primary",
+          summary: "テスト用",
+          members: [
+            { spotId: "spot-nonexistent-primary", role: "primary_precinct", roleLabel: "主座", shortName: "主座" },
+            { spotId: "spot-nonexistent-sub", role: "sub_precinct", roleLabel: "下宮", shortName: "下宮" },
+          ],
+        },
+      ],
       adrIndex: [
         ...ADR_ONTOLOGY_INDEX,
         {
@@ -233,5 +300,6 @@ describe("Domain Core Ontology Invariants (Ontology Lv.1 & Lv.2)", () => {
     expect(synthetic.invalidSiteCategorySpots).toEqual([
       { spotId: "spot-synthetic-invalid-cat", siteCategory: "not_a_category" },
     ]);
+    expect(synthetic.sanctuaryComplexViolations.some((v) => v.kind === "dangling_spot_id")).toBe(true);
   });
 });

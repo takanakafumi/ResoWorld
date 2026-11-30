@@ -53,7 +53,7 @@ export const REGIONAL_COMPARISON_ENTRIES: readonly RegionalComparisonEntry[] = [
     id: "comp-sea-deity-to-state-cult",
     title: "海神・航海神から国家神・王権守護神への再編比較",
     regions: ["志賀海神社（阿曇・綿津見）", "住吉神社・住吉大社（津守・筒男）", "宗像大社（宗像・三女神）", "宇佐神宮（八幡・比売大神）"],
-    spotIds: ["spot-shikaumi-jinja", "spot-sumiyoshi-jinja-fukuoka", "munakata-taisha", "usa-jingu"],
+    spotIds: ["spot-shikaumi-jinja", "spot-sumiyoshi-hakata", "munakata-taisha", "usa-jingu"],
     commonality:
       "いずれも「三柱（綿津見三神・住吉三神・宗像三女神・宇佐三殿）」の三神構造をとり、海上交通・対外交渉の要衝からヤマト王権の外交・軍事守護神（名神大社・官幣大社）へと位置づけられた。",
     difference:

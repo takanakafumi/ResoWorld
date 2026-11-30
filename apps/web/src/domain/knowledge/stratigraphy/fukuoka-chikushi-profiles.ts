@@ -242,13 +242,14 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
   },
   {
     id: "stratigraphy-sumiyoshi",
-    primarySpotIds: ["spot-sumiyoshi-jinja-fukuoka"],
+    primarySpotIds: ["spot-sumiyoshi-hakata"],
     primarySpotNames: [
+      "筑前国一宮 住吉神社",
       "筑前國一宮 住吉神社",
       "筑前一之宮 住吉神社",
       "博多住吉神社",
     ],
-    targetSpotIds: ["spot-sumiyoshi-jinja-fukuoka", "spot-sumiyoshi-hakata", "spot-sumiyoshi-taisha", "spot-arahito-jinja"],
+    targetSpotIds: ["spot-sumiyoshi-hakata", "spot-sumiyoshi-taisha", "spot-arahito-jinja"],
     targetRegion: "福岡",
     spotNames: [
       "住吉神社",

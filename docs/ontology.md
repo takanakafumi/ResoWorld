@@ -1,6 +1,6 @@
-# ResoWorld コア・オントロジー憲章 (Core Ontology Charter — Lv.1 / Lv.2)
+# ResoWorld コア・オントロジー憲章 (Core Ontology Charter — Lv.1–Lv.3)
 
-> **正本（Executable SSOT）**: [`apps/web/src/domain/ontology/core-ontology.ts`](../apps/web/src/domain/ontology/core-ontology.ts) / [`site-category.ts`](../apps/web/src/domain/ontology/site-category.ts) / [`adr-index.ts`](../apps/web/src/domain/ontology/adr-index.ts) / [`ontology-audit.ts`](../apps/web/src/domain/ontology/ontology-audit.ts)  
+> **正本（Executable SSOT）**: [`apps/web/src/domain/ontology/core-ontology.ts`](../apps/web/src/domain/ontology/core-ontology.ts) / [`site-category.ts`](../apps/web/src/domain/ontology/site-category.ts) / [`sanctuary-complex.ts`](../apps/web/src/domain/ontology/sanctuary-complex.ts) / [`adr-index.ts`](../apps/web/src/domain/ontology/adr-index.ts) / [`ontology-audit.ts`](../apps/web/src/domain/ontology/ontology-audit.ts)  
 > **CI 検証**: [`apps/web/src/domain/ontology/ontology-invariants.test.ts`](../apps/web/src/domain/ontology/ontology-invariants.test.ts)
 
 本ドキュメントは、ResoWorld のコンセプト・データモデル・直交認識軸・全 ADR（0001–0030）・不変条件を **1 枚の軽量ドメインオントロジー（Lv.1）** として統合する索引・憲章である。RDF/OWL などの重量級セマンティックWeb基盤は採用せず、**TypeScript / Zod スキーマと CI 不変条件テストに直結した実行可能なオントロジー**として運用する。
@@ -136,5 +136,12 @@ ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）�
 - 複合名・寺院の誤分類: `宝満神宮寺`（`社 → 寺`）、`大聖院`（`社 → 寺`）、`水城`・`高良山神籠石`（`史 → 遺`）
 - 地層除外辞書（`NON_STRATUM_KINDS` vs `INFRASTRUCTURE_KINDS`）の二重管理ズレ: `長門湯本`・`唐戸市場`・`関門橋` の適格性判定を完全統一し、[`eligibility.ts`](../apps/web/src/domain/review/stratum/eligibility.ts) を 246 行 → 94 行へ削減
 
-### 今後の Lv.3 判断基準
-- **Lv.3（複合聖域の階層関係 `part_of`）**: 複数スポットに跨る聖域群（現在 14 プロファイル / 71 スポット）で UI 階層表示や自動集約の要件が具体化した時点で、`parentComplexId` 等の明示導入を検討する。
+### Lv.3 導入（`SanctuaryComplex` 複合聖域 `part_of` 階層モデル）
+上宮・中宮跡・下宮、本宮・奥宮・御旅所・境内摂社・旧別当寺院・神籠石など、物理的に複数スポットへ分かれる単一聖域群を [`sanctuary-complex.ts`](../apps/web/src/domain/ontology/sanctuary-complex.ts) に宣言登録し、O(1) 静的辞書（`SANCTUARY_COMPLEX_BY_SPOT_ID`）と 3 モード対称インスペクタカード（[`SanctuaryComplexCard`](../apps/web/src/app/review/sanctuary-complex-card.tsx)）を実装した。
+
+- **登録複合聖域**: 12 聖域群 / 45 スポット（宝満山・竈門神社 7 地点、香椎宮 7 地点、厳島神社・弥山 5 地点、高良大社・高良山 4 地点、伊野・山田邑斎宮 4 地点、皇石宮・小山田斎宮 4 地点、志賀海・志賀島 3 地点、太宰府天満宮 3 地点、博多住吉神社 2 地点、宇美八幡宮 2 地点、宇佐・御許山 2 地点、国東・六郷満山 2 地点）
+- **地層判定との直交保護**: `part_of` は空間ナビゲーション・文脈共有を担い、ADR-0030 基準 5（単一主座規則）による各スポット固有の層判定独立性はそのまま維持する。
+- **Lv.3 監査で同時検知・是正された実不具合**:
+  - `stratigraphy-sumiyoshi` の主座 ID が旧 ID（`spot-sumiyoshi-jinja-fukuoka`）のまま残存し、`spot-sumiyoshi-hakata`（筑前国一宮 住吉神社）が従属扱いになっていたバグを是正。
+  - `AtlasMapInspector` 内の旧ローカル辞書（`B_HISTORICAL_REORGANIZATION` 等の失効キー）を撤去し `HISTORICAL_NATURE_META` 正本へ統一。
+  - 最後の `under_investigation`（`spot-import-166598d0` 鞆の浦・正一位五社大明神）を近世城下町鎮守（L5）として史料裏付け分類し、全 210 スポットの判定保留 **0 件**を達成。
