@@ -218,8 +218,24 @@ export const ancientChieftainsPack = LensKnowledgePackSchema.parse({
     { id: "kora-taisha", kind: "place", label: "高良大社", aliases: ["高良山", "伊福部岳", "筑後国一宮 高良大社"], coordinates: { latitude: 33.301585, longitude: 130.565908 }, primarySpotId: "spot-kora-taisha" },
     { id: "ae-kanga-site", kind: "place", label: "阿恵官衙遺跡", aliases: ["阿恵遺跡", "糟屋屯倉比定地"], coordinates: { latitude: 33.6067, longitude: 130.4721 } },
     { id: "tsurugi-shrine-kurate", kind: "place", label: "剣神社", aliases: ["鞍手 剣神社", "鞍手郡"], coordinates: { latitude: 33.7915, longitude: 130.6812 } },
-    { id: "yamato-oimatsu-shrine", kind: "place", label: "老松神社（山門）", aliases: ["山門老松神社", "田油津媛伝承地"], coordinates: { latitude: 33.1550, longitude: 130.4850 } },
-    { id: "yasufuri-shrine", kind: "place", label: "安振神社", aliases: ["朝倉 安振神社", "羽白熊鷲伝承地"], coordinates: { latitude: 33.4560, longitude: 130.6550 } },
+    {
+      id: "yamato-oimatsu-shrine",
+      kind: "place",
+      label: "老松神社（大塚老松神社・蜘蛛塚）",
+      aliases: ["老松神社（山門）", "山門老松神社", "大塚老松神社", "蜘蛛塚", "女王塚", "田油津媛伝承地"],
+      description:
+        "みやま市瀬高町大草。祭神は菅原道真で鳥居脇に旧称「女王塚」→「蜘蛛塚（大塚）」と伝わる古墳石室が残る（※卑弥呼・臺与比定は一次史料根拠のない現代の推測として峻別）。",
+      coordinates: { latitude: 33.1628, longitude: 130.4895 },
+    },
+    {
+      id: "yasufuri-shrine",
+      kind: "place",
+      label: "松峡八幡宮・夜須伝承圏（羽白熊鷲討伐地）",
+      aliases: ["安振神社", "朝倉 安振神社", "松峡八幡宮", "栗田八幡宮", "羽白熊鷲伝承地"],
+      description:
+        "朝倉郡筑前町栗田605の松峡八幡宮（松峡宮跡伝承）を中心とする夜須（安）地名起源圏。羽白熊鷲側の墓・祠は確認されず、勝者・神功皇后側の記念地のみが残る非対称を示す。",
+      coordinates: { latitude: 33.4658, longitude: 130.6317 },
+    },
     { id: "place-gionyama-kofun", kind: "place", label: "祇園山古墳", aliases: ["祇園山古墳", "久留米祇園山古墳", "祇園山古墳群"], coordinates: { latitude: 33.303265, longitude: 130.554293 }, primarySpotId: "spot-gionyama-kofun" },
     { id: "place-mitsuka-gongen-kofun", kind: "place", label: "御塚・権現塚古墳", aliases: ["御塚古墳", "権現塚古墳", "御塚・権現塚古墳群"], primarySpotId: "spot-mitsuka-kofun", coordinates: { latitude: 33.279081, longitude: 130.477168 } },
     { id: "place-sekijinsan-kofun", kind: "place", label: "石人山古墳", aliases: ["石人山古墳", "広川石人山古墳"], primarySpotId: "spot-sekijinsan-kofun", coordinates: { latitude: 33.237224, longitude: 130.517441 } },
@@ -1308,12 +1324,12 @@ export const ancientChieftainsPack = LensKnowledgePackSchema.parse({
           },
           explorationQuestions: {
             "yamato-oimatsu-shrine": {
-              question: "山門地域の老松神社や蜘蛛塚の伝承地形から、神功皇后紀に『土蜘蛛』として討伐された女性首長・田油津媛の在地勢力基盤をどう確かめるか？",
-              reason: "記紀が王権の敵対者を『土蜘蛛』と異質化した編纂意図と、筑後南部在地首長層の実像を検証するため。",
+              question: "山門地域（みやま市瀬高町大草）の大塚老松神社（祭神＝菅原道真）鳥居脇の「女王塚→蜘蛛塚」改称伝承から、神功皇后紀に『土蜘蛛』として2文のみ記された女性首長・田油津媛と現地記憶の非対称をどう確かめるか？",
+              reason: "記紀が王権の敵対者を『土蜘蛛』と異質化した編纂意図と、敗者の塚が勝者側神社の入口に残る構造を現地検証するため（※卑弥呼・臺与比定は一次史料根拠のない現代の推測として峻別）。",
             },
             "yasufuri-shrine": {
-              question: "朝倉郡筑前町夜須の安振神社と周辺地形から、『翼を持ち高く飛ぶ』異形として描かれた羽白熊鷲の地理的・軍事的背景をどう読み解くか？",
-              reason: "王権に服属しない相手を異形化する神話的物語造形と、朝倉地域の古代集落・山岳地形の関係を検証するため。",
+              question: "朝倉郡筑前町夜須の松峡八幡宮（栗田605・松峡宮跡伝承）周辺で、羽白熊鷲自身の墓・祠は確認できず勝者（神功皇后）の記念地だけが残る非対称と『翼を持ち高く飛ぶ』異形描写をどう読み解くか？",
+              reason: "王権に服属しない相手を異形化する神話的物語造形と、史料の濃さに対して現地は勝者記憶のみが残る対比を検証するため。",
             },
           },
         },

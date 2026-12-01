@@ -1,5 +1,6 @@
 import { hagiBakumatsuPack } from "../bakumatsu-pack";
 import { earlyModernPortNetworkPack } from "../early-modern-port-network-pack";
+import { matsuroiKyushuPack } from "../matsuroi-kyushu-pack";
 import {
   ancientDefenseNetworkPack,
   ancientHighwaysNetworkPack,
@@ -347,6 +348,49 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
           label: "663白村江・国家総力防衛ライン",
           icon: "🛡️",
         },
+      },
+    ],
+  },
+  // 18. 記紀 vs 風土記『まつろわぬ者』対比（北部・中部九州）
+  {
+    pack: matsuroiKyushuPack,
+    packCategory: "regional-pack",
+    topics: [
+      {
+        id: "matsuroi-kyushu-comparison-preset",
+        presetId: "matsuroi-kyushu-comparison-preset",
+        perspectiveId: "politics",
+        label: "記紀 vs 風土記で読む『まつろわぬ者』（北部・中部九州）",
+        description:
+          "『日本書紀』と『風土記』・現地伝承の食い違いから、田油津媛・羽白熊鷲・神夏磯媛・筑紫君磐井・健緒組・速津媛・殺されない土蜘蛛群の多層構造を比較する（南九州の熊襲・7〜8世紀の隼人は別枠分離）",
+        focus: "chieftain-alliance",
+        spatialScale: "regional",
+        archetype: "matrix",
+        renderer: "pack-relationship",
+        features: ["narrative", "structural"],
+        scopeClusters: [
+          {
+            id: "northern-kyushu-shoki-fudoki",
+            label: "北部九州（福岡拠点圏：神功紀×筑後風土記）",
+            description:
+              "田油津媛（大塚老松神社・蜘蛛塚）、羽白熊鷲（松峡八幡宮の勝者記憶非対称）、神夏磯媛と豊前4首長、筑紫君磐井（書紀斬殺 vs 風土記逃亡の原型）",
+            connectionIds: [
+              "matrix-matsuroi-jingu-chikugo",
+              "matrix-matsuroi-buzen-iwai",
+            ],
+            default: true,
+          },
+          {
+            id: "hizen-higo-bungo-fudoki",
+            label: "肥前・肥後×豊後（風土記対比・殺されない土蜘蛛）",
+            description:
+              "健緒組の在地代理討伐と「火の国」命名譚の正面対立、肥前国風土記の顕彰・赦免土蜘蛛（與止日女神社連動）、豊後の速津媛・鼠の石窟・網磯野非討伐例",
+            connectionIds: [
+              "matrix-matsuroi-hizen-higo",
+              "matrix-matsuroi-bungo-hayatsuhime",
+            ],
+          },
+        ],
       },
     ],
   },
