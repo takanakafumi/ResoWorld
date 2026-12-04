@@ -83,6 +83,7 @@ const MAP_MARKER_CLASS_NAMES: MapMarkerClassNames = {
   mapOriginBadge: styles.mapOriginBadge,
   mapFocusedOriginMarker: styles.mapFocusedOriginMarker,
   mapViewshedBadge: viewshedBadgeStyles.mapViewshedBadge,
+  mapViewshedMarker: viewshedBadgeStyles.mapViewshedMarker,
 };
 
 export const AtlasMap = memo(function AtlasMap({
@@ -182,6 +183,7 @@ export const AtlasMap = memo(function AtlasMap({
   );
 
   const [internalSuggestionsVisible, setInternalSuggestionsVisible] = useState(true);
+  const [showViewshedBadges, setShowViewshedBadges] = useState(true);
   const suggestionsVisible = suggestionsVisibleProp ?? internalSuggestionsVisible;
   const handleToggleSuggestions = useCallback(
     (visible: boolean) => {
@@ -299,6 +301,7 @@ export const AtlasMap = memo(function AtlasMap({
     ghostDotsRef,
     hoveredIdsSetRef,
     isMapMovingRef,
+    showViewshedBadges,
   });
   const ghostDotOverlayRef = useRef(ghostDotOverlay);
   ghostDotOverlayRef.current = ghostDotOverlay;
@@ -363,6 +366,7 @@ export const AtlasMap = memo(function AtlasMap({
     recognitionLens,
     explorationMode,
     settledViewport,
+    showViewshedBadges,
   });
 
   // ADR-0025 Principle 2: Meso-to-Micro drilldown from connection inspector to individual spot
@@ -509,6 +513,9 @@ export const AtlasMap = memo(function AtlasMap({
         suggestionCount={suggestions.length}
         suggestionsVisible={suggestionsVisible}
         onToggleSuggestions={handleToggleSuggestions}
+        viewshedCount={natureCounts.viewshed_only}
+        viewshedBadgesVisible={showViewshedBadges}
+        onToggleViewshedBadges={setShowViewshedBadges}
         paleoVisible={paleo.visible}
         paleoThreshold={paleo.threshold}
         onChangePaleo={(visible, threshold) => {

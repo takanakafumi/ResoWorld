@@ -37,6 +37,9 @@ export function AtlasMapHeaderToolbar({
   suggestionCount,
   suggestionsVisible,
   onToggleSuggestions,
+  viewshedCount = 0,
+  viewshedBadgesVisible = true,
+  onToggleViewshedBadges,
   paleoVisible,
   paleoThreshold,
   onChangePaleo,
@@ -55,6 +58,9 @@ export function AtlasMapHeaderToolbar({
   suggestionCount: number;
   suggestionsVisible: boolean;
   onToggleSuggestions: (visible: boolean) => void;
+  viewshedCount?: number;
+  viewshedBadgesVisible?: boolean;
+  onToggleViewshedBadges?: (visible: boolean) => void;
   paleoVisible: boolean;
   paleoThreshold: PaleoThreshold;
   onChangePaleo: (visible: boolean, threshold?: PaleoThreshold) => void;
@@ -94,6 +100,22 @@ export function AtlasMapHeaderToolbar({
             <span className={chromeStyles.layerDotSuggestion}>⚑</span>
             <span>探索候補</span>
             <small>{suggestionCount}</small>
+          </button>
+        ) : null}
+
+        {viewshedCount > 0 && onToggleViewshedBadges ? (
+          <button
+            type="button"
+            className={classes.connectionLayerButton}
+            data-variant="viewshed"
+            data-active={viewshedBadgesVisible}
+            aria-pressed={viewshedBadgesVisible}
+            onClick={() => onToggleViewshedBadges(!viewshedBadgesVisible)}
+            title="地図上で3D表示（鳥瞰ジオラマ・仮想海面比較）がある地点の目印表示をON/OFFします"
+          >
+            <span aria-hidden="true">🏔️</span>
+            <span>3D表示</span>
+            <small>{viewshedCount}</small>
           </button>
         ) : null}
 
@@ -296,7 +318,7 @@ export function AtlasMapLegend({
       <span><i data-category="modern" style={{ "--legend-color": "#b388ff" } as CSSProperties}>新</i>現代宗教</span>
       <span><i data-category="museum" style={{ "--legend-color": "#4fc3f7" } as CSSProperties}>館</i>学術展示</span>
       <span><i data-category="candidate" style={{ "--legend-color": "#ffb74d", borderStyle: "dashed" } as CSSProperties}>候</i>未訪問候補</span>
-      <span><i data-category="viewshed" style={{ "--legend-color": "#68c7bd" } as CSSProperties}>🏔️</i>古代視界あり</span>
+      <span><i data-category="viewshed" style={{ "--legend-color": "#68c7bd" } as CSSProperties}>3D</i>3D視界あり</span>
       {activeAreaZoneCount > 0 ? (
         <span><i data-kind="area-zone" />広域エリア</span>
       ) : null}

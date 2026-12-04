@@ -9,13 +9,67 @@ import {
   type ProjectedGhostDot,
 } from "@/domain/map/ghost-dots";
 
+function drawRoundedRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number,
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + width - radius, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+  ctx.lineTo(x + width, y + height - radius);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  ctx.lineTo(x + radius, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+}
+
+function drawViewshedCanvasBadge(ctx: CanvasRenderingContext2D, dot: ProjectedGhostDot) {
+  ctx.save();
+  // Outer teal halo ring around the spot dot
+  ctx.beginPath();
+  ctx.arc(dot.x, dot.y, 9.5, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(104, 199, 189, 0.24)";
+  ctx.fill();
+  ctx.strokeStyle = "#68c7bd";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Crisp 3D pill tag directly above the dot
+  const pillW = 24;
+  const pillH = 14;
+  const x = dot.x - pillW / 2;
+  const y = dot.y - 24;
+  drawRoundedRectPath(ctx, x, y, pillW, pillH, 7);
+  ctx.fillStyle = "rgba(7, 24, 24, 0.92)";
+  ctx.fill();
+  ctx.strokeStyle = "#68c7bd";
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+
+  ctx.fillStyle = "#8eece2";
+  ctx.font = '800 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("3D", dot.x, y + pillH / 2 + 0.5);
+  ctx.restore();
+}
+
 function drawCanvasTooltipPill(
   ctx: CanvasRenderingContext2D,
   dot: ProjectedGhostDot,
   canvasWidth: number,
+  showViewshedBadges: boolean,
 ) {
-  const text = dot.label;
-  if (!text) return;
+  const baseLabel = dot.label;
+  if (!baseLabel) return;
+  const text = showViewshedBadges && dot.hasViewshed ? `${baseLabel} · 3D` : baseLabel;
 
   ctx.save();
   ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif';
@@ -27,19 +81,7 @@ function drawCanvasTooltipPill(
   let x = dot.x - pillWidth / 2;
   x = Math.max(8, Math.min(x, canvasWidth - pillWidth - 8));
   const y = Math.max(8, dot.y - 36);
-  const radius = 12;
-
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.lineTo(x + pillWidth - radius, y);
-  ctx.quadraticCurveTo(x + pillWidth, y, x + pillWidth, y + radius);
-  ctx.lineTo(x + pillWidth, y + pillHeight - radius);
-  ctx.quadraticCurveTo(x + pillWidth, y + pillHeight, x + pillWidth - radius, y + pillHeight);
-  ctx.lineTo(x + radius, y + pillHeight);
-  ctx.quadraticCurveTo(x, y + pillHeight, x, y + pillHeight - radius);
-  ctx.lineTo(x, y + radius);
-  ctx.quadraticCurveTo(x, y, x + radius, y);
-  ctx.closePath();
+  drawRoundedRectPath(ctx, x, y, pillWidth, pillHeight, 12);
 
   ctx.fillStyle = "rgba(7, 24, 24, 0.94)";
   ctx.fill();
@@ -75,6 +117,7 @@ export function useGhostDotOverlay({
   ghostDotsRef,
   hoveredIdsSetRef,
   isMapMovingRef,
+  showViewshedBadges = true,
 }: {
   map: MapLibreMap | null;
   mapRevision: number;
@@ -82,10 +125,17 @@ export function useGhostDotOverlay({
   ghostDotsRef: RefObject<readonly GhostDotDescriptor[]>;
   hoveredIdsSetRef: RefObject<Set<string>>;
   isMapMovingRef: RefObject<boolean>;
+  showViewshedBadges?: boolean;
 }) {
   const projectedDotsRef = useRef<ProjectedGhostDot[]>([]);
   const pointerHoveredIdRef = useRef<string | null>(null);
   const drawRef = useRef<() => void>(() => {});
+  const showViewshedBadgesRef = useRef(showViewshedBadges);
+
+  useEffect(() => {
+    showViewshedBadgesRef.current = showViewshedBadges;
+    drawRef.current();
+  }, [showViewshedBadges]);
 
   const repaint = useCallback(() => {
     drawRef.current();
@@ -150,6 +200,8 @@ export function useGhostDotOverlay({
 
       const hoveredDots: ProjectedGhostDot[] = [];
       const overviewDots: ProjectedGhostDot[] = [];
+      const viewshedDots: ProjectedGhostDot[] = [];
+      const showViewshed = showViewshedBadgesRef.current;
 
       // Pass 1: Muted LENS background ghost dots (single shared fill/stroke state)
       ctx.fillStyle = "rgba(90, 110, 114, 0.52)";
@@ -163,6 +215,9 @@ export function useGhostDotOverlay({
         if (dot.isHovered) {
           hoveredDots.push(dot);
           continue;
+        }
+        if (showViewshed && dot.hasViewshed) {
+          viewshedDots.push(dot);
         }
         if (dot.variant === "overview") {
           overviewDots.push(dot);
@@ -193,6 +248,11 @@ export function useGhostDotOverlay({
         }
       }
 
+      // Pass 2.5: Subtle cyan rings + "3D" pill tags for viewshed-enabled spots
+      for (const dot of viewshedDots) {
+        drawViewshedCanvasBadge(ctx, dot);
+      }
+
       // Pass 3: Hovered dots + crisp zero-DOM Canvas tooltip pill
       for (const dot of hoveredDots) {
         const accent = dot.variant === "overview" ? dot.color : "#d5b46d";
@@ -212,7 +272,7 @@ export function useGhostDotOverlay({
         ctx.restore();
 
         if (dot.isPointerHovered || dot.variant === "overview") {
-          drawCanvasTooltipPill(ctx, dot, width);
+          drawCanvasTooltipPill(ctx, dot, width, showViewshed);
         }
       }
     };

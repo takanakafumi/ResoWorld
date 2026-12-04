@@ -41,6 +41,7 @@ export type MapMarkerClassNames = {
   mapOriginBadge: string;
   mapFocusedOriginMarker: string;
   mapViewshedBadge: string;
+  mapViewshedMarker: string;
 };
 
 type ManagedMarker = {
@@ -94,6 +95,7 @@ type UseMapMarkersOptions = {
   recognitionLens: string;
   explorationMode: "lens" | "stratum";
   settledViewport: { zoom: number; bounds: MapViewportBounds } | null;
+  showViewshedBadges: boolean;
 };
 
 export function useMapMarkers({
@@ -130,6 +132,7 @@ export function useMapMarkers({
   recognitionLens,
   explorationMode,
   settledViewport,
+  showViewshedBadges,
 }: UseMapMarkersOptions) {
   const markersMapRef = useRef<Map<string, ManagedMarker>>(new Map());
   const classesRef = useRef(classes);
@@ -183,6 +186,7 @@ export function useMapMarkers({
     const cls = classesRef.current;
 
     for (const marker of domMarkers) {
+      const showMarkerViewshed = showViewshedBadges && Boolean(marker.hasViewshed);
       if (!marker.isVisible) {
         const existing = currentMarkers.get(marker.id);
         if (existing) {
@@ -207,7 +211,7 @@ export function useMapMarkers({
         existing.isCandidate === marker.isCandidate &&
         existing.isProvenanceOrigin === Boolean(marker.isProvenanceOrigin) &&
         existing.provenanceBadgeText === marker.provenanceBadgeText &&
-        existing.hasViewshed === Boolean(marker.hasViewshed)
+        existing.hasViewshed === showMarkerViewshed
       ) {
         const el = existing.element;
         el.dataset.active = String(marker.isActive);
@@ -314,8 +318,9 @@ export function useMapMarkers({
           if (marker.isMultiStratum) {
             element.classList.add(cls.mapMultiStratumMarker);
           }
-          if (marker.hasViewshed) {
+          if (showMarkerViewshed) {
             element.dataset.viewshed = "true";
+            element.classList.add(cls.mapViewshedMarker);
           }
         }
         if (marker.kind === "suggestion") element.classList.add(cls.mapSuggestionMarker);
@@ -348,11 +353,11 @@ export function useMapMarkers({
           element.append(icon, label);
         }
 
-        if (marker.kind === "visited" && marker.hasViewshed) {
+        if (marker.kind === "visited" && showMarkerViewshed) {
           const viewshedBadge = document.createElement("span");
           viewshedBadge.className = cls.mapViewshedBadge;
-          viewshedBadge.textContent = "🏔️";
-          viewshedBadge.title = "古代視界（鳥瞰ジオラマ・仮想海面比較）あり";
+          viewshedBadge.textContent = "3D";
+          viewshedBadge.title = "3D表示（鳥瞰ジオラマ・仮想海面比較）あり";
           viewshedBadge.setAttribute("aria-hidden", "true");
           element.append(viewshedBadge);
         }
@@ -425,7 +430,7 @@ export function useMapMarkers({
         provenanceBadgeText: marker.provenanceBadgeText,
         isFocusAura: marker.isFocusAura,
         focusAuraColor: marker.focusAuraColor,
-        hasViewshed: Boolean(marker.hasViewshed),
+        hasViewshed: showMarkerViewshed,
       });
     }
 
@@ -460,6 +465,7 @@ export function useMapMarkers({
     selectedSpotId,
     selectedSuggestion,
     settledViewport,
+    showViewshedBadges,
     spots,
     stratumCountBySpotId,
     suggestions,

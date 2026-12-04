@@ -61,6 +61,7 @@ export type GhostDotDescriptor = {
   color: string;
   variant: CanvasDotVariant;
   stratumCount?: number;
+  hasViewshed?: boolean;
 };
 
 export type ProjectedGhostDot = GhostDotDescriptor & {
@@ -135,6 +136,7 @@ export function partitionUnifiedMarkers(
             color: marker.color,
             variant: "ghost",
             stratumCount: marker.stratumCount,
+            hasViewshed: marker.hasViewshed,
           });
           continue;
         }
@@ -161,6 +163,7 @@ export function partitionUnifiedMarkers(
             color: marker.color,
             variant: "ghost",
             stratumCount: marker.stratumCount,
+            hasViewshed: marker.hasViewshed,
           });
           continue;
         }
@@ -188,6 +191,7 @@ export function partitionUnifiedMarkers(
               color: marker.color,
               variant: "overview",
               stratumCount: marker.stratumCount,
+              hasViewshed: marker.hasViewshed,
             });
             continue;
           }

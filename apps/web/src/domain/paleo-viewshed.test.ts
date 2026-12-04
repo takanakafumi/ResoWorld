@@ -20,6 +20,8 @@ import {
   PaleoViewshedCardView,
 } from "@/app/review/paleo-viewshed-card";
 import { MapFieldSearchDrawer } from "@/app/review/map-field-search-drawer";
+import { AtlasMapHeaderToolbar, AtlasMapLegend } from "@/app/review/atlas-map-chrome";
+import { projectArtifactOverlay } from "@/domain/archaeology/artifact-projection";
 
 function collectElements(
   node: ReactNode,
@@ -237,6 +239,17 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
     expect(kashiiMarker?.title).toContain("🏔️ 古代視界あり");
     expect(nonViewshedMarker?.hasViewshed).toBe(false);
 
+    // Wide-zoom overview ghost dots carry hasViewshed so Canvas renders 3D ring + pill tag even before zooming in
+    const wideOverviewPartition = partitionUnifiedMarkers(markersAll, {
+      mode: "overview",
+      zoom: 7.5,
+      bounds: { west: 128.5, south: 31.0, east: 136.0, north: 36.0 },
+    });
+    const wideViewshedDots = wideOverviewPartition.ghostDots.filter((d) => d.hasViewshed);
+    expect(wideViewshedDots.map((d) => d.id).sort()).toEqual(
+      [...PALEO_VIEWSHED_MANIFEST.spotOrder].sort(),
+    );
+
     // Filter to viewshed_only: only viewshed spots remain visible
     const markersFiltered = projectMapMarkers({
       spots,
@@ -301,5 +314,65 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
     expect(drawerHtml).toContain('data-viewshed-badge="true"');
     expect(drawerHtml).toContain("香椎宮");
     expect(drawerHtml).toContain("宇佐神宮");
+  });
+
+  it("10. AtlasMapHeaderToolbar renders the 3D表示 ON/OFF toggle button with viewshed spot count and aria-pressed state", () => {
+    const commonProps = {
+      classes: {
+        panelHeader: "panelHeader",
+        panelIndex: "panelIndex",
+        connectionLayerButton: "connectionLayerButton",
+      },
+      connectionVisibility: { itinerary: false, lens: true },
+      onChangeConnectionVisibility: () => {},
+      connectionCounts: { itinerary: 0, lens: 0 },
+      isStratumMode: false,
+      suggestionCount: 1,
+      suggestionsVisible: true,
+      onToggleSuggestions: () => {},
+      viewshedCount: PALEO_VIEWSHED_MANIFEST.spotOrder.length,
+      onToggleViewshedBadges: () => {},
+      paleoVisible: false,
+      paleoThreshold: 5 as const,
+      onChangePaleo: () => {},
+      activeArtifactOverlay: "none" as const,
+      onChangeArtifactOverlay: () => {},
+      natureFilter: "all" as const,
+      natureCounts: {
+        all: 210,
+        ancient_only: 10,
+        sacred_only: 20,
+        museums_only: 5,
+        candidates_only: 1,
+        viewshed_only: PALEO_VIEWSHED_MANIFEST.spotOrder.length,
+      },
+      onChangeNatureFilter: () => {},
+    };
+
+    const htmlOn = renderToStaticMarkup(
+      createElement(AtlasMapHeaderToolbar, { ...commonProps, viewshedBadgesVisible: true }),
+    );
+    expect(htmlOn).toContain('data-variant="viewshed"');
+    expect(htmlOn).toContain('aria-pressed="true"');
+    expect(htmlOn).toContain("3D表示");
+
+    const legendHtml = renderToStaticMarkup(
+      createElement(AtlasMapLegend, {
+        classes: commonProps.classes,
+        paleoVisible: false,
+        paleoThreshold: 5,
+        isArtifactOverlayActive: false,
+        artifactLegendScene: projectArtifactOverlay("none", null),
+        activeAreaZoneCount: 0,
+        hasAreaConnections: false,
+        mapConnections: [],
+      }),
+    );
+    expect(legendHtml).toContain("3D視界あり");
+
+    const htmlOff = renderToStaticMarkup(
+      createElement(AtlasMapHeaderToolbar, { ...commonProps, viewshedBadgesVisible: false }),
+    );
+    expect(htmlOff).toContain('aria-pressed="false"');
   });
 });
