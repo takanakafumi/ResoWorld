@@ -83,9 +83,10 @@ export const LENS_PERSPECTIVE_GUIDES: readonly LensDirectoryPerspective[] = [
     title: "統治構造・地域統合比較と社会基盤",
     archetype: "比較マトリクス · 多極ファクション",
     description:
-      "弥生環濠集落・邪馬台国連合・ヤマト王権の地域別海上統合や記紀 vs 風土記の「まつろわぬ者」対比、白村江後の国防山城網から、平氏政権、近世対外港湾都市（長崎・鞆の浦）、幕末長州藩政まで統治構造を比較します。",
+      "弥生環濠集落・那珂比恵の海陸結節と王権再編・記紀 vs 風土記の「まつろわぬ者」対比・白村江後の国防山城網から、平氏政権、近世対外港湾都市（長崎・鞆の浦）、幕末長州藩政まで統治構造を比較します。",
     highlightTopics: [
       { id: "setouchi-polity-integration-preset", label: "ヤマト王権と列島海上網・地域別比較" },
+      { id: "fukuoka-naka-hie-preset", label: "那珂・比恵地域と東光寺剣塚古墳" },
       { id: "matsuroi-kyushu-comparison-preset", label: "記紀 vs 風土記『まつろわぬ者』対比" },
       { id: "yayoi-archaeology-preset", label: "弥生拠点環濠集落と首長王墓" },
       { id: "dazaifu-defense-preset", label: "白村江後の古代国防・山城網" },

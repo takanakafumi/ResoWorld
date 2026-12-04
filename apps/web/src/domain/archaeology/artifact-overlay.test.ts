@@ -223,7 +223,8 @@ describe("Archaeological Material Overlays (出土遺物・物質文化オーバ
     it("projects active overlay into scene with selection state", () => {
       const scene = projectArtifactOverlay("sankakubuchi-mirrors", "site-kurozuka");
       expect(scene.definition).toBeDefined();
-      expect(scene.markers.length).toBe(14);
+      expect(scene.markers.length).toBe(scene.definition?.sites.length);
+      expect(scene.markers.length).toBeGreaterThanOrEqual(14);
 
       const kurozukaMarker = scene.markers.find((m) => m.siteId === "site-kurozuka");
       expect(kurozukaMarker).toBeDefined();

@@ -1,5 +1,6 @@
 import { hagiBakumatsuPack } from "../bakumatsu-pack";
 import { earlyModernPortNetworkPack } from "../early-modern-port-network-pack";
+import { fukuokaNakaHiePack } from "../fukuoka-naka-hie-pack";
 import { matsuroiKyushuPack } from "../matsuroi-kyushu-pack";
 import {
   ancientDefenseNetworkPack,
@@ -388,6 +389,49 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
             connectionIds: [
               "matrix-matsuroi-hizen-higo",
               "matrix-matsuroi-bungo-hayatsuhime",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  // 19. 那珂・比恵地域の海陸結節と東光寺剣塚古墳（弥生〜6世紀再編）
+  {
+    pack: fukuokaNakaHiePack,
+    packCategory: "regional-pack",
+    topics: [
+      {
+        id: "fukuoka-naka-hie-preset",
+        presetId: "fukuoka-naka-hie-preset",
+        perspectiveId: "politics",
+        label: "那珂・比恵地域の海陸結節と東光寺剣塚古墳（弥生〜6世紀再編）",
+        description:
+          "博多湾岸⇄那珂・比恵台地⇄春日・須玖・筑紫平野を結ぶ福岡平野結節点について、弥生集積・那珂八幡古墳・東光寺剣塚古墳・比恵倉庫群（那津官家仮説）を4段階で比較検証する。",
+        focus: "chieftain-network",
+        spatialScale: "regional",
+        archetype: "matrix",
+        renderer: "pack-relationship",
+        features: ["narrative", "structural"],
+        scopeClusters: [
+          {
+            id: "naka-hie-yayoi-early-kofun",
+            label: "①② 弥生奴国・海陸結節〜出現期前方後円墳（那珂・比恵×那珂八幡）",
+            description:
+              "弥生時代の大規模環濠・倉庫群による那珂・比恵と春日・須玖・板付の連携、および3世紀末〜4世紀初頭の那珂八幡古墳（三角縁五神四獣鏡・同笵鏡）による広域ネットワーク接続",
+            connectionIds: [
+              "matrix-naka-hie-yayoi-hub",
+              "matrix-naka-hachiman-emergence",
+            ],
+            default: true,
+          },
+          {
+            id: "naka-hie-iwai-reorganization",
+            label: "③④ 6世紀磐井の乱後再編〜比恵倉庫群・那津官家仮説（剣塚×岩戸山・博多住吉）",
+            description:
+              "磐井の乱後の東光寺剣塚古墳（三重周溝・石人破片・被葬者未確定）と筑後石人文化・善一田古墳群の対比、および比恵大型倉庫群10棟・三重柵列と536年那津官家仮説",
+            connectionIds: [
+              "matrix-tsurugizuka-iwai-reorg",
+              "matrix-hie-nanotsu-miyake",
             ],
           },
         ],

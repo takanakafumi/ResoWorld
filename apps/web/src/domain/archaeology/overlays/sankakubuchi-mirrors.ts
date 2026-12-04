@@ -215,6 +215,43 @@ export const SANKAKUBUCHI_MIRRORS_OVERLAY: ArtifactOverlayDefinition = {
       ],
     },
     {
+      id: "site-naka-hachiman",
+      name: "那珂八幡古墳",
+      rubi: "なかはちまんこふん",
+      coordinates: { latitude: 33.57083, longitude: 130.43583 },
+      prefecture: "福岡県",
+      municipality: "福岡市博多区那珂1丁目",
+      period: "kofun-early",
+      periodLabel: "古墳時代出現期〜前期（3世紀末〜4世紀前葉）",
+      siteType: "kofun",
+      siteTypeLabel: "前方後円墳（墳長約75m以上・推定約86m、撥形）",
+      designation: "福岡市指定史跡",
+      totalCount: 1,
+      primaryUnit: "面",
+      countDetails: [
+        {
+          category: "mirror-sankakubuchi",
+          label: "三角縁五神四獣鏡",
+          count: 1,
+          unit: "面",
+          note: "直径21.8cm・椿井大塚山古墳（京都）および湯迫車塚古墳（岡山）と同笵（※卑弥呼からの直接下賜とは断定不可）",
+        },
+      ],
+      bubbleRadiusScale: 2,
+      accentColor: "#3b82f6",
+      sameMoldGroupCount: 1,
+      affiliatedPolity: "福岡平野・那珂比恵首長層（出現期・ヤマト王権同笵鏡ネットワーク接続）",
+      provenance: PROVENANCE_SANKAKUBUCHI,
+      historicalSignificance:
+        "福岡平野中央・那珂台地に3世紀末〜4世紀前葉に築かれた出現期前方後円墳。主体部から出土した三角縁五神四獣鏡は、畿内の椿井大塚山古墳（京都府）および吉備の湯迫車塚古墳（岡山県）と同笵関係にあり、福岡平野の中央台地首長が畿内〜瀬戸内の初期王権ネットワークに直接接続していた物証として極めて重要である（※3世紀末〜4世紀初頭の編年的位置づけから、卑弥呼の朝貢時期の直接下賜とは断定できない点に注意）。",
+      curationHighlight:
+        "弥生王墓の春日・須玖丘陵から、博多湾岸を望む那珂・比恵台地へと権力の軸足が移った象徴的古墳。1面の同笵鏡が海路を介して畿内・吉備と結ばれる。",
+      sources: [
+        { title: "福岡市経済観光文化局文化財部『福岡市の文化財・那珂八幡古墳』" },
+        { title: "福岡市博物館『博多と那珂・比恵』関連調査資料" },
+      ],
+    },
+    {
       id: "site-otaminami-5",
       name: "大田南5号墳",
       rubi: "おおたみなみごごうふん",
