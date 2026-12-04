@@ -244,7 +244,7 @@ export const ancientChieftainsPack = LensKnowledgePackSchema.parse({
     { id: "place-iwai-no-sato", kind: "place", label: "岩戸山歴史文化交流館「いわいの郷」", aliases: ["いわいの郷", "岩戸山歴史文化交流館"], primarySpotId: "spot-iwai-no-sato", coordinates: { latitude: 33.231018, longitude: 130.553341 } },
     { id: "place-chikugo-kokufu", kind: "place", label: "筑後国府跡", aliases: ["筑後国府跡", "筑後国庁跡", "合川筑後国府跡"], coordinates: { latitude: 33.30806, longitude: 130.54306 } },
     { id: "place-shimobaba-kofun", kind: "place", label: "下馬場古墳", aliases: ["下馬場古墳", "草野下馬場古墳", "吉木古墳群"], coordinates: { latitude: 33.313888, longitude: 130.622222 } },
-    { id: "zenichiden-kofun", kind: "place", label: "善一田古墳群", aliases: ["善一田古墳", "大野城 善一田古墳群"], primarySpotId: "spot-zenichida-kofun-cluster", coordinates: { latitude: 33.5185, longitude: 130.4908 } },
+    { id: "zenichiden-kofun", kind: "place", label: "善一田古墳群", aliases: ["善一田古墳", "善一田古墳公園", "大野城 善一田古墳群"], primarySpotId: "spot-zenichida-kofun-cluster", coordinates: { latitude: 33.551833, longitude: 130.496457 } },
     { id: "ushikubi-kilns", kind: "place", label: "牛頸須恵器窯跡群", aliases: ["牛頸窯跡群", "牛頸須恵器窯跡"], coordinates: { latitude: 33.498, longitude: 130.485 } },
     { id: "oka-minato-shrine", kind: "place", label: "岡湊神社（岡水門）", aliases: ["岡湊神社", "岡水門", "芦屋 岡湊神社", "遠賀 岡水門"], coordinates: { latitude: 33.8967, longitude: 130.6698 } },
     { id: "orihata-shrine", kind: "place", label: "織幡神社（鐘崎）", aliases: ["織幡神社", "鐘崎 織幡神社", "宗像 織幡神社"], coordinates: { latitude: 33.8856, longitude: 130.5471 } },

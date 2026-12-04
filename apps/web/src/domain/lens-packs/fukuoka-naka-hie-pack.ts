@@ -130,7 +130,7 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
       aliases: ["板付遺跡弥生館", "板付遺跡"],
       description:
         "福岡市博多区。縄文晩期〜弥生前期の初期水田稲作・環濠集落。那珂・比恵台地の南東側に連なり、御笠川流域の内陸生産・交通圏を構成する。",
-      coordinates: { latitude: 33.5638, longitude: 130.4578 },
+      coordinates: { latitude: 33.565445, longitude: 130.451004 },
       primarySpotId: "spot-itatuke-ruins",
     },
     {
@@ -177,10 +177,10 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
       id: "place-zenichida-kofun",
       kind: "place",
       label: "善一田古墳群（大野城・6世紀福岡平野近郊首長墓）",
-      aliases: ["善一田古墳群", "大野城 善一田古墳群"],
+      aliases: ["善一田古墳群", "善一田古墳公園", "大野城 善一田古墳群"],
       description:
-        "福岡県大野城市。牛頸須恵器窯跡群を背後に控え、鉄鋏・新羅土器が出土した6世紀後半の首長墓群。東光寺剣塚古墳と同じ福岡平野〜大宰府前夜期の首長層再編を示す。",
-      coordinates: { latitude: 33.5135, longitude: 130.4832 },
+        "福岡県大野城市乙金。乙金山麓に展開し、牛頸須恵器窯跡群とも連動しつつ鉄鋏・新羅土器が出土した6世紀後半の首長墓群。東光寺剣塚古墳と同じ福岡平野〜大宰府前夜期の首長層再編を示す。",
+      coordinates: { latitude: 33.551833, longitude: 130.496457 },
       primarySpotId: "spot-zenichida-kofun-cluster",
     },
 

@@ -3029,8 +3029,8 @@
       "region": "福岡県 · 福岡市博多区",
       "kind": "弥生集落遺跡",
       "siteCategory": "archaeological_site",
-      "latitude": 33.5638,
-      "longitude": 130.4578,
+      "latitude": 33.565445,
+      "longitude": 130.451004,
       "claimIds": [
         "claim-fukuoka-001",
         "claim-fukuoka-002",
@@ -3045,8 +3045,8 @@
       "region": "福岡県 · 大野城市",
       "kind": "歴史資料館",
       "siteCategory": "museum",
-      "latitude": 33.5358,
-      "longitude": 130.4815,
+      "latitude": 33.535987,
+      "longitude": 130.478511,
       "claimIds": [
         "claim-fukuoka-003",
         "claim-fukuoka-004",
@@ -3057,12 +3057,12 @@
     },
     {
       "id": "spot-zenichida-kofun-cluster",
-      "name": "善一田古墳群",
+      "name": "善一田古墳群（善一田古墳公園）",
       "region": "福岡県 · 大野城市",
       "kind": "古墳群",
       "siteCategory": "archaeological_site",
-      "latitude": 33.5135,
-      "longitude": 130.4832,
+      "latitude": 33.551833,
+      "longitude": 130.496457,
       "claimIds": [
         "claim-fukuoka-005",
         "claim-fukuoka-006",
@@ -3101,8 +3101,8 @@
       "region": "福岡県 · 太宰府市",
       "kind": "神社・伝承井戸",
       "siteCategory": "shrine",
-      "latitude": 33.5198,
-      "longitude": 130.5095,
+      "latitude": 33.520896,
+      "longitude": 130.500056,
       "claimIds": [
         "claim-fukuoka-013",
         "claim-fukuoka-014",
@@ -3117,8 +3117,8 @@
       "region": "福岡県 · 大野城市",
       "kind": "神社",
       "siteCategory": "shrine",
-      "latitude": 33.5292,
-      "longitude": 130.4891,
+      "latitude": 33.553446,
+      "longitude": 130.482235,
       "claimIds": [
         "claim-fukuoka-015",
         "claim-fukuoka-020"
@@ -3132,8 +3132,8 @@
       "region": "福岡県 · 糟屋郡宇美町",
       "kind": "神社",
       "siteCategory": "shrine",
-      "latitude": 33.5678,
-      "longitude": 130.5123,
+      "latitude": 33.570378,
+      "longitude": 130.508894,
       "claimIds": [
         "claim-fukuoka-016",
         "claim-fukuoka-017",
@@ -3153,8 +3153,8 @@
       "region": "福岡県 · 糟屋郡宇美町",
       "kind": "奥宮・古代産育祭祀地",
       "siteCategory": "shrine",
-      "latitude": 33.5652,
-      "longitude": 130.5158,
+      "latitude": 33.572689,
+      "longitude": 130.510216,
       "claimIds": [
         "claim-fukuoka-017",
         "claim-fukuoka-019",

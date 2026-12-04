@@ -1121,10 +1121,10 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
   {
     id: "stratigraphy-zenichida-kofun-cluster",
     primarySpotIds: ["spot-zenichida-kofun-cluster"],
-    primarySpotNames: ["善一田古墳群"],
+    primarySpotNames: ["善一田古墳群", "善一田古墳群（善一田古墳公園）"],
     targetSpotIds: ["spot-zenichida-kofun-cluster"],
     targetRegion: "大野城",
-    spotNames: ["善一田古墳群", "善一田18号墳"],
+    spotNames: ["善一田古墳群", "善一田古墳公園", "善一田18号墳"],
     title: "善一田古墳群 鉄器生産職人集団と東アジア交易首長墓の層構造",
     summary:
       "6世紀後半から7世紀後半にかけて築造された古墳群。最大規模の18号墳（円墳26m×22m）から鉄鋏（かなはし）が出土し、鉄器生産・鍛冶職人集団を統率した首長墓と目されるとともに、新羅系土器、西アジア由来ガラス玉、20号墳三葉環頭大刀の出土から、内陸首長層の東アジア・シルクロード交流網直結を実証する考古拠点。",
