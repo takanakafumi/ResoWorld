@@ -7,13 +7,19 @@ import publishedDataset from "@/data/published-review-dataset.json";
 import {
   PALEO_VIEWSHED_MANIFEST,
   filterViewshedLandmarks,
+  hasViewshedForSpot,
   resolveViewshedForSpot,
   resolveViewshedScenarioPair,
 } from "./paleo-viewshed";
+import { partitionUnifiedMarkers } from "@/domain/map/ghost-dots";
+import { projectMapMarkers } from "@/domain/map/markers";
+import { buildFieldSearchIndex, searchFieldTargets } from "@/domain/map/field-search";
+import type { ReviewAtlasSpot } from "@/domain/review/types";
 import {
   PaleoViewshedCard,
   PaleoViewshedCardView,
 } from "@/app/review/paleo-viewshed-card";
+import { MapFieldSearchDrawer } from "@/app/review/map-field-search-drawer";
 
 function collectElements(
   node: ReactNode,
@@ -211,5 +217,89 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
 
     expect(onSelectSpot).toHaveBeenCalledTimes(1);
     expect(onSelectSpot).toHaveBeenCalledWith("spot-shikaumi-jinja");
+  });
+
+  it("8. Marks viewshed spots on map markers and isolates them cleanly via natureFilter 'viewshed_only'", () => {
+    expect(hasViewshedForSpot("spot-kashii-gu")).toBe(true);
+    expect(hasViewshedForSpot("usa-jingu")).toBe(true);
+    expect(hasViewshedForSpot("unknown-spot-id")).toBe(false);
+
+    const spots = (publishedDataset as { atlas: { spots: ReviewAtlasSpot[] } }).atlas.spots;
+    const markersAll = projectMapMarkers({
+      spots,
+      suggestions: [],
+      natureFilter: "all",
+    });
+
+    const kashiiMarker = markersAll.find((m) => m.id === "spot-kashii-gu");
+    const nonViewshedMarker = markersAll.find((m) => !PALEO_VIEWSHED_MANIFEST.spotOrder.includes(m.id));
+    expect(kashiiMarker?.hasViewshed).toBe(true);
+    expect(kashiiMarker?.title).toContain("🏔️ 古代視界あり");
+    expect(nonViewshedMarker?.hasViewshed).toBe(false);
+
+    // Filter to viewshed_only: only viewshed spots remain visible
+    const markersFiltered = projectMapMarkers({
+      spots,
+      suggestions: [],
+      natureFilter: "viewshed_only",
+    });
+    const visibleIds = markersFiltered.filter((m) => m.isVisible).map((m) => m.id);
+    expect(visibleIds.sort()).toEqual([...PALEO_VIEWSHED_MANIFEST.spotOrder].sort());
+
+    // When promoteViewshedMarkers is true in overview wide zoom, viewshed markers stay DOM pills instead of Canvas dots
+    const partitioned = partitionUnifiedMarkers(markersFiltered, {
+      mode: "overview",
+      zoom: 7.5,
+      bounds: { west: 128.5, south: 31.0, east: 136.0, north: 36.0 },
+      promoteViewshedMarkers: true,
+    });
+    expect(
+      partitioned.domMarkers.filter((m) => m.isVisible).map((m) => m.id).sort(),
+    ).toEqual([...PALEO_VIEWSHED_MANIFEST.spotOrder].sort());
+    expect(partitioned.ghostDots.some((d) => PALEO_VIEWSHED_MANIFEST.spotOrder.includes(d.id))).toBe(false);
+  });
+
+  it("9. Field search indexes viewshed spots, filters via 'viewshed', and renders search drawer badges", () => {
+    const spots = (publishedDataset as { atlas: { spots: ReviewAtlasSpot[] } }).atlas.spots;
+    const index = buildFieldSearchIndex(spots, []);
+
+    const filtered = searchFieldTargets(index, {
+      query: "",
+      filter: "viewshed",
+      origin: null,
+    });
+    expect(filtered.map((item) => item.id).sort()).toEqual(
+      [...PALEO_VIEWSHED_MANIFEST.spotOrder].sort(),
+    );
+    expect(filtered.every((item) => item.hasViewshed)).toBe(true);
+
+    const byKeyword = searchFieldTargets(index, {
+      query: "古代視界",
+      filter: "all",
+      origin: null,
+    });
+    expect(byKeyword.map((item) => item.id)).toEqual(
+      expect.arrayContaining(PALEO_VIEWSHED_MANIFEST.spotOrder),
+    );
+
+    const drawerHtml = renderToStaticMarkup(
+      createElement(MapFieldSearchDrawer, {
+        query: "",
+        filter: "viewshed",
+        originSource: "map-center",
+        locatingStatus: "idle",
+        results: filtered,
+        selectedSpotId: "",
+        onQueryChange: () => {},
+        onFilterChange: () => {},
+        onRequestGps: () => {},
+        onSelectResult: () => {},
+        onClose: () => {},
+      }),
+    );
+    expect(drawerHtml).toContain("🏔️ 古代視界");
+    expect(drawerHtml).toContain('data-viewshed-badge="true"');
+    expect(drawerHtml).toContain("香椎宮");
+    expect(drawerHtml).toContain("宇佐神宮");
   });
 });

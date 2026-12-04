@@ -20,6 +20,7 @@ import {
 } from "@/domain/map/ghost-dots";
 import type { TopicMapScope } from "@/domain/map/markers";
 import type { MapSceneProjection } from "@/domain/map/scene";
+import { hasViewshedForSpot } from "@/domain/paleo-viewshed";
 import {
   resolveSpotEpistemicNature,
   spotMatchesNatureFilter,
@@ -38,6 +39,7 @@ import {
   type AtlasMapChromeClassNames,
 } from "./atlas-map-chrome";
 import styles from "./atlas.module.css";
+import viewshedBadgeStyles from "./map-viewshed-badge.module.css";
 import { MapAreaZoneInspector } from "./map-area-zone-inspector";
 import { MapArtifactOverlayLayer } from "./map-artifact-overlay-layer";
 import { MapConnectionOverlayLayer } from "./map-connection-overlay-layer";
@@ -80,6 +82,7 @@ const MAP_MARKER_CLASS_NAMES: MapMarkerClassNames = {
   mapProvenanceOriginMarker: styles.mapProvenanceOriginMarker,
   mapOriginBadge: styles.mapOriginBadge,
   mapFocusedOriginMarker: styles.mapFocusedOriginMarker,
+  mapViewshedBadge: viewshedBadgeStyles.mapViewshedBadge,
 };
 
 export const AtlasMap = memo(function AtlasMap({
@@ -202,6 +205,7 @@ export const AtlasMap = memo(function AtlasMap({
     let sacred_only = 0;
     let museums_only = 0;
     let candidates_only = 0;
+    let viewshed_only = 0;
 
     for (const spot of spots) {
       const nature = resolveSpotEpistemicNature(spot);
@@ -209,9 +213,10 @@ export const AtlasMap = memo(function AtlasMap({
       if (spotMatchesNatureFilter(nature, "sacred_only")) sacred_only++;
       if (spotMatchesNatureFilter(nature, "museums_only")) museums_only++;
       if (spotMatchesNatureFilter(nature, "candidates_only")) candidates_only++;
+      if (hasViewshedForSpot(spot.id)) viewshed_only++;
     }
 
-    return { all, ancient_only, sacred_only, museums_only, candidates_only };
+    return { all, ancient_only, sacred_only, museums_only, candidates_only, viewshed_only };
   }, [spots]);
 
   const { camera, connections: mapConnections, diagnostics, viewportPoints } = scene;

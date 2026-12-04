@@ -77,12 +77,21 @@ export type PaleoViewshedManifest = {
 
 export const PALEO_VIEWSHED_MANIFEST = manifestJson as PaleoViewshedManifest;
 
+export const PALEO_VIEWSHED_SPOT_IDS: ReadonlySet<string> = new Set(
+  PALEO_VIEWSHED_MANIFEST.spotOrder,
+);
+
 /** O(1) ルックアップ（未登録スポットは null を返し UI を非表示にする / AGENTS.md 原則⑥） */
 export function resolveViewshedForSpot(spotId: string): PaleoViewshedSpot | null {
   if (!Object.prototype.hasOwnProperty.call(PALEO_VIEWSHED_MANIFEST.spotsById, spotId)) {
     return null;
   }
   return PALEO_VIEWSHED_MANIFEST.spotsById[spotId] ?? null;
+}
+
+/** O(1) 判定：指定スポットに事前生成済み古代視界が存在するか */
+export function hasViewshedForSpot(spotId: string): boolean {
+  return resolveViewshedForSpot(spotId) !== null;
 }
 
 export type PaleoViewshedScenarioPair = {

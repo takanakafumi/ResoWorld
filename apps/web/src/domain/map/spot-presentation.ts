@@ -83,7 +83,8 @@ export type MapNatureFilter =
   | "ancient_only"     // 古層・古代遺跡のみ（古層継承＋古層伝承地）
   | "sacred_only"      // 聖域景観（古層＋後世再構成＋現代宗教景観）
   | "museums_only"     // 学術展示・歴史資料館のみ
-  | "candidates_only"; // 未訪問候補地のみ
+  | "candidates_only"  // 未訪問候補地のみ
+  | "viewshed_only";   // 🏔️ 古代視界ありのみ
 
 export type SpotEpistemicNaturePresentation = {
   nature: SpotEpistemicNature;
@@ -255,6 +256,7 @@ export function resolveSpotEpistemicNature(spot: ReviewAtlasSpot): SpotEpistemic
 export function spotMatchesNatureFilter(
   nature: SpotEpistemicNature,
   filter: MapNatureFilter,
+  hasViewshed?: boolean,
 ): boolean {
   switch (filter) {
     case "all":
@@ -272,6 +274,8 @@ export function spotMatchesNatureFilter(
       return nature === "museum_archive";
     case "candidates_only":
       return nature === "candidate_frontier";
+    case "viewshed_only":
+      return Boolean(hasViewshed);
     default:
       return true;
   }

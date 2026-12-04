@@ -12,6 +12,7 @@ const FILTER_TABS: ReadonlyArray<{ id: FieldSearchFilter; label: string }> = [
   { id: "all", label: "すべて" },
   { id: "visited", label: "既訪" },
   { id: "suggestion", label: "探索候補" },
+  { id: "viewshed", label: "🏔️ 古代視界" },
 ];
 
 export const MapFieldSearchDrawer = memo(function MapFieldSearchDrawer({
@@ -149,9 +150,20 @@ export const MapFieldSearchDrawer = memo(function MapFieldSearchDrawer({
                     {formatDistanceKm(item.distanceKm)}
                   </span>
                 ) : null}
-                <span className={drawerStyles.badge} data-kind={item.kind}>
-                  {item.kind === "visited" ? "既訪" : "候補"}
-                </span>
+                <div className={drawerStyles.badgeRow}>
+                  {item.hasViewshed ? (
+                    <span
+                      className={drawerStyles.viewshedBadge}
+                      data-viewshed-badge="true"
+                      title="古代視界（鳥瞰ジオラマ・仮想海面比較）あり"
+                    >
+                      🏔️ 古代視界
+                    </span>
+                  ) : null}
+                  <span className={drawerStyles.badge} data-kind={item.kind}>
+                    {item.kind === "visited" ? "既訪" : "候補"}
+                  </span>
+                </div>
               </div>
             </button>
           ))

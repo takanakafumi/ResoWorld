@@ -40,6 +40,7 @@ export type MapMarkerClassNames = {
   mapProvenanceOriginMarker: string;
   mapOriginBadge: string;
   mapFocusedOriginMarker: string;
+  mapViewshedBadge: string;
 };
 
 type ManagedMarker = {
@@ -56,6 +57,7 @@ type ManagedMarker = {
   provenanceBadgeText?: string;
   isFocusAura?: boolean;
   focusAuraColor?: string;
+  hasViewshed?: boolean;
 };
 
 type UseMapMarkersOptions = {
@@ -171,6 +173,7 @@ export function useMapMarkers({
       mode: partitionMode,
       zoom: settledViewport?.zoom,
       bounds: settledViewport?.bounds,
+      promoteViewshedMarkers: natureFilter === "viewshed_only",
     });
     ghostDotsRef.current = ghostDots;
     ghostDotOverlayRef.current.repaint();
@@ -203,7 +206,8 @@ export function useMapMarkers({
         existing.epistemicNature === marker.epistemicNature &&
         existing.isCandidate === marker.isCandidate &&
         existing.isProvenanceOrigin === Boolean(marker.isProvenanceOrigin) &&
-        existing.provenanceBadgeText === marker.provenanceBadgeText
+        existing.provenanceBadgeText === marker.provenanceBadgeText &&
+        existing.hasViewshed === Boolean(marker.hasViewshed)
       ) {
         const el = existing.element;
         el.dataset.active = String(marker.isActive);
@@ -310,6 +314,9 @@ export function useMapMarkers({
           if (marker.isMultiStratum) {
             element.classList.add(cls.mapMultiStratumMarker);
           }
+          if (marker.hasViewshed) {
+            element.dataset.viewshed = "true";
+          }
         }
         if (marker.kind === "suggestion") element.classList.add(cls.mapSuggestionMarker);
         if (marker.kind === "reference") element.classList.add(cls.mapRouteMarker);
@@ -339,6 +346,15 @@ export function useMapMarkers({
           element.append(icon, eyebrow, label);
         } else {
           element.append(icon, label);
+        }
+
+        if (marker.kind === "visited" && marker.hasViewshed) {
+          const viewshedBadge = document.createElement("span");
+          viewshedBadge.className = cls.mapViewshedBadge;
+          viewshedBadge.textContent = "🏔️";
+          viewshedBadge.title = "古代視界（鳥瞰ジオラマ・仮想海面比較）あり";
+          viewshedBadge.setAttribute("aria-hidden", "true");
+          element.append(viewshedBadge);
         }
 
         if (marker.isMultiStratum && marker.stratumCount) {
@@ -409,6 +425,7 @@ export function useMapMarkers({
         provenanceBadgeText: marker.provenanceBadgeText,
         isFocusAura: marker.isFocusAura,
         focusAuraColor: marker.focusAuraColor,
+        hasViewshed: Boolean(marker.hasViewshed),
       });
     }
 

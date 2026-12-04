@@ -2,6 +2,7 @@ import { projectMapReferenceMarkers, type MapConnectionProjection } from "./conn
 import { lensEntityNamesMatch } from "@/domain/lens-packs/entity-identity";
 import { isProvenanceCategoryMatchingOverlay, resolveProvenanceOriginMeta } from "@/domain/archaeology/provenance-registry";
 import type { ArtifactOverlayId } from "@/domain/archaeology/artifact-overlay-types";
+import { hasViewshedForSpot } from "@/domain/paleo-viewshed";
 import {
   mapSpotPresentation,
   resolveSpotEpistemicNature,
@@ -44,6 +45,7 @@ export type MapMarkerItem = {
   isFocusAura?: boolean;
   focusAuraColor?: string;
   isFocusAuraActive?: boolean;
+  hasViewshed?: boolean;
 };
 
 export type TopicMapScope = {
@@ -117,7 +119,8 @@ export function projectMapMarkers({
     const isGhost = !isTopicRelated;
     const stratumCount = stratumCountBySpotId?.get(spot.id) ?? 0;
     const isMultiStratum = stratumCount >= 2;
-    const matchesNature = spotMatchesNatureFilter(epistemicNature, natureFilter);
+    const hasViewshed = hasViewshedForSpot(spot.id);
+    const matchesNature = spotMatchesNatureFilter(epistemicNature, natureFilter, hasViewshed);
 
     const originMeta = resolveProvenanceOriginMeta({ id: spot.id, name: spot.name });
     const isProvenanceOrigin = Boolean(
@@ -171,13 +174,14 @@ export function projectMapMarkers({
       isHighlighted: !isGhost && highlightedSpotIds.includes(spot.id),
       isVisible: matchesNature,
       isGhost,
-      title: isCandidate
+      title: (isCandidate
         ? `${spot.name} · 未訪問探索候補地 · ${presentation.label}`
         : isGhost
           ? `${spot.name} · 今回のトピック対象外（旅の訪問地）`
           : isMultiStratum
             ? `${spot.name} · ${stratumCount}層重層聖域 · ${natureDef.label}`
-            : `${spot.name} · ${natureDef.label} · ${presentation.label}`,
+            : `${spot.name} · ${natureDef.label} · ${presentation.label}`) +
+        (hasViewshed ? " · 🏔️ 古代視界あり" : ""),
       targetId: spot.id,
       positionStatus: spot.positionStatus ?? "confirmed",
       stratumCount: stratumCountBySpotId ? stratumCount : undefined,
@@ -191,6 +195,7 @@ export function projectMapMarkers({
       isFocusAura,
       focusAuraColor: isFocusAura ? focusAuraColor : undefined,
       isFocusAuraActive,
+      hasViewshed,
     });
   }
 

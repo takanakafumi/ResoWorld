@@ -24,6 +24,7 @@ type NatureCounts = {
   sacred_only: number;
   museums_only: number;
   candidates_only: number;
+  viewshed_only: number;
 };
 
 export function AtlasMapHeaderToolbar({
@@ -170,6 +171,9 @@ export function AtlasMapHeaderToolbar({
             {natureCounts.candidates_only > 0 ? (
               <option value="candidates_only">未訪問候補地 ({natureCounts.candidates_only})</option>
             ) : null}
+            {natureCounts.viewshed_only > 0 ? (
+              <option value="viewshed_only">🏔️ 古代視界ありのみ ({natureCounts.viewshed_only})</option>
+            ) : null}
           </select>
         </div>
       </div>
@@ -292,6 +296,7 @@ export function AtlasMapLegend({
       <span><i data-category="modern" style={{ "--legend-color": "#b388ff" } as CSSProperties}>新</i>現代宗教</span>
       <span><i data-category="museum" style={{ "--legend-color": "#4fc3f7" } as CSSProperties}>館</i>学術展示</span>
       <span><i data-category="candidate" style={{ "--legend-color": "#ffb74d", borderStyle: "dashed" } as CSSProperties}>候</i>未訪問候補</span>
+      <span><i data-category="viewshed" style={{ "--legend-color": "#68c7bd" } as CSSProperties}>🏔️</i>古代視界あり</span>
       {activeAreaZoneCount > 0 ? (
         <span><i data-kind="area-zone" />広域エリア</span>
       ) : null}

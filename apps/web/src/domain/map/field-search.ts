@@ -1,3 +1,4 @@
+import { hasViewshedForSpot } from "@/domain/paleo-viewshed";
 import type { ReviewAtlasSpot, ReviewExplorationSuggestion } from "@/domain/review/types";
 
 export type GeoCoordinate = {
@@ -6,7 +7,7 @@ export type GeoCoordinate = {
 };
 
 export type FieldSearchTargetKind = "visited" | "suggestion";
-export type FieldSearchFilter = "all" | FieldSearchTargetKind;
+export type FieldSearchFilter = "all" | FieldSearchTargetKind | "viewshed";
 
 export type FieldSearchIndexItem = {
   id: string;
@@ -17,6 +18,7 @@ export type FieldSearchIndexItem = {
   latitude: number;
   longitude: number;
   claimCount: number;
+  hasViewshed: boolean;
   normalizedName: string;
   normalizedSearchText: string;
 };
@@ -83,10 +85,19 @@ export function buildFieldSearchIndex(
     if (spot.mapRole === "area-context" || spot.mapRole === "candidate-place") continue;
     if (!Number.isFinite(spot.latitude) || !Number.isFinite(spot.longitude)) continue;
 
+    const hasViewshed = hasViewshedForSpot(spot.id);
     const subtitle = [spot.region, spot.kind].filter(Boolean).join(" · ");
     const normalizedName = normalizeForSearch(spot.name);
     const normalizedSearchText = normalizeForSearch(
-      [spot.name, spot.region, spot.kind, spot.id].filter(Boolean).join(" "),
+      [
+        spot.name,
+        spot.region,
+        spot.kind,
+        spot.id,
+        hasViewshed ? "古代視界 viewshed ジオラマ" : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
     );
 
     items.push({
@@ -98,6 +109,7 @@ export function buildFieldSearchIndex(
       latitude: spot.latitude,
       longitude: spot.longitude,
       claimCount: spot.claimIds.length,
+      hasViewshed,
       normalizedName,
       normalizedSearchText,
     });
@@ -127,6 +139,7 @@ export function buildFieldSearchIndex(
       latitude: suggestion.latitude,
       longitude: suggestion.longitude,
       claimCount: suggestion.claimIds.length,
+      hasViewshed: false,
       normalizedName,
       normalizedSearchText,
     });
@@ -151,7 +164,11 @@ export function searchFieldTargets(
   const scored: Array<{ item: FieldSearchResultItem; rank: number }> = [];
 
   for (const entry of index) {
-    if (options.filter !== "all" && entry.kind !== options.filter) continue;
+    if (options.filter === "viewshed") {
+      if (!entry.hasViewshed) continue;
+    } else if (options.filter !== "all" && entry.kind !== options.filter) {
+      continue;
+    }
 
     let rank = 0;
     if (tokens.length > 0) {

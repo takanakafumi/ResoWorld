@@ -31,6 +31,7 @@ export type MarkerPartitionOptions = {
   bounds?: MapViewportBounds | null;
   pillZoomThreshold?: number;
   viewportPaddingRatio?: number;
+  promoteViewshedMarkers?: boolean;
 };
 
 /**
@@ -169,7 +170,8 @@ export function partitionUnifiedMarkers(
           marker.kind === "visited" &&
           !marker.isActive &&
           !marker.isHighlighted &&
-          !marker.isProvenanceOrigin
+          !marker.isProvenanceOrigin &&
+          !(options.promoteViewshedMarkers && marker.hasViewshed)
         ) {
           const isOffscreenAtCloseZoom =
             !isWideZoom &&
