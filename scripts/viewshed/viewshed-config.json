@@ -139,6 +139,434 @@
           "lon": 131.3650
         }
       ]
+    },
+    {
+      "spotId": "spot-shikaumi-jinja",
+      "title": "志賀海神社からの古代視界",
+      "subtitle": "博多湾・海の中道・香椎潟と立花山・住吉の海人視界",
+      "observer": {
+        "name": "志賀海神社",
+        "lat": 33.6692,
+        "lon": 130.3128,
+        "eyeOffsetM": 12.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 102.0,
+        "pitchDeg": -0.6,
+        "fovDeg": 84.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": -6800.0,
+        "offsetNorthM": -7200.0,
+        "altitudeM": 3800.0,
+        "targetEastM": 5200.0,
+        "targetNorthM": -800.0,
+        "targetZM": 120.0,
+        "fovDeg": 54.0,
+        "zExag": 2.4
+      },
+      "landmarks": [
+        {
+          "name": "香椎宮（香椎廟）",
+          "lat": 33.6558,
+          "lon": 130.4533,
+          "targetSpotId": "spot-kashii-gu"
+        },
+        {
+          "name": "御島神社（香椎浜海上）",
+          "lat": 33.6608,
+          "lon": 130.4328,
+          "targetSpotId": "spot-mishima-shrine"
+        },
+        {
+          "name": "奈多・志式神社",
+          "lat": 33.6822,
+          "lon": 130.4075,
+          "targetSpotId": "spot-nata-shikishiki"
+        },
+        {
+          "name": "大嶽神社",
+          "lat": 33.6668,
+          "lon": 130.3452,
+          "peakSearchM": 400,
+          "targetSpotId": "spot-ohtake-shrine"
+        },
+        {
+          "name": "筑前国一宮 住吉神社",
+          "lat": 33.5861,
+          "lon": 130.4142,
+          "targetSpotId": "spot-sumiyoshi-hakata"
+        },
+        {
+          "name": "能古島",
+          "lat": 33.6197,
+          "lon": 130.3017,
+          "peakSearchM": 900
+        },
+        {
+          "name": "立花山 (367m)",
+          "lat": 33.6814,
+          "lon": 130.4664,
+          "peakSearchM": 1400
+        }
+      ]
+    },
+    {
+      "spotId": "spot-kamado-jinja-jogu",
+      "title": "宝満山・竈門神社上宮からの古代視界",
+      "subtitle": "大宰府盆地・福岡平野・博多湾・志賀島を一望する霊峰視界",
+      "observer": {
+        "name": "宝満宮 竈門神社（上宮・宝満山）",
+        "lat": 33.5398,
+        "lon": 130.5690,
+        "eyeOffsetM": 6.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 4,
+      "eyeCamera": {
+        "azimuthDeg": 285.0,
+        "pitchDeg": -3.2,
+        "fovDeg": 86.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": 7600.0,
+        "offsetNorthM": -7400.0,
+        "altitudeM": 5800.0,
+        "targetEastM": -8000.0,
+        "targetNorthM": 3200.0,
+        "targetZM": 260.0,
+        "fovDeg": 56.0,
+        "zExag": 2.2
+      },
+      "landmarks": [
+        {
+          "name": "宝満宮 竈門神社（下宮）",
+          "lat": 33.5289,
+          "lon": 130.5524,
+          "targetSpotId": "spot-kamado-jinja-gegu"
+        },
+        {
+          "name": "太宰府天満宮",
+          "lat": 33.5215,
+          "lon": 130.5348,
+          "targetSpotId": "spot-dazaifu-tenmangu"
+        },
+        {
+          "name": "大宰府客館跡",
+          "lat": 33.5133,
+          "lon": 130.5210,
+          "targetSpotId": "spot-dazaifu-kyakukan"
+        },
+        {
+          "name": "筑前国一宮 住吉神社",
+          "lat": 33.5861,
+          "lon": 130.4142,
+          "targetSpotId": "spot-sumiyoshi-hakata"
+        },
+        {
+          "name": "香椎宮（香椎廟）",
+          "lat": 33.6558,
+          "lon": 130.4533,
+          "targetSpotId": "spot-kashii-gu"
+        },
+        {
+          "name": "志賀海神社（志賀島）",
+          "lat": 33.6692,
+          "lon": 130.3128,
+          "peakSearchM": 600,
+          "targetSpotId": "spot-shikaumi-jinja"
+        },
+        {
+          "name": "油山 (597m)",
+          "lat": 33.5142,
+          "lon": 130.3639,
+          "peakSearchM": 1600
+        }
+      ]
+    },
+    {
+      "spotId": "munakata-taisha",
+      "title": "宗像大社 辺津宮からの古代視界",
+      "subtitle": "釣川古入江・神湊・筑前大島（中津宮）と新原・奴山古墳群",
+      "observer": {
+        "name": "宗像大社 辺津宮",
+        "lat": 33.8310,
+        "lon": 130.5140,
+        "eyeOffsetM": 18.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 315.0,
+        "pitchDeg": -0.2,
+        "fovDeg": 84.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": 8800.0,
+        "offsetNorthM": -5200.0,
+        "altitudeM": 4200.0,
+        "targetEastM": -2600.0,
+        "targetNorthM": 800.0,
+        "targetZM": 120.0,
+        "fovDeg": 54.0,
+        "zExag": 2.4
+      },
+      "landmarks": [
+        {
+          "name": "筑前大島（宗像大社 中津宮）",
+          "lat": 33.8965,
+          "lon": 130.4275,
+          "peakSearchM": 2200
+        },
+        {
+          "name": "神湊（古津・大島渡海口）",
+          "lat": 33.8545,
+          "lon": 130.4910
+        },
+        {
+          "name": "新原・奴山古墳群",
+          "lat": 33.8020,
+          "lon": 130.4920,
+          "targetSpotId": "shinbaru-nuyama"
+        },
+        {
+          "name": "宮地嶽・津屋崎古入江",
+          "lat": 33.7811,
+          "lon": 130.4861,
+          "peakSearchM": 1200
+        },
+        {
+          "name": "国史跡 船原古墳",
+          "lat": 33.7147,
+          "lon": 130.5025,
+          "targetSpotId": "spot-funabaru-kofun"
+        },
+        {
+          "name": "湯川山 (471m)",
+          "lat": 33.8794,
+          "lon": 130.5628,
+          "peakSearchM": 1800
+        }
+      ]
+    },
+    {
+      "spotId": "spot-mekari-jinja",
+      "title": "和布刈神社からの古代視界",
+      "subtitle": "早鞆瀬戸（関門海峡）・壇ノ浦・火の山・満珠干珠と門司古津",
+      "observer": {
+        "name": "和布刈神社",
+        "lat": 33.9609,
+        "lon": 130.9623,
+        "eyeOffsetM": 12.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 325.0,
+        "pitchDeg": 1.5,
+        "fovDeg": 88.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": 5200.0,
+        "offsetNorthM": 4800.0,
+        "altitudeM": 3200.0,
+        "targetEastM": -600.0,
+        "targetNorthM": -1200.0,
+        "targetZM": 120.0,
+        "fovDeg": 54.0,
+        "zExag": 2.2
+      },
+      "landmarks": [
+        {
+          "name": "壇ノ浦（みもすそ川・火の山麓）",
+          "lat": 33.9678,
+          "lon": 130.9614
+        },
+        {
+          "name": "火の山 (268m)",
+          "lat": 33.9728,
+          "lon": 130.9608,
+          "peakSearchM": 600
+        },
+        {
+          "name": "唐戸市場（下関古港）",
+          "lat": 33.9566,
+          "lon": 130.9458,
+          "targetSpotId": "spot-geocode-54fce6a9b371"
+        },
+        {
+          "name": "甲宗八幡宮",
+          "lat": 33.9528,
+          "lon": 130.9678,
+          "targetSpotId": "spot-koso-hachimangu"
+        },
+        {
+          "name": "満珠島・干珠島",
+          "lat": 33.9822,
+          "lon": 130.9972,
+          "peakSearchM": 900
+        },
+        {
+          "name": "淡島神社（門司）",
+          "lat": 33.9152,
+          "lon": 130.9626,
+          "targetSpotId": "spot-awashima-jinja-moji"
+        },
+        {
+          "name": "戸上神社・戸ノ上山 (518m)",
+          "lat": 33.9015,
+          "lon": 130.9440,
+          "peakSearchM": 1800,
+          "targetSpotId": "spot-tonogami-jinja"
+        }
+      ]
+    },
+    {
+      "spotId": "spot-import-3048de44",
+      "title": "厳島神社からの古代視界",
+      "subtitle": "大野瀬戸・宮島口対岸と背後霊峰・弥山・駒ヶ林の聖域地形",
+      "observer": {
+        "name": "厳島神社",
+        "lat": 34.2965,
+        "lon": 132.3190,
+        "eyeOffsetM": 10.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 335.0,
+        "pitchDeg": 0.5,
+        "fovDeg": 84.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": -5200.0,
+        "offsetNorthM": 5600.0,
+        "altitudeM": 3100.0,
+        "targetEastM": 200.0,
+        "targetNorthM": -800.0,
+        "targetZM": 240.0,
+        "fovDeg": 54.0,
+        "zExag": 2.0
+      },
+      "landmarks": [
+        {
+          "name": "弥山山頂 (535m)",
+          "lat": 34.2796,
+          "lon": 132.3196,
+          "peakSearchM": 500,
+          "targetSpotId": "spot-import-ce520293"
+        },
+        {
+          "name": "御山神社",
+          "lat": 34.2777,
+          "lon": 132.3185,
+          "targetSpotId": "spot-import-ce8f62f9"
+        },
+        {
+          "name": "駒ヶ林 (509m)",
+          "lat": 34.2814,
+          "lon": 132.3144,
+          "peakSearchM": 400,
+          "targetSpotId": "spot-import-a754a46c"
+        },
+        {
+          "name": "大元神社",
+          "lat": 34.2947,
+          "lon": 132.3141,
+          "targetSpotId": "spot-import-93854014"
+        },
+        {
+          "name": "宮島口（大野瀬戸対岸）",
+          "lat": 34.3123,
+          "lon": 132.3029,
+          "targetSpotId": "spot-import-0a92b956"
+        },
+        {
+          "name": "白神社（広島古海岸）",
+          "lat": 34.3907,
+          "lon": 132.4552,
+          "targetSpotId": "spot-import-825b963f"
+        }
+      ]
+    },
+    {
+      "spotId": "spot-kora-taisha",
+      "title": "高良大社からの古代視界",
+      "subtitle": "筑後平野・有明海古湾岸と吉野ヶ里・岩戸山・神籠石の大展望",
+      "observer": {
+        "name": "高良大社",
+        "lat": 33.3016,
+        "lon": 130.5659,
+        "eyeOffsetM": 12.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 268.0,
+        "pitchDeg": -1.6,
+        "fovDeg": 86.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": 7200.0,
+        "offsetNorthM": 5800.0,
+        "altitudeM": 4600.0,
+        "targetEastM": -6800.0,
+        "targetNorthM": -1800.0,
+        "targetZM": 120.0,
+        "fovDeg": 56.0,
+        "zExag": 2.4
+      },
+      "landmarks": [
+        {
+          "name": "高良山神籠石",
+          "lat": 33.3033,
+          "lon": 130.5622,
+          "targetSpotId": "spot-kora-san-kogoishi"
+        },
+        {
+          "name": "祇園山古墳",
+          "lat": 33.3033,
+          "lon": 130.5543,
+          "targetSpotId": "spot-gionyama-kofun"
+        },
+        {
+          "name": "安武八幡神社",
+          "lat": 33.2883,
+          "lon": 130.4835,
+          "targetSpotId": "spot-yasutake-hachimangu"
+        },
+        {
+          "name": "岩戸山古墳",
+          "lat": 33.2298,
+          "lon": 130.5527,
+          "targetSpotId": "spot-iwatoyama-kofun"
+        },
+        {
+          "name": "吉野ヶ里遺跡",
+          "lat": 33.3271,
+          "lon": 130.3843,
+          "targetSpotId": "spot-yoshinogari-site"
+        },
+        {
+          "name": "有明海古湾岸（筑後川下流）",
+          "lat": 33.2050,
+          "lon": 130.3750
+        }
+      ]
     }
   ]
 }
