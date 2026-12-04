@@ -10,6 +10,7 @@ import {
   hasViewshedForSpot,
   resolveViewshedForSpot,
   resolveViewshedScenarioPair,
+  resolveViewshedTourNav,
 } from "./paleo-viewshed";
 import { partitionUnifiedMarkers } from "@/domain/map/ghost-dots";
 import { projectMapMarkers } from "@/domain/map/markers";
@@ -385,5 +386,135 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
     );
     expect(css).toMatch(/display:\s*inline-flex\s*!important/);
     expect(css).toMatch(/position:\s*absolute/);
+  });
+
+  it("12. Tour navigation (O(1)) wraps circularly across all viewshed spots and wires prev/next/select/expand actions", () => {
+    expect(resolveViewshedTourNav("unknown-spot-id")).toBeNull();
+    expect(resolveViewshedTourNav("toString")).toBeNull();
+
+    const firstId = PALEO_VIEWSHED_MANIFEST.spotOrder[0]!;
+    const lastId = PALEO_VIEWSHED_MANIFEST.spotOrder[PALEO_VIEWSHED_MANIFEST.spotOrder.length - 1]!;
+    const firstNav = resolveViewshedTourNav(firstId)!;
+    const lastNav = resolveViewshedTourNav(lastId)!;
+
+    expect(firstNav.currentIndex).toBe(0);
+    expect(firstNav.total).toBe(PALEO_VIEWSHED_MANIFEST.spotOrder.length);
+    expect(firstNav.prevSpotId).toBe(lastId);
+    expect(lastNav.nextSpotId).toBe(firstId);
+
+    const kashiiSpot = resolveViewshedForSpot(firstId)!;
+    const html = renderToStaticMarkup(
+      createElement(PaleoViewshedCard, { spotId: firstId, onSelectSpot: () => {} }),
+    );
+    expect(html).toContain('data-viewshed-expand="true"');
+    expect(html).toContain('data-testid="paleo-viewshed-tour"');
+    expect(html).toContain('data-viewshed-tour="prev"');
+    expect(html).toContain('data-viewshed-tour="next"');
+
+    const onSelectSpot = vi.fn();
+    const onOpenLightbox = vi.fn();
+    const tree = PaleoViewshedCardView({
+      spot: kashiiSpot,
+      viewMode: "diorama",
+      seaMix: 1,
+      visibleOnly: false,
+      activeLandmarkName: null,
+      sliderId: "tour-slider",
+      tourNav: firstNav,
+      onNavigateSpot: onSelectSpot,
+      onOpenLightbox,
+      onChangeViewMode: () => {},
+      onChangeSeaMix: () => {},
+      onToggleVisibleOnly: () => {},
+      onFocusLandmark: () => {},
+      onSelectLandmark: () => {},
+    });
+
+    const nextBtn = collectElements(
+      tree,
+      (props, type) => type === "button" && props["data-viewshed-tour"] === "next",
+    )[0]!;
+    (nextBtn.props.onClick as (ev: { stopPropagation: () => void }) => void)({
+      stopPropagation: () => {},
+    });
+    expect(onSelectSpot).toHaveBeenCalledWith(firstNav.nextSpotId);
+
+    const expandBtn = collectElements(
+      tree,
+      (props, type) => type === "button" && props["data-viewshed-expand"] === "true",
+    )[0]!;
+    (expandBtn.props.onClick as (ev: { stopPropagation: () => void }) => void)({
+      stopPropagation: () => {},
+    });
+    expect(onOpenLightbox).toHaveBeenCalledTimes(1);
+  });
+
+  it("13. Landmark hover/leave syncs targetSpotId to 2D map hover highlights symmetrically across all 3 inspectors", () => {
+    const kashiiSpot = resolveViewshedForSpot("spot-kashii-gu")!;
+    const hovered: Array<readonly string[]> = [];
+
+    const tree = PaleoViewshedCardView({
+      spot: kashiiSpot,
+      viewMode: "diorama",
+      seaMix: 1,
+      visibleOnly: false,
+      activeLandmarkName: null,
+      sliderId: "hover-slider",
+      onChangeViewMode: () => {},
+      onChangeSeaMix: () => {},
+      onToggleVisibleOnly: () => {},
+      onFocusLandmark: (name) => {
+        const lm = kashiiSpot.dioramaLandmarks.find((item) => item.name === name);
+        hovered.push(lm?.targetSpotId ? [lm.targetSpotId] : []);
+      },
+      onLeaveLandmark: () => hovered.push([]),
+      onSelectLandmark: () => {},
+    });
+
+    const targetPin = collectElements(
+      tree,
+      (props, type) =>
+        type === "button" && props["data-viewshed-target-spot"] === "spot-shikaumi-jinja",
+    )[0]!;
+    (targetPin.props.onMouseEnter as () => void)();
+    (targetPin.props.onMouseLeave as () => void)();
+    expect(hovered).toEqual([["spot-shikaumi-jinja"], []]);
+
+    const reviewDir = path.resolve(__dirname, "../app/review");
+    for (const file of [
+      "atlas-spot-inspector.tsx",
+      "atlas-map-inspector.tsx",
+      "stratum-map-inspector.tsx",
+      "atlas-workspace.tsx",
+    ]) {
+      const content = fs.readFileSync(path.join(reviewDir, file), "utf8");
+      expect(content, `${file} must wire onHoverSpotIds`).toContain("onHoverSpotIds");
+    }
+  });
+
+  it("14. Lightbox uses native <dialog> (showModal, closedby='any', h1 aria-labelledby, backdrop overscroll guard) and workspace guards Escape", () => {
+    const reviewDir = path.resolve(__dirname, "../app/review");
+    const tsx = fs.readFileSync(path.join(reviewDir, "paleo-viewshed-lightbox.tsx"), "utf8");
+    const css = fs.readFileSync(path.join(reviewDir, "paleo-viewshed-lightbox.module.css"), "utf8");
+    const workspace = fs.readFileSync(path.join(reviewDir, "atlas-workspace.tsx"), "utf8");
+
+    expect(tsx).toContain("<dialog");
+    expect(tsx).toContain("showModal()");
+    expect(tsx).toContain('closedby: "any"');
+    expect(tsx).toContain("closedBy");
+    expect(tsx).toContain("dialog.returnValue = \"\"");
+    expect(tsx).toContain("<h1");
+    expect(tsx).toContain("aria-labelledby=");
+    expect(tsx).not.toContain('role="dialog"');
+    expect(tsx).not.toContain("aria-modal");
+
+    expect(css).toContain(":modal");
+    expect(css).toContain("::backdrop");
+    expect(css).toMatch(/overscroll-behavior:\s*contain/);
+    expect(css).toMatch(/overflow:\s*hidden/);
+    expect(css).not.toMatch(/^\.lightboxDialog\s*\{[^}]*display:/m);
+    expect(css).toContain(".lightboxDialog[open]");
+
+    expect(workspace).toContain('document.querySelector("dialog[open]")');
   });
 });

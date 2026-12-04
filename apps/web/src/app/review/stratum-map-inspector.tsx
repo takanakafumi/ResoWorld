@@ -27,6 +27,7 @@ export type StratumMapInspectorProps = {
   surfaceResolution?: SurfaceHorizonResolution;
   onClose: () => void;
   onSelectSpot?: (spotId: string) => void;
+  onHoverSpotIds?: (spotIds: readonly string[]) => void;
   onSelectLens?: (lensId: string, topicId?: string) => void;
   activeArtifactOverlay?: ArtifactOverlayId;
   onSelectArtifactOverlay?: (overlayId: ArtifactOverlayId) => void;
@@ -45,6 +46,7 @@ export function StratumMapInspector({
   surfaceResolution,
   onClose,
   onSelectSpot,
+  onHoverSpotIds,
   onSelectLens,
   activeArtifactOverlay = "none",
   onSelectArtifactOverlay,
@@ -169,7 +171,7 @@ export function StratumMapInspector({
         <SanctuaryComplexCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
 
         {/* 古代視界（Plan B ジオラマ・海面比較） */}
-        <PaleoViewshedCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
+        <PaleoViewshedCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} onHoverSpotIds={onHoverSpotIds} />
 
         {/* 神社・主祭神・由緒情報（deityContext） */}
         {deityContext ? (

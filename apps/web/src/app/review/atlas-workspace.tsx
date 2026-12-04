@@ -186,6 +186,9 @@ export function AtlasWorkspace({
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (typeof document !== "undefined" && document.querySelector("dialog[open]")) {
+        return;
+      }
       const target = event.target as HTMLElement | null;
       if (
         target &&
@@ -371,7 +374,8 @@ export function AtlasWorkspace({
                 surfaceResolution={ws.surfaceHorizonIndex.bySpotId.get(ws.selectedSpot.id)}
                 activeArtifactOverlay={activeArtifactOverlay}
                 onSelectArtifactOverlay={setActiveArtifactOverlay}
-                onSelectSpot={ws.selectSpot}
+                onSelectSpot={handleSelectSpotWithCamera}
+                onHoverSpotIds={setHoveredSpotIds}
                 onSelectLens={(lensId, topicId) => {
                   handleSelectRecognitionLens(lensId, topicId);
                 }}
@@ -387,7 +391,8 @@ export function AtlasWorkspace({
                 selectedConnectionId={ws.selectedConnection?.id}
                 activeArtifactOverlay={activeArtifactOverlay}
                 onSelectArtifactOverlay={setActiveArtifactOverlay}
-                onSelectSpot={ws.selectSpot}
+                onSelectSpot={handleSelectSpotWithCamera}
+                onHoverSpotIds={setHoveredSpotIds}
                 onClose={() => {
                   ws.setSpotInspectorOpen(false);
                   ws.dispatchSelection({ type: "clear-focus", preserveCamera: true });
@@ -538,6 +543,7 @@ export function AtlasWorkspace({
           }
           onClearFocus={() => ws.dispatchSelection({ type: "clear-focus", preserveCamera: true })}
           onSelectSpot={handleSelectSpotWithCamera}
+          onHoverSpotIds={setHoveredSpotIds}
           onSelectConnection={ws.selectConnection}
           onUpdatePositionStatus={ws.updatePositionStatus}
           onUpdateConnectionStatus={ws.updateConnectionStatus}

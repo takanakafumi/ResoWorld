@@ -22,6 +22,72 @@
   flex-wrap: wrap;
 }
 
+.viewshedHeaderActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.viewshedExpandBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 217, 152, 0.45);
+  background: rgba(244, 217, 152, 0.14);
+  color: #f4d998;
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.viewshedExpandBtn:hover,
+.viewshedExpandBtn:focus-visible {
+  border-color: #f4d998;
+  background: rgba(244, 217, 152, 0.25);
+  outline: 2px solid #f4d998;
+  outline-offset: 1px;
+}
+
+.viewshedTourBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.viewshedTourBtn {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(104, 199, 189, 0.34);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e6fffb;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.viewshedTourBtn:hover,
+.viewshedTourBtn:focus-visible {
+  border-color: #f4d998;
+  color: #fff8e6;
+}
+
+.viewshedTourSelect {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(11, 18, 32, 0.9);
+  color: #f8fafc;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .viewshedTitleRow {
   display: flex;
   align-items: center;
@@ -257,11 +323,7 @@
   block-size: var(--slider-track-size);
   border: 0;
   border-radius: var(--slider-track-radius);
-  background: linear-gradient(
-    var(--slider-direction),
-    var(--slider-fill-color) var(--slider-progress, 100%),
-    var(--slider-track-color) var(--slider-progress, 100%)
-  );
+  background: linear-gradient(var(--slider-direction), var(--slider-fill-color) var(--slider-progress, 100%), var(--slider-track-color) var(--slider-progress, 100%));
 }
 
 .viewshedRangeInput::-webkit-slider-thumb {
@@ -269,9 +331,7 @@
   appearance: none;
   inline-size: var(--slider-thumb-size);
   block-size: var(--slider-thumb-size);
-  margin-block-start: calc(
-    (var(--slider-track-size) - var(--slider-thumb-size)) / 2
-  );
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
   border: 0;
   border-radius: var(--slider-thumb-radius);
   background: var(--slider-thumb-color);

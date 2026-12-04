@@ -60,6 +60,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
   suggestionStatuses,
   onClearFocus,
   onSelectSpot,
+  onHoverSpotIds,
   onSelectConnection,
   onUpdatePositionStatus,
   onUpdateConnectionStatus,
@@ -88,6 +89,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
   surfaceResolution?: SurfaceHorizonResolution;
   onClearFocus: () => void;
   onSelectSpot: (spotId: string) => void;
+  onHoverSpotIds?: (spotIds: readonly string[]) => void;
   onSelectConnection: (connection: ReviewAtlasConnection) => void;
   onUpdatePositionStatus: (spotId: string, status: "confirmed" | "rejected") => void;
   onUpdateConnectionStatus: (connectionId: string, status: "confirmed" | "suggested" | "rejected") => void;
@@ -365,7 +367,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
 
           <SanctuaryComplexCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
 
-          <PaleoViewshedCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
+          <PaleoViewshedCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} onHoverSpotIds={onHoverSpotIds} />
 
           {(() => {
             const deityContext = resolveSpotDeityContext(selectedSpot);

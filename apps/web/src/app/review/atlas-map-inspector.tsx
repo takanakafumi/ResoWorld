@@ -36,6 +36,7 @@ export type AtlasMapInspectorProps = {
   selectedConnectionId?: string;
   onClose: () => void;
   onSelectSpot?: (spotId: string) => void;
+  onHoverSpotIds?: (spotIds: readonly string[]) => void;
   onSelectConnection: (connection: ReviewAtlasConnection) => void;
   onSelectLens?: (lensId: string, topicId?: string) => void;
   onReturnToOverview: () => void;
@@ -50,6 +51,7 @@ export function AtlasMapInspector({
   selectedConnectionId,
   onClose,
   onSelectSpot,
+  onHoverSpotIds,
   onSelectConnection,
   onSelectLens,
   onReturnToOverview,
@@ -158,7 +160,7 @@ export function AtlasMapInspector({
 
       <SanctuaryComplexCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
 
-      <PaleoViewshedCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
+      <PaleoViewshedCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} onHoverSpotIds={onHoverSpotIds} />
 
       {/* 主祭神・神格情報 */}
       {deityContext ? (

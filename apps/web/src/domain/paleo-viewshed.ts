@@ -117,3 +117,58 @@ export function filterViewshedLandmarks(
 ): PaleoViewshedLandmark[] {
   return visibleOnly ? landmarks.filter((lm) => lm.visible) : [...landmarks];
 }
+
+export type PaleoViewshedTourItem = {
+  spotId: string;
+  name: string;
+  title: string;
+  index: number;
+};
+
+export type PaleoViewshedTourNav = {
+  currentIndex: number;
+  total: number;
+  prevSpotId: string;
+  prevName: string;
+  nextSpotId: string;
+  nextName: string;
+  items: readonly PaleoViewshedTourItem[];
+};
+
+const PALEO_VIEWSHED_TOUR_ITEMS: readonly PaleoViewshedTourItem[] =
+  PALEO_VIEWSHED_MANIFEST.spotOrder
+    .map((spotId, index) => {
+      const entry = resolveViewshedForSpot(spotId);
+      if (!entry) return null;
+      return {
+        spotId,
+        name: entry.observer.name,
+        title: entry.title,
+        index,
+      };
+    })
+    .filter((item): item is PaleoViewshedTourItem => item !== null);
+
+const PALEO_VIEWSHED_INDEX_BY_ID: ReadonlyMap<string, number> = new Map(
+  PALEO_VIEWSHED_TOUR_ITEMS.map((item) => [item.spotId, item.index]),
+);
+
+/** O(1) ルックアップ：3D古代視界対応スポット間の巡回（前へ／次へ／一覧）メタ情報を返す */
+export function resolveViewshedTourNav(spotId: string): PaleoViewshedTourNav | null {
+  const index = PALEO_VIEWSHED_INDEX_BY_ID.get(spotId);
+  const total = PALEO_VIEWSHED_TOUR_ITEMS.length;
+  if (index === undefined || total === 0) return null;
+
+  const prevItem = PALEO_VIEWSHED_TOUR_ITEMS[(index - 1 + total) % total]!;
+  const nextItem = PALEO_VIEWSHED_TOUR_ITEMS[(index + 1) % total]!;
+
+  return {
+    currentIndex: index,
+    total,
+    prevSpotId: prevItem.spotId,
+    prevName: prevItem.name,
+    nextSpotId: nextItem.spotId,
+    nextName: nextItem.name,
+    items: PALEO_VIEWSHED_TOUR_ITEMS,
+  };
+}

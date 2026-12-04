@@ -1,15 +1,19 @@
 "use client";
 
-import { memo, useId, useState, type CSSProperties } from "react";
+import { memo, useCallback, useEffect, useId, useState, type CSSProperties } from "react";
 import {
   PALEO_VIEWSHED_MANIFEST,
   filterViewshedLandmarks,
+  hasViewshedForSpot,
   resolveViewshedForSpot,
   resolveViewshedScenarioPair,
+  resolveViewshedTourNav,
   type PaleoViewshedLandmark,
   type PaleoViewshedSpot,
+  type PaleoViewshedTourNav,
 } from "@/domain/paleo-viewshed";
 import { getAssetPath } from "./map-style";
+import { PaleoViewshedLightbox } from "./paleo-viewshed-lightbox";
 import styles from "./paleo-viewshed-card.module.css";
 
 export type PaleoViewshedViewMode = "eye" | "diorama";
@@ -17,19 +21,25 @@ export type PaleoViewshedViewMode = "eye" | "diorama";
 export type PaleoViewshedCardProps = {
   spotId: string;
   onSelectSpot?: (spotId: string) => void;
+  onHoverSpotIds?: (spotIds: readonly string[]) => void;
 };
 
 export type PaleoViewshedCardViewProps = {
   spot: PaleoViewshedSpot;
+  variant?: "inline" | "lightbox";
   viewMode: PaleoViewshedViewMode;
   seaMix: number;
   visibleOnly: boolean;
   activeLandmarkName: string | null;
   sliderId: string;
+  tourNav?: PaleoViewshedTourNav | null;
+  onNavigateSpot?: (spotId: string) => void;
+  onOpenLightbox?: () => void;
   onChangeViewMode: (mode: PaleoViewshedViewMode) => void;
   onChangeSeaMix: (value: number) => void;
   onToggleVisibleOnly: (visibleOnly: boolean) => void;
   onFocusLandmark: (name: string) => void;
+  onLeaveLandmark?: () => void;
   onSelectLandmark: (landmark: PaleoViewshedLandmark) => void;
 };
 
@@ -39,15 +49,20 @@ function stopPointerDown(event: { stopPropagation: () => void }): void {
 
 export function PaleoViewshedCardView({
   spot,
+  variant = "inline",
   viewMode,
   seaMix,
   visibleOnly,
   activeLandmarkName,
   sliderId,
+  tourNav,
+  onNavigateSpot,
+  onOpenLightbox,
   onChangeViewMode,
   onChangeSeaMix,
   onToggleVisibleOnly,
   onFocusLandmark,
+  onLeaveLandmark,
   onSelectLandmark,
 }: PaleoViewshedCardViewProps) {
   const pair = resolveViewshedScenarioPair(spot);
@@ -77,20 +92,94 @@ export function PaleoViewshedCardView({
   return (
     <section
       className={styles.viewshedCard}
-      data-testid="paleo-viewshed-card"
+      data-testid={variant === "lightbox" ? "paleo-viewshed-card-lightbox" : "paleo-viewshed-card"}
       data-spot-id={spot.spotId}
       aria-label={`${spot.title}の古代視界`}
     >
-      <div className={styles.viewshedHeader}>
-        <div>
-          <div className={styles.viewshedTitleRow}>
-            <span aria-hidden="true">🏔️</span>
-            <span>{spot.title}</span>
+      {variant === "inline" ? (
+        <div className={styles.viewshedHeader}>
+          <div>
+            <div className={styles.viewshedTitleRow}>
+              <span aria-hidden="true">🏔️</span>
+              <span>{spot.title}</span>
+            </div>
+            <p className={styles.viewshedSubtitle}>{spot.subtitle}</p>
           </div>
-          <p className={styles.viewshedSubtitle}>{spot.subtitle}</p>
+          <div className={styles.viewshedHeaderActions}>
+            <span className={styles.viewshedBadge}>古代視界</span>
+            {onOpenLightbox ? (
+              <button
+                type="button"
+                data-viewshed-expand="true"
+                className={styles.viewshedExpandBtn}
+                aria-label="3D古代視界を拡大表示"
+                onPointerDown={stopPointerDown}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onOpenLightbox();
+                }}
+              >
+                <span aria-hidden="true">⤢</span>
+                <span>拡大</span>
+              </button>
+            ) : null}
+          </div>
         </div>
-        <span className={styles.viewshedBadge}>古代視界</span>
-      </div>
+      ) : null}
+
+      {tourNav && tourNav.total > 1 && onNavigateSpot ? (
+        <nav
+          className={styles.viewshedTourBar}
+          aria-label="3D古代視界スポット巡回"
+          data-testid="paleo-viewshed-tour"
+        >
+          <button
+            type="button"
+            data-viewshed-tour="prev"
+            className={styles.viewshedTourBtn}
+            title={`前へ: ${tourNav.prevName}`}
+            aria-label={`前の3D地点: ${tourNav.prevName}`}
+            onPointerDown={stopPointerDown}
+            onClick={(event) => {
+              event.stopPropagation();
+              onNavigateSpot(tourNav.prevSpotId);
+            }}
+          >
+            ‹ 前へ
+          </button>
+          <select
+            data-viewshed-tour="select"
+            className={styles.viewshedTourSelect}
+            aria-label="3D視界スポットを選択"
+            value={spot.spotId}
+            onPointerDown={stopPointerDown}
+            onChange={(event) => {
+              event.stopPropagation();
+              onNavigateSpot(event.target.value);
+            }}
+          >
+            {tourNav.items.map((item) => (
+              <option key={item.spotId} value={item.spotId}>
+                {item.index + 1}/{tourNav.total} {item.name}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            data-viewshed-tour="next"
+            className={styles.viewshedTourBtn}
+            title={`次へ: ${tourNav.nextName}`}
+            aria-label={`次の3D地点: ${tourNav.nextName}`}
+            onPointerDown={stopPointerDown}
+            onClick={(event) => {
+              event.stopPropagation();
+              onNavigateSpot(tourNav.nextSpotId);
+            }}
+          >
+            次へ ›
+          </button>
+        </nav>
+      ) : null}
 
       <div className={styles.viewshedToolbar}>
         <div className={styles.viewshedSegmented} role="group" aria-label="視点切替">
@@ -254,6 +343,8 @@ export function PaleoViewshedCardView({
                 onPointerDown={stopPointerDown}
                 onMouseEnter={() => onFocusLandmark(landmark.name)}
                 onFocus={() => onFocusLandmark(landmark.name)}
+                onMouseLeave={() => onLeaveLandmark?.()}
+                onBlur={() => onLeaveLandmark?.()}
                 onClick={(event) => {
                   event.stopPropagation();
                   onSelectLandmark(landmark);
@@ -342,6 +433,8 @@ export function PaleoViewshedCardView({
               onPointerDown={stopPointerDown}
               onMouseEnter={() => onFocusLandmark(landmark.name)}
               onFocus={() => onFocusLandmark(landmark.name)}
+              onMouseLeave={() => onLeaveLandmark?.()}
+              onBlur={() => onLeaveLandmark?.()}
               onClick={(event) => {
                 event.stopPropagation();
                 onSelectLandmark(landmark);
@@ -410,45 +503,124 @@ export function PaleoViewshedCardView({
   );
 }
 
+function getInitialSeaMix(spot: PaleoViewshedSpot): number {
+  const pair = resolveViewshedScenarioPair(spot);
+  return pair && spot.defaultScenarioTag === pair.elevatedScenario.tag ? 1 : 0;
+}
+
 function PaleoViewshedCardInner({
   spot,
   onSelectSpot,
+  onHoverSpotIds,
 }: {
   spot: PaleoViewshedSpot;
   onSelectSpot?: (spotId: string) => void;
+  onHoverSpotIds?: (spotIds: readonly string[]) => void;
 }) {
-  const sliderId = useId();
-  const pair = resolveViewshedScenarioPair(spot);
-  const initialMix = pair && spot.defaultScenarioTag === pair.elevatedScenario.tag ? 1 : 0;
+  const inlineSliderId = useId();
+  const lightboxSliderId = useId();
+  const tourNav = resolveViewshedTourNav(spot.spotId);
 
+  const [trackedSpotId, setTrackedSpotId] = useState(spot.spotId);
   const [viewMode, setViewMode] = useState<PaleoViewshedViewMode>("diorama");
-  const [seaMix, setSeaMix] = useState<number>(initialMix);
+  const [seaMix, setSeaMix] = useState<number>(() => getInitialSeaMix(spot));
   const [visibleOnly, setVisibleOnly] = useState<boolean>(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
   const [activeLandmarkName, setActiveLandmarkName] = useState<string | null>(
     spot.dioramaLandmarks[0]?.name ?? null,
   );
 
-  const handleSelectLandmark = (landmark: PaleoViewshedLandmark) => {
-    setActiveLandmarkName(landmark.name);
-    if (landmark.targetSpotId && onSelectSpot) {
-      onSelectSpot(landmark.targetSpotId);
-    }
+  if (trackedSpotId !== spot.spotId) {
+    setTrackedSpotId(spot.spotId);
+    setSeaMix(getInitialSeaMix(spot));
+    setActiveLandmarkName(
+      (viewMode === "eye" ? spot.eyeLandmarks : spot.dioramaLandmarks)[0]?.name ?? null,
+    );
+  }
+
+  useEffect(() => {
+    return () => {
+      onHoverSpotIds?.([]);
+    };
+  }, [spot.spotId, onHoverSpotIds]);
+
+  const handleFocusLandmark = useCallback(
+    (name: string) => {
+      setActiveLandmarkName(name);
+      if (!onHoverSpotIds) return;
+      const currentLandmarks =
+        viewMode === "eye" ? spot.eyeLandmarks : spot.dioramaLandmarks;
+      const match = currentLandmarks.find((lm) => lm.name === name);
+      onHoverSpotIds(match?.targetSpotId ? [match.targetSpotId] : []);
+    },
+    [onHoverSpotIds, viewMode, spot.eyeLandmarks, spot.dioramaLandmarks],
+  );
+
+  const handleLeaveLandmark = useCallback(() => {
+    onHoverSpotIds?.([]);
+  }, [onHoverSpotIds]);
+
+  const handleSelectLandmark = useCallback(
+    (landmark: PaleoViewshedLandmark) => {
+      setActiveLandmarkName(landmark.name);
+      if (landmark.targetSpotId && onSelectSpot) {
+        onHoverSpotIds?.([]);
+        if (isLightboxOpen && !hasViewshedForSpot(landmark.targetSpotId)) {
+          setIsLightboxOpen(false);
+        }
+        onSelectSpot(landmark.targetSpotId);
+      }
+    },
+    [onSelectSpot, onHoverSpotIds, isLightboxOpen],
+  );
+
+  const handleNavigateSpot = useCallback(
+    (targetSpotId: string) => {
+      if (!onSelectSpot || targetSpotId === spot.spotId) return;
+      onHoverSpotIds?.([]);
+      onSelectSpot(targetSpotId);
+    },
+    [onSelectSpot, onHoverSpotIds, spot.spotId],
+  );
+
+  const sharedViewProps = {
+    spot,
+    viewMode,
+    seaMix,
+    visibleOnly,
+    activeLandmarkName,
+    tourNav,
+    onNavigateSpot: onSelectSpot ? handleNavigateSpot : undefined,
+    onChangeViewMode: setViewMode,
+    onChangeSeaMix: setSeaMix,
+    onToggleVisibleOnly: setVisibleOnly,
+    onFocusLandmark: handleFocusLandmark,
+    onLeaveLandmark: handleLeaveLandmark,
+    onSelectLandmark: handleSelectLandmark,
   };
 
   return (
-    <PaleoViewshedCardView
-      spot={spot}
-      viewMode={viewMode}
-      seaMix={seaMix}
-      visibleOnly={visibleOnly}
-      activeLandmarkName={activeLandmarkName}
-      sliderId={sliderId}
-      onChangeViewMode={setViewMode}
-      onChangeSeaMix={setSeaMix}
-      onToggleVisibleOnly={setVisibleOnly}
-      onFocusLandmark={setActiveLandmarkName}
-      onSelectLandmark={handleSelectLandmark}
-    />
+    <>
+      <PaleoViewshedCardView
+        {...sharedViewProps}
+        variant="inline"
+        sliderId={inlineSliderId}
+        onOpenLightbox={() => setIsLightboxOpen(true)}
+      />
+      <PaleoViewshedLightbox
+        open={isLightboxOpen}
+        spot={spot}
+        onClose={() => setIsLightboxOpen(false)}
+      >
+        {isLightboxOpen ? (
+          <PaleoViewshedCardView
+            {...sharedViewProps}
+            variant="lightbox"
+            sliderId={lightboxSliderId}
+          />
+        ) : null}
+      </PaleoViewshedLightbox>
+    </>
   );
 }
 
@@ -459,9 +631,16 @@ function PaleoViewshedCardInner({
 export const PaleoViewshedCard = memo(function PaleoViewshedCard({
   spotId,
   onSelectSpot,
+  onHoverSpotIds,
 }: PaleoViewshedCardProps) {
   const spot = resolveViewshedForSpot(spotId);
   if (!spot) return null;
 
-  return <PaleoViewshedCardInner key={spot.spotId} spot={spot} onSelectSpot={onSelectSpot} />;
+  return (
+    <PaleoViewshedCardInner
+      spot={spot}
+      onSelectSpot={onSelectSpot}
+      onHoverSpotIds={onHoverSpotIds}
+    />
+  );
 });
