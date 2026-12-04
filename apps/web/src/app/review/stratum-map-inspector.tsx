@@ -16,6 +16,7 @@ import { useDraggablePanel } from "./use-draggable-panel";
 import { StratigraphicColumnCard, StratumIndicatorDots } from "./stratigraphic-column-card";
 import { StratigraphyProfileCard } from "./stratigraphy-profile-card";
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
+import { PaleoViewshedCard } from "./paleo-viewshed-card";
 import styles from "./atlas.module.css";
 
 export type StratumMapInspectorProps = {
@@ -166,6 +167,9 @@ export function StratumMapInspector({
       >
         {/* 複合聖域階層（Ontology Lv.3 part_of） */}
         <SanctuaryComplexCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
+
+        {/* 古代視界（Plan B ジオラマ・海面比較） */}
+        <PaleoViewshedCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
 
         {/* 神社・主祭神・由緒情報（deityContext） */}
         {deityContext ? (

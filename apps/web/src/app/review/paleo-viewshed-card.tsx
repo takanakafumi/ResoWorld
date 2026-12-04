@@ -96,21 +96,6 @@ export function PaleoViewshedCardView({
         <div className={styles.viewshedSegmented} role="group" aria-label="視点切替">
           <button
             type="button"
-            data-viewshed-mode="eye"
-            aria-pressed={viewMode === "eye"}
-            className={`${styles.viewshedSegmentBtn} ${
-              viewMode === "eye" ? styles.viewshedSegmentBtnActive : ""
-            }`}
-            onPointerDown={stopPointerDown}
-            onClick={(event) => {
-              event.stopPropagation();
-              onChangeViewMode("eye");
-            }}
-          >
-            地上視界 (1:1)
-          </button>
-          <button
-            type="button"
             data-viewshed-mode="diorama"
             aria-pressed={viewMode === "diorama"}
             className={`${styles.viewshedSegmentBtn} ${
@@ -123,6 +108,21 @@ export function PaleoViewshedCardView({
             }}
           >
             鳥瞰ジオラマ
+          </button>
+          <button
+            type="button"
+            data-viewshed-mode="eye"
+            aria-pressed={viewMode === "eye"}
+            className={`${styles.viewshedSegmentBtn} ${
+              viewMode === "eye" ? styles.viewshedSegmentBtnActive : ""
+            }`}
+            onPointerDown={stopPointerDown}
+            onClick={(event) => {
+              event.stopPropagation();
+              onChangeViewMode("eye");
+            }}
+          >
+            地上視界 (1:1)
           </button>
         </div>
 
@@ -421,11 +421,11 @@ function PaleoViewshedCardInner({
   const pair = resolveViewshedScenarioPair(spot);
   const initialMix = pair && spot.defaultScenarioTag === pair.elevatedScenario.tag ? 1 : 0;
 
-  const [viewMode, setViewMode] = useState<PaleoViewshedViewMode>("eye");
+  const [viewMode, setViewMode] = useState<PaleoViewshedViewMode>("diorama");
   const [seaMix, setSeaMix] = useState<number>(initialMix);
   const [visibleOnly, setVisibleOnly] = useState<boolean>(false);
   const [activeLandmarkName, setActiveLandmarkName] = useState<string | null>(
-    spot.eyeLandmarks[0]?.name ?? null,
+    spot.dioramaLandmarks[0]?.name ?? null,
   );
 
   const handleSelectLandmark = (landmark: PaleoViewshedLandmark) => {

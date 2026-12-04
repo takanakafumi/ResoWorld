@@ -108,28 +108,30 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
     expect(html).toBe("");
   });
 
-  it("5. PaleoViewshedCard renders aspect-ratio, basePath-prefixed images, diorama SVG rays, and source warning", () => {
+  it("5. PaleoViewshedCard defaults to diorama mode with SVG rays, supports eye mode switch, and prefixes basePath images", () => {
     const kashiiSpot = resolveViewshedForSpot("spot-kashii-gu")!;
     expect(kashiiSpot).not.toBeNull();
 
     const prevBasePath = process.env.NEXT_PUBLIC_BASE_PATH;
     process.env.NEXT_PUBLIC_BASE_PATH = "/ResoWorld";
     try {
-      const eyeHtml = renderToStaticMarkup(
+      const defaultDioramaHtml = renderToStaticMarkup(
         createElement(PaleoViewshedCard, { spotId: "spot-kashii-gu" }),
       );
-      expect(eyeHtml).toContain("香椎宮からの古代視界");
-      expect(eyeHtml).toContain("aspect-ratio:1440 / 600");
-      expect(eyeHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/eye-0m.webp");
-      expect(eyeHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/eye-5m.webp");
-      expect(eyeHtml).toContain(PALEO_VIEWSHED_MANIFEST.source);
-      expect(eyeHtml).toContain(PALEO_VIEWSHED_MANIFEST.sourceUrl);
-      expect(eyeHtml).toContain(PALEO_VIEWSHED_MANIFEST.warning);
+      expect(defaultDioramaHtml).toContain("香椎宮からの古代視界");
+      expect(defaultDioramaHtml).toContain("aspect-ratio:1280 / 720");
+      expect(defaultDioramaHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/diorama-0m.webp");
+      expect(defaultDioramaHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/diorama-5m.webp");
+      expect(defaultDioramaHtml).toContain("<svg");
+      expect(defaultDioramaHtml).toContain("<line");
+      expect(defaultDioramaHtml).toContain(PALEO_VIEWSHED_MANIFEST.source);
+      expect(defaultDioramaHtml).toContain(PALEO_VIEWSHED_MANIFEST.sourceUrl);
+      expect(defaultDioramaHtml).toContain(PALEO_VIEWSHED_MANIFEST.warning);
 
-      const dioramaHtml = renderToStaticMarkup(
+      const eyeHtml = renderToStaticMarkup(
         createElement(PaleoViewshedCardView, {
           spot: kashiiSpot,
-          viewMode: "diorama",
+          viewMode: "eye",
           seaMix: 1,
           visibleOnly: false,
           activeLandmarkName: null,
@@ -141,10 +143,9 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
           onSelectLandmark: () => {},
         }),
       );
-      expect(dioramaHtml).toContain("aspect-ratio:1280 / 720");
-      expect(dioramaHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/diorama-5m.webp");
-      expect(dioramaHtml).toContain("<svg");
-      expect(dioramaHtml).toContain("<line");
+      expect(eyeHtml).toContain("aspect-ratio:1440 / 600");
+      expect(eyeHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/eye-5m.webp");
+      expect(eyeHtml).not.toContain("<svg");
     } finally {
       if (prevBasePath === undefined) {
         delete process.env.NEXT_PUBLIC_BASE_PATH;
@@ -154,7 +155,22 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
     }
   });
 
-  it("6. Filtering and clicking landmarks dispatches onSelectSpot(targetSpotId) and respects obstructed filter", () => {
+  it("6. All three workspace spot inspectors (Overview, Stratum, and Lens) mount PaleoViewshedCard symmetrically", () => {
+    const reviewDir = path.resolve(__dirname, "../app/review");
+    for (const inspectorFile of [
+      "atlas-spot-inspector.tsx",
+      "atlas-map-inspector.tsx",
+      "stratum-map-inspector.tsx",
+    ]) {
+      const content = fs.readFileSync(path.join(reviewDir, inspectorFile), "utf8");
+      expect(
+        content,
+        `${inspectorFile} must render <PaleoViewshedCard /> for tri-mode symmetry`,
+      ).toContain("<PaleoViewshedCard");
+    }
+  });
+
+  it("7. Filtering and clicking landmarks dispatches onSelectSpot(targetSpotId) and respects obstructed filter", () => {
     const usaSpot = resolveViewshedForSpot("usa-jingu")!;
     const allEye = filterViewshedLandmarks(usaSpot.eyeLandmarks, false);
     const visibleOnlyEye = filterViewshedLandmarks(usaSpot.eyeLandmarks, true);
