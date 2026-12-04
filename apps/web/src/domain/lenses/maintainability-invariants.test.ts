@@ -387,4 +387,31 @@ describe("Maintainability Ratchet Guards (Structural CI Enforcement)", () => {
       .filter(Boolean);
     expect(escapeEffectDeps).not.toContain("fieldSearch");
   });
+
+  it("Invariant M7: Governance rule files stay within harness size budget and avoid duplication (SSOT = AGENTS.md)", () => {
+    const webRoot = path.resolve(SRC_ROOT, "..");
+    const repoRoot = path.resolve(webRoot, "../..");
+    const agentsPath = path.join(repoRoot, "AGENTS.md");
+    const geminiPath = path.join(repoRoot, "GEMINI.md");
+
+    const agentsSrc = fs.readFileSync(agentsPath, "utf8");
+    const geminiSrc = fs.readFileSync(geminiPath, "utf8");
+
+    const agentsBytes = Buffer.byteLength(agentsSrc, "utf8");
+    const geminiBytes = Buffer.byteLength(geminiSrc, "utf8");
+
+    expect(
+      agentsBytes,
+      `AGENTS.md (${agentsBytes} B) must stay <= 16,000 B so DoD and ADR index are never truncated by the harness (~23.8 KB limit)`,
+    ).toBeLessThanOrEqual(16_000);
+    expect(agentsSrc).toContain("Definition of Done");
+    expect(agentsSrc).toContain("旧 ①");
+    expect(agentsSrc).toContain("旧 ㉗");
+
+    expect(
+      geminiBytes,
+      `GEMINI.md (${geminiBytes} B) must remain a lightweight SSOT pointer (<= 1,500 B), not a duplicate copy of AGENTS.md`,
+    ).toBeLessThanOrEqual(1_500);
+    expect(geminiSrc).toContain("AGENTS.md");
+  });
 });
