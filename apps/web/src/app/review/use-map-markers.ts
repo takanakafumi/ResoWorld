@@ -13,7 +13,11 @@ import {
   type MapViewportBounds,
 } from "@/domain/map/ghost-dots";
 import { findVisitedSpotAtScreenPoint } from "@/domain/map/hit-testing";
-import { projectMapMarkers, type TopicMapScope } from "@/domain/map/markers";
+import {
+  projectMapMarkers,
+  shouldShowMarkerViewshedBadge,
+  type TopicMapScope,
+} from "@/domain/map/markers";
 import type { MapNatureFilter, SpotEpistemicNature } from "@/domain/map/spot-presentation";
 import type {
   ExplorationSuggestionStatus,
@@ -186,7 +190,7 @@ export function useMapMarkers({
     const cls = classesRef.current;
 
     for (const marker of domMarkers) {
-      const showMarkerViewshed = showViewshedBadges && Boolean(marker.hasViewshed);
+      const showMarkerViewshed = shouldShowMarkerViewshedBadge(marker, showViewshedBadges);
       if (!marker.isVisible) {
         const existing = currentMarkers.get(marker.id);
         if (existing) {

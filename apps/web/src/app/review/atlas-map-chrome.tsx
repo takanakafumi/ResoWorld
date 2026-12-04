@@ -111,7 +111,7 @@ export function AtlasMapHeaderToolbar({
             data-active={viewshedBadgesVisible}
             aria-pressed={viewshedBadgesVisible}
             onClick={() => onToggleViewshedBadges(!viewshedBadgesVisible)}
-            title="地図上で3D表示（鳥瞰ジオラマ・仮想海面比較）がある地点の目印表示をON/OFFします"
+            title="地図上で有効な地点のうち、3D表示（鳥瞰ジオラマ・仮想海面比較）がある地点の目印表示をON/OFFします"
           >
             <span aria-hidden="true">🏔️</span>
             <span>3D表示</span>

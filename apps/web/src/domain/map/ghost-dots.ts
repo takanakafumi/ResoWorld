@@ -94,6 +94,18 @@ export function isCoordinateInPaddedBounds(
 }
 
 /**
+ * Canvas ドットに 3D 視界リング＆バッジ（およびホバー時の "· 3D" 表記）を描画すべきかを判定する SSOT。
+ * - LENS トピック外の背景ゴーストドット（variant === "ghost"）には描画しない。
+ * - OVERVIEW 全体俯瞰の有効地点（variant === "overview"）かつツールバー「3D表示」ON のときのみ描画する。
+ */
+export function shouldShowGhostDotViewshedBadge(
+  dot: Pick<GhostDotDescriptor, "variant" | "hasViewshed">,
+  showViewshedBadges: boolean,
+): boolean {
+  return showViewshedBadges && dot.variant === "overview" && Boolean(dot.hasViewshed);
+}
+
+/**
  * 統合マーカー一覧を「HTML DOM マーカーとして描画するもの」と
  * 「軽量 2D Canvas オーバーレイへオフロードするドット」へ分離する（Issue #54・#55・STRATUM 回帰修正）。
  *
@@ -136,7 +148,7 @@ export function partitionUnifiedMarkers(
             color: marker.color,
             variant: "ghost",
             stratumCount: marker.stratumCount,
-            hasViewshed: marker.hasViewshed,
+            hasViewshed: false,
           });
           continue;
         }
@@ -163,7 +175,7 @@ export function partitionUnifiedMarkers(
             color: marker.color,
             variant: "ghost",
             stratumCount: marker.stratumCount,
-            hasViewshed: marker.hasViewshed,
+            hasViewshed: false,
           });
           continue;
         }

@@ -5,6 +5,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import {
   findNearestGhostDotAtPoint,
   projectGhostDotsToScreen,
+  shouldShowGhostDotViewshedBadge,
   type GhostDotDescriptor,
   type ProjectedGhostDot,
 } from "@/domain/map/ghost-dots";
@@ -69,7 +70,7 @@ function drawCanvasTooltipPill(
 ) {
   const baseLabel = dot.label;
   if (!baseLabel) return;
-  const text = showViewshedBadges && dot.hasViewshed ? `${baseLabel} · 3D` : baseLabel;
+  const text = shouldShowGhostDotViewshedBadge(dot, showViewshedBadges) ? `${baseLabel} · 3D` : baseLabel;
 
   ctx.save();
   ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif';
@@ -216,7 +217,7 @@ export function useGhostDotOverlay({
           hoveredDots.push(dot);
           continue;
         }
-        if (showViewshed && dot.hasViewshed) {
+        if (shouldShowGhostDotViewshedBadge(dot, showViewshed)) {
           viewshedDots.push(dot);
         }
         if (dot.variant === "overview") {

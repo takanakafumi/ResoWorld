@@ -53,6 +53,34 @@ export type TopicMapScope = {
   suggestionIds: ReadonlySet<string>;
 };
 
+/**
+ * 地図マーカーが現在ビューにおいて有効（非ゴースト・非0層減衰）であり、
+ * 3D視界バッジを描画すべきかを決定論的に判定する単一正本（SSOT）。
+ *
+ * - ツールバー「3D表示」OFF / 3D未登録 / 非表示 / 非訪問ピン → false
+ * - LENS トピック外の背景ゴースト地点（isGhost === true）→ false
+ * - STRATUM 地層フィルタ非該当の0層減衰地点（stratumCount === 0 && !isActive）→ false
+ * - OVERVIEW 全体俯瞰・LENS トピック内有効地点・STRATUM 該当層地点（および明示選択中）→ true
+ */
+export function shouldShowMarkerViewshedBadge(
+  marker: Pick<
+    MapMarkerItem,
+    "kind" | "isVisible" | "isGhost" | "isActive" | "stratumCount" | "hasViewshed"
+  >,
+  showViewshedBadges: boolean,
+): boolean {
+  if (!showViewshedBadges || !marker.hasViewshed || !marker.isVisible || marker.kind !== "visited") {
+    return false;
+  }
+  if (marker.isGhost) {
+    return false;
+  }
+  if (marker.stratumCount === 0 && !marker.isActive) {
+    return false;
+  }
+  return true;
+}
+
 export function projectMapMarkers({
   spots,
   suggestions = [],
@@ -181,7 +209,7 @@ export function projectMapMarkers({
           : isMultiStratum
             ? `${spot.name} · ${stratumCount}層重層聖域 · ${natureDef.label}`
             : `${spot.name} · ${natureDef.label} · ${presentation.label}`) +
-        (hasViewshed ? " · 🏔️ 3D視界あり" : ""),
+        (hasViewshed && !isGhost ? " · 🏔️ 3D視界あり" : ""),
       targetId: spot.id,
       positionStatus: spot.positionStatus ?? "confirmed",
       stratumCount: stratumCountBySpotId ? stratumCount : undefined,

@@ -75,6 +75,11 @@ test.describe("Pages Static Export — Tri-Mode Real-Browser Smoke (OVERVIEW / S
     await page.waitForTimeout(250);
     const l1DomVisitedCount = await page.locator('button[data-kind="visited"]').count();
     expect(l1DomVisitedCount).toBeGreaterThanOrEqual(150);
+    expect(
+      await page
+        .locator('button[data-kind="visited"][data-stratum-count="0"][data-active="false"][data-viewshed="true"]')
+        .count(),
+    ).toBe(0);
 
     // Clicking a multi-stratum marker opens STRATUM inspector; close button dismisses it
     await page.getByRole("button", { name: "全5層の累重" }).click();
@@ -102,6 +107,9 @@ test.describe("Pages Static Export — Tri-Mode Real-Browser Smoke (OVERVIEW / S
       .toBeGreaterThan(0);
     const lensDomVisitedCount = await page.locator('button[data-kind="visited"]').count();
     expect(lensDomVisitedCount).toBeLessThan(120);
+    expect(
+      await page.locator('button[data-ghost="true"][data-viewshed="true"]').count(),
+    ).toBe(0);
 
     // -------------------------------------------------------------------------
     // 4. ROUNDTRIP BACK TO STRATUM: full DOM markers & multi-stratum badges cleanly restore

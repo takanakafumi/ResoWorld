@@ -12,8 +12,8 @@ import {
   resolveViewshedScenarioPair,
   resolveViewshedTourNav,
 } from "./paleo-viewshed";
-import { partitionUnifiedMarkers } from "@/domain/map/ghost-dots";
-import { projectMapMarkers } from "@/domain/map/markers";
+import { partitionUnifiedMarkers, shouldShowGhostDotViewshedBadge } from "@/domain/map/ghost-dots";
+import { projectMapMarkers, shouldShowMarkerViewshedBadge } from "@/domain/map/markers";
 import { buildFieldSearchIndex, searchFieldTargets } from "@/domain/map/field-search";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
 import {
@@ -516,5 +516,128 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
     expect(css).toContain(".lightboxDialog[open]");
 
     expect(workspace).toContain('document.querySelector("dialog[open]")');
+  });
+
+  it("15. Restricts 3D map badges (Canvas & DOM) exclusively to active/valid spots in LENS, STRATUM, and OVERVIEW", () => {
+    const spots = (publishedDataset as { atlas: { spots: ReviewAtlasSpot[] } }).atlas.spots;
+
+    // 1. LENS mode: topic-inside viewshed spots show 3D badge, while topic-outside ghost dots suppress 3D badge (both Canvas & DOM)
+    const lensMarkers = projectMapMarkers({
+      spots,
+      suggestions: [],
+      topicScope: {
+        spotIds: new Set(["spot-kashii-gu", "usa-jingu"]),
+        suggestionIds: new Set<string>(),
+      },
+      natureFilter: "all",
+    });
+
+    const lensPartition = partitionUnifiedMarkers(lensMarkers, {
+      mode: "lens-topic",
+    });
+
+    for (const insideId of ["spot-kashii-gu", "usa-jingu"]) {
+      const domMarker = lensPartition.domMarkers.find((m) => m.id === insideId);
+      expect(domMarker, `${insideId} must remain in domMarkers`).toBeDefined();
+      expect(domMarker?.isGhost).toBe(false);
+      expect(domMarker?.title).toContain("3D視界あり");
+      expect(shouldShowMarkerViewshedBadge(domMarker!, true)).toBe(true);
+      expect(shouldShowMarkerViewshedBadge(domMarker!, false)).toBe(false);
+    }
+
+    const expectedOutsideIds = PALEO_VIEWSHED_MANIFEST.spotOrder.filter(
+      (id) => id !== "spot-kashii-gu" && id !== "usa-jingu",
+    );
+    expect(expectedOutsideIds.length).toBeGreaterThanOrEqual(4);
+    for (const outsideId of expectedOutsideIds) {
+      const ghostDot = lensPartition.ghostDots.find((d) => d.id === outsideId);
+      expect(ghostDot, `${outsideId} must be offloaded to ghostDots`).toBeDefined();
+      expect(ghostDot?.variant).toBe("ghost");
+      expect(ghostDot?.hasViewshed).toBe(false);
+      expect(shouldShowGhostDotViewshedBadge(ghostDot!, true)).toBe(false);
+      // Even if a spot marker explicitly retained hasViewshed, isGhost suppresses title & badge
+      const rawMarker = lensMarkers.find((m) => m.id === outsideId)!;
+      expect(rawMarker.isGhost).toBe(true);
+      expect(rawMarker.title).not.toContain("3D視界あり");
+      expect(shouldShowMarkerViewshedBadge(rawMarker, true)).toBe(false);
+    }
+
+    // Even when a topic-outside ghost spot is temporarily clicked/focused, isGhost stays true so no 3D badge leaks
+    const clickedGhostMarkers = projectMapMarkers({
+      spots,
+      suggestions: [],
+      selectedSpotId: "spot-import-3048de44",
+      topicScope: {
+        spotIds: new Set(["spot-kashii-gu", "usa-jingu"]),
+        suggestionIds: new Set<string>(),
+      },
+      natureFilter: "all",
+    });
+    const clickedGhostMarker = clickedGhostMarkers.find((m) => m.id === "spot-import-3048de44")!;
+    expect(clickedGhostMarker.isGhost).toBe(true);
+    expect(clickedGhostMarker.isActive).toBe(true);
+    expect(shouldShowMarkerViewshedBadge(clickedGhostMarker, true)).toBe(false);
+
+    // Defense-in-depth on Canvas badge helper even if variant="ghost" somehow carried hasViewshed=true
+    expect(
+      shouldShowGhostDotViewshedBadge({ variant: "ghost", hasViewshed: true }, true),
+    ).toBe(false);
+
+    // 2. STRATUM mode: matching stratum spot shows 3D badge; dimmed 0-layer spot suppresses unless explicitly active
+    const stratumCounts = new Map<string, number>([["spot-kashii-gu", 3]]);
+    const stratumMarkers = projectMapMarkers({
+      spots,
+      suggestions: [],
+      stratumCountBySpotId: stratumCounts,
+      natureFilter: "all",
+    });
+    const kashiiStratum = stratumMarkers.find((m) => m.id === "spot-kashii-gu")!;
+    const usaDimmedStratum = stratumMarkers.find((m) => m.id === "usa-jingu")!;
+    expect(shouldShowMarkerViewshedBadge(kashiiStratum, true)).toBe(true);
+    expect(usaDimmedStratum.stratumCount).toBe(0);
+    expect(usaDimmedStratum.isActive).toBe(false);
+    expect(shouldShowMarkerViewshedBadge(usaDimmedStratum, true)).toBe(false);
+
+    const usaSelectedInStratum = projectMapMarkers({
+      spots,
+      suggestions: [],
+      selectedSpotId: "usa-jingu",
+      stratumCountBySpotId: stratumCounts,
+      natureFilter: "all",
+    }).find((m) => m.id === "usa-jingu")!;
+    expect(usaSelectedInStratum.isActive).toBe(true);
+    expect(shouldShowMarkerViewshedBadge(usaSelectedInStratum, true)).toBe(true);
+
+    // 3. OVERVIEW mode: wide-zoom Canvas dots and close-zoom DOM pins retain 3D badges when active
+    const overviewMarkers = projectMapMarkers({
+      spots,
+      suggestions: [],
+      natureFilter: "all",
+    });
+    const wideOverviewPartition = partitionUnifiedMarkers(overviewMarkers, {
+      mode: "overview",
+      zoom: 7.5,
+      bounds: { west: 128.5, south: 31.0, east: 136.0, north: 36.0 },
+    });
+    const activeOverviewDots = wideOverviewPartition.ghostDots.filter((d) =>
+      shouldShowGhostDotViewshedBadge(d, true),
+    );
+    expect(activeOverviewDots.map((d) => d.id).sort()).toEqual(
+      [...PALEO_VIEWSHED_MANIFEST.spotOrder].sort(),
+    );
+    expect(
+      wideOverviewPartition.ghostDots.some((d) => shouldShowGhostDotViewshedBadge(d, false)),
+    ).toBe(false);
+
+    const kashiiOverviewDom = overviewMarkers.find((m) => m.id === "spot-kashii-gu")!;
+    expect(shouldShowMarkerViewshedBadge(kashiiOverviewDom, true)).toBe(true);
+
+    // 4. Static wiring integrity: Canvas overlay & DOM markers both enforce the SSOT predicates
+    const reviewDir = path.resolve(__dirname, "../app/review");
+    const overlaySrc = fs.readFileSync(path.join(reviewDir, "use-ghost-dot-overlay.ts"), "utf8");
+    const markersHookSrc = fs.readFileSync(path.join(reviewDir, "use-map-markers.ts"), "utf8");
+    expect(overlaySrc).toContain("shouldShowGhostDotViewshedBadge(");
+    expect(overlaySrc).not.toMatch(/showViewshed\s*&&\s*dot\.hasViewshed/);
+    expect(markersHookSrc).toContain("shouldShowMarkerViewshedBadge(");
   });
 });
