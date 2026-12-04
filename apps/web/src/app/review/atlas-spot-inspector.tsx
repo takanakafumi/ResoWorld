@@ -24,6 +24,7 @@ import {
 } from "./stratigraphy-profile-card";
 import { StratigraphicColumnCard } from "./stratigraphic-column-card";
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
+import { PaleoViewshedCard } from "./paleo-viewshed-card";
 import { AtlasLensDirectory } from "./atlas-lens-directory";
 import type { StratumResolutionContext } from "@/domain/review/stratum-types";
 import type { SurfaceHorizonResolution } from "@/domain/knowledge/surface-horizon";
@@ -363,6 +364,8 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
           </p>
 
           <SanctuaryComplexCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
+
+          <PaleoViewshedCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
 
           {(() => {
             const deityContext = resolveSpotDeityContext(selectedSpot);

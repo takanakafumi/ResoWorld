@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "spots": [
+    {
+      "spotId": "spot-kashii-gu",
+      "title": "香椎宮からの古代視界",
+      "subtitle": "古香椎潟・博多湾・志賀島・福岡平野の遠望ライン",
+      "observer": {
+        "name": "香椎宮（香椎廟）",
+        "lat": 33.6542,
+        "lon": 130.4492,
+        "eyeOffsetM": 28.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 258.0,
+        "pitchDeg": -0.4,
+        "fovDeg": 82.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": 8200.0,
+        "offsetNorthM": -8800.0,
+        "altitudeM": 4400.0,
+        "targetEastM": -4800.0,
+        "targetNorthM": 200.0,
+        "targetZM": 120.0,
+        "fovDeg": 54.0,
+        "zExag": 2.4
+      },
+      "landmarks": [
+        {
+          "name": "志賀海神社（志賀島）",
+          "lat": 33.6692,
+          "lon": 130.3128,
+          "peakSearchM": 600,
+          "targetSpotId": "spot-shikaumi-jinja"
+        },
+        {
+          "name": "能古島",
+          "lat": 33.6197,
+          "lon": 130.3017,
+          "peakSearchM": 900
+        },
+        {
+          "name": "玄界島",
+          "lat": 33.6872,
+          "lon": 130.2336,
+          "peakSearchM": 2500
+        },
+        {
+          "name": "筑前国一宮 住吉神社",
+          "lat": 33.5861,
+          "lon": 130.4142,
+          "targetSpotId": "spot-sumiyoshi-hakata"
+        },
+        {
+          "name": "立花山 (367m)",
+          "lat": 33.6814,
+          "lon": 130.4664,
+          "peakSearchM": 1400
+        },
+        {
+          "name": "油山 (597m)",
+          "lat": 33.5142,
+          "lon": 130.3639,
+          "peakSearchM": 1600
+        },
+        {
+          "name": "宝満宮 竈門神社（上宮・宝満山）",
+          "lat": 33.5398,
+          "lon": 130.5690,
+          "peakSearchM": 1800,
+          "targetSpotId": "spot-kamado-jinja-jogu"
+        }
+      ]
+    },
+    {
+      "spotId": "usa-jingu",
+      "title": "宇佐神宮からの古代視界",
+      "subtitle": "御許山・両子山・国東半島開析谷と宇佐古海岸",
+      "observer": {
+        "name": "宇佐神宮（上宮・小倉山）",
+        "lat": 33.5218,
+        "lon": 131.3743,
+        "eyeOffsetM": 8.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 110.0,
+        "pitchDeg": 2.2,
+        "fovDeg": 86.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": -9200.0,
+        "offsetNorthM": 8800.0,
+        "altitudeM": 5200.0,
+        "targetEastM": 8600.0,
+        "targetNorthM": 600.0,
+        "targetZM": 240.0,
+        "fovDeg": 54.0,
+        "zExag": 2.4
+      },
+      "landmarks": [
+        {
+          "name": "御許山・大元神社 (647m)",
+          "lat": 33.4894,
+          "lon": 131.4250,
+          "peakSearchM": 2500,
+          "targetSpotId": "omoto-jinja"
+        },
+        {
+          "name": "両子山・両子寺 (721m)",
+          "lat": 33.5831,
+          "lon": 131.6011,
+          "peakSearchM": 3500,
+          "targetSpotId": "futagoji"
+        },
+        {
+          "name": "熊野磨崖仏",
+          "lat": 33.5414,
+          "lon": 131.5036,
+          "targetSpotId": "kumano-magaibutsu"
+        },
+        {
+          "name": "文殊仙寺・国東山系",
+          "lat": 33.6050,
+          "lon": 131.6530,
+          "peakSearchM": 2500
+        },
+        {
+          "name": "周防灘（古海岸）",
+          "lat": 33.5850,
+          "lon": 131.3650
+        }
+      ]
+    }
+  ]
+}

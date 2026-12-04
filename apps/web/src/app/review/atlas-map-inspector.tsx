@@ -11,6 +11,7 @@ import {
 import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-profiles";
 import { resolveSpotArtifactOverlays, type ArtifactOverlayId } from "@/domain/archaeology/artifact-overlay-types";
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
+import { PaleoViewshedCard } from "./paleo-viewshed-card";
 import { useDraggablePanel } from "./use-draggable-panel";
 import styles from "./atlas.module.css";
 
@@ -156,6 +157,8 @@ export function AtlasMapInspector({
       ) : null}
 
       <SanctuaryComplexCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
+
+      <PaleoViewshedCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
 
       {/* 主祭神・神格情報 */}
       {deityContext ? (
