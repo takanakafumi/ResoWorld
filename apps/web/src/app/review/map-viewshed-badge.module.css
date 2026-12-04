@@ -5,12 +5,12 @@
   margin-left: 4px;
   padding: 1px 5px;
   border-radius: 999px;
-  background: rgba(10, 40, 42, 0.92);
-  border: 1px solid rgba(104, 199, 189, 0.85);
-  box-shadow: 0 0 6px rgba(104, 199, 189, 0.45);
-  color: #8eece2;
+  background: #0b3b3e;
+  border: 1.5px solid #5eead4;
+  box-shadow: 0 0 8px rgba(94, 234, 212, 0.72), 0 2px 6px rgba(0, 0, 0, 0.65);
+  color: #ccfbf1;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.03em;
   line-height: 1.1;
@@ -19,6 +19,17 @@
 }
 
 .mapViewshedMarker {
-  border-color: rgba(104, 199, 189, 0.85);
-  box-shadow: 0 0 0 1px rgba(104, 199, 189, 0.35), 0 4px 12px rgba(0, 0, 0, 0.45);
+  border-color: rgba(94, 234, 212, 0.9);
+  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.45), 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Override atlas.module.css `> * { display: none; }` in collapsed-dot mode (STRATUM / OVERVIEW / non-connected pins) */
+.mapViewshedMarker[data-connected="false"]:not([data-active="true"]):not(:hover) > .mapViewshedBadge {
+  display: inline-flex !important;
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-left: 0;
+  z-index: 15;
 }

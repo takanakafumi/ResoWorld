@@ -12,7 +12,7 @@ const FILTER_TABS: ReadonlyArray<{ id: FieldSearchFilter; label: string }> = [
   { id: "all", label: "すべて" },
   { id: "visited", label: "既訪" },
   { id: "suggestion", label: "探索候補" },
-  { id: "viewshed", label: "🏔️ 古代視界" },
+  { id: "viewshed", label: "🏔️ 3D視界" },
 ];
 
 export const MapFieldSearchDrawer = memo(function MapFieldSearchDrawer({
@@ -155,9 +155,9 @@ export const MapFieldSearchDrawer = memo(function MapFieldSearchDrawer({
                     <span
                       className={drawerStyles.viewshedBadge}
                       data-viewshed-badge="true"
-                      title="古代視界（鳥瞰ジオラマ・仮想海面比較）あり"
+                      title="3D表示（鳥瞰ジオラマ・仮想海面比較）あり"
                     >
-                      🏔️ 古代視界
+                      🏔️ 3D
                     </span>
                   ) : null}
                   <span className={drawerStyles.badge} data-kind={item.kind}>

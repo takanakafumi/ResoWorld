@@ -181,7 +181,7 @@ export function projectMapMarkers({
           : isMultiStratum
             ? `${spot.name} · ${stratumCount}層重層聖域 · ${natureDef.label}`
             : `${spot.name} · ${natureDef.label} · ${presentation.label}`) +
-        (hasViewshed ? " · 🏔️ 古代視界あり" : ""),
+        (hasViewshed ? " · 🏔️ 3D視界あり" : ""),
       targetId: spot.id,
       positionStatus: spot.positionStatus ?? "confirmed",
       stratumCount: stratumCountBySpotId ? stratumCount : undefined,

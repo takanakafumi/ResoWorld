@@ -194,7 +194,7 @@ export function AtlasMapHeaderToolbar({
               <option value="candidates_only">未訪問候補地 ({natureCounts.candidates_only})</option>
             ) : null}
             {natureCounts.viewshed_only > 0 ? (
-              <option value="viewshed_only">🏔️ 古代視界ありのみ ({natureCounts.viewshed_only})</option>
+              <option value="viewshed_only">🏔️ 3D視界ありのみ ({natureCounts.viewshed_only})</option>
             ) : null}
           </select>
         </div>

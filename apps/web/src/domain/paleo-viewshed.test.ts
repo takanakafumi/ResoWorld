@@ -236,7 +236,7 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
     const kashiiMarker = markersAll.find((m) => m.id === "spot-kashii-gu");
     const nonViewshedMarker = markersAll.find((m) => !PALEO_VIEWSHED_MANIFEST.spotOrder.includes(m.id));
     expect(kashiiMarker?.hasViewshed).toBe(true);
-    expect(kashiiMarker?.title).toContain("🏔️ 古代視界あり");
+    expect(kashiiMarker?.title).toContain("🏔️ 3D視界あり");
     expect(nonViewshedMarker?.hasViewshed).toBe(false);
 
     // Wide-zoom overview ghost dots carry hasViewshed so Canvas renders 3D ring + pill tag even before zooming in
@@ -310,7 +310,8 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
         onClose: () => {},
       }),
     );
-    expect(drawerHtml).toContain("🏔️ 古代視界");
+    expect(drawerHtml).toContain("🏔️ 3D視界");
+    expect(drawerHtml).toContain("🏔️ 3D");
     expect(drawerHtml).toContain('data-viewshed-badge="true"');
     expect(drawerHtml).toContain("香椎宮");
     expect(drawerHtml).toContain("宇佐神宮");
@@ -374,5 +375,15 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
       createElement(AtlasMapHeaderToolbar, { ...commonProps, viewshedBadgesVisible: false }),
     );
     expect(htmlOff).toContain('aria-pressed="false"');
+  });
+
+  it("11. Collapsed dot CSS override keeps 3D badge visible even when atlas.module.css hides children under data-connected=false", () => {
+    const cssPath = path.resolve(__dirname, "../app/review/map-viewshed-badge.module.css");
+    const css = fs.readFileSync(cssPath, "utf8");
+    expect(css).toContain(
+      '.mapViewshedMarker[data-connected="false"]:not([data-active="true"]):not(:hover) > .mapViewshedBadge',
+    );
+    expect(css).toMatch(/display:\s*inline-flex\s*!important/);
+    expect(css).toMatch(/position:\s*absolute/);
   });
 });

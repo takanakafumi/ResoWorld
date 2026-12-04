@@ -32,29 +32,29 @@ function drawRoundedRectPath(
 
 function drawViewshedCanvasBadge(ctx: CanvasRenderingContext2D, dot: ProjectedGhostDot) {
   ctx.save();
-  // Outer teal halo ring around the spot dot
+  // Outer bright teal halo ring around the spot dot
   ctx.beginPath();
-  ctx.arc(dot.x, dot.y, 9.5, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(104, 199, 189, 0.24)";
+  ctx.arc(dot.x, dot.y, 10, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(94, 234, 212, 0.28)";
   ctx.fill();
-  ctx.strokeStyle = "#68c7bd";
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "#5eead4";
+  ctx.lineWidth = 1.6;
   ctx.stroke();
 
   // Crisp 3D pill tag directly above the dot
-  const pillW = 24;
-  const pillH = 14;
+  const pillW = 26;
+  const pillH = 15;
   const x = dot.x - pillW / 2;
-  const y = dot.y - 24;
-  drawRoundedRectPath(ctx, x, y, pillW, pillH, 7);
-  ctx.fillStyle = "rgba(7, 24, 24, 0.92)";
+  const y = dot.y - 25;
+  drawRoundedRectPath(ctx, x, y, pillW, pillH, 7.5);
+  ctx.fillStyle = "#0b3b3e";
   ctx.fill();
-  ctx.strokeStyle = "#68c7bd";
-  ctx.lineWidth = 1.1;
+  ctx.strokeStyle = "#5eead4";
+  ctx.lineWidth = 1.3;
   ctx.stroke();
 
-  ctx.fillStyle = "#8eece2";
-  ctx.font = '800 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  ctx.fillStyle = "#ccfbf1";
+  ctx.font = '800 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText("3D", dot.x, y + pillH / 2 + 0.5);

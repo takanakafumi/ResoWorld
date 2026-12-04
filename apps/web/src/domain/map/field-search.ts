@@ -94,7 +94,7 @@ export function buildFieldSearchIndex(
         spot.region,
         spot.kind,
         spot.id,
-        hasViewshed ? "古代視界 viewshed ジオラマ" : "",
+        hasViewshed ? "古代視界 3D視界 viewshed ジオラマ" : "",
       ]
         .filter(Boolean)
         .join(" "),
