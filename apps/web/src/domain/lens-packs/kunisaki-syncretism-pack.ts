@@ -90,7 +90,7 @@ export const kunisakiSyncretismPack = LensKnowledgePackSchema.parse({
       label: "両子寺",
       aliases: ["両子寺奥の院", "六郷満山総持院 両子寺"],
       description: "国東半島中央の両子山山腹に位置し、六郷満山寺院群を統括した総持院。岩窟・霊水・神・仏が同一空間に重なる奥の院景観を留める。",
-      coordinates: { latitude: 33.586, longitude: 131.57 },
+      coordinates: { latitude: 33.573882, longitude: 131.603059 },
       primarySpotId: "futagoji",
     },
     {
@@ -99,7 +99,7 @@ export const kunisakiSyncretismPack = LensKnowledgePackSchema.parse({
       label: "熊野磨崖仏",
       aliases: ["熊野磨崖仏（国東）"],
       description: "岸壁に刻まれた巨大な大日如来・不動明王の磨崖仏と、その上部に鎮座する熊野神社が明治の神仏分離を経ても同一信仰空間として残る聖地。",
-      coordinates: { latitude: 33.472, longitude: 131.526 },
+      coordinates: { latitude: 33.478083, longitude: 131.525639 },
       primarySpotId: "kumano-magaibutsu",
     },
     {

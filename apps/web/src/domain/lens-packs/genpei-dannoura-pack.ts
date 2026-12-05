@@ -144,7 +144,7 @@ export const genpeiDannouraPack = LensKnowledgePackSchema.parse({
       label: "赤間神宮",
       aliases: ["阿弥陀寺", "安徳天皇阿弥陀寺陵", "赤間宮"],
       description: "壇ノ浦に入水した安徳天皇を祀り、境内に平家七盛塚と阿弥陀寺陵を擁する関門海峡北岸の鎮魂聖地。",
-      coordinates: { latitude: 33.9575, longitude: 130.9482 },
+      coordinates: { latitude: 33.959729, longitude: 130.948526 },
     },
     {
       id: "dannoura-battlefield",

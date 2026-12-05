@@ -72,6 +72,11 @@ const BASE_MANIFEST: TravelogueIngestManifest = {
       kind: "弥生環濠集落遺跡",
       latitude: 33.3270916,
       longitude: 130.3842637,
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "佐賀県神埼郡吉野ヶ里町田手1843 吉野ヶ里歴史公園",
+        verifiedAt: "2026-12-01",
+      },
     },
     {
       id: "spot-yodohime-jinja",
@@ -80,6 +85,11 @@ const BASE_MANIFEST: TravelogueIngestManifest = {
       kind: "神社",
       latitude: 33.32627,
       longitude: 130.268321,
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "佐賀県佐賀市大和町大字川上1 與止日女神社",
+        verifiedAt: "2026-12-01",
+      },
     },
   ],
   claims: [
@@ -157,6 +167,7 @@ describe("ingestTravelogue canonical pipeline", () => {
     expect(first.summary.ingestedClaimCount).toBe(2);
     expect(first.summary.totalSpots).toBe(2);
     expect(first.summary.totalJourneys).toBe(1);
+    expect(first.summary.unverifiedCoordinateSpotIds).toEqual([]);
 
     // Every claim carries deterministic observed_place + exact quote & SHA-256
     for (const claim of first.dataset.claims) {
@@ -165,10 +176,11 @@ describe("ingestTravelogue canonical pipeline", () => {
       expect(claim.evidence[0]?.passage.passageSha256).toMatch(/^[a-f0-9]{64}$/);
     }
 
-    // Spots are confirmed visited-place with clean physical kinds
+    // Spots are confirmed visited-place with verified coordinateSource and clean physical kinds
     for (const spot of first.dataset.atlas.spots) {
       expect(spot.mapRole).toBe("visited-place");
       expect(spot.positionStatus).toBe("confirmed");
+      expect(spot.coordinateSource?.provider).toBe("gsi-geocoder");
     }
 
     // Itinerary connection complies with ADR-0028
@@ -199,6 +211,72 @@ describe("ingestTravelogue canonical pipeline", () => {
     expect(second.summary.totalClaims).toBe(first.summary.totalClaims);
     expect(second.summary.totalJourneys).toBe(first.summary.totalJourneys);
     expect(second.summary.totalSuggestions).toBe(first.summary.totalSuggestions);
+  });
+
+  it("keeps positionStatus as candidate when coordinateSource is missing or unverified, and promotes to confirmed once verified provenance is supplied", () => {
+    const manifestMissingSource: TravelogueIngestManifest = {
+      ...BASE_MANIFEST,
+      spots: BASE_MANIFEST.spots.map((spot) => ({
+        id: spot.id,
+        name: spot.name,
+        region: spot.region,
+        kind: spot.kind,
+        latitude: spot.latitude,
+        longitude: spot.longitude,
+      })),
+    };
+    const withoutSource = ingestTravelogue({
+      dataset: makeBaseDataset(),
+      rawText: SAMPLE_TRAVELOGUE,
+      manifest: manifestMissingSource,
+      runGovernanceAudit: false,
+    });
+    expect(withoutSource.summary.unverifiedCoordinateSpotIds).toEqual([
+      "spot-yoshinogari-site",
+      "spot-yodohime-jinja",
+    ]);
+    for (const spot of withoutSource.dataset.atlas.spots) {
+      expect(spot.mapRole).toBe("visited-place");
+      expect(spot.positionStatus).toBe("candidate");
+      expect(spot.coordinateSource).toBeUndefined();
+    }
+
+    const manifestExplicitUnverified: TravelogueIngestManifest = {
+      ...BASE_MANIFEST,
+      spots: BASE_MANIFEST.spots.map((spot) => ({
+        ...spot,
+        coordinateSource: {
+          provider: "unverified" as const,
+          reference: "LLM推定座標（要現地確認）",
+        },
+      })),
+    };
+    const withUnverified = ingestTravelogue({
+      dataset: makeBaseDataset(),
+      rawText: SAMPLE_TRAVELOGUE,
+      manifest: manifestExplicitUnverified,
+      runGovernanceAudit: false,
+    });
+    expect(withUnverified.summary.unverifiedCoordinateSpotIds).toEqual([
+      "spot-yoshinogari-site",
+      "spot-yodohime-jinja",
+    ]);
+    for (const spot of withUnverified.dataset.atlas.spots) {
+      expect(spot.positionStatus).toBe("candidate");
+      expect(spot.coordinateSource?.provider).toBe("unverified");
+    }
+
+    const promoted = ingestTravelogue({
+      dataset: withUnverified.dataset,
+      rawText: SAMPLE_TRAVELOGUE,
+      manifest: BASE_MANIFEST,
+      runGovernanceAudit: false,
+    });
+    expect(promoted.summary.unverifiedCoordinateSpotIds).toEqual([]);
+    for (const spot of promoted.dataset.atlas.spots) {
+      expect(spot.positionStatus).toBe("confirmed");
+      expect(spot.coordinateSource?.provider).toBe("gsi-geocoder");
+    }
   });
 
   it("enforces structural guards against absolute local paths, status-polluted kind, and invalid suggestion topic scoping", () => {

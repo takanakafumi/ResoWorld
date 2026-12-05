@@ -738,8 +738,8 @@
       "region": "国東",
       "kind": "磨崖仏・神社",
       "siteCategory": "temple",
-      "latitude": 33.472,
-      "longitude": 131.526,
+      "latitude": 33.478083,
+      "longitude": 131.525639,
       "claimIds": [
         "KN-003",
         "KN-004",
@@ -748,7 +748,12 @@
         "KN-014"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "heritage-db",
+        "reference": "国指定史跡・重要文化財 熊野磨崖仏 大分県豊後高田市田染平野2546-3（GSI逆ジオコード 44209 田染平野確認）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "futagoji",
@@ -756,8 +761,8 @@
       "region": "国東",
       "kind": "寺院・山岳霊場",
       "siteCategory": "temple",
-      "latitude": 33.586,
-      "longitude": 131.57,
+      "latitude": 33.573882,
+      "longitude": 131.603059,
       "claimIds": [
         "KN-005",
         "KN-006",
@@ -771,7 +776,12 @@
         "KN-020"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME/Zenrin 大分県国東市安岐町両子1548（GSI逆ジオコード 44214 安岐町両子確認）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "spot-geocode-888466064767",
@@ -923,7 +933,12 @@
         "claim-ef79640e36a9f1edc321"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "関門海峡 関門橋中央径間（山口県下関市・福岡県北九州市門司区）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "spot-geocode-6bfff94bb6e4",
@@ -1824,7 +1839,12 @@
         "claim-eadf340abc9ca0032eb3"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "heritage-db",
+        "reference": "国宝・世界遺産 厳島神社 広島県廿日市市宮島町1-1（潮間帯社殿）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "spot-import-fec07e77",
@@ -2417,14 +2437,19 @@
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・製塩遺構",
       "siteCategory": "shrine",
-      "latitude": 33.6865,
-      "longitude": 130.4285,
+      "latitude": 33.692551,
+      "longitude": 130.417162,
       "claimIds": [
         "claim-shika-003",
         "claim-shika-004"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳 福岡県福岡市東区塩浜1-37-16（GSI逆ジオコード 40131 塩浜一丁目確認）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "spot-mitoma-watatsumi",
@@ -2446,8 +2471,8 @@
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・海浜祭祀",
       "siteCategory": "shrine",
-      "latitude": 33.6822,
-      "longitude": 130.4075,
+      "latitude": 33.691149,
+      "longitude": 130.406496,
       "claimIds": [
         "claim-shika-006",
         "claim-shika-007",
@@ -2458,7 +2483,12 @@
         "claim-fcm-2026-018"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME/Zenrin 福岡県福岡市東区奈多1236（GSI逆ジオコード 40131 大字奈多確認）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "spot-ohtake-shrine",
@@ -2466,14 +2496,19 @@
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・岩盤丘陵古墳",
       "siteCategory": "archaeological_site",
-      "latitude": 33.6668,
-      "longitude": 130.3452,
+      "latitude": 33.656435,
+      "longitude": 130.335577,
       "claimIds": [
         "claim-shika-008",
         "claim-shika-009"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳 福岡県福岡市東区大岳3-24-10（GSI逆ジオコード 40131 大岳三丁目確認）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "spot-shikaumi-jinja",
@@ -2535,7 +2570,12 @@
         "claim-shika-016"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "志賀海神社 沖津宮 福岡県福岡市東区勝馬（岩礁・満潮時海没小島）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "spot-hatta-tenma-kifune",
@@ -3078,8 +3118,8 @@
       "region": "福岡県 · 太宰府市・大野城市",
       "kind": "古代防衛施設・関門・古代官道",
       "siteCategory": "archaeological_site",
-      "latitude": 33.5186,
-      "longitude": 130.5056,
+      "latitude": 33.521972,
+      "longitude": 130.49878,
       "claimIds": [
         "claim-fukuoka-008",
         "claim-fukuoka-009",
@@ -3093,7 +3133,12 @@
         "claim-fcm-2026-018"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME 水城館 福岡県太宰府市国分2-1-1（GSI逆ジオコード 40221 国分二丁目確認）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "spot-sugatamii-kinukake-tenmangu",
@@ -3305,15 +3350,20 @@
       "region": "福岡県 · 福岡市東区志賀島",
       "kind": "中世戦跡・供養塔",
       "siteCategory": "historic_site",
-      "latitude": 33.6841,
-      "longitude": 130.3087,
+      "latitude": 33.66428,
+      "longitude": 130.294962,
       "claimIds": [
         "claim-shika-moko-001",
         "claim-shika-moko-002",
         "claim-shika-moko-003"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME/Zenrin 福岡県福岡市東区志賀島（GSI逆ジオコード 40131 大字志賀島確認）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "spot-sumiyoshi-hakata",
@@ -3437,8 +3487,8 @@
       "region": "福岡県 · 福岡市東区香椎浜",
       "kind": "神社・海上祭祀",
       "siteCategory": "shrine",
-      "latitude": 33.6608,
-      "longitude": 130.4328,
+      "latitude": 33.661275,
+      "longitude": 130.429524,
       "claimIds": [
         "claim-kashii-011",
         "claim-kashii-012",
@@ -3446,7 +3496,12 @@
         "claim-kashii-016"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳 福岡県福岡市東区香椎浜・博多湾海上小島（御島）",
+        "verifiedAt": "2026-12-04"
+      }
     },
     {
       "id": "spot-kashii-furumiya-shrine",

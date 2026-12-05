@@ -1,4 +1,5 @@
 import type { Claim } from "@/domain/knowledge/schema";
+import type { CoordinateSource } from "@/domain/map/coordinate-provenance";
 import type { SiteCategory } from "@/domain/ontology/site-category";
 import type { DataTransportPolicy } from "@/domain/transport/policy";
 
@@ -19,6 +20,8 @@ export type ReviewAtlasSpot = {
   claimIds: string[];
   mapRole?: "visited-place" | "area-context" | "candidate-place";
   positionStatus?: "candidate" | "confirmed" | "rejected";
+  /** Authoritative coordinate provenance (orthogonal to mapRole and positionStatus; Issue #60) */
+  coordinateSource?: CoordinateSource;
 };
 
 export type ReviewConnectionFacet = {

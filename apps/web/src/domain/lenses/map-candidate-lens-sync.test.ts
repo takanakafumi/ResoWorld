@@ -347,8 +347,8 @@ describe("MAP Candidate to LENS Node Synchronization", () => {
     expect(umiLensScene.camera.mode).toBe("point");
     if (umiLensScene.camera.mode === "point") {
       expect(umiLensScene.camera.label).toBe("宇美八幡宮");
-      expect(umiLensScene.camera.point.latitude).toBeCloseTo(33.5678, 3);
-      expect(umiLensScene.camera.point.longitude).toBeCloseTo(130.5123, 3);
+      expect(umiLensScene.camera.point.latitude).toBeCloseTo(33.570378, 3);
+      expect(umiLensScene.camera.point.longitude).toBeCloseTo(130.508894, 3);
       expect(umiLensScene.camera.panCamera).toBe(true);
     }
 

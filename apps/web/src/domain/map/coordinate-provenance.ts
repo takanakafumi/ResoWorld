@@ -1,0 +1,59 @@
+import { z } from "zod";
+
+/**
+ * 座標根拠（Provenance-First Coordinate Governance / Issue #60）
+ *
+ * 座標の正確性は外部検査ツールの判定都合（陸・海など）をドメイン型へ逆流させるのではなく、
+ * 入口での一次根拠（coordinateSource）の明示と記録によって担保する。
+ */
+export const COORDINATE_SOURCE_PROVIDERS = [
+  "gsi-geocoder",
+  "official-poi",
+  "heritage-db",
+  "field-gps",
+  "osm-verified",
+  "unverified",
+] as const;
+
+export const CoordinateSourceProviderSchema = z.enum(COORDINATE_SOURCE_PROVIDERS);
+export type CoordinateSourceProvider = z.infer<typeof CoordinateSourceProviderSchema>;
+
+export const CoordinateSourceSchema = z.object({
+  provider: CoordinateSourceProviderSchema,
+  reference: z.string().trim().min(1),
+  verifiedAt: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "verifiedAt must be YYYY-MM-DD")
+    .optional(),
+});
+
+export type CoordinateSource = z.infer<typeof CoordinateSourceSchema>;
+
+export function isVerifiedCoordinateSource(source?: CoordinateSource | null): boolean {
+  if (!source) return false;
+  const parsed = CoordinateSourceSchema.safeParse(source);
+  if (!parsed.success) return false;
+  return parsed.data.provider !== "unverified";
+}
+
+export function resolvePositionStatusFromProvenance(
+  source?: CoordinateSource | null,
+): "confirmed" | "candidate" {
+  return isVerifiedCoordinateSource(source) ? "confirmed" : "candidate";
+}
+
+export function haversineDistanceKm(
+  latA: number,
+  lonA: number,
+  latB: number,
+  lonB: number,
+): number {
+  const earthRadiusKm = 6371;
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(latB - latA);
+  const dLon = toRad(lonB - lonA);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(latA)) * Math.cos(toRad(latB)) * Math.sin(dLon / 2) ** 2;
+  return 2 * earthRadiusKm * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}

@@ -193,7 +193,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       aliases: ["香椎宮", "橿日宮", "福岡 香椎宮"],
       description: "福岡県福岡市東区香椎。仲哀天皇の行宮・橿日宮の故地。神功皇后が沙庭にて神託を受け、三韓征伐を決断した古代王権の最重要祭祀拠点。不老水が遺る。",
       primarySpotId: "spot-kashii-gu",
-      coordinates: { latitude: 33.6601, longitude: 130.4578 },
+      coordinates: { latitude: 33.6558, longitude: 130.4533 },
     },
     {
       id: "umi-hachimangu",
@@ -202,7 +202,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       aliases: ["宇美八幡宮", "宇美 八幡宮", "糟屋 宇美八幡宮"],
       description: "福岡県糟屋郡宇美町宇美。神功皇后が三韓渡航からの帰途、応神天皇を出産した聖地『宇美』に鎮座する安産信仰の総本社。国の天然記念物『湯蓋の森』『衣掛の森』のクスノキ巨樹が聳える。",
       primarySpotId: "spot-umi-hachimangu",
-      coordinates: { latitude: 33.5678, longitude: 130.5123 },
+      coordinates: { latitude: 33.570378, longitude: 130.508894 },
     },
     {
       id: "umi-obiegaura-okumiya",
@@ -211,7 +211,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       aliases: ["御胞衣ヶ浦", "宇美八幡宮 奥宮", "胞衣ヶ浦", "おほえがうら"],
       description: "福岡県糟屋郡宇美町宇美。応神天皇誕生時、宇美川の清流で御胞衣（胎盤・卵膜）を洗い、筥に納めて埋納したと伝わる奥宮。母胎排出物・胎盤を生命の源泉として祀る原初祭祀の聖域。",
       primarySpotId: "spot-umi-obiegaura-okumiya",
-      coordinates: { latitude: 33.5645, longitude: 130.5186 },
+      coordinates: { latitude: 33.572689, longitude: 130.510216 },
     },
     {
       id: "daibu-hachimangu",
@@ -385,7 +385,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       aliases: ["御島", "香椎潟御島", "御島鳥居", "御島神社（香椎浜海上の鳥居）"],
       description:
         "福岡県福岡市東区香椎浜沖合。香椎潟の海上に浮かぶ小島で綿津見神を祀る。神功皇后が三韓渡航に先立ち海水で髪を洗い男髪のみづらに結い直した伝承地。",
-      coordinates: { latitude: 33.6608, longitude: 130.4328 },
+      coordinates: { latitude: 33.661275, longitude: 130.429524 },
       primarySpotId: "spot-mishima-shrine",
     },
     {

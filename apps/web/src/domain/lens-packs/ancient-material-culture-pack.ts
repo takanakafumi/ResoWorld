@@ -153,7 +153,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "平原遺跡",
       aliases: ["伊都国王墓", "平原王墓"],
       primarySpotId: "spot-entity-d38bce00cec0036effc7",
-      coordinates: { latitude: 33.5414, longitude: 130.2447 },
+      coordinates: { latitude: 33.5423172, longitude: 130.2284282 },
     },
     {
       id: "place-wakasugiyama",

@@ -65,6 +65,13 @@ function main() {
     );
   }
 
+  if (result.summary.unverifiedCoordinateSpotIds.length > 0) {
+    console.warn(
+      "[ingest:travelogue] Coordinate provenance advisory: spots without verified coordinateSource stay at positionStatus='candidate':",
+      result.summary.unverifiedCoordinateSpotIds,
+    );
+  }
+
   if (dryRun) {
     console.log(
       "[ingest:travelogue] DRY RUN PASSED (no files written):",

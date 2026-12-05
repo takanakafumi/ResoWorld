@@ -35,8 +35,8 @@
       ],
       "description": "筑前（朝倉）（福岡県朝倉市平塚）。国史跡。筑後川流域に位置する弥生時代中期〜後期の多重環濠集落。低湿地を治水・防衛した祭殿・高床倉庫群を持つ内陸拠点集落。",
       "coordinates": {
-        "latitude": 33.4072,
-        "longitude": 130.6558
+        "latitude": 33.3958428,
+        "longitude": 130.6501853
       },
       "primarySpotId": "spot-import-608c9e65"
     },
@@ -66,8 +66,8 @@
       ],
       "description": "筑前（博多）（福岡市博多区板付）。国史跡。日本最古級の環濠集落と水田稲作遺構が発見された集落跡。夜臼式土器とともに初期農耕の展開を物語る。",
       "coordinates": {
-        "latitude": 33.5658,
-        "longitude": 130.4578
+        "latitude": 33.565445,
+        "longitude": 130.451004
       },
       "primarySpotId": "spot-itatuke-ruins"
     },
@@ -82,8 +82,8 @@
       ],
       "description": "筑前（春日）（福岡県春日市岡本）。国史跡。「奴国」の中枢とされる拠点遺跡群。ガラス器・青銅器鋳造炉跡や前漢鏡30面以上を出土した王墓（D地点）。",
       "coordinates": {
-        "latitude": 33.5358,
-        "longitude": 130.4439
+        "latitude": 33.537733,
+        "longitude": 130.449405
       },
       "primarySpotId": "spot-entity-4719c69900eeecde2958"
     },
@@ -98,8 +98,8 @@
       ],
       "description": "筑前（糸島）（福岡県糸島市三雲）。国史跡。「伊都国」の王邑と比定される拠点。三雲南小路遺跡からは前漢鏡57面、金銅製四葉座飾金具など豪華な副葬品を出土。",
       "coordinates": {
-        "latitude": 33.5414,
-        "longitude": 130.2458
+        "latitude": 33.5366,
+        "longitude": 130.2368
       },
       "primarySpotId": "spot-entity-872826ac2b5728aa7095"
     },
@@ -114,8 +114,8 @@
       ],
       "description": "筑前（糸島）（福岡県糸島市有田）。国史跡。「伊都国の女王墓」とも呼ばれる方形周溝墓。直径46.5cmの日本最大の大型内行花文鏡（超大型鏡）をはじめ大量の銅鏡が出土。",
       "coordinates": {
-        "latitude": 33.5383,
-        "longitude": 130.2294
+        "latitude": 33.5423172,
+        "longitude": 130.2284282
       },
       "primarySpotId": "spot-entity-d38bce00cec0036effc7"
     },

@@ -212,7 +212,7 @@ export const ancientChieftainsPack = LensKnowledgePackSchema.parse({
     // 地点 (Place)
     { id: "shikaumi-jinja", kind: "place", label: "志賀海神社", aliases: ["志賀島"], primarySpotId: "spot-shikaumi-jinja", coordinates: { latitude: 33.6664, longitude: 130.3129 } },
     { id: "munakata-taisha", kind: "place", label: "宗像大社 辺津宮", aliases: ["宗像大社"], primarySpotId: "munakata-taisha", coordinates: { latitude: 33.8311, longitude: 130.5144 } },
-    { id: "chikushi-jinja", kind: "place", label: "筑紫神社", aliases: [], primarySpotId: "spot-entity-20c6c6a47c1356d70583", coordinates: { latitude: 33.4735, longitude: 130.5401 } },
+    { id: "chikushi-jinja", kind: "place", label: "筑紫神社", aliases: [], primarySpotId: "spot-entity-20c6c6a47c1356d70583", coordinates: { latitude: 33.4570984, longitude: 130.5428982 } },
     { id: "iwatoyama-kofun", kind: "place", label: "岩戸山古墳", aliases: ["八女岩戸山古墳", "八女古墳群", "岩戸山古墳（磐井の墓）"], primarySpotId: "spot-iwatoyama-kofun", coordinates: { latitude: 33.229848, longitude: 130.552722 } },
     { id: "yametsuhime-shrine", kind: "place", label: "八女津媛神社", aliases: ["神の窟"], coordinates: { latitude: 33.2081, longitude: 130.7042 } },
     { id: "kora-taisha", kind: "place", label: "高良大社", aliases: ["高良山", "伊福部岳", "筑後国一宮 高良大社"], coordinates: { latitude: 33.301585, longitude: 130.565908 }, primarySpotId: "spot-kora-taisha" },

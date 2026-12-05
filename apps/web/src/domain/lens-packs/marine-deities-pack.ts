@@ -356,7 +356,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       aliases: ["御島", "香椎潟御島", "御島鳥居", "御島神社（香椎浜海上の鳥居）"],
       description:
         "福岡県福岡市東区香椎浜沖合。香椎潟の海上に浮かぶ小島で綿津見神を祀る。神功皇后が三韓渡航に先立ち海水で髪を洗い男髪のみづらに結い直した伝承地。",
-      coordinates: { latitude: 33.6608, longitude: 130.4328 },
+      coordinates: { latitude: 33.661275, longitude: 130.429524 },
       primarySpotId: "spot-mishima-shrine",
     },
     {
@@ -376,7 +376,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       aliases: ["橿日宮", "香椎廟", "香椎宮（香椎廟）"],
       description:
         "福岡県福岡市東区香椎。仲哀天皇の橿日宮址および崩御の地。神功皇后による沙庭の神託の舞台であり、博多湾東部における海神祭祀とヤマト王権が交錯する一大聖地。",
-      coordinates: { latitude: 33.6558, longitude: 130.4578 },
+      coordinates: { latitude: 33.6558, longitude: 130.4533 },
       primarySpotId: "spot-kashii-gu",
     },
     {
@@ -462,7 +462,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       aliases: ["志式神社", "奈多志式神社", "奈多・志式神社"],
       description:
         "福岡県福岡市東区奈多。海の中道基部の玄界灘海浜に鎮座。お潮井（清め砂）習俗のほか、24・25歳の青年が深夜の海で禊をして塩鯛さばきを競い、かつて勝敗に漁場の権利が賭けられた『奈多の早魚行事』を伝える海人共同体祭祀拠点。",
-      coordinates: { latitude: 33.6822, longitude: 130.4075 },
+      coordinates: { latitude: 33.691149, longitude: 130.406496 },
       primarySpotId: "spot-nata-shikishiki",
     },
     {
