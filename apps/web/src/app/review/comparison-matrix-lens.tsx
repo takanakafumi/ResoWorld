@@ -29,6 +29,7 @@ import type {
 
 import { useRef } from "react";
 import styles from "./atlas.module.css";
+import lensGraphStyles from "./lens-graph-shared.module.css";
 import localStyles from "./comparison-matrix-lens.module.css";
 import {
   ComparisonMatrixColumnTracks,
@@ -363,8 +364,8 @@ export function ComparisonMatrixLens({
 
       <div className={styles.genealogyBody}>
         {/* Sleek Compact Context Bar */}
-        <div className={styles.lensCompactContextBar}>
-          <span className={styles.topicArchetypePill}>仮説対比・マトリクス型</span>
+        <div className={lensGraphStyles.lensCompactContextBar}>
+          <span className={lensGraphStyles.topicArchetypePill}>仮説対比・マトリクス型</span>
           <strong>{topic.label || projection.title}</strong>
           <small>{columns.length}系統の並列対比</small>
         </div>
@@ -401,13 +402,13 @@ export function ComparisonMatrixLens({
             isExpanded={isExpanded}
             onToggleExpand={toggleExpand}
           />
-          <div className={styles.lensZoomHint}>
-            <span className={styles.lensZoomHintDesktop}>ドラッグで移動 · ホイールで拡大縮小</span>
-            <span className={styles.lensZoomHintMobile}>ピンチで拡大縮小 · 1本指で移動 · ダブルタップ</span>
+          <div className={lensGraphStyles.lensZoomHint}>
+            <span className={lensGraphStyles.lensZoomHintDesktop}>ドラッグで移動 · ホイールで拡大縮小</span>
+            <span className={lensGraphStyles.lensZoomHintMobile}>ピンチで拡大縮小 · 1本指で移動 · ダブルタップ</span>
           </div>
 
           <svg
-            className={styles.lensGraphSvg}
+            className={lensGraphStyles.lensGraphSvg}
             viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
             role="img"
             aria-label={`${topic.label || projection.title} 仮説対比マトリクス構造図`}

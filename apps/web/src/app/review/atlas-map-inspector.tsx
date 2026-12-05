@@ -13,7 +13,7 @@ import { resolveSpotArtifactOverlays, type ArtifactOverlayId } from "@/domain/ar
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
 import { PaleoViewshedCard } from "./paleo-viewshed-card";
 import { useDraggablePanel } from "./use-draggable-panel";
-import styles from "./atlas.module.css";
+import styles from "./map-floating-inspector.module.css";
 
 const connectionKindLabels: Record<ReviewAtlasConnection["connectionKind"], string> = {
   documented: "資料で確認できる関係",

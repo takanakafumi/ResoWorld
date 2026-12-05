@@ -16,7 +16,7 @@ import {
   useConnectionLines,
 } from "./use-connection-lines";
 import { useDraggablePanel } from "./use-draggable-panel";
-import styles from "./atlas.module.css";
+import spotMarkerStyles from "./atlas-map-spot-markers.module.css";
 import localStyles from "./map-connection-overlay-layer.module.css";
 
 const connectionKindLabels: Record<MapConnectionProjection["connectionKind"], string> = {
@@ -157,9 +157,9 @@ export const MapConnectionOverlayLayer = memo(function MapConnectionOverlayLayer
                   const elements = document.elementsFromPoint(event.clientX, event.clientY);
                   const hitMarker = elements
                     .map((el) =>
-                      el.classList.contains(styles.mapMarker)
+                      el.classList.contains(spotMarkerStyles.mapMarker)
                         ? el
-                        : el.closest<HTMLElement>(`.${styles.mapMarker}`),
+                        : el.closest<HTMLElement>(`.${spotMarkerStyles.mapMarker}`),
                     )
                     .find((el): el is HTMLElement => Boolean(el));
                   if (hitMarker) {
@@ -170,7 +170,7 @@ export const MapConnectionOverlayLayer = memo(function MapConnectionOverlayLayer
 
                 if (containerRef.current) {
                   const allMarkers = [
-                    ...containerRef.current.querySelectorAll<HTMLElement>(`.${styles.mapMarker}`),
+                    ...containerRef.current.querySelectorAll<HTMLElement>(`.${spotMarkerStyles.mapMarker}`),
                   ];
                   for (const markerEl of allMarkers) {
                     const rect = markerEl.getBoundingClientRect();
@@ -293,7 +293,7 @@ export const MapConnectionOverlayLayer = memo(function MapConnectionOverlayLayer
               <small>MAP CONNECTION</small>
             </span>
             <button
-              className={styles.mapConnectionInfoClose}
+              className={localStyles.mapConnectionInfoClose}
               type="button"
               aria-label="接続の説明を閉じる"
               onPointerDown={(event) => event.stopPropagation()}

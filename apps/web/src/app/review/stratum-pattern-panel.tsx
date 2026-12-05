@@ -7,7 +7,7 @@ import type {
   StratumPatternSpot,
 } from "@/domain/review/stratum-patterns";
 import { StratumIndicatorDots } from "./stratigraphic-column-card";
-import styles from "./atlas.module.css";
+import styles from "./stratum-shared.module.css";
 import localStyles from "./stratum-pattern-panel.module.css";
 
 const STRIP_MAX_LEVEL = 3;

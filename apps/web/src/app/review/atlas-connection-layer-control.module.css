@@ -55,3 +55,42 @@
       display: none;
     }
 }
+
+.connectionLayerButton[data-variant="suggestion"][data-active="true"] {
+  background: rgba(215, 166, 255, .15);
+  border-color: rgba(215, 166, 255, .45);
+  color: #ffdcf9;
+}
+
+.connectionLayerButton {
+  align-items: center;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 11px;
+  gap: 6px;
+  padding: 4px 8px;
+  transition: all 160ms ease;
+}
+
+.connectionLayerButton:hover {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+
+.connectionLayerButton[data-active="true"] {
+  background: rgba(104, 199, 189, .15);
+  border-color: rgba(104, 199, 189, .5);
+  color: #ffffff;
+}
+
+.connectionLayerButton small {
+  background: rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 5px;
+}

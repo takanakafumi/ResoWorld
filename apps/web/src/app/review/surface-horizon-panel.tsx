@@ -10,7 +10,7 @@ import {
 } from "@/domain/knowledge/surface-horizon";
 import type { SpotStratumMembership } from "@/domain/review/stratum-types";
 import { StratumIndicatorDots } from "./stratigraphic-column-card";
-import styles from "./atlas.module.css";
+import styles from "./stratum-shared.module.css";
 import localStyles from "./surface-horizon-panel.module.css";
 
 const DENSITY_META: Record<

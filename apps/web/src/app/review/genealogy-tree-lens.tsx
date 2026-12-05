@@ -20,6 +20,7 @@ import type {
 } from "@/domain/review/types";
 
 import styles from "./atlas.module.css";
+import lensGraphStyles from "./lens-graph-shared.module.css";
 import { GenealogyTreeInspector } from "./genealogy-tree-inspector";
 import { useLensZoomPan, LensZoomControls } from "./use-lens-zoom-pan";
 import { StructuralThesisBanner } from "./structural-thesis-banner";
@@ -249,8 +250,8 @@ export function GenealogyTreeLens({
 
       <div className={styles.genealogyBody}>
         {/* Sleek Compact Context Bar (Prevents Vertical Scroll Pressure) */}
-        <div className={styles.lensCompactContextBar}>
-          <span className={styles.topicArchetypePill}>樹状・系譜型</span>
+        <div className={lensGraphStyles.lensCompactContextBar}>
+          <span className={lensGraphStyles.topicArchetypePill}>樹状・系譜型</span>
           <strong>{topic.label || projection.title}</strong>
           <small>下段タブで詳細・解説・史料を閲覧</small>
         </div>
@@ -273,13 +274,13 @@ export function GenealogyTreeLens({
             isExpanded={isExpanded}
             onToggleExpand={toggleExpand}
           />
-          <div className={styles.lensZoomHint}>
-            <span className={styles.lensZoomHintDesktop}>ドラッグで移動 · ホイールで拡大縮小</span>
-            <span className={styles.lensZoomHintMobile}>ピンチで拡大縮小 · 1本指で移動 · ダブルタップ</span>
+          <div className={lensGraphStyles.lensZoomHint}>
+            <span className={lensGraphStyles.lensZoomHintDesktop}>ドラッグで移動 · ホイールで拡大縮小</span>
+            <span className={lensGraphStyles.lensZoomHintMobile}>ピンチで拡大縮小 · 1本指で移動 · ダブルタップ</span>
           </div>
 
           <svg
-            className={styles.lensGraphSvg}
+            className={lensGraphStyles.lensGraphSvg}
             viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
             role="img"
             aria-label={`${topic.label || projection.title} 樹状・系譜図`}
@@ -332,10 +333,10 @@ export function GenealogyTreeLens({
 
                 const strokeColor = isConnected ? "var(--gold)" : relMeta.color;
                 const lineClass = isConnected
-                  ? styles.treeConnectorLineActive
+                  ? lensGraphStyles.treeConnectorLineActive
                   : isBackbone
-                    ? styles.treeConnectorLinePersistent
-                    : styles.treeConnectorLineSecondary;
+                    ? lensGraphStyles.treeConnectorLinePersistent
+                    : lensGraphStyles.treeConnectorLineSecondary;
 
                 const showBadge = isConnected || isBackbone;
 
@@ -359,7 +360,7 @@ export function GenealogyTreeLens({
                           width={relMeta.shortLabel.length * 10.4 + 12}
                           height={15}
                           rx={3}
-                          className={styles.persistentEdgeBadge}
+                          className={lensGraphStyles.persistentEdgeBadge}
                           style={{
                             stroke: isConnected ? "var(--gold)" : relMeta.border,
                           }}
@@ -367,7 +368,7 @@ export function GenealogyTreeLens({
                         <text
                           x={0}
                           y={1}
-                          className={styles.persistentEdgeText}
+                          className={lensGraphStyles.persistentEdgeText}
                           style={{
                             fill: isConnected ? "var(--gold)" : relMeta.color,
                           }}
@@ -406,7 +407,7 @@ export function GenealogyTreeLens({
                 return (
                   <g
                     key={node.id}
-                    className={styles.topologyNodeG}
+                    className={lensGraphStyles.topologyNodeG}
                     data-hovered={isHovered ? "true" : undefined}
                     transform={`translate(${pos.x}, ${pos.y})`}
                     onClick={() => selectNode(node.id)}
@@ -428,7 +429,7 @@ export function GenealogyTreeLens({
                       width={pos.width + (tierMeta.isProminent ? 14 : 0)}
                       height={tierMeta.height}
                       rx={tierMeta.isProminent ? 8 : 6}
-                      className={styles.topologyNodeRect}
+                      className={lensGraphStyles.topologyNodeRect}
                       data-active={isActive}
                       data-tier={tierMeta.tier}
                       style={{
@@ -441,7 +442,7 @@ export function GenealogyTreeLens({
                       cx={-halfW + 8}
                       cy={0}
                       r={3}
-                      className={isVisited ? styles.topologyVisitedDot : styles.topologyUnvisitedDot}
+                      className={isVisited ? lensGraphStyles.topologyVisitedDot : lensGraphStyles.topologyUnvisitedDot}
                     />
 
                     {/* Entity Kind Icon */}
@@ -459,7 +460,7 @@ export function GenealogyTreeLens({
                     <text
                       x={isMapSelected ? 6 : 10}
                       y={1}
-                      className={styles.topologyNodeText}
+                      className={lensGraphStyles.topologyNodeText}
                       fontSize={node.label.length > 7 ? tierMeta.fontSize - 1 : tierMeta.fontSize}
                       fontWeight={tierMeta.isProminent ? "700" : "600"}
                     >

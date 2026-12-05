@@ -13,6 +13,8 @@ import type {
 
 import { registeredLensTopics } from "@/domain/lens-packs/knowledge-registry";
 import styles from "./atlas.module.css";
+import suggestionStyles from "./suggestion-shared.module.css";
+import connStyles from "./map-connection-overlay-layer.module.css";
 import localStyles from "./exploration-suggestions.module.css";
 
 const EMPTY_STATUSES = "{}";
@@ -257,7 +259,7 @@ export function SuggestionDrawer({
         {onClose ? (
           <button
             type="button"
-            className={styles.mapConnectionInfoClose}
+            className={connStyles.mapConnectionInfoClose}
             onClick={onClose}
             aria-label="探索候補の説明を閉じる"
           >
@@ -265,15 +267,15 @@ export function SuggestionDrawer({
           </button>
         ) : null}
         <p>あなたの探索の続き</p>
-        <span className={styles.suggestionStatus} data-status={status}>
+        <span className={suggestionStyles.suggestionStatus} data-status={status}>
           {suggestionStatusLabels[status]}
         </span>
         <h2>{suggestion.targetName}</h2>
         <h3>{suggestion.title}</h3>
 
         {suggestion.reason ? (
-          <div className={styles.suggestionDrawerReasonHighlight}>
-            <span className={styles.suggestionDrawerReasonTag}>💡 推薦の根拠・結びつき</span>
+          <div className={suggestionStyles.suggestionDrawerReasonHighlight}>
+            <span className={suggestionStyles.suggestionDrawerReasonTag}>💡 推薦の根拠・結びつき</span>
             <p>{suggestion.reason}</p>
             {anchorSpots.length > 0 ? (
               <div className={localStyles.suggestionDrawerAnchorTags}>
@@ -281,7 +283,7 @@ export function SuggestionDrawer({
                 {anchorSpots.map((spot) => (
                   <span
                     key={spot.id}
-                    className={styles.suggestionDrawerAnchorChip}
+                    className={suggestionStyles.suggestionDrawerAnchorChip}
                     onClick={() => onSelectAnchorSpot(spot.id)}
                     title={`${spot.name}（${spot.region}）を地図で見る`}
                   >
@@ -293,7 +295,7 @@ export function SuggestionDrawer({
           </div>
         ) : null}
 
-        <div className={styles.drawerActions}>
+        <div className={suggestionStyles.drawerActions}>
           <button type="button" onClick={() => onStatusChange("accepted")}>
             気になる
           </button>
@@ -304,7 +306,7 @@ export function SuggestionDrawer({
         <div style={{ marginTop: 8 }}>
           <button
             type="button"
-            className={styles.candidateQuickVisitButton}
+            className={suggestionStyles.candidateQuickVisitButton}
             disabled={quickVisitStatus === "saving" || quickVisitStatus === "done"}
             onClick={handleQuickVisit}
           >
@@ -457,11 +459,11 @@ export function SuggestionDrawer({
         })()}
 
         <details className={localStyles.suggestionEvidence}>
-          <summary className={styles.evidenceHeading}>
+          <summary className={suggestionStyles.evidenceHeading}>
             <span>PRIMARY EVIDENCE / 史料根拠（{claims.length}件の言明）</span>
             <strong>この提案は、何に基づくのか</strong>
           </summary>
-          <div className={styles.evidenceCards}>
+          <div className={suggestionStyles.evidenceCards}>
             {claims.length === 0 ? (
               <p style={{ padding: "16px", color: "var(--muted)", fontSize: "0.85rem" }}>
                 直接紐づく言明（Claims）は登録されていません。

@@ -28,6 +28,7 @@ import { StratumIndicatorDots } from "./stratigraphic-column-card";
 import { StratumPatternPanel } from "./stratum-pattern-panel";
 import { SurfaceHorizonPanel } from "./surface-horizon-panel";
 import styles from "./atlas.module.css";
+import stratumStyles from "./stratum-shared.module.css";
 import localStyles from "./stratum-landscape-lens.module.css";
 
 export const StratumLandscapeLens = memo(function StratumLandscapeLens({
@@ -415,7 +416,7 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
                 </span>
                 <button
                   type="button"
-                  className={styles.stratumDepthFilterBtn}
+                  className={stratumStyles.stratumDepthFilterBtn}
                   data-active={depthFilter === "all" ? "true" : undefined}
                   onClick={() => setDepthFilter("all")}
                 >
@@ -428,7 +429,7 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
                     <button
                       key={depth}
                       type="button"
-                      className={styles.stratumDepthFilterBtn}
+                      className={stratumStyles.stratumDepthFilterBtn}
                       data-active={depthFilter === depth ? "true" : undefined}
                       onClick={() => setDepthFilter(depth)}
                     >
@@ -440,7 +441,7 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
               </div>
 
               {displayedSpots.length > 0 ? (
-                <div className={styles.stratumSpotChips}>
+                <div className={stratumStyles.stratumSpotChips}>
                   {displayedSpots.map((spot) => {
                     const isSelected = spot.id === selectedSpotId;
                     const membership = stratumMemberships?.get(spot.id);
@@ -448,7 +449,7 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
                       <button
                         key={spot.id}
                         type="button"
-                        className={styles.stratumSpotChip}
+                        className={stratumStyles.stratumSpotChip}
                         data-active={isSelected ? "true" : undefined}
                         data-hovered={hoveredSpotId === spot.id ? "true" : undefined}
                         data-multilayer={
@@ -467,7 +468,7 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
                         }}
                         title={`${spot.name} (${spot.region} / ${spot.kind})`}
                       >
-                        <span className={styles.spotKindBadge}>
+                        <span className={stratumStyles.spotKindBadge}>
                           {spot.kind}
                         </span>
                         <strong>{spot.name}</strong>
@@ -476,7 +477,7 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
                         ) : null}
                         {(spot.claimIds?.length ?? 0) > 0 ? (
                           <span
-                            className={styles.stratumClaimCountBadge}
+                            className={stratumStyles.stratumClaimCountBadge}
                             title={`観察記録（Claim）: ${spot.claimIds.length}件`}
                           >
                             {spot.claimIds.length}件
@@ -488,7 +489,7 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
                   })}
                 </div>
               ) : (
-                <p className={styles.emptyNote}>
+                <p className={stratumStyles.emptyNote}>
                   条件に合致する地点はありません。
                 </p>
               )}

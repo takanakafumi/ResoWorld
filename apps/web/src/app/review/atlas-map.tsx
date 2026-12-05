@@ -39,6 +39,10 @@ import {
   type AtlasMapChromeClassNames,
 } from "./atlas-map-chrome";
 import styles from "./atlas.module.css";
+import layerCtrlStyles from "./atlas-connection-layer-control.module.css";
+import spotMarkerStyles from "./atlas-map-spot-markers.module.css";
+import overlayMarkerStyles from "./atlas-map-overlay-markers.module.css";
+import hudStyles from "./atlas-map-hud.module.css";
 import viewshedBadgeStyles from "./map-viewshed-badge.module.css";
 import { MapAreaZoneInspector } from "./map-area-zone-inspector";
 import { MapArtifactOverlayLayer } from "./map-artifact-overlay-layer";
@@ -60,28 +64,28 @@ import { usePaleoLayer } from "./use-paleo-layer";
 const MAP_CHROME_CLASS_NAMES: AtlasMapChromeClassNames = {
   panelHeader: styles.panelHeader,
   panelIndex: styles.panelIndex,
-  connectionLayerButton: styles.connectionLayerButton,
+  connectionLayerButton: layerCtrlStyles.connectionLayerButton,
 };
 
 const MAP_MARKER_CLASS_NAMES: MapMarkerClassNames = {
-  mapMarker: styles.mapMarker,
-  mapGhostDot: styles.mapGhostDot,
-  mapSpotMarker: styles.mapSpotMarker,
-  mapMultiStratumMarker: styles.mapMultiStratumMarker,
-  mapSuggestionMarker: styles.mapSuggestionMarker,
-  mapRouteMarker: styles.mapRouteMarker,
-  mapMarkerIcon: styles.mapMarkerIcon,
-  mapSpotType: styles.mapSpotType,
-  mapSuggestionType: styles.mapSuggestionType,
-  mapMarkerEyebrow: styles.mapMarkerEyebrow,
-  mapSpotNumber: styles.mapSpotNumber,
-  mapSuggestionEyebrow: styles.mapSuggestionEyebrow,
-  mapMarkerLabel: styles.mapMarkerLabel,
-  mapSuggestionLabel: styles.mapSuggestionLabel,
-  mapMultiStratumBadge: styles.mapMultiStratumBadge,
-  mapProvenanceOriginMarker: styles.mapProvenanceOriginMarker,
-  mapOriginBadge: styles.mapOriginBadge,
-  mapFocusedOriginMarker: styles.mapFocusedOriginMarker,
+  mapMarker: spotMarkerStyles.mapMarker,
+  mapGhostDot: spotMarkerStyles.mapGhostDot,
+  mapSpotMarker: spotMarkerStyles.mapSpotMarker,
+  mapMultiStratumMarker: spotMarkerStyles.mapMultiStratumMarker,
+  mapSuggestionMarker: overlayMarkerStyles.mapSuggestionMarker,
+  mapRouteMarker: overlayMarkerStyles.mapRouteMarker,
+  mapMarkerIcon: spotMarkerStyles.mapMarkerIcon,
+  mapSpotType: spotMarkerStyles.mapSpotType,
+  mapSuggestionType: overlayMarkerStyles.mapSuggestionType,
+  mapMarkerEyebrow: spotMarkerStyles.mapMarkerEyebrow,
+  mapSpotNumber: spotMarkerStyles.mapSpotNumber,
+  mapSuggestionEyebrow: overlayMarkerStyles.mapSuggestionEyebrow,
+  mapMarkerLabel: spotMarkerStyles.mapMarkerLabel,
+  mapSuggestionLabel: overlayMarkerStyles.mapSuggestionLabel,
+  mapMultiStratumBadge: spotMarkerStyles.mapMultiStratumBadge,
+  mapProvenanceOriginMarker: overlayMarkerStyles.mapProvenanceOriginMarker,
+  mapOriginBadge: spotMarkerStyles.mapOriginBadge,
+  mapFocusedOriginMarker: overlayMarkerStyles.mapFocusedOriginMarker,
   mapViewshedBadge: viewshedBadgeStyles.mapViewshedBadge,
   mapViewshedMarker: viewshedBadgeStyles.mapViewshedMarker,
 };
@@ -242,7 +246,7 @@ export const AtlasMap = memo(function AtlasMap({
     camera,
     viewportPoints,
     spots,
-    userLocationMarkerClassName: styles.mapUserLocationMarker,
+    userLocationMarkerClassName: overlayMarkerStyles.mapUserLocationMarker,
   });
 
   const onSelectSpotRef = useRef(onSelectSpot);
@@ -532,8 +536,8 @@ export const AtlasMap = memo(function AtlasMap({
       <div className={styles.mapCanvas}>
         <div ref={shellRef} className={styles.mapLibreShell}>
           <div ref={containerRef} className={styles.mapLibreCanvas} aria-label="OpenStreetMap背景とローカルLENSレイヤー" />
-          <canvas ref={areaZoneCanvasRef} className={styles.mapAreaZoneCanvas} aria-hidden="true" />
-          <canvas ref={ghostDotCanvasRef} className={styles.mapGhostDotCanvas} aria-hidden="true" />
+          <canvas ref={areaZoneCanvasRef} className={hudStyles.mapAreaZoneCanvas} aria-hidden="true" />
+          <canvas ref={ghostDotCanvasRef} className={hudStyles.mapGhostDotCanvas} aria-hidden="true" />
           <AtlasMapFloatingCameraControls
             classes={MAP_CHROME_CLASS_NAMES}
             fieldSearchOpen={fieldSearch.open}
@@ -561,7 +565,7 @@ export const AtlasMap = memo(function AtlasMap({
             />
           ) : null}
           {locatingMessage ? (
-            <div className={styles.mapLocateNotice} role="status" aria-live="polite">
+            <div className={hudStyles.mapLocateNotice} role="status" aria-live="polite">
               <span>{locatingMessage}</span>
               <button
                 type="button"
@@ -580,8 +584,8 @@ export const AtlasMap = memo(function AtlasMap({
             visible={spatialOverlayVisible}
             labelsVisible={spatialOverlayLabelsVisible}
             legendExpanded={spatialOverlayLegendExpanded}
-            labelClassName={styles.mapHistoricalOverlayLabel}
-            sublabelClassName={styles.mapHistoricalOverlaySublabel}
+            labelClassName={hudStyles.mapHistoricalOverlayLabel}
+            sublabelClassName={hudStyles.mapHistoricalOverlaySublabel}
             onToggleVisible={() => setSpatialOverlayVisible((prev) => !prev)}
             onToggleLabelsVisible={() => setSpatialOverlayLabelsVisible((prev) => !prev)}
             onToggleLegendExpanded={() => setSpatialOverlayLegendExpanded((prev) => !prev)}
@@ -618,9 +622,9 @@ export const AtlasMap = memo(function AtlasMap({
               onClose={() => onClearFocusRef.current?.()}
             />
           ) : null}
-          {diagnostics.length > 0 ? <div className={styles.mapDiagnostics} title={diagnostics.map((diagnostic) => diagnostic.message).join("\n")}>MAP DATA · {diagnostics.length}件を要確認</div> : null}
-          <div className={styles.mapProviderBadge}>{tileError ? "BASEMAP OFFLINE · APP OVERLAY" : "OSM BASEMAP · APP OVERLAY"}</div>
-          <div className={styles.mapCameraBadge} aria-label="地図の表示範囲" aria-live="polite"><span>表示範囲</span><strong>{camera.label}</strong></div>
+          {diagnostics.length > 0 ? <div className={hudStyles.mapDiagnostics} title={diagnostics.map((diagnostic) => diagnostic.message).join("\n")}>MAP DATA · {diagnostics.length}件を要確認</div> : null}
+          <div className={hudStyles.mapProviderBadge}>{tileError ? "BASEMAP OFFLINE · APP OVERLAY" : "OSM BASEMAP · APP OVERLAY"}</div>
+          <div className={hudStyles.mapCameraBadge} aria-label="地図の表示範囲" aria-live="polite"><span>表示範囲</span><strong>{camera.label}</strong></div>
           <AtlasMapLegend
             classes={MAP_CHROME_CLASS_NAMES}
             paleoVisible={paleo.visible}

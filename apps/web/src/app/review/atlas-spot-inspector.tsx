@@ -29,6 +29,8 @@ import { AtlasLensDirectory } from "./atlas-lens-directory";
 import type { StratumResolutionContext } from "@/domain/review/stratum-types";
 import type { SurfaceHorizonResolution } from "@/domain/knowledge/surface-horizon";
 import styles from "./atlas.module.css";
+import suggestionStyles from "./suggestion-shared.module.css";
+import lensGraphStyles from "./lens-graph-shared.module.css";
 import localStyles from "./atlas-spot-inspector.module.css";
 
 const connectionKindLabels: Record<ReviewAtlasConnection["connectionKind"], string> = {
@@ -180,7 +182,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
 
             <div className={localStyles.candidateStatusGroup}>
               <div className={localStyles.candidateStatusHeader}>
-                <span className={styles.microLabel}>探索ステータス</span>
+                <span className={lensGraphStyles.microLabel}>探索ステータス</span>
                 <span className={localStyles.candidateStatusBadge} data-status={currentStatus}>
                   {currentStatus === "accepted" ? "★ 関心あり（探索計画）" : currentStatus === "rejected" ? "見送り（アーカイブ）" : "提案中"}
                 </span>
@@ -206,7 +208,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
 
               <button
                 type="button"
-                className={styles.candidateQuickVisitButton}
+                className={suggestionStyles.candidateQuickVisitButton}
                 disabled={quickVisitStatus === "saving" || quickVisitStatus === "done"}
                 onClick={() => handleQuickVisit(selectedSuggestion)}
               >
@@ -228,8 +230,8 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
               </Link>
             </div>
             
-            <div className={styles.suggestionDrawerReasonHighlight} style={{ margin: "14px 0" }}>
-              <span className={styles.suggestionDrawerReasonTag}>💡 なぜこの候補なのか（推薦の根拠・結びつき）</span>
+            <div className={suggestionStyles.suggestionDrawerReasonHighlight} style={{ margin: "14px 0" }}>
+              <span className={suggestionStyles.suggestionDrawerReasonTag}>💡 なぜこの候補なのか（推薦の根拠・結びつき）</span>
               <p style={{ margin: "6px 0 0", fontSize: "0.95rem", lineHeight: 1.6, color: "#f5f8f8" }}>
                 {selectedSuggestion.reason}
               </p>
@@ -237,7 +239,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
 
           {selectedSuggestion.question ? (
             <div style={{ marginBottom: 16 }}>
-              <span className={styles.microLabel}>次に確かめたい問い</span>
+              <span className={lensGraphStyles.microLabel}>次に確かめたい問い</span>
               <p style={{ margin: "4px 0", fontSize: "0.9rem", color: "var(--aqua)", fontStyle: "italic" }}>
                 {selectedSuggestion.question}
               </p>
@@ -259,7 +261,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
 
               return (
                 <div className={localStyles.suggestionOriginLinks} style={{ marginBottom: 16 }}>
-                  <span className={styles.microLabel}>関連するLENS / TOPIC</span>
+                  <span className={lensGraphStyles.microLabel}>関連するLENS / TOPIC</span>
                   {topicLabel ? (
                     <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "6px 0 10px" }}>
                       <span style={{
@@ -294,7 +296,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
 
             return (
               <div className={localStyles.suggestionOriginLinks} style={{ marginBottom: 16 }}>
-                <span className={styles.microLabel}>多面的LENS / TOPIC（この地点を照射する視座）</span>
+                <span className={lensGraphStyles.microLabel}>多面的LENS / TOPIC（この地点を照射する視座）</span>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
                   {portals.map((portal) => (
                     <button
@@ -331,7 +333,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
 
           {selectedSuggestionSpots.length > 0 ? (
             <div className={localStyles.suggestionOriginLinks}>
-              <span className={styles.microLabel}>この候補につながる訪問地点</span>
+              <span className={lensGraphStyles.microLabel}>この候補につながる訪問地点</span>
               {selectedSuggestionSpots.map((spot) => (
                 <button type="button" key={spot.id} onClick={() => onSelectSpot(spot.id)}>
                   <small>{spot.region} · {spot.kind}</small>
@@ -415,7 +417,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
           <section className={localStyles.spotRecords}>
 
             <div>
-              <span className={styles.microLabel}>MY RECORDS / この場所で得た記録</span>
+              <span className={lensGraphStyles.microLabel}>MY RECORDS / この場所で得た記録</span>
               <strong>{selectedSpotClaims.length}件</strong>
             </div>
             {selectedSpotClaims.length > 0 ? (
@@ -467,7 +469,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
             if (spotPortals.length === 0) return null;
             return (
               <div className={localStyles.suggestionOriginLinks} style={{ marginTop: 14 }}>
-                <span className={styles.microLabel}>多面的LENS / TOPIC（この地点を照射する視座）</span>
+                <span className={lensGraphStyles.microLabel}>多面的LENS / TOPIC（この地点を照射する視座）</span>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
                   {spotPortals.map((p) => (
                     <button
@@ -494,7 +496,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
 
           <section className={localStyles.spotKnowledge}>
             <div className={localStyles.spotKnowledgeHeader}>
-              <span className={styles.microLabel}>SURROUNDING KNOWLEDGE / 外部情報で補う</span>
+              <span className={lensGraphStyles.microLabel}>SURROUNDING KNOWLEDGE / 外部情報で補う</span>
               <strong>{selectedSpotKnowledge.reduce((count, context) => count + context.relations.length, 0)}件</strong>
             </div>
             {selectedSpotKnowledge.length > 0 ? (
@@ -549,13 +551,13 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
           {selectedConnection ? (
             <section className={localStyles.meaningLens}>
               <div>
-                <span className={styles.microLabel}>MEANING LENS / 接続の主成分</span>
+                <span className={lensGraphStyles.microLabel}>MEANING LENS / 接続の主成分</span>
                 <strong style={{ color: connectionColor }}>
                   {primaryFacet?.label} が中心
                 </strong>
               </div>
               <FacetCloud facets={selectedConnection.facets} />
-              <div className={styles.suggestionActions}>
+              <div className={suggestionStyles.suggestionActions}>
                 <button
                   type="button"
                   data-active={(connectionStatuses[selectedConnection.id] ?? selectedConnection.initialStatus) === "confirmed"}
@@ -582,7 +584,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
           ) : null}
 
           <div className={localStyles.connectionList}>
-            <span className={styles.microLabel}>つながりを選ぶ</span>
+            <span className={lensGraphStyles.microLabel}>つながりを選ぶ</span>
             <label className={localStyles.connectionReviewToggle}>
               <input
                 type="checkbox"

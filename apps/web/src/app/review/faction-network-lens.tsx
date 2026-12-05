@@ -30,6 +30,8 @@ import type {
 } from "@/domain/review/types";
 
 import styles from "./atlas.module.css";
+import lensGraphStyles from "./lens-graph-shared.module.css";
+import archetypeStyles from "./lens-archetype-details.module.css";
 import { FactionNetworkInspector } from "./faction-network-inspector";
 import { useLensZoomPan, LensZoomControls } from "./use-lens-zoom-pan";
 import { StructuralThesisBanner } from "./structural-thesis-banner";
@@ -251,10 +253,10 @@ export function FactionNetworkLens({
         <span>PACK {pack.version} / FACTION</span>
       </div>
 
-      <div className={`${styles.genealogyBody} ${styles.factionNetworkBody}`}>
+      <div className={`${styles.genealogyBody} ${archetypeStyles.factionNetworkBody}`}>
         {/* Sleek Compact Context Bar */}
-        <div className={styles.lensCompactContextBar}>
-          <span className={styles.topicArchetypePill}>勢力・相関型</span>
+        <div className={lensGraphStyles.lensCompactContextBar}>
+          <span className={lensGraphStyles.topicArchetypePill}>勢力・相関型</span>
           <strong>{topic.label}</strong>
           <small>{factionZones.length}陣営の勢力対峙</small>
         </div>
@@ -284,13 +286,13 @@ export function FactionNetworkLens({
             isExpanded={isExpanded}
             onToggleExpand={toggleExpand}
           />
-          <div className={styles.lensZoomHint}>
-            <span className={styles.lensZoomHintDesktop}>ドラッグで移動 · ホイールで拡大縮小</span>
-            <span className={styles.lensZoomHintMobile}>ピンチで拡大縮小 · 1本指で移動 · ダブルタップ</span>
+          <div className={lensGraphStyles.lensZoomHint}>
+            <span className={lensGraphStyles.lensZoomHintDesktop}>ドラッグで移動 · ホイールで拡大縮小</span>
+            <span className={lensGraphStyles.lensZoomHintMobile}>ピンチで拡大縮小 · 1本指で移動 · ダブルタップ</span>
           </div>
 
           <svg
-            className={styles.lensGraphSvg}
+            className={lensGraphStyles.lensGraphSvg}
             viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
             role="img"
             aria-label={`${projection.title} 勢力相関・対峙構造図`}
@@ -329,7 +331,7 @@ export function FactionNetworkLens({
                       width={zone.bounds.width}
                       height={zone.bounds.height}
                       rx={10}
-                      className={styles.factionZoneRect}
+                      className={archetypeStyles.factionZoneRect}
                       style={{
                         fill: `color-mix(in srgb, ${zone.color} 8%, rgba(6, 20, 20, 0.85))`,
                         stroke: `color-mix(in srgb, ${zone.color} 35%, transparent)`,
@@ -339,7 +341,7 @@ export function FactionNetworkLens({
                     <text
                       x={zone.bounds.x + 14}
                       y={zone.bounds.y + 20}
-                      className={styles.factionZoneTitle}
+                      className={archetypeStyles.factionZoneTitle}
                       fill={zone.color}
                     >
                       ★ {zone.label}
@@ -356,7 +358,7 @@ export function FactionNetworkLens({
                     y1={boundaryAxis.y1}
                     x2={boundaryAxis.x2}
                     y2={boundaryAxis.y2}
-                    className={styles.factionDemarcationLine}
+                    className={archetypeStyles.factionDemarcationLine}
                   />
                   <g transform={`translate(${boundaryAxis.x1}, ${(boundaryAxis.y1 + boundaryAxis.y2) / 2})`}>
                     <rect
@@ -365,9 +367,9 @@ export function FactionNetworkLens({
                       width={boundaryAxis.label.length * 11 + 32}
                       height={20}
                       rx={10}
-                      className={styles.factionDemarcationBadge}
+                      className={archetypeStyles.factionDemarcationBadge}
                     />
-                    <text x={0} y={1} className={styles.factionDemarcationText}>
+                    <text x={0} y={1} className={archetypeStyles.factionDemarcationText}>
                       {boundaryAxis.icon} {boundaryAxis.label}
                     </text>
                   </g>
@@ -392,10 +394,10 @@ export function FactionNetworkLens({
 
                   const strokeColor = isConnected ? "var(--gold)" : relMeta.color;
                   const lineClass = isConnected
-                    ? styles.treeConnectorLineActive
+                    ? lensGraphStyles.treeConnectorLineActive
                     : isCross
-                      ? styles.treeConnectorLinePersistent
-                      : styles.treeConnectorLineSecondary;
+                      ? lensGraphStyles.treeConnectorLinePersistent
+                      : lensGraphStyles.treeConnectorLineSecondary;
 
                   const showBadge = true;
 
@@ -426,7 +428,7 @@ export function FactionNetworkLens({
                             width={relMeta.shortLabel.length * 10.4 + 12}
                             height={15}
                             rx={3}
-                            className={styles.persistentEdgeBadge}
+                            className={lensGraphStyles.persistentEdgeBadge}
                             style={{
                               stroke: isConnected ? "var(--gold)" : relMeta.border,
                             }}
@@ -434,7 +436,7 @@ export function FactionNetworkLens({
                           <text
                             x={0}
                             y={1}
-                            className={styles.persistentEdgeText}
+                            className={lensGraphStyles.persistentEdgeText}
                             style={{
                               fill: isConnected ? "var(--gold)" : relMeta.color,
                             }}
@@ -474,7 +476,7 @@ export function FactionNetworkLens({
                 return (
                   <g
                     key={node.id}
-                    className={styles.topologyNodeG}
+                    className={lensGraphStyles.topologyNodeG}
                     data-hovered={hoveredNodeIds?.has(node.id) || internalHoveredNodeId === node.id ? "true" : undefined}
                     transform={`translate(${pos.x}, ${pos.y})`}
                     style={{
@@ -502,7 +504,7 @@ export function FactionNetworkLens({
                       width={pos.width + (tierMeta.isProminent ? 14 : 0)}
                       height={tierMeta.height}
                       rx={tierMeta.isProminent ? 8 : 6}
-                      className={styles.topologyNodeRect}
+                      className={lensGraphStyles.topologyNodeRect}
                       data-active={isActive}
                       data-tier={tierMeta.tier}
                       style={{
@@ -515,7 +517,7 @@ export function FactionNetworkLens({
                       cx={-halfW + 8}
                       cy={0}
                       r={3}
-                      className={isVisited ? styles.topologyVisitedDot : styles.topologyUnvisitedDot}
+                      className={isVisited ? lensGraphStyles.topologyVisitedDot : lensGraphStyles.topologyUnvisitedDot}
                     />
 
                     {/* Entity Kind Icon */}
@@ -533,7 +535,7 @@ export function FactionNetworkLens({
                     <text
                       x={isMapSelected ? 6 : 10}
                       y={1}
-                      className={styles.topologyNodeText}
+                      className={lensGraphStyles.topologyNodeText}
                       fontSize={node.label.length > 7 ? tierMeta.fontSize - 1 : tierMeta.fontSize}
                       fontWeight={tierMeta.isProminent ? "700" : "600"}
                     >

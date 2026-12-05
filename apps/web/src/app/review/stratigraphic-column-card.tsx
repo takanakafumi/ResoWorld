@@ -16,7 +16,7 @@ import {
   type SurfaceHorizonResolution,
 } from "@/domain/knowledge/surface-horizon";
 import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-profiles";
-import styles from "./atlas.module.css";
+import styles from "./stratum-shared.module.css";
 import localStyles from "./stratigraphic-column-card.module.css";
 
 const BASIS_KIND_LABELS: Record<string, { label: string; icon: string }> = {

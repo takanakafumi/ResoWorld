@@ -20,6 +20,8 @@ import type {
 } from "@/domain/review/types";
 
 import styles from "./atlas.module.css";
+import lensGraphStyles from "./lens-graph-shared.module.css";
+import archetypeStyles from "./lens-archetype-details.module.css";
 import { LensSourceDetails } from "./lens-source-details";
 import { useLensZoomPan, LensZoomControls } from "./use-lens-zoom-pan";
 import { StructuralThesisBanner } from "./structural-thesis-banner";
@@ -240,8 +242,8 @@ export function HubSpokeTopologyLens({
 
       <div className={styles.genealogyBody}>
         {/* Sleek Compact Context Bar (Prevents Vertical Scroll Pressure) */}
-        <div className={styles.lensCompactContextBar}>
-          <span className={styles.topicArchetypePill}>中心・外縁型</span>
+        <div className={lensGraphStyles.lensCompactContextBar}>
+          <span className={lensGraphStyles.topicArchetypePill}>中心・外縁型</span>
           <strong>{topic.label || projection.title}</strong>
           <small>下段タブで詳細・解説・史料を閲覧</small>
         </div>
@@ -264,13 +266,13 @@ export function HubSpokeTopologyLens({
             isExpanded={isExpanded}
             onToggleExpand={toggleExpand}
           />
-          <div className={styles.lensZoomHint}>
-            <span className={styles.lensZoomHintDesktop}>ドラッグで移動 · ホイールで拡大縮小</span>
-            <span className={styles.lensZoomHintMobile}>ピンチで拡大縮小 · 1本指で移動 · ダブルタップ</span>
+          <div className={lensGraphStyles.lensZoomHint}>
+            <span className={lensGraphStyles.lensZoomHintDesktop}>ドラッグで移動 · ホイールで拡大縮小</span>
+            <span className={lensGraphStyles.lensZoomHintMobile}>ピンチで拡大縮小 · 1本指で移動 · ダブルタップ</span>
           </div>
 
           <svg
-            className={styles.lensGraphSvg}
+            className={lensGraphStyles.lensGraphSvg}
             viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
             role="img"
             aria-label={`${topic.label || projection.title} 中心・外縁トポロジー構造図`}
@@ -290,18 +292,18 @@ export function HubSpokeTopologyLens({
             </defs>
             <g transform={`translate(${pan.x}, ${pan.y}) scale(${zoom})`} style={{ transition: isCentering ? "transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1)" : "none" }}>
               {/* Concentric Orbit Rings & Ring Axis Labels */}
-              <circle cx={cx} cy={cy} r={r1} className={styles.topologyOrbitRing} />
-              <text x={cx + 10} y={cy - r1 + 13} className={styles.topologyRingLabel}>
+              <circle cx={cx} cy={cy} r={r1} className={archetypeStyles.topologyOrbitRing} />
+              <text x={cx + 10} y={cy - r1 + 13} className={archetypeStyles.topologyRingLabel}>
                 内環・中枢聖域
               </text>
-              <circle cx={cx} cy={cy} r={r2} className={styles.topologyOrbitRing} />
-              <text x={cx + 10} y={cy - r2 + 13} className={styles.topologyRingLabel}>
+              <circle cx={cx} cy={cy} r={r2} className={archetypeStyles.topologyOrbitRing} />
+              <text x={cx + 10} y={cy - r2 + 13} className={archetypeStyles.topologyRingLabel}>
                 中環・中継拠点
               </text>
               {hasRing3 ? (
                 <>
-                  <circle cx={cx} cy={cy} r={r3} className={styles.topologyOrbitRing} />
-                  <text x={cx + 10} y={cy - r3 + 13} className={styles.topologyRingLabel}>
+                  <circle cx={cx} cy={cy} r={r3} className={archetypeStyles.topologyOrbitRing} />
+                  <text x={cx + 10} y={cy - r3 + 13} className={archetypeStyles.topologyRingLabel}>
                     外環・広域展開
                   </text>
                 </>
@@ -322,10 +324,10 @@ export function HubSpokeTopologyLens({
 
                   const strokeColor = isConnected ? "var(--gold)" : relMeta.color;
                   const lineClass = isConnected
-                    ? styles.topologySpokeLineActive
+                    ? archetypeStyles.topologySpokeLineActive
                     : isRadial
-                      ? styles.treeConnectorLinePersistent
-                      : styles.topologySpokeLineDimmed;
+                      ? lensGraphStyles.treeConnectorLinePersistent
+                      : archetypeStyles.topologySpokeLineDimmed;
 
                   // Show relation badges on all spokes so relations are visible and clear at a glance
                   const showBadge = true;
@@ -351,7 +353,7 @@ export function HubSpokeTopologyLens({
                             width={relMeta.shortLabel.length * 10.4 + 12}
                             height={15}
                             rx={3}
-                            className={styles.persistentEdgeBadge}
+                            className={lensGraphStyles.persistentEdgeBadge}
                             style={{
                               stroke: isConnected ? "var(--gold)" : relMeta.border,
                             }}
@@ -359,7 +361,7 @@ export function HubSpokeTopologyLens({
                           <text
                             x={0}
                             y={1}
-                            className={styles.persistentEdgeText}
+                            className={lensGraphStyles.persistentEdgeText}
                             style={{
                               fill: isConnected ? "var(--gold)" : relMeta.color,
                             }}
@@ -398,7 +400,7 @@ export function HubSpokeTopologyLens({
                 return (
                   <g
                     key={node.id}
-                    className={styles.topologyNodeG}
+                    className={lensGraphStyles.topologyNodeG}
                     data-hovered={isHovered ? "true" : undefined}
                     transform={`translate(${pos.x}, ${pos.y})`}
                     onClick={() => selectNode(node.id)}
@@ -420,7 +422,7 @@ export function HubSpokeTopologyLens({
                       width={pos.width + (tierMeta.isProminent ? 14 : 0)}
                       height={tierMeta.height}
                       rx={pos.isCore ? 9 : 6}
-                      className={styles.topologyNodeRect}
+                      className={lensGraphStyles.topologyNodeRect}
                       data-active={isActive}
                       data-core={pos.isCore}
                       data-tier={tierMeta.tier}
@@ -434,14 +436,14 @@ export function HubSpokeTopologyLens({
                       cx={-halfW + 10}
                       cy={0}
                       r={3.5}
-                      className={isVisited ? styles.topologyVisitedDot : styles.topologyUnvisitedDot}
+                      className={isVisited ? lensGraphStyles.topologyVisitedDot : lensGraphStyles.topologyUnvisitedDot}
                     />
 
                     {/* Node Label (Full, scaled by visual tier) */}
                     <text
                       x={pos.isCore ? 2 : (isMapSelected ? -4 : 4)}
                       y={1}
-                      className={styles.topologyNodeText}
+                      className={lensGraphStyles.topologyNodeText}
                       fontSize={tierMeta.fontSize}
                       fontWeight={tierMeta.isProminent ? "700" : "600"}
                     >
@@ -469,11 +471,11 @@ export function HubSpokeTopologyLens({
         </div>
 
         {/* Split-Stage Tabbed Inspector (Solves Issue A: View Fragmentation) */}
-        <div className={styles.lensInspectorContainer}>
-          <div className={styles.lensInspectorTabs}>
+        <div className={archetypeStyles.lensInspectorContainer}>
+          <div className={archetypeStyles.lensInspectorTabs}>
             <button
               type="button"
-              className={styles.lensInspectorTabBtn}
+              className={archetypeStyles.lensInspectorTabBtn}
               data-active={inspectorTab === "node"}
               onClick={() => setInspectorTab("node")}
             >
@@ -481,7 +483,7 @@ export function HubSpokeTopologyLens({
             </button>
             <button
               type="button"
-              className={styles.lensInspectorTabBtn}
+              className={archetypeStyles.lensInspectorTabBtn}
               data-active={inspectorTab === "context"}
               onClick={() => setInspectorTab("context")}
             >
@@ -489,7 +491,7 @@ export function HubSpokeTopologyLens({
             </button>
             <button
               type="button"
-              className={styles.lensInspectorTabBtn}
+              className={archetypeStyles.lensInspectorTabBtn}
               data-active={inspectorTab === "sources"}
               onClick={() => setInspectorTab("sources")}
             >
@@ -497,11 +499,11 @@ export function HubSpokeTopologyLens({
             </button>
           </div>
 
-          <div className={styles.lensInspectorTabBody}>
+          <div className={archetypeStyles.lensInspectorTabBody}>
             {inspectorTab === "node" && activeNode ? (
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
-                  <span className={styles.entityKindBadge} data-kind={activeNode.kind}>
+                  <span className={archetypeStyles.entityKindBadge} data-kind={activeNode.kind}>
                     {getEntityKindMeta(activeNode.kind).icon} {getEntityKindMeta(activeNode.kind).label}
                   </span>
                   <strong style={{ fontSize: "14px", color: "var(--gold)" }}>{activeNode.label}</strong>
@@ -538,9 +540,9 @@ export function HubSpokeTopologyLens({
 
                 {/* Spot Connection Callout */}
                 {activeLink && activeLink.spotIds.length > 0 ? (
-                  <div className={styles.factionSpotBox} style={{ marginTop: "10px" }}>
-                    <span className={styles.factionSpotTitle}>📍 関連する現地スポット（地図で確認）</span>
-                    <div className={styles.factionSpotList}>
+                  <div className={archetypeStyles.factionSpotBox} style={{ marginTop: "10px" }}>
+                    <span className={archetypeStyles.factionSpotTitle}>📍 関連する現地スポット（地図で確認）</span>
+                    <div className={archetypeStyles.factionSpotList}>
                       {activeLink.spotIds.map((sId) => {
                         const spot = spots.find((s) => s.id === sId);
                         if (!spot) return null;
@@ -550,16 +552,16 @@ export function HubSpokeTopologyLens({
                           <button
                             key={spot.id}
                             type="button"
-                            className={styles.factionSpotItem}
+                            className={archetypeStyles.factionSpotItem}
                             data-active={isSelected}
                             onClick={() => onSelectSpot(spot.id)}
                             title={`${spot.name}を地図上でフォーカス`}
                           >
-                            <div className={styles.factionSpotItemMain}>
-                              <span className={styles.factionSpotItemName}>📍 {spot.name}</span>
-                              <small className={styles.factionSpotItemMeta}>{spot.region} · {spot.kind}</small>
+                            <div className={archetypeStyles.factionSpotItemMain}>
+                              <span className={archetypeStyles.factionSpotItemName}>📍 {spot.name}</span>
+                              <small className={archetypeStyles.factionSpotItemMeta}>{spot.region} · {spot.kind}</small>
                             </div>
-                            <span className={styles.factionSpotItemAction}>地図で見る ↗</span>
+                            <span className={archetypeStyles.factionSpotItemAction}>地図で見る ↗</span>
                           </button>
                         );
                       })}
@@ -569,20 +571,20 @@ export function HubSpokeTopologyLens({
 
                 {/* Unvisited Frontier Candidate Callout */}
                 {nodeCandidate ? (
-                  <div className={styles.factionSpotBox} style={{ marginTop: "10px", borderColor: "rgba(254, 240, 138, 0.4)" }}>
-                    <span className={styles.factionSpotTitle} style={{ color: "var(--gold)" }}>🎯 未訪問の探索候補地（地図で確認）</span>
+                  <div className={archetypeStyles.factionSpotBox} style={{ marginTop: "10px", borderColor: "rgba(254, 240, 138, 0.4)" }}>
+                    <span className={archetypeStyles.factionSpotTitle} style={{ color: "var(--gold)" }}>🎯 未訪問の探索候補地（地図で確認）</span>
                     <button
                       type="button"
-                      className={styles.factionSpotItem}
+                      className={archetypeStyles.factionSpotItem}
                       data-active={selectedSuggestion?.id === nodeCandidate.id}
                       onClick={() => onSelectSuggestion?.(nodeCandidate.id)}
                       title={`${nodeCandidate.targetName}を地図上で選択`}
                     >
-                      <div className={styles.factionSpotItemMain}>
-                        <span className={styles.factionSpotItemName}>⚑ {nodeCandidate.targetName}</span>
-                        <small className={styles.factionSpotItemMeta}>{nodeCandidate.title}</small>
+                      <div className={archetypeStyles.factionSpotItemMain}>
+                        <span className={archetypeStyles.factionSpotItemName}>⚑ {nodeCandidate.targetName}</span>
+                        <small className={archetypeStyles.factionSpotItemMeta}>{nodeCandidate.title}</small>
                       </div>
-                      <span className={styles.factionSpotItemAction}>地図で見る ↗</span>
+                      <span className={archetypeStyles.factionSpotItemAction}>地図で見る ↗</span>
                     </button>
                     {nodeCandidate.question ? (
                       <p style={{ margin: "6px 0 0", fontSize: "11px", color: "var(--gold)", lineHeight: "1.4" }}>
@@ -593,7 +595,7 @@ export function HubSpokeTopologyLens({
                 ) : null}
 
                 {isCandidateSelected ? (
-                  <div className={styles.candidateFocusNotice}>
+                  <div className={archetypeStyles.candidateFocusNotice}>
                     <strong>🎯 候補地探索と一致</strong>
                     <p>選択中の未訪問候補は、この中心・外縁トポロジーの構成拠点です。</p>
                   </div>

@@ -30,6 +30,7 @@ import type {
 } from "@/domain/review/types";
 
 import styles from "./atlas.module.css";
+import lensGraphStyles from "./lens-graph-shared.module.css";
 import localStyles from "./sequence-route-lens.module.css";
 import phaseStyles from "./scope-cluster-tabs.module.css";
 import {
@@ -395,7 +396,7 @@ export function SequenceRouteLens({
         <span>PACK {pack.version} / SEQUENCE</span>
       </div>
 
-      <div className={`${styles.genealogyBody} ${styles.routeLensBody}`}>
+      <div className={`${styles.genealogyBody} ${lensGraphStyles.routeLensBody}`}>
         {connection ? (
           <section className={localStyles.lensSelectedConnection} aria-label="選択中の探索接続">
             <span>この探索で選択中の接続</span>
@@ -408,8 +409,8 @@ export function SequenceRouteLens({
         ) : null}
 
         {/* Sleek Compact Context Bar */}
-        <div className={styles.lensCompactContextBar}>
-          <span className={styles.topicArchetypePill}>シーケンス・路線図型</span>
+        <div className={lensGraphStyles.lensCompactContextBar}>
+          <span className={lensGraphStyles.topicArchetypePill}>シーケンス・路線図型</span>
           <strong>{topic.label}</strong>
           <small>{waypoints.length}拠点の行程</small>
         </div>

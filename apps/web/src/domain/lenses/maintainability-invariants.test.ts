@@ -40,9 +40,7 @@ const LEGACY_TS_LINE_RATCHETS: Readonly<Record<string, number>> = {};
 /**
  * 既存の大規模 CSS ファイルに対するラチェット上限。
  */
-const LEGACY_CSS_LINE_RATCHETS: Readonly<Record<string, number>> = {
-  "app/review/atlas.module.css": 3110,
-};
+const LEGACY_CSS_LINE_RATCHETS: Readonly<Record<string, number>> = {};
 
 /**
  * 既存の atlas.module.css 参照ファイル（TS/TSX）ホワイトリスト。
@@ -50,9 +48,6 @@ const LEGACY_CSS_LINE_RATCHETS: Readonly<Record<string, number>> = {
  * 移行が完了したファイルはホワイトリストから必ず削除すること（引き下げ専用ラチェット）。
  */
 const ATLAS_CSS_LEGACY_CONSUMERS: readonly string[] = [
-  "atlas-connection-layer-control.tsx",
-  "atlas-map-inspector.tsx",
-  "atlas-map-suggestion-inspector.tsx",
   "atlas-map.tsx",
   "atlas-spot-inspector.tsx",
   "atlas-workspace.tsx",
@@ -62,15 +57,9 @@ const ATLAS_CSS_LEGACY_CONSUMERS: readonly string[] = [
   "faction-network-lens.tsx",
   "genealogy-tree-lens.tsx",
   "hub-spoke-topology-lens.tsx",
-  "map-connection-overlay-layer.tsx",
   "pack-relationship-lens.tsx",
   "sequence-route-lens.tsx",
-  "stratigraphic-column-card.tsx",
-  "stratigraphy-profile-card.tsx",
   "stratum-landscape-lens.tsx",
-  "stratum-map-inspector.tsx",
-  "stratum-pattern-panel.tsx",
-  "surface-horizon-panel.tsx",
 ];
 
 function walkFiles(dir: string, predicate: (fileName: string) => boolean): string[] {

@@ -15,6 +15,8 @@ import { matchLensNodeForCandidate, resolveSpotForLensNode } from "@/domain/lens
 import { getRelationMeta, getTopicStructuralThesis } from "@/domain/lenses/relation-presentation";
 
 import styles from "./atlas.module.css";
+import lensGraphStyles from "./lens-graph-shared.module.css";
+import archetypeStyles from "./lens-archetype-details.module.css";
 import localStyles from "./pack-relationship-lens.module.css";
 import { LensSourceDetails } from "./lens-source-details";
 import { useLensZoomPan, LensZoomControls } from "./use-lens-zoom-pan";
@@ -276,13 +278,13 @@ function ProjectedRelationshipLens({
             isExpanded={isExpanded}
             onToggleExpand={toggleExpand}
           />
-          <div className={styles.lensZoomHint}>
-            <span className={styles.lensZoomHintDesktop}>ドラッグで移動 · ホイールで拡大縮小</span>
-            <span className={styles.lensZoomHintMobile}>ピンチで拡大縮小 · 1本指で移動 · ダブルタップ</span>
+          <div className={lensGraphStyles.lensZoomHint}>
+            <span className={lensGraphStyles.lensZoomHintDesktop}>ドラッグで移動 · ホイールで拡大縮小</span>
+            <span className={lensGraphStyles.lensZoomHintMobile}>ピンチで拡大縮小 · 1本指で移動 · ダブルタップ</span>
           </div>
 
           <svg
-            className={`${localStyles.genealogyGraph} ${localStyles.bakumatsuGraph} ${styles.lensGraphSvg}`}
+            className={`${localStyles.genealogyGraph} ${localStyles.bakumatsuGraph} ${lensGraphStyles.lensGraphSvg}`}
             viewBox={"0 0 720 " + graphHeight}
             role="img"
             aria-label={projection.title + "の関係図"}
@@ -404,7 +406,7 @@ function ProjectedRelationshipLens({
 
           {connectedEntities.length > 0 ? (
             <div className={localStyles.lensConnectedEntities}>
-              <span className={styles.microLabel}>このLENSでの接続先：</span>
+              <span className={lensGraphStyles.microLabel}>このLENSでの接続先：</span>
               <div className={localStyles.lensConnectedEntityList}>
                 {connectedEntities.map((entity) => (
                   <button
@@ -438,19 +440,19 @@ function ProjectedRelationshipLens({
               .map((id) => spots.find((s) => s.id === id))
               .filter((s): s is ReviewAtlasSpot => Boolean(s));
             return (
-              <div className={styles.factionSpotBox}>
-                <span className={styles.factionSpotTitle}>
+              <div className={archetypeStyles.factionSpotBox}>
+                <span className={archetypeStyles.factionSpotTitle}>
                   {containedSpots.length > 0
                     ? `🗺️ この地域で踏査済みの現地スポット（${containedSpots.length}地点）`
                     : `◇ 広域エリア（半径${selectedNode.areaScope?.radiusKm ?? "?"}km · 未踏査）`}
                 </span>
                 {containedSpots.length > 0 ? (
-                  <div className={styles.factionSpotList}>
+                  <div className={archetypeStyles.factionSpotList}>
                     {containedSpots.map((spot) => (
                       <button
                         key={spot.id}
                         type="button"
-                        className={styles.factionSpotItem}
+                        className={archetypeStyles.factionSpotItem}
                         data-active={spot.id === selectedSpotId}
                         onClick={() => onSelectSpot(spot.id)}
                         title={`${spot.name}を地図上でフォーカス`}

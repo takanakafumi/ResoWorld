@@ -1,7 +1,6 @@
 "use client";
 
 import type { ConnectionLayerVisibility } from "./use-connection-lines";
-import styles from "./atlas.module.css";
 import localStyles from "./atlas-connection-layer-control.module.css";
 
 export function AtlasConnectionLayerControl({
@@ -38,7 +37,7 @@ export function AtlasConnectionLayerControl({
       <div className={localStyles.connectionLayerButtons}>
         <button
           type="button"
-          className={styles.connectionLayerButton}
+          className={localStyles.connectionLayerButton}
           data-active={visibility.itinerary}
           onClick={() => toggle("itinerary")}
           title="旅行記の移動順・足跡ルート"
@@ -50,7 +49,7 @@ export function AtlasConnectionLayerControl({
 
         <button
           type="button"
-          className={styles.connectionLayerButton}
+          className={localStyles.connectionLayerButton}
           data-active={visibility.lens}
           onClick={() => toggle("lens")}
           title={selectedLensLabel && selectedLensLabel !== "標準（全体俯瞰）"

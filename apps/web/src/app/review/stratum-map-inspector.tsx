@@ -17,7 +17,8 @@ import { StratigraphicColumnCard, StratumIndicatorDots } from "./stratigraphic-c
 import { StratigraphyProfileCard } from "./stratigraphy-profile-card";
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
 import { PaleoViewshedCard } from "./paleo-viewshed-card";
-import styles from "./atlas.module.css";
+import inspectorStyles from "./map-floating-inspector.module.css";
+import stratumStyles from "./stratum-shared.module.css";
 
 export type StratumMapInspectorProps = {
   selectedSpot: ReviewAtlasSpot;
@@ -80,7 +81,7 @@ export function StratumMapInspector({
 
   return (
     <aside
-      className={styles.mapSpotInspector}
+      className={inspectorStyles.mapSpotInspector}
       style={{
         ...panelStyle,
         top: 12,
@@ -99,13 +100,13 @@ export function StratumMapInspector({
     >
       {/* ドラッグヘッダー（右上に揃え、ドラッグ可能） */}
       <div
-        className={styles.mapSpotInspectorHeader}
+        className={inspectorStyles.mapSpotInspectorHeader}
         {...dragHandleProps}
         title="ドラッグして移動できます"
         style={{ flexShrink: 0 }}
       >
-        <div className={styles.mapSpotInspectorTitle}>
-          <span className={styles.mapSpotInspectorDragHandle} aria-hidden="true">
+        <div className={inspectorStyles.mapSpotInspectorTitle}>
+          <span className={inspectorStyles.mapSpotInspectorDragHandle} aria-hidden="true">
             ⠿
           </span>
           <span>STRATIGRAPHY · 時代地層柱状図</span>
@@ -140,13 +141,13 @@ export function StratumMapInspector({
           <h3 style={{ margin: 0, fontSize: "15px", color: "#fff", fontWeight: 700 }}>
             {selectedSpot.name}
           </h3>
-          <span className={styles.spotKindBadge}>{selectedSpot.kind}</span>
+          <span className={stratumStyles.spotKindBadge}>{selectedSpot.kind}</span>
           <span style={{ fontSize: "11px", color: "var(--muted)" }}>{selectedSpot.region}</span>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
           {layerCount > 0 ? (
-            <span className={styles.stratumMultiBadge}>
+            <span className={stratumStyles.stratumMultiBadge}>
               {formatStratumDepthSummary(layerCount, selectedSpot.claimIds?.length)}
             </span>
           ) : null}
@@ -232,7 +233,7 @@ export function StratumMapInspector({
               <button
                 key={p.topicId}
                 type="button"
-                className={styles.mapSuggestionInspectorLensBtn}
+                className={inspectorStyles.mapSuggestionInspectorLensBtn}
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={() => onSelectLens(p.lensId, p.topicId)}
                 title={`${p.packLabel}の観点で見る`}
@@ -255,7 +256,7 @@ export function StratumMapInspector({
                 <button
                   key={opt.id}
                   type="button"
-                  className={styles.mapRelatedArtifactBtn}
+                  className={inspectorStyles.mapRelatedArtifactBtn}
                   data-active={activeArtifactOverlay === opt.id}
                   onPointerDown={(event) => event.stopPropagation()}
                   onClick={(event) => {

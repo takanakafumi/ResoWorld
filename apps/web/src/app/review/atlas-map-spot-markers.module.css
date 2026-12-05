@@ -1,0 +1,537 @@
+/* Colocated CSS extracted from atlas.module.css (Issue #62) */
+
+.mapSpotMarker {
+
+  border-radius: 7px;
+  cursor: pointer;
+  line-height: 1.3;
+  position: relative;
+  text-align: left;
+  white-space: nowrap;
+
+}
+
+.mapSpotMarker {
+  background: rgba(7, 24, 24, .94);
+  border: 1px solid var(--spot-color, rgba(104, 199, 189, .72));
+  color: var(--ink);
+  align-items: center;
+  display: flex;
+  gap: 2px;
+  padding: 6px 9px;
+}
+
+.mapSpotMarker::after {
+
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid rgba(104, 199, 189, .72);
+  bottom: -8px;
+  content: "";
+  left: calc(50% - 6px);
+  position: absolute;
+
+}
+
+.mapSpotNumber {
+  color: var(--aqua);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-minimum);
+}
+
+.mapSpotType {
+  align-items: center;
+  background: var(--spot-color, var(--marker-color, #68c7bd));
+  border: 1px solid rgba(0, 0, 0, .25);
+  border-radius: 50%;
+  color: #071818;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 900;
+  height: 18px;
+  justify-content: center;
+  line-height: 1;
+  margin-right: 4px;
+  width: 18px;
+}
+
+.mapSpotMarker > strong {
+  font-size: var(--font-caption);
+  font-weight: 620;
+}
+
+.mapSpotMarker[data-connected="false"] {
+  opacity: .86;
+}
+
+.mapSpotMarker[data-connected="false"]:not([data-active="true"]):not(:hover) {
+  align-items: center;
+  background: color-mix(in srgb, var(--spot-color, var(--marker-color, #68c7bd)) 25%, #071818);
+  border: 2px solid #071818;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--spot-color, var(--marker-color, #68c7bd)) 65%, transparent), 0 2px 8px rgba(0, 0, 0, .5);
+  display: flex;
+  height: 22px;
+  justify-content: center;
+  padding: 0;
+  width: 22px;
+}
+
+.mapSpotMarker[data-connected="false"]:not([data-active="true"]):not(:hover) > * {
+  display: none;
+}
+
+.mapSpotMarker[data-connected="false"]:not([data-active="true"]):not(:hover) > .mapMultiStratumBadge {
+  display: inline-block !important;
+}
+
+.mapSpotMarker[data-stratum-count="0"]:not([data-active="true"]):not(:hover) {
+  opacity: .34 !important;
+  filter: saturate(.5);
+}
+
+.mapSpotMarker[data-stratum-count="1"][data-connected="false"]:not([data-active="true"]):not(:hover) {
+  border-color: rgba(213, 180, 109, .75);
+  box-shadow:
+    0 0 0 1.5px rgba(213, 180, 109, .42),
+    0 2px 6px rgba(0, 0, 0, .5);
+  opacity: .92;
+}
+
+.mapMultiStratumMarker[data-connected="false"]:not([data-active="true"]):not(:hover) {
+  background: color-mix(in srgb, var(--gold) 35%, #071818);
+  border-color: var(--gold) !important;
+  box-shadow:
+    0 0 0 2px rgba(213, 180, 109, .55),
+    0 0 0 4px rgba(213, 180, 109, .18),
+    0 0 12px rgba(213, 180, 109, .45),
+    0 2px 8px rgba(0, 0, 0, .6) !important;
+  opacity: 1;
+}
+
+.mapMultiStratumMarker[data-stratum-count="3"][data-connected="false"]:not([data-active="true"]):not(:hover) {
+  box-shadow:
+    0 0 0 2.5px rgba(213, 180, 109, .7),
+    0 0 0 6px rgba(213, 180, 109, .24),
+    0 0 18px rgba(213, 180, 109, .62),
+    0 2px 8px rgba(0, 0, 0, .65) !important;
+}
+
+.mapMultiStratumMarker[data-stratum-count="4"][data-connected="false"]:not([data-active="true"]):not(:hover),
+.mapMultiStratumMarker[data-stratum-count="5"][data-connected="false"]:not([data-active="true"]):not(:hover) {
+  box-shadow:
+    0 0 0 3px rgba(240, 207, 128, .88),
+    0 0 0 7px rgba(213, 180, 109, .34),
+    0 0 0 12px rgba(213, 180, 109, .14),
+    0 0 24px rgba(240, 207, 128, .8),
+    0 3px 10px rgba(0, 0, 0, .7) !important;
+}
+
+.mapSpotMarker[data-connected="false"]:not([data-active="true"]):not(:hover) > .mapSpotType {
+  background: var(--spot-color, var(--marker-color, #68c7bd));
+  border: 1px solid rgba(0, 0, 0, .25);
+  color: #071818;
+  display: flex;
+  font-size: 11px;
+  font-weight: 900;
+  height: 18px;
+  line-height: 1;
+  margin: 0;
+  width: 18px;
+}
+
+.mapMultiStratumMarker[data-connected="false"]:not([data-active="true"]):not(:hover) > .mapSpotType {
+  background: var(--gold) !important;
+}
+
+.mapSpotMarker[data-connected="false"]:not([data-active="true"]):not(:hover)::after {
+  display: none;
+}
+
+.mapSpotMarker:hover,
+.mapSpotMarker[data-active="true"] {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(213, 180, 109, .18), 0 0 18px rgba(213, 180, 109, .32);
+  opacity: 1;
+}
+
+.mapSpotMarker[data-nature="ancient_continuity"] {
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(213, 180, 109, .35);
+}
+
+.mapSpotMarker[data-nature="probable_ancient"] {
+  border-color: rgba(226, 168, 102, .88);
+}
+
+.mapSpotMarker[data-nature="later_reconstitution"] {
+  border-color: rgba(186, 104, 200, .88);
+}
+
+.mapSpotMarker[data-nature="modern_religious"] {
+  border-color: rgba(179, 136, 255, .9);
+  box-shadow: 0 0 10px rgba(179, 136, 255, .3);
+}
+
+.mapSpotMarker[data-nature="museum_archive"] {
+  border-color: rgba(79, 195, 247, .9);
+  box-shadow: 0 0 10px rgba(79, 195, 247, .28);
+}
+
+.mapSpotMarker[data-nature="modern_infrastructure"] {
+  border-color: rgba(120, 144, 156, .65);
+  opacity: .75;
+}
+
+.mapSpotMarker[data-nature="area_context"] {
+  border-color: rgba(149, 117, 205, .88);
+  box-shadow: 0 0 10px rgba(149, 117, 205, .32);
+}
+
+.mapSpotMarker[data-candidate="true"] {
+  background: rgba(7, 24, 24, .84);
+  border-color: rgba(255, 183, 77, .92);
+  border-style: dashed;
+  border-width: 1.5px;
+}
+
+.mapSpotMarker[data-candidate="true"] .mapSpotNumber {
+  color: #ffb74d;
+  font-weight: 700;
+}
+
+.mapSpotMarker[data-candidate="true"][data-connected="false"]:not([data-active="true"]):not(:hover) {
+  background: color-mix(in srgb, #ffb74d 28%, #071818);
+  border-color: #ffb74d !important;
+  border-style: dashed;
+  border-width: 2px;
+  box-shadow: 0 0 0 2px color-mix(in srgb, #ffb74d 55%, transparent), 0 2px 6px rgba(0, 0, 0, .4);
+}
+
+.mapSpotMarker[data-nature="modern_religious"][data-connected="false"]:not([data-active="true"]):not(:hover) {
+  background: color-mix(in srgb, #b388ff 28%, #071818);
+  border-color: rgba(179, 136, 255, .9) !important;
+  box-shadow: 0 0 0 2px rgba(179, 136, 255, .5), 0 2px 8px rgba(0, 0, 0, .5);
+}
+
+.mapSpotMarker[data-nature="museum_archive"][data-connected="false"]:not([data-active="true"]):not(:hover) {
+  background: color-mix(in srgb, #4fc3f7 28%, #071818);
+  border-color: rgba(79, 195, 247, .9) !important;
+  box-shadow: 0 0 0 2px rgba(79, 195, 247, .5), 0 2px 8px rgba(0, 0, 0, .5);
+}
+
+.mapSpotMarker[data-nature="area_context"][data-connected="false"]:not([data-active="true"]):not(:hover) {
+  background: color-mix(in srgb, #9575cd 28%, #071818);
+  border-color: rgba(149, 117, 205, .9) !important;
+  box-shadow: 0 0 0 2px rgba(149, 117, 205, .5), 0 2px 8px rgba(0, 0, 0, .5);
+}
+
+.mapSpotMarker[data-active="true"]::after {
+  border-top-color: var(--gold);
+}
+
+.mapSpotMarker:global(.maplibregl-marker) {
+  pointer-events: auto;
+  z-index: 9;
+}
+
+.mapMultiStratumMarker:global(.maplibregl-marker) {
+  z-index: 11;
+}
+
+.mapMultiStratumMarker[data-stratum-count="4"]:global(.maplibregl-marker),
+.mapMultiStratumMarker[data-stratum-count="5"]:global(.maplibregl-marker) {
+  z-index: 12;
+}
+
+.mapMultiStratumMarker[data-active="true"]:global(.maplibregl-marker) {
+  pointer-events: auto;
+  z-index: 17;
+}
+
+.mapSpotMarker[data-active="true"]:global(.maplibregl-marker) {
+  pointer-events: auto;
+  z-index: 16;
+}
+
+.mapSpotMarker:hover:global(.maplibregl-marker) {
+  pointer-events: auto;
+  z-index: 20 !important;
+}
+
+.mapSpotMarker[data-position-status="candidate"] {
+  background: rgba(48, 38, 15, .95);
+  border-color: var(--gold);
+  border-style: dashed;
+}
+
+.mapSpotMarker[data-position-status="candidate"]::after {
+  border-top-color: var(--gold);
+}
+
+.mapSpotMarker[data-position-status="rejected"] {
+  filter: grayscale(1);
+  opacity: .34;
+}
+
+.mapMarker {
+  cursor: pointer;
+  line-height: 1.3;
+  outline: none;
+  pointer-events: auto;
+  position: relative;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mapMarkerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.mapMarkerEyebrow {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-minimum);
+}
+
+.mapMarkerLabel {
+  font-size: var(--font-caption);
+  font-weight: 620;
+}
+
+.mapGhostDot {
+  align-items: center;
+  background: #5a6e72;
+  border: 1.5px solid rgba(7, 24, 24, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(120, 160, 165, 0.3), 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  display: inline-flex;
+  height: 8px;
+  justify-content: center;
+  min-height: 8px;
+  min-width: 8px;
+  opacity: 0.42;
+  padding: 0;
+  pointer-events: auto;
+  position: relative;
+  transition: opacity 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  width: 8px;
+  z-index: 3;
+}
+
+.mapGhostDot::after {
+  display: none !important;
+}
+
+.mapGhostDot:hover {
+  background: #8ec3c9;
+  box-shadow: 0 0 0 3px rgba(142, 195, 201, 0.7), 0 2px 8px rgba(0, 0, 0, 0.6);
+  opacity: 0.95;
+  z-index: 20 !important;
+}
+
+.mapGhostDot[data-active="true"] {
+  background: var(--gold, #d5b46d);
+  border-color: #071818;
+  box-shadow: 0 0 0 3px rgba(213, 180, 109, 0.8), 0 0 14px rgba(213, 180, 109, 0.85);
+  opacity: 1;
+  z-index: 16 !important;
+}
+
+.mapMultiStratumMarker {
+  box-shadow:
+    0 0 0 2px rgba(213, 180, 109, .4),
+    0 0 0 5px rgba(213, 180, 109, .18),
+    0 0 16px rgba(213, 180, 109, .42),
+    0 4px 12px rgba(0, 0, 0, .5);
+  border-color: var(--gold) !important;
+}
+
+.mapMultiStratumMarker[data-active="true"] {
+  box-shadow:
+    0 0 0 3px rgba(213, 180, 109, .6),
+    0 0 0 7px rgba(213, 180, 109, .25),
+    0 0 24px rgba(213, 180, 109, .65),
+    0 6px 16px rgba(0, 0, 0, .6);
+}
+
+.mapMultiStratumBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: rgba(28, 20, 10, .94);
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  color: var(--gold);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1;
+  padding: 2px 5px;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+  z-index: 10;
+}
+
+.mapMultiStratumMarker[data-connected="false"]:not([data-active="true"]):not(:hover) .mapMultiStratumBadge {
+  top: -9px;
+  right: -9px;
+}
+
+.mapOriginBadge {
+  position: absolute;
+  top: -9px;
+  right: -8px;
+  background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+  border: 1px solid #1e1b4b;
+  border-radius: 99px;
+  color: #1e1b4b;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  padding: 2px 6px;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), 0 0 6px rgba(254, 240, 138, 0.7);
+  z-index: 12;
+  white-space: nowrap;
+  animation: originBadgePop 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mapMarker:has(.mapMultiStratumBadge) .mapOriginBadge {
+  right: auto;
+  left: -8px;
+}
+
+@keyframes originBadgePop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.mapMarker[data-focus-aura="true"] {
+  box-shadow:
+    0 0 0 2px var(--focus-color, #38bdf8),
+    0 0 0 5px color-mix(in srgb, var(--focus-color, #38bdf8) 28%, transparent),
+    0 0 14px color-mix(in srgb, var(--focus-color, #38bdf8) 60%, transparent),
+    0 3px 8px rgba(0, 0, 0, 0.5) !important;
+  transition: box-shadow 240ms ease;
+  z-index: 15 !important;
+}
+
+.mapMarker[data-focus-aura="active"],
+.mapMarker[data-focus-aura="true"]:hover {
+  box-shadow:
+    0 0 0 3px var(--focus-color, #38bdf8),
+    0 0 0 7px color-mix(in srgb, var(--focus-color, #38bdf8) 40%, transparent),
+    0 0 24px color-mix(in srgb, var(--focus-color, #38bdf8) 75%, transparent),
+    0 4px 12px rgba(0, 0, 0, 0.6) !important;
+  z-index: 25 !important;
+  animation: focusAuraPulse 2.4s ease-in-out infinite alternate !important;
+}
+
+.mapSpotMarker[data-focus-aura="active"] {
+  height: auto !important;
+  width: auto !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+}
+
+.mapSpotMarker[data-focus-aura="active"] > * {
+  display: inline-flex !important;
+}
+
+@keyframes focusAuraPulse {
+  0% {
+    box-shadow:
+      0 0 0 2.5px var(--focus-color, #38bdf8),
+      0 0 0 6px color-mix(in srgb, var(--focus-color, #38bdf8) 28%, transparent),
+      0 0 18px color-mix(in srgb, var(--focus-color, #38bdf8) 65%, transparent),
+      0 4px 12px rgba(0, 0, 0, 0.6);
+  }
+  100% {
+    box-shadow:
+      0 0 0 4px var(--focus-color, #38bdf8),
+      0 0 0 10px color-mix(in srgb, var(--focus-color, #38bdf8) 50%, transparent),
+      0 0 30px color-mix(in srgb, var(--focus-color, #38bdf8) 85%, transparent),
+      0 6px 16px rgba(0, 0, 0, 0.75);
+  }
+}
+
+@keyframes mapMarkerHoverPulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.96);
+  }
+  70% {
+    opacity: 0.25;
+    transform: scale(1.42);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.mapMarker[data-hovered="true"]:global(.maplibregl-marker) {
+  opacity: 1 !important;
+  filter: none !important;
+  z-index: 50 !important;
+}
+
+.mapSpotMarker[data-hovered="true"] {
+  height: auto !important;
+  width: auto !important;
+  min-width: unset !important;
+  min-height: unset !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  opacity: 1 !important;
+}
+
+.mapSpotMarker[data-hovered="true"] > * {
+  display: inline-flex !important;
+}
+
+.mapMarker:not(.mapGhostDot)[data-hovered="true"] {
+  border-color: var(--aqua, #68c7bd) !important;
+  box-shadow:
+    0 0 0 3px rgba(104, 199, 189, 0.55),
+    0 0 20px rgba(213, 180, 109, 0.78),
+    0 6px 16px rgba(0, 0, 0, 0.65) !important;
+}
+
+.mapMarker[data-hovered="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 2px solid var(--aqua, #68c7bd);
+  box-shadow: 0 0 12px rgba(104, 199, 189, 0.65);
+  pointer-events: none;
+  animation: mapMarkerHoverPulse 1.25s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.mapGhostDot[data-hovered="true"] {
+  width: 14px !important;
+  height: 14px !important;
+  background: var(--gold, #d5b46d) !important;
+  border-color: #071818 !important;
+  opacity: 1 !important;
+  box-shadow:
+    0 0 0 3px rgba(213, 180, 109, 0.65),
+    0 0 16px rgba(104, 199, 189, 0.9) !important;
+  z-index: 50 !important;
+}
+
+:global([data-moving="true"]) .mapMarker,
+:global([data-moving="true"]) .mapMarker::before {
+
+  animation-play-state: paused !important;
+
+}

@@ -363,3 +363,26 @@
       top: 12px;
     }
 }
+
+.mapConnectionInfoClose {
+  align-items: center;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 6px;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 18px;
+  height: 28px;
+  justify-content: center;
+  line-height: 1;
+  min-width: 28px;
+  padding: 0 6px;
+}
+
+.mapConnectionInfoClose:hover {
+  background: rgba(255, 255, 255, .14);
+  border-color: var(--gold);
+  color: var(--ink);
+}

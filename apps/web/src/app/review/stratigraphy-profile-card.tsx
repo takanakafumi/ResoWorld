@@ -15,7 +15,7 @@ import {
   type SourceTraditionComparisonEntry,
 } from "@/domain/knowledge/source-evaluation";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
-import styles from "./atlas.module.css";
+import styles from "./stratum-shared.module.css";
 import localStyles from "./stratigraphy-profile-card.module.css";
 import {
   RegionalComparisonPanelView,

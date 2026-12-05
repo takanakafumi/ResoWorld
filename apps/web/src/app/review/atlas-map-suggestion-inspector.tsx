@@ -9,7 +9,8 @@ import type {
 import { resolveCrossTopicPortals } from "@/domain/lens-packs/cross-topic-portals";
 import { suggestionStatusLabels } from "./exploration-suggestions";
 import { useDraggablePanel } from "./use-draggable-panel";
-import styles from "./atlas.module.css";
+import inspectorStyles from "./map-floating-inspector.module.css";
+import suggestionStyles from "./suggestion-shared.module.css";
 import localStyles from "./atlas-map-suggestion-inspector.module.css";
 
 export type AtlasMapSuggestionInspectorProps = {
@@ -85,7 +86,7 @@ export function AtlasMapSuggestionInspector({
 
   return (
     <aside
-      className={styles.mapSuggestionInspector}
+      className={inspectorStyles.mapSuggestionInspector}
       style={{
         ...panelStyle,
         width: "min(380px, calc(100% - 32px))",
@@ -121,7 +122,7 @@ export function AtlasMapSuggestionInspector({
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "4px 0 8px" }}>
         <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--muted)" }}>未訪問候補地 · 探求フロンティア</p>
-        <span className={styles.suggestionStatus} data-status={status}>
+        <span className={suggestionStyles.suggestionStatus} data-status={status}>
           {suggestionStatusLabels[status]}
         </span>
       </div>
@@ -140,7 +141,7 @@ export function AtlasMapSuggestionInspector({
               <button
                 key={spot.id}
                 type="button"
-                className={styles.suggestionDrawerAnchorChip}
+                className={suggestionStyles.suggestionDrawerAnchorChip}
                 onClick={() => onSelectAnchorSpot?.(spot.id)}
                 title={`${spot.name}（${spot.region}）を地図で見る`}
                 style={{ cursor: "pointer", border: "1px solid rgba(213, 180, 109, 0.4)", borderRadius: 4, padding: "2px 6px", fontSize: "0.75rem", background: "rgba(213, 180, 109, 0.12)", color: "#f0cf80" }}
@@ -154,7 +155,7 @@ export function AtlasMapSuggestionInspector({
 
       {/* ステータス変更（気になる／見送る） */}
       {onStatusChange ? (
-        <div className={styles.drawerActions} style={{ margin: "8px 0" }}>
+        <div className={suggestionStyles.drawerActions} style={{ margin: "8px 0" }}>
           <button
             type="button"
             data-active={status === "accepted"}
@@ -176,7 +177,7 @@ export function AtlasMapSuggestionInspector({
       <div style={{ margin: "8px 0" }}>
         <button
           type="button"
-          className={styles.candidateQuickVisitButton}
+          className={suggestionStyles.candidateQuickVisitButton}
           disabled={quickVisitStatus === "saving" || quickVisitStatus === "done"}
           onClick={handleQuickVisit}
         >
@@ -223,7 +224,7 @@ export function AtlasMapSuggestionInspector({
                 <button
                   key={p.topicId}
                   type="button"
-                  className={styles.mapSuggestionInspectorLensBtn}
+                  className={inspectorStyles.mapSuggestionInspectorLensBtn}
                   onPointerDown={(event) => event.stopPropagation()}
                   onClick={() => onSelectLens(p.lensId, p.topicId)}
                 >
@@ -239,7 +240,7 @@ export function AtlasMapSuggestionInspector({
           return (
             <button
               type="button"
-              className={styles.mapSuggestionInspectorLensBtn}
+              className={inspectorStyles.mapSuggestionInspectorLensBtn}
               onPointerDown={(event) => event.stopPropagation()}
               onClick={() => onSelectLens(suggestion.lensId!, suggestion.topicId ?? undefined)}
             >
@@ -254,7 +255,7 @@ export function AtlasMapSuggestionInspector({
 
       <button
         type="button"
-        className={styles.mapSpotInspectorOverview}
+        className={inspectorStyles.mapSpotInspectorOverview}
         onClick={onReturnToOverview}
       >
         標準（全体俯瞰）に戻る
