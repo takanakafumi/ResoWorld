@@ -231,10 +231,11 @@ export const SANCTUARY_COMPLEXES: readonly SanctuaryComplex[] = [
     name: "名島神社・名島弁財天 聖域群",
     region: "福岡県・福岡市東区",
     primarySpotId: "spot-najima-jinja",
-    summary: "旧名島弁財天社（宗像三女神＝弁財天）が明治神仏分離で名島神社へ復古し、明治7年（1874年）の住民運動により弁才天尊が隣接する宗栄寺へ還御・継承された一体祭祀群。",
+    summary: "天正16年（1588年）の名島城築城に伴い神宮ヶ峯山頂から海辺へ移った旧名島弁財天社（宗像三女神＝弁財天）が、明治神仏分離で名島神社へ復古し、明治7年（1874年）の住民運動により弁才天尊が隣接する宗栄寺へ還御・継承された一体祭祀群。",
     members: [
       { spotId: "spot-najima-jinja", role: "primary_precinct", roleLabel: "神社側（旧名島弁財天社）", shortName: "名島神社" },
       { spotId: "spot-soei-ji-najima-benzaiten", role: "sub_precinct", roleLabel: "仏教側別当（明治7年還御）", shortName: "宗栄寺（名島弁財天）" },
+      { spotId: "spot-najima-castle-ruins", role: "historic_monument", roleLabel: "天正16年築城・社地移転因", shortName: "名島城跡" },
     ],
   },
 ];

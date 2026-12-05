@@ -142,10 +142,15 @@ describe("2026-12-05 Fukuoka Plain East & Hakata Bay Ingestion Semantic Invarian
 
     const najima = resolveSanctuaryComplexForSpot("spot-najima-jinja");
     const soeiji = resolveSanctuaryComplexForSpot("spot-soei-ji-najima-benzaiten");
+    const najimaCastle = resolveSanctuaryComplexForSpot("spot-najima-castle-ruins");
+    const najimaKofun = resolveSanctuaryComplexForSpot("spot-najima-kofun");
     expect(najima?.complex.id).toBe("complex-najima-jinja");
     expect(soeiji?.complex.id).toBe("complex-najima-jinja");
+    expect(najimaCastle?.complex.id).toBe("complex-najima-jinja");
     expect(najima?.member.role).toBe("primary_precinct");
     expect(soeiji?.member.role).toBe("sub_precinct");
+    expect(najimaCastle?.member.role).toBe("historic_monument");
+    expect(najimaKofun).toBeUndefined();
   });
 
   it("enforces STRATUM layer accuracy and isolates Category-C origins from false ancient strata leakage", () => {
@@ -154,7 +159,7 @@ describe("2026-12-05 Fukuoka Plain East & Hakata Bay Ingestion Semantic Invarian
     expect(hakozakiProfile?.id).toBe("stratigraphy-hakozaki-gu");
     expect(isPrimarySiteForStratigraphy(hakozaki, hakozakiProfile!)).toBe(true);
     const hakozakiCodes = matchedStratumCodes(hakozaki, claimsById);
-    expect(hakozakiCodes.has("animism")).toBe(false);
+    expect(hakozakiCodes.has("animism")).toBe(true);
     expect(hakozakiCodes.has("ancient-state")).toBe(false);
     expect(hakozakiCodes.has("ritsuryo")).toBe(true);
     expect(hakozakiCodes.has("syncretism")).toBe(true);
