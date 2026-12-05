@@ -14,9 +14,11 @@ import {
 import type { SurfaceHorizonResolution } from "@/domain/knowledge/surface-horizon";
 import { useDraggablePanel } from "./use-draggable-panel";
 import { StratigraphicColumnCard, StratumIndicatorDots } from "./stratigraphic-column-card";
+import { DevotionColumnSection, DevotionIndicatorDots } from "./devotion-column-section";
 import { StratigraphyProfileCard } from "./stratigraphy-profile-card";
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
 import { PaleoViewshedCard } from "./paleo-viewshed-card";
+import type { SpotDevotionMembership, StratumAxis } from "@/domain/review/devotion-types";
 import inspectorStyles from "./map-floating-inspector.module.css";
 import stratumStyles from "./stratum-shared.module.css";
 
@@ -24,6 +26,8 @@ export type StratumMapInspectorProps = {
   selectedSpot: ReviewAtlasSpot;
   selectedSpotClaims?: ReviewDataset["claims"];
   membership?: SpotStratumMembership;
+  stratumAxis?: StratumAxis;
+  devotionMembership?: SpotDevotionMembership;
   stratumContext?: StratumResolutionContext;
   surfaceResolution?: SurfaceHorizonResolution;
   onClose: () => void;
@@ -37,12 +41,14 @@ export type StratumMapInspectorProps = {
 /**
  * STRATUM モード用の地図フローティングインスペクター。
  * 右上に整列し、地図上にはみ出さないように配置。
- * 階層情報（時代地層柱状図）だけでなく、主祭神・古層神格・神社由緒情報も同時に表示する。
+ * 時代地層柱状図と祈り層断面（P1〜P5）の両方を、現在選択中の物差しを先頭にして表示する。
  */
 export function StratumMapInspector({
   selectedSpot,
   selectedSpotClaims = [],
   membership,
+  stratumAxis = "era",
+  devotionMembership,
   stratumContext,
   surfaceResolution,
   onClose,
@@ -109,7 +115,11 @@ export function StratumMapInspector({
           <span className={inspectorStyles.mapSpotInspectorDragHandle} aria-hidden="true">
             ⠿
           </span>
-          <span>STRATIGRAPHY · 時代地層柱状図</span>
+          <span>
+            {stratumAxis === "devotion"
+              ? "DEVOTION & STRATIGRAPHY · 祈り層／時代地層"
+              : "STRATIGRAPHY & DEVOTION · 時代地層／祈り層"}
+          </span>
         </div>
         <button
           type="button"
@@ -145,7 +155,7 @@ export function StratumMapInspector({
           <span style={{ fontSize: "11px", color: "var(--muted)" }}>{selectedSpot.region}</span>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
           {layerCount > 0 ? (
             <span className={stratumStyles.stratumMultiBadge}>
               {formatStratumDepthSummary(layerCount, selectedSpot.claimIds?.length)}
@@ -153,6 +163,9 @@ export function StratumMapInspector({
           ) : null}
           {membership?.details ? (
             <StratumIndicatorDots details={membership.details} />
+          ) : null}
+          {devotionMembership ? (
+            <DevotionIndicatorDots details={devotionMembership.details} />
           ) : null}
         </div>
       </div>
@@ -215,13 +228,38 @@ export function StratumMapInspector({
           </div>
         ) : null}
 
-        {/* 時代地層柱状図 */}
-        <StratigraphicColumnCard
-          spot={selectedSpot}
-          stratumContext={stratumContext}
-          surfaceResolution={surfaceResolution}
-          compact={true}
-        />
+        {/* 祈り層断面 + 時代地層柱状図（現在選択中の物差しを先頭へ配置） */}
+        {stratumAxis === "devotion" && devotionMembership ? (
+          <>
+            <DevotionColumnSection
+              spot={selectedSpot}
+              membership={devotionMembership}
+              compact={true}
+            />
+            <StratigraphicColumnCard
+              spot={selectedSpot}
+              stratumContext={stratumContext}
+              surfaceResolution={surfaceResolution}
+              compact={true}
+            />
+          </>
+        ) : (
+          <>
+            <StratigraphicColumnCard
+              spot={selectedSpot}
+              stratumContext={stratumContext}
+              surfaceResolution={surfaceResolution}
+              compact={true}
+            />
+            {devotionMembership ? (
+              <DevotionColumnSection
+                spot={selectedSpot}
+                membership={devotionMembership}
+                compact={true}
+              />
+            ) : null}
+          </>
+        )}
 
         {/* この地点を照射するLENS / TOPIC ポータル */}
         {portals.length > 0 && onSelectLens ? (

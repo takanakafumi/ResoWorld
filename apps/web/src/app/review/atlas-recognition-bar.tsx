@@ -3,6 +3,7 @@
 import { memo, useEffect, useState } from "react";
 import type { LensPerspectiveId } from "@/domain/lens-packs/knowledge-registry";
 import { CHRONOLOGICAL_STRATA } from "@/domain/review/stratum-types";
+import { DEVOTION_LAYERS, type StratumAxis } from "@/domain/review/devotion-types";
 import styles from "./atlas-recognition-bar.module.css";
 
 export type RecognitionLensDefinition = {
@@ -22,7 +23,9 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
   splitPercent,
   isCollapsed = false,
   explorationMode = "lens",
+  stratumAxis = "era",
   selectedStratumIds,
+  selectedDevotionIds,
   onSelectLens,
   onSetLensLayout,
   onSetPreset,
@@ -31,6 +34,9 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
   onToggleStratum,
   onSelectOnlyStratum,
   onSelectAllStrata,
+  onToggleDevotion,
+  onSelectOnlyDevotion,
+  onSelectAllDevotions,
 }: {
   availableLenses: readonly RecognitionLensDefinition[];
   selectedLensId: string;
@@ -39,7 +45,9 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
   splitPercent?: number;
   isCollapsed?: boolean;
   explorationMode?: "lens" | "stratum";
+  stratumAxis?: StratumAxis;
   selectedStratumIds?: readonly string[];
+  selectedDevotionIds?: readonly string[];
   onSelectLens: (lens: RecognitionLensDefinition) => void;
   onSetLensLayout: (layout: "balanced" | "focus") => void;
   onSetPreset?: (preset: "map-wide" | "balanced" | "panel-wide") => void;
@@ -48,6 +56,9 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
   onToggleStratum?: (stratumId: string) => void;
   onSelectOnlyStratum?: (stratumId: string) => void;
   onSelectAllStrata?: () => void;
+  onToggleDevotion?: (devotionId: string) => void;
+  onSelectOnlyDevotion?: (devotionId: string) => void;
+  onSelectAllDevotions?: () => void;
 }) {
   const [optimisticLensId, setOptimisticLensId] = useState<string | null>(null);
   const [optimisticMode, setOptimisticMode] = useState<"lens" | "stratum" | null>(null);
@@ -115,45 +126,87 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
       {/* STEP 2 · 具体的な選択（右側区切り） */}
       <div className={styles.recognitionBarStep}>
         {activeMode === "stratum" ? (
-          <>
-            <div className={styles.recognitionBarTitle}>
-              <span data-mode="stratum">STEP 2 · STRATUM</span>
-              <strong>表示する地層</strong>
-            </div>
-            <nav aria-label="表示する地層" className={styles.recognitionBarNav}>
-              <button
-                type="button"
-                data-active={!selectedStratumIds || selectedStratumIds.length === 5 || selectedStratumIds.length === 0}
-                data-mode="stratum"
-                onClick={() => onSelectAllStrata?.()}
-                title="全5層の累重を表示"
-              >
-                全5層の累重
-              </button>
-              {CHRONOLOGICAL_STRATA.map((layer) => {
-                const isOnly = selectedStratumIds?.length === 1 && selectedStratumIds[0] === layer.id;
-                const isPart = (selectedStratumIds?.length ?? 0) < 5 && (selectedStratumIds?.includes(layer.id) ?? false);
-                return (
-                  <button
-                    type="button"
-                    key={layer.id}
-                    data-active={isOnly || isPart}
-                    data-mode="stratum"
-                    onClick={() => {
-                      if (onSelectOnlyStratum) {
-                        onSelectOnlyStratum(layer.id);
-                      } else {
-                        onToggleStratum?.(layer.id);
-                      }
-                    }}
-                    title={`第${layer.order}層：${layer.description}`}
-                  >
-                    第{layer.order}層 {layer.eraName}
-                  </button>
-                );
-              })}
-            </nav>
-          </>
+          stratumAxis === "devotion" ? (
+            <>
+              <div className={styles.recognitionBarTitle}>
+                <span data-mode="stratum">STEP 2 · DEVOTION</span>
+                <strong>表示する祈り層</strong>
+              </div>
+              <nav aria-label="表示する祈り層" className={styles.recognitionBarNav}>
+                <button
+                  type="button"
+                  data-active={!selectedDevotionIds || selectedDevotionIds.length === 5 || selectedDevotionIds.length === 0}
+                  data-mode="stratum"
+                  onClick={() => onSelectAllDevotions?.()}
+                  title="全5相の結晶を表示"
+                >
+                  全5相の結晶
+                </button>
+                {DEVOTION_LAYERS.map((layer) => {
+                  const isOnly = selectedDevotionIds?.length === 1 && selectedDevotionIds[0] === layer.id;
+                  const isPart = (selectedDevotionIds?.length ?? 0) < 5 && (selectedDevotionIds?.includes(layer.id) ?? false);
+                  return (
+                    <button
+                      type="button"
+                      key={layer.id}
+                      data-active={isOnly || isPart}
+                      data-mode="stratum"
+                      onClick={() => {
+                        if (onSelectOnlyDevotion) {
+                          onSelectOnlyDevotion(layer.id);
+                        } else {
+                          onToggleDevotion?.(layer.id);
+                        }
+                      }}
+                      title={`P${layer.order} ${layer.title}: ${layer.subtitle}`}
+                    >
+                      {layer.icon} P{layer.order} {layer.shortLabel}
+                    </button>
+                  );
+                })}
+              </nav>
+            </>
+          ) : (
+            <>
+              <div className={styles.recognitionBarTitle}>
+                <span data-mode="stratum">STEP 2 · STRATUM</span>
+                <strong>表示する地層</strong>
+              </div>
+              <nav aria-label="表示する地層" className={styles.recognitionBarNav}>
+                <button
+                  type="button"
+                  data-active={!selectedStratumIds || selectedStratumIds.length === 5 || selectedStratumIds.length === 0}
+                  data-mode="stratum"
+                  onClick={() => onSelectAllStrata?.()}
+                  title="全5層の累重を表示"
+                >
+                  全5層の累重
+                </button>
+                {CHRONOLOGICAL_STRATA.map((layer) => {
+                  const isOnly = selectedStratumIds?.length === 1 && selectedStratumIds[0] === layer.id;
+                  const isPart = (selectedStratumIds?.length ?? 0) < 5 && (selectedStratumIds?.includes(layer.id) ?? false);
+                  return (
+                    <button
+                      type="button"
+                      key={layer.id}
+                      data-active={isOnly || isPart}
+                      data-mode="stratum"
+                      onClick={() => {
+                        if (onSelectOnlyStratum) {
+                          onSelectOnlyStratum(layer.id);
+                        } else {
+                          onToggleStratum?.(layer.id);
+                        }
+                      }}
+                      title={`第${layer.order}層：${layer.description}`}
+                    >
+                      第{layer.order}層 {layer.eraName}
+                    </button>
+                  );
+                })}
+              </nav>
+            </>
+          )
         ) : (
           <>
             <div className={styles.recognitionBarTitle}>

@@ -122,19 +122,7 @@ export function useAtlasWorkspace({
     if (initialLensId && initialLensId !== "overview") return "lens";
     return "stratum";
   });
-  const {
-    selectedStratumIds,
-    stratumContext,
-    selectedStrata,
-    spotStratumMemberships,
-    stratumPatternProjection,
-    surfaceHorizonIndex,
-    stratumCountBySpotId,
-    stratumMatchingSpotIds,
-    handleToggleStratum,
-    handleSelectOnlyStratum,
-    handleSelectAllStrata,
-  } = useAtlasStratumState({
+  const stratumState = useAtlasStratumState({
     explorationMode,
     claims: dataset.claims,
     spots: scopedAtlas.spots,
@@ -336,7 +324,7 @@ export function useAtlasWorkspace({
 
   const highlightedSpotIds = useMemo(() => {
     if (explorationMode === "stratum") {
-      return stratumMatchingSpotIds;
+      return stratumState.stratumMatchingSpotIds;
     }
     if (knowledgeConnectionSpotIds.length > 0) {
       return knowledgeConnectionSpotIds;
@@ -350,7 +338,7 @@ export function useAtlasWorkspace({
     return eraSpotIds;
   }, [
     explorationMode,
-    stratumMatchingSpotIds,
+    stratumState.stratumMatchingSpotIds,
     knowledgeConnectionSpotIds,
     selection.focus.kind,
     selectedSuggestionSpots,
@@ -617,16 +605,7 @@ export function useAtlasWorkspace({
     explorationMode,
     setExplorationMode,
     handleSelectMode,
-    selectedStratumIds,
-    selectedStrata,
-    handleToggleStratum,
-    handleSelectOnlyStratum,
-    handleSelectAllStrata,
-    spotStratumMemberships,
-    stratumPatternProjection,
-    surfaceHorizonIndex,
-    stratumCountBySpotId,
-    stratumContext,
+    ...stratumState,
     scopeClusters: availableScopeClusters,
     activeScopeClusterId: effectiveScopeClusterId,
     selectScopeCluster: handleSelectScopeCluster,

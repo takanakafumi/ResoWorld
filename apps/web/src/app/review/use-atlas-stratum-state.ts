@@ -18,6 +18,14 @@ import {
   type SpotStratumMembership,
   type StratumResolutionContext,
 } from "@/domain/review/stratum-types";
+import {
+  DEVOTION_LAYERS,
+  buildDevotionPatternProjection,
+  getSpotDevotionMemberships,
+  type DevotionPatternProjection,
+  type SpotDevotionMembership,
+  type StratumAxis,
+} from "@/domain/review/devotion-types";
 import type { ReviewAtlasConnection, ReviewAtlasSpot } from "@/domain/review/types";
 
 export function useAtlasStratumState({
@@ -31,8 +39,12 @@ export function useAtlasStratumState({
   spots: readonly ReviewAtlasSpot[];
   connections: readonly ReviewAtlasConnection[];
 }) {
+  const [stratumAxis, setStratumAxis] = useState<StratumAxis>("era");
   const [selectedStratumIds, setSelectedStratumIds] = useState<string[]>(() =>
     CHRONOLOGICAL_STRATA.map((s) => s.id),
+  );
+  const [selectedDevotionIds, setSelectedDevotionIds] = useState<string[]>(() =>
+    DEVOTION_LAYERS.map((l) => l.id),
   );
 
   const stratumContext = useMemo<StratumResolutionContext>(() => {
@@ -47,18 +59,43 @@ export function useAtlasStratumState({
     return matched.length > 0 ? matched : CHRONOLOGICAL_STRATA;
   }, [selectedStratumIds]);
 
+  const fullEraMemberships = useMemo<Map<string, SpotStratumMembership>>(() => {
+    return getSpotStratumMemberships(spots, CHRONOLOGICAL_STRATA, stratumContext);
+  }, [spots, stratumContext]);
+
   const spotStratumMemberships = useMemo<Map<string, SpotStratumMembership>>(() => {
+    if (selectedStrata.length === CHRONOLOGICAL_STRATA.length) {
+      return fullEraMemberships;
+    }
     return getSpotStratumMemberships(spots, selectedStrata, stratumContext);
-  }, [spots, selectedStrata, stratumContext]);
+  }, [spots, selectedStrata, stratumContext, fullEraMemberships]);
 
   // 重層パターンは構造全体の性質のため、地層フィルタに依存しない全層分の所属から事前実体化する
   const stratumPatternProjection = useMemo<StratumPatternProjection | undefined>(() => {
     if (explorationMode !== "stratum") return undefined;
-    return buildStratumPatternProjection(
-      spots,
-      getSpotStratumMemberships(spots, CHRONOLOGICAL_STRATA, stratumContext),
-    );
-  }, [explorationMode, spots, stratumContext]);
+    return buildStratumPatternProjection(spots, fullEraMemberships);
+  }, [explorationMode, spots, fullEraMemberships]);
+
+  const selectedDevotions = useMemo(() => {
+    const matched = DEVOTION_LAYERS.filter((l) => selectedDevotionIds.includes(l.id));
+    return matched.length > 0 ? matched : DEVOTION_LAYERS;
+  }, [selectedDevotionIds]);
+
+  const fullDevotionMemberships = useMemo<Map<string, SpotDevotionMembership>>(() => {
+    return getSpotDevotionMemberships(spots, DEVOTION_LAYERS, stratumContext, fullEraMemberships);
+  }, [spots, stratumContext, fullEraMemberships]);
+
+  const spotDevotionMemberships = useMemo<Map<string, SpotDevotionMembership>>(() => {
+    if (selectedDevotions.length === DEVOTION_LAYERS.length) {
+      return fullDevotionMemberships;
+    }
+    return getSpotDevotionMemberships(spots, selectedDevotions, stratumContext, fullEraMemberships);
+  }, [spots, selectedDevotions, stratumContext, fullEraMemberships, fullDevotionMemberships]);
+
+  const devotionPatternProjection = useMemo<DevotionPatternProjection | undefined>(() => {
+    if (explorationMode !== "stratum") return undefined;
+    return buildDevotionPatternProjection(spots, fullDevotionMemberships, fullEraMemberships);
+  }, [explorationMode, spots, fullDevotionMemberships, fullEraMemberships]);
 
   // 4象限「表層動態 (Surface Horizon)」を事前実体化し、インスペクター・対比パネル双方で O(1) 参照する（ADR-0021）
   const surfaceHorizonIndex = useMemo<SurfaceHorizonIndex>(() => {
@@ -68,20 +105,41 @@ export function useAtlasStratumState({
   const stratumCountBySpotId = useMemo<ReadonlyMap<string, number> | undefined>(() => {
     if (explorationMode !== "stratum") return undefined;
     const map = new Map<string, number>();
+    if (stratumAxis === "devotion") {
+      for (const [spotId, membership] of spotDevotionMemberships) {
+        if (membership.devotionCount >= 1) {
+          map.set(spotId, membership.devotionCount);
+        }
+      }
+      return map;
+    }
     for (const [spotId, membership] of spotStratumMemberships) {
       if (membership.strataCount >= 1) {
         map.set(spotId, membership.strataCount);
       }
     }
     return map;
-  }, [explorationMode, spotStratumMemberships]);
+  }, [explorationMode, stratumAxis, spotDevotionMemberships, spotStratumMemberships]);
 
   const stratumMatchingSpotIds = useMemo(() => {
+    if (stratumAxis === "devotion") {
+      if (selectedDevotions.length !== 1) return [];
+      return spots
+        .filter((spot) => (spotDevotionMemberships.get(spot.id)?.devotionCount ?? 0) >= 1)
+        .map((s) => s.id);
+    }
     if (selectedStrata.length !== 1) return [];
     return spots
       .filter((spot) => (spotStratumMemberships.get(spot.id)?.strataCount ?? 0) >= 1)
       .map((s) => s.id);
-  }, [spots, spotStratumMemberships, selectedStrata.length]);
+  }, [
+    spots,
+    stratumAxis,
+    spotDevotionMemberships,
+    selectedDevotions.length,
+    spotStratumMemberships,
+    selectedStrata.length,
+  ]);
 
   const handleToggleStratum = useCallback((stratumId: string) => {
     setSelectedStratumIds((prev) => {
@@ -107,17 +165,51 @@ export function useAtlasStratumState({
     setSelectedStratumIds(CHRONOLOGICAL_STRATA.map((s) => s.id));
   }, []);
 
+  const handleToggleDevotion = useCallback((devotionId: string) => {
+    setSelectedDevotionIds((prev) => {
+      const exists = prev.includes(devotionId);
+      if (exists) {
+        const next = prev.filter((id) => id !== devotionId);
+        return next.length > 0 ? next : DEVOTION_LAYERS.map((l) => l.id);
+      }
+      return [...prev, devotionId];
+    });
+  }, []);
+
+  const handleSelectOnlyDevotion = useCallback((devotionId: string) => {
+    setSelectedDevotionIds((prev) => {
+      if (prev.length === 1 && prev[0] === devotionId) {
+        return DEVOTION_LAYERS.map((l) => l.id);
+      }
+      return [devotionId];
+    });
+  }, []);
+
+  const handleSelectAllDevotions = useCallback(() => {
+    setSelectedDevotionIds(DEVOTION_LAYERS.map((l) => l.id));
+  }, []);
+
   return {
+    stratumAxis,
+    setStratumAxis,
     selectedStratumIds,
     stratumContext,
     selectedStrata,
     spotStratumMemberships,
     stratumPatternProjection,
+    selectedDevotionIds,
+    selectedDevotions,
+    fullDevotionMemberships,
+    spotDevotionMemberships,
+    devotionPatternProjection,
     surfaceHorizonIndex,
     stratumCountBySpotId,
     stratumMatchingSpotIds,
     handleToggleStratum,
     handleSelectOnlyStratum,
     handleSelectAllStrata,
+    handleToggleDevotion,
+    handleSelectOnlyDevotion,
+    handleSelectAllDevotions,
   };
 }

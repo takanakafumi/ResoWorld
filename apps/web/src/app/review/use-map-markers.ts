@@ -370,7 +370,7 @@ export function useMapMarkers({
           const stratumBadge = document.createElement("span");
           stratumBadge.className = cls.mapMultiStratumBadge;
           stratumBadge.textContent = `${marker.stratumCount}層`;
-          stratumBadge.title = `累重する${marker.stratumCount}の時代地層を宿す重層聖域`;
+          stratumBadge.title = `累重する${marker.stratumCount}の垂直層（時代層・祈り層）を宿す聖域`;
           element.append(stratumBadge);
         }
 

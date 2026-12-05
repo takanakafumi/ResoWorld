@@ -3,6 +3,7 @@
 import { memo } from "react";
 import { CHRONOLOGICAL_STRATA } from "@/domain/review/stratum-types";
 import type {
+  StratumPatternGroup,
   StratumPatternProjection,
   StratumPatternSpot,
 } from "@/domain/review/stratum-patterns";
@@ -20,8 +21,9 @@ function toStripLevel(hitCount: number, memberCount: number): number {
 
 /**
  * STRATUM 初期インスペクターの「重層パターン」ビュー。
- * ① 地層のつながり方（パターン別の地点群）／② 同じ聖域内で層を分け合う地点の対比。
- * 事前実体化済みの projection を描画するだけで、ここでは走査・照合を行わない（ADR-0021）。
+ * ① 聖域の時代重層（神社・寺院・自然聖域）／ ② 地域の考古・歴史基盤（古墳・遺跡・城跡・史跡）
+ * ③ 聖域の分業（同じ聖域内で層を分け合う地点）／ ④ 民俗・後世伝承の参考要素（重みC・層数外）。
+ * 事前実体化済みの projection を描画するだけで、ここでは走査・照合を行わない（ADR-0021 / ADR-0032）。
  */
 export const StratumPatternPanel = memo(function StratumPatternPanel({
   projection,
@@ -39,90 +41,102 @@ export const StratumPatternPanel = memo(function StratumPatternPanel({
   const renderDepthLabel = (member: StratumPatternSpot) =>
     member.membership.strataCount > 0 ? `${member.membership.strataCount}層` : "根拠未登録";
 
+  const renderPatternGroups = (groups: readonly StratumPatternGroup[]) =>
+    groups.map((group) => (
+      <details key={group.rule.id} className={localStyles.stratumPatternGroup}>
+        <summary
+          className={localStyles.stratumPatternGroupSummary}
+          onPointerEnter={(event) => {
+            if (event.pointerType && event.pointerType !== "mouse") return;
+            onHoverSpotIds?.(group.members.map((member) => member.spot.id));
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType && event.pointerType !== "mouse") return;
+            onHoverSpotIds?.([]);
+          }}
+        >
+          <span className={localStyles.stratumPatternGroupLabel}>{group.rule.label}</span>
+          <span
+            className={localStyles.stratumPatternStrip}
+            role="img"
+            aria-label={`${CHRONOLOGICAL_STRATA.map(
+              (layer, index) => `L${layer.order}:${group.layerHitCounts[index]}地点`,
+            ).join(" ")}`}
+          >
+            {CHRONOLOGICAL_STRATA.map((layer, index) => (
+              <span
+                key={layer.id}
+                className={localStyles.stratumPatternStripCell}
+                data-level={toStripLevel(group.layerHitCounts[index], group.members.length)}
+                title={`L${layer.order} ${layer.eraName}: ${group.layerHitCounts[index]}地点`}
+              />
+            ))}
+          </span>
+          <span className={styles.stratumPatternGroupCount}>{group.members.length}地点</span>
+          <p className={localStyles.stratumPatternInsight}>{group.rule.insight}</p>
+        </summary>
+        <div className={localStyles.stratumPatternGroupBody}>
+          <div className={styles.stratumSpotChips}>
+            {group.members.map(({ spot, membership }) => (
+              <button
+                key={spot.id}
+                type="button"
+                className={styles.stratumSpotChip}
+                data-active={spot.id === selectedSpotId ? "true" : undefined}
+                data-hovered={hoveredSpotId === spot.id ? "true" : undefined}
+                onPointerEnter={(event) => {
+                  if (event.pointerType && event.pointerType !== "mouse") return;
+                  onHoverSpotIds?.([spot.id]);
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType && event.pointerType !== "mouse") return;
+                  onHoverSpotIds?.([]);
+                }}
+                data-multilayer={membership.strataCount >= 2 ? "true" : undefined}
+                onClick={() => onPickSpot(spot.id)}
+                title={`${spot.name} (${spot.region} / ${spot.kind})`}
+              >
+                <span className={styles.spotKindBadge}>{spot.kind}</span>
+                <strong>{spot.name}</strong>
+                <StratumIndicatorDots details={membership.details ?? []} />
+                {(spot.claimIds?.length ?? 0) > 0 ? (
+                  <span
+                    className={styles.stratumClaimCountBadge}
+                    title={`観察記録（Claim）: ${spot.claimIds.length}件`}
+                  >
+                    {spot.claimIds.length}件
+                  </span>
+                ) : null}
+                <small>{spot.region}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+      </details>
+    ));
+
   return (
     <div className={localStyles.stratumPatternPanel}>
       <div className={styles.stratumPatternSectionHeader}>
-        <strong>① 地層のつながり方</strong>
-        <span>{projection.totalSpots}拠点</span>
+        <strong>① 聖域の時代重層（神社・寺院・自然聖域）</strong>
+        <span>{projection.sanctuaryTotalSpots}拠点</span>
       </div>
+      {renderPatternGroups(projection.sanctuaryGroups)}
 
-      {projection.groups.map((group) => (
-        <details key={group.rule.id} className={localStyles.stratumPatternGroup}>
-          <summary
-            className={localStyles.stratumPatternGroupSummary}
-            onPointerEnter={(event) => {
-              if (event.pointerType && event.pointerType !== "mouse") return;
-              onHoverSpotIds?.(group.members.map((member) => member.spot.id));
-            }}
-            onPointerLeave={(event) => {
-              if (event.pointerType && event.pointerType !== "mouse") return;
-              onHoverSpotIds?.([]);
-            }}
-          >
-            <span className={localStyles.stratumPatternGroupLabel}>{group.rule.label}</span>
-            <span
-              className={localStyles.stratumPatternStrip}
-              role="img"
-              aria-label={`${CHRONOLOGICAL_STRATA.map(
-                (layer, index) => `L${layer.order}:${group.layerHitCounts[index]}地点`,
-              ).join(" ")}`}
-            >
-              {CHRONOLOGICAL_STRATA.map((layer, index) => (
-                <span
-                  key={layer.id}
-                  className={localStyles.stratumPatternStripCell}
-                  data-level={toStripLevel(group.layerHitCounts[index], group.members.length)}
-                  title={`L${layer.order} ${layer.eraName}: ${group.layerHitCounts[index]}地点`}
-                />
-              ))}
-            </span>
-            <span className={styles.stratumPatternGroupCount}>{group.members.length}地点</span>
-            <p className={localStyles.stratumPatternInsight}>{group.rule.insight}</p>
-          </summary>
-          <div className={localStyles.stratumPatternGroupBody}>
-            <div className={styles.stratumSpotChips}>
-              {group.members.map(({ spot, membership }) => (
-                <button
-                  key={spot.id}
-                  type="button"
-                  className={styles.stratumSpotChip}
-                  data-active={spot.id === selectedSpotId ? "true" : undefined}
-                  data-hovered={hoveredSpotId === spot.id ? "true" : undefined}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType && event.pointerType !== "mouse") return;
-                    onHoverSpotIds?.([spot.id]);
-                  }}
-                  onPointerLeave={(event) => {
-                    if (event.pointerType && event.pointerType !== "mouse") return;
-                    onHoverSpotIds?.([]);
-                  }}
-                  data-multilayer={membership.strataCount >= 2 ? "true" : undefined}
-                  onClick={() => onPickSpot(spot.id)}
-                  title={`${spot.name} (${spot.region} / ${spot.kind})`}
-                >
-                  <span className={styles.spotKindBadge}>{spot.kind}</span>
-                  <strong>{spot.name}</strong>
-                  <StratumIndicatorDots details={membership.details ?? []} />
-                  {(spot.claimIds?.length ?? 0) > 0 ? (
-                    <span
-                      className={styles.stratumClaimCountBadge}
-                      title={`観察記録（Claim）: ${spot.claimIds.length}件`}
-                    >
-                      {spot.claimIds.length}件
-                    </span>
-                  ) : null}
-                  <small>{spot.region}</small>
-                </button>
-              ))}
-            </div>
+      {projection.baselineGroups.length > 0 ? (
+        <>
+          <div className={styles.stratumPatternSectionHeader}>
+            <strong>② 地域の考古・歴史基盤（古墳・遺跡・城跡・史跡）</strong>
+            <span>{projection.baselineTotalSpots}拠点</span>
           </div>
-        </details>
-      ))}
+          {renderPatternGroups(projection.baselineGroups)}
+        </>
+      ) : null}
 
       {projection.complexes.length > 0 ? (
         <>
           <div className={styles.stratumPatternSectionHeader}>
-            <strong>② 聖域の分業（同じ聖域内で層を分け合う地点）</strong>
+            <strong>③ 聖域の分業（同じ聖域内で層を分け合う地点）</strong>
             <span>{projection.complexes.length}聖域</span>
           </div>
           {projection.complexes.map((complex) => (
@@ -178,7 +192,7 @@ export const StratumPatternPanel = memo(function StratumPatternPanel({
       {projection.tierCReferenceGroups.length > 0 ? (
         <>
           <div className={styles.stratumPatternSectionHeader}>
-            <strong>③ 民俗・後世伝承の参考要素（重みC・層数外）</strong>
+            <strong>④ 民俗・後世伝承の参考要素（重みC・層数外）</strong>
             <span>
               {projection.tierCReferenceGroups.reduce(
                 (sum, group) => sum + group.members.length,

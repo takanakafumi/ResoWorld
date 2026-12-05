@@ -92,6 +92,22 @@ test.describe("Pages Static Export — Tri-Mode Real-Browser Smoke (OVERVIEW / S
     await expect(inspectorCloseBtn).toBeVisible({ timeout: 10_000 });
     await inspectorCloseBtn.click();
 
+    // Dual-ruler switch: 時代層 (L1–L5) ⇄ 祈り層 (P1–P5)
+    await page.getByRole("button", { name: /祈り層/ }).click();
+    await expect(page.getByRole("button", { name: "全5相の結晶" })).toBeVisible();
+    await expect
+      .poll(async () => page.locator('button[data-kind="visited"]').count(), { timeout: 10_000 })
+      .toBeGreaterThanOrEqual(150);
+    expect(
+      await page
+        .locator(
+          'button[data-kind="visited"][data-stratum-count="2"], button[data-kind="visited"][data-stratum-count="3"], button[data-kind="visited"][data-stratum-count="4"], button[data-kind="visited"][data-stratum-count="5"]',
+        )
+        .count(),
+    ).toBeGreaterThanOrEqual(20);
+    await page.getByRole("button", { name: /時代層/ }).click();
+    await expect(page.getByRole("button", { name: "全5層の累重" })).toBeVisible();
+
     // -------------------------------------------------------------------------
     // 2. OVERVIEW MODE (LENS tab default / 全体): wide zoom offloads unselected spots to Canvas
     // -------------------------------------------------------------------------

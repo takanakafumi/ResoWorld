@@ -26,7 +26,7 @@ describe("StratigraphicColumnCard — L1/L2 3-Tier Epistemic Grounding UI (ADR-0
     expect(html).toContain('data-grounding-tier="A_ARCHAEOLOGICAL"');
   });
 
-  it("renders 重みB (古典/古伝承) on Shikaumi Shrine (Kiki + Oshioi C) and Kashii-gu (Ayasugi + Kashiibyo)", () => {
+  it("renders 重みB (記紀/風土記) on Shikaumi Shrine and L1 Tier C (綾杉) + L2 Tier B on Kashii-gu", () => {
     const shikaumi = spotById.get("spot-shikaumi-jinja")!;
     const shikaumiHtml = renderToStaticMarkup(
       createElement(StratigraphicColumnCard, {
@@ -35,7 +35,7 @@ describe("StratigraphicColumnCard — L1/L2 3-Tier Epistemic Grounding UI (ADR-0
       }),
     );
     expect(shikaumiHtml).toContain("5層フル累重");
-    expect(shikaumiHtml).toContain("重みB · 古典/古伝承");
+    expect(shikaumiHtml).toContain("重みB · 記紀/風土記");
     expect(shikaumiHtml).toContain("併存する民俗・自然伝承（重みC）: お潮井");
 
     const kashii = spotById.get("spot-kashii-gu")!;
@@ -45,8 +45,8 @@ describe("StratigraphicColumnCard — L1/L2 3-Tier Epistemic Grounding UI (ADR-0
         stratumContext: { claimsById },
       }),
     );
-    expect(kashiiHtml).toContain("重みB · 古典/古伝承");
-    expect(kashiiHtml).toContain("検出語: 綾杉");
+    expect(kashiiHtml).toContain("重みB · 記紀/風土記");
+    expect(kashiiHtml).toContain("参考検出語: 綾杉");
   });
 
   it("renders dashed 重みC reference cards for L1 folk-nature and L2 later-legend on Hakozaki-gu and Najima-jinja even in compact mode", () => {

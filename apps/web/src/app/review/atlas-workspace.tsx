@@ -308,7 +308,9 @@ export function AtlasWorkspace({
         splitPercent={splitState.splitPercent}
         isCollapsed={splitState.isCollapsed}
         explorationMode={ws.explorationMode}
+        stratumAxis={ws.stratumAxis}
         selectedStratumIds={ws.selectedStratumIds}
+        selectedDevotionIds={ws.selectedDevotionIds}
         onSelectLens={handleSelectRecognitionLens}
         onSetLensLayout={ws.setLensLayout}
         onSetPreset={splitState.setPreset}
@@ -317,6 +319,9 @@ export function AtlasWorkspace({
         onToggleStratum={ws.handleToggleStratum}
         onSelectOnlyStratum={ws.handleSelectOnlyStratum}
         onSelectAllStrata={ws.handleSelectAllStrata}
+        onToggleDevotion={ws.handleToggleDevotion}
+        onSelectOnlyDevotion={ws.handleSelectOnlyDevotion}
+        onSelectAllDevotions={ws.handleSelectAllDevotions}
       />
 
       <section
@@ -370,6 +375,8 @@ export function AtlasWorkspace({
                 selectedSpot={ws.selectedSpot}
                 selectedSpotClaims={ws.selectedSpotClaims}
                 membership={ws.spotStratumMemberships?.get(ws.selectedSpot.id)}
+                stratumAxis={ws.stratumAxis}
+                devotionMembership={ws.fullDevotionMemberships?.get(ws.selectedSpot.id)}
                 stratumContext={ws.stratumContext}
                 surfaceResolution={ws.surfaceHorizonIndex.bySpotId.get(ws.selectedSpot.id)}
                 activeArtifactOverlay={activeArtifactOverlay}
@@ -463,17 +470,26 @@ export function AtlasWorkspace({
           >
             {ws.explorationMode === "stratum" ? (
               <StratumLandscapeLens
+                stratumAxis={ws.stratumAxis}
+                onSelectStratumAxis={ws.setStratumAxis}
                 selectedStratumIds={ws.selectedStratumIds}
+                selectedDevotionIds={ws.selectedDevotionIds}
                 spots={ws.scopedAtlas.spots}
                 selectedSpotId={ws.selectedSpot?.id ?? ""}
                 selectedSpotClaims={ws.selectedSpotClaims}
                 stratumMemberships={ws.spotStratumMemberships}
+                devotionMemberships={ws.spotDevotionMemberships}
+                fullDevotionMemberships={ws.fullDevotionMemberships}
                 patternProjection={ws.stratumPatternProjection}
+                devotionPatternProjection={ws.devotionPatternProjection}
                 surfaceHorizonIndex={ws.surfaceHorizonIndex}
                 stratumContext={ws.stratumContext}
                 onToggleStratum={ws.handleToggleStratum}
                 onSelectOnlyStratum={ws.handleSelectOnlyStratum}
                 onSelectAllStrata={ws.handleSelectAllStrata}
+                onToggleDevotion={ws.handleToggleDevotion}
+                onSelectOnlyDevotion={ws.handleSelectOnlyDevotion}
+                onSelectAllDevotions={ws.handleSelectAllDevotions}
                 onSelectSpot={handleSelectSpotWithCamera}
                 onClearSpot={handleClearSpot}
                 hoveredSpotId={mapHoveredSpotId}
