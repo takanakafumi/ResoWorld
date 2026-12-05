@@ -1,0 +1,39 @@
+export {
+  DEVOTION_LAYERS,
+  DevotionLayerCodeSchema,
+  formatDevotionDepthSummary,
+  type BorrowedMotifEvidence,
+  type DevotionLayerCode,
+  type DevotionLayerDefinition,
+  type DevotionMatchBasis,
+  type DevotionMatchBasisKind,
+  type SpotDevotionLayerDetail,
+  type SpotDevotionMembership,
+  type StratumAxis,
+} from "./devotion/model";
+
+export {
+  BORROWED_MOTIF_PATTERNS,
+  DEVOTION_EVIDENCE_RULES,
+  isDevotionEvidenceExempt,
+} from "./devotion/rules";
+
+export {
+  buildDevotionPatternProjection,
+  detectSpotDevotionMembership,
+  getSpotDevotionMemberships,
+  isSpotDevotionEligible,
+  type DevotionDepthBucket,
+  type DevotionPatternProjection,
+  type DevotionPatternSpot,
+} from "./devotion/matcher";
+
+export {
+  auditDevotionGovernance,
+  type DevotionBorrowedMotifLeakViolation,
+  type DevotionConceptionLeakViolation,
+  type DevotionGovernanceReport,
+  type DevotionIneligibleSpotViolation,
+  type DevotionRoutineSonshaViolation,
+  type DevotionUnsafeRegexViolation,
+} from "./devotion/governance";

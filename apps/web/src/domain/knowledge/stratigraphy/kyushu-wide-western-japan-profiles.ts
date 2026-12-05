@@ -72,7 +72,7 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
       {
         era: "12世紀後半（平安末期・平家造営）",
         description:
-          "平清盛・佐伯景弘により海上社殿群を大規模造営し、平家一門の氏神・法華経奉納（平家納経）の聖地となる。同時に弥山では三鬼大権現（追帳鬼神・時眉鬼神・魔羅鬼神）を中心とする山岳修験・神仏習合空間が発達。",
+          "平清盛・佐伯景弘により海上社殿群を大規模造営し、平家一門の氏神・長寛2年（1164年）奉納の国宝『平家納経』および治承4年（1180年）源通親著『高倉院厳島御幸記』を生んだ聖地となる。平清盛が都の管絃遊びを神事へ移したと伝える旧暦6月17日の海上神事「管絃祭」が現在まで継承され、同時に弥山では三鬼大権現を中心とする山岳修験・神仏習合空間が発達。",
         certaintyTier: "A",
       },
       {
@@ -93,6 +93,10 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
       routeAndPoliticalContext:
         "安芸灘と広島湾・大野瀬戸を結ぶ瀬戸内海航路の要衝であり、海から島・海浜社殿を経て弥山山頂へ登拝する垂直・水平の複合経路。",
       certaintyTier: "A",
+    },
+    formationAnalysis: {
+      ritualPracticeOrigin:
+        "長寛2年（1164年）平清盛一門奉納『平家納経』、治承4年（1180年）『高倉院厳島御幸記』、旧暦6月17日の海上神事「管絃祭」（典拠：嚴島神社公式・宮島観光協会）。",
     },
     historicalNature: "A_BEDROCK_CONTINUITY",
     formationModel: "composite",
@@ -153,7 +157,7 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
       {
         era: "8世紀（奈良時代・国家神化と初期神仏習合）",
         description:
-          "隼人征討・東大寺大仏造立・道鏡事件（宇佐八幡宮神託事件）を通じて皇室守護の国家神となり、「八幡大菩薩」号と弥勒寺（神宮寺）による日本最古級の神仏習合体制が成立。",
+          "隼人征討・東大寺大仏造立・道鏡事件（宇佐八幡宮神託事件）を通じて皇室守護の国家神となり、「八幡大菩薩」号と弥勒寺（神宮寺）による日本最古級の神仏習合体制が成立。養老4年（720年）の隼人鎮定後の鎮魂に由来するとされる「仲秋祭（放生会・蜷放生）」は全国放生会の起源として宇佐神宮〜和間神社間の神輿渡御と寄藻川河口での蜷放生を今に継承。",
         certaintyTier: "A",
       },
       {
@@ -180,6 +184,10 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
       routeAndPoliticalContext:
         "周防灘（瀬戸内海西端）と豊後・日向・筑紫を結ぶ海上・陸上交通の結節点であり、ヤマト王権の九州経営と対朝鮮半島・隼人政策の前線拠点。",
       certaintyTier: "A",
+    },
+    formationAnalysis: {
+      ritualPracticeOrigin:
+        "仲秋祭（放生会・蜷放生）は養老4年（720年）の隼人鎮定後の鎮魂に由来するとされ、宇佐神宮から和間神社（浮殿）への神輿渡御と寄藻川河口での蜷放生を継承する全国放生会の起源（典拠：宇佐神宮公式・宇佐市公式）。",
     },
     historicalNature: "A_BEDROCK_CONTINUITY",
     formationModel: "composite",

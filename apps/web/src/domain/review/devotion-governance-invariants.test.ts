@@ -1,0 +1,119 @@
+import { describe, expect, it } from "vitest";
+import publishedDataset from "@/data/published-review-dataset.json";
+import type { Claim } from "@/domain/knowledge/schema";
+import {
+  DEVOTION_LAYERS,
+  auditDevotionGovernance,
+  buildDevotionPatternProjection,
+  getSpotDevotionMemberships,
+} from "./devotion-types";
+import {
+  CHRONOLOGICAL_STRATA,
+  buildClaimsByIdMap,
+  getSpotStratumMemberships,
+} from "./stratum-types";
+import type { ReviewAtlasSpot } from "./types";
+
+describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)", () => {
+  const spots = publishedDataset.atlas.spots as ReviewAtlasSpot[];
+  const claims = publishedDataset.claims as Claim[];
+  const claimsById = buildClaimsByIdMap(claims);
+  const eraMemberships = getSpotStratumMemberships(spots, CHRONOLOGICAL_STRATA, { claimsById });
+  const devotionMemberships = getSpotDevotionMemberships(
+    spots,
+    DEVOTION_LAYERS,
+    { claimsById },
+    eraMemberships,
+  );
+  const projection = buildDevotionPatternProjection(spots, devotionMemberships, eraMemberships);
+
+  it("locks all 5 ADR-0032 Devotion governance metrics at ZERO violations across all live Atlas spots", () => {
+    const report = auditDevotionGovernance({ spots, claims });
+    expect(report.conceptionLeakViolations).toEqual([]);
+    expect(report.ineligibleSpotViolations).toEqual([]);
+    expect(report.routineSonshaP4Violations).toEqual([]);
+    expect(report.unsafeRegexViolations).toEqual([]);
+    expect(report.borrowedMotifLeakViolations).toEqual([]);
+  });
+
+  it("illuminates full 5-phase devotion (P1–P5) on flagship bedrock & historical sanctuaries including enriched Munakata, Usa, and Itsukushima", () => {
+    for (const spotId of [
+      "spot-shikaumi-jinja",
+      "spot-kora-taisha",
+      "spot-kashii-gu",
+      "spot-hakozaki-gu",
+      "spot-dazaifu-tenmangu",
+      "munakata-taisha",
+      "usa-jingu",
+      "spot-import-3048de44",
+    ]) {
+      const m = devotionMemberships.get(spotId);
+      expect(m, `Expected membership for ${spotId}`).toBeDefined();
+      expect(m!.devotionCount, `${spotId} should achieve 5/5 devotion phases`).toBe(5);
+    }
+  });
+
+  it("surfaces historical-origin high-devotion sanctuaries orthogonally from chronological depth", () => {
+    const highlightedIds = new Set(
+      projection.historicalOriginHighDevotionSpots.map((entry) => entry.spot.id),
+    );
+    expect(highlightedIds).toContain("spot-hakozaki-gu");
+    expect(highlightedIds).toContain("spot-dazaifu-tenmangu");
+    expect(highlightedIds).toContain("spot-umi-hachimangu");
+    expect(highlightedIds).toContain("spot-yodohime-jinja");
+
+    const umi = devotionMemberships.get("spot-umi-hachimangu")!;
+    expect(umi.devotionCount).toBe(4);
+    expect(umi.layers.some((l) => l.code === "state_public")).toBe(false);
+  });
+
+  it("evaluates archaeological sites flatly by evidence so devotional Kofun surface while pure burial Kofun remain 0/5", () => {
+    for (const devotionalKofunId of [
+      "spot-sekijinsan-kofun",
+      "spot-imazato-fudo-kofun",
+      "spot-donanzan-kofun",
+    ]) {
+      const m = devotionMemberships.get(devotionalKofunId);
+      expect(m, `Expected devotional Kofun ${devotionalKofunId}`).toBeDefined();
+      expect(m!.devotionCount).toBeGreaterThanOrEqual(1);
+      expect(m!.isDevotionalArchaeologicalSite).toBe(true);
+    }
+
+    for (const pureKofunId of [
+      "spot-iwatoyama-kofun",
+      "spot-ozuka-kofun",
+      "spot-funabaru-kofun",
+      "spot-gionyama-kofun",
+    ]) {
+      const m = devotionMemberships.get(pureKofunId);
+      expect(m, `Expected pure Kofun ${pureKofunId}`).toBeDefined();
+      expect(m!.devotionCount, `${pureKofunId} should have 0 devotion phases`).toBe(0);
+      expect(m!.isDevotionalArchaeologicalSite).toBe(false);
+    }
+  });
+
+  it("isolates modern conception-driven facilities logically via (era=0 && devotion=0 && borrowedMotifs>0) without spot-name hardcoding", () => {
+    const homanShinguji = devotionMemberships.get("spot-homan-shinguji")!;
+    expect(homanShinguji).toBeDefined();
+    expect(homanShinguji.isConceptionDrivenSuppressed).toBe(true);
+    expect(homanShinguji.devotionCount).toBe(0);
+    expect(homanShinguji.borrowedMotifs.length).toBeGreaterThanOrEqual(2);
+    expect(homanShinguji.isModernConceptionSignature).toBe(true);
+
+    // Traditional shrines must NEVER trigger conception suppression or signature from methodological mentions
+    for (const traditionalId of [
+      "spot-taiso-jinja-gegu",
+      "spot-tonogami-jinja",
+      "spot-shikaumi-jinja",
+      "spot-kashii-gu",
+    ]) {
+      const m = devotionMemberships.get(traditionalId)!;
+      expect(m.isConceptionDrivenSuppressed, `${traditionalId} must not be suppressed`).toBe(false);
+      expect(m.isModernConceptionSignature, `${traditionalId} must not trigger conception signature`).toBe(false);
+    }
+
+    expect(projection.modernConceptionSignatureSpots.map((s) => s.spot.id)).toEqual([
+      "spot-homan-shinguji",
+    ]);
+  });
+});

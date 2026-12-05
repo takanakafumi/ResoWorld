@@ -29,6 +29,7 @@ import {
   type SpotEpistemicNature,
 } from "@/domain/map/spot-presentation";
 import { BASE_STRATA_DEFINITIONS } from "@/domain/review/stratum/model";
+import { DEVOTION_LAYERS } from "@/domain/review/devotion/model";
 import { PrecinctRoleSchema } from "./sanctuary-complex";
 import { SiteCategorySchema } from "./site-category";
 
@@ -152,7 +153,17 @@ export const ORTHOGONAL_AXIS_SPECIFICATIONS: readonly OrthogonalAxisSpecificatio
     values: BASE_STRATA_DEFINITIONS.map((layer) => layer.code),
     codeSymbol: "BASE_STRATA_DEFINITIONS",
     sourceFile: "apps/web/src/domain/review/stratum/model.ts",
-    mustNotConflateWith: ["lens-perspective", "map-role"],
+    mustNotConflateWith: ["devotion-layer-code", "lens-perspective", "map-role"],
+  },
+  {
+    id: "devotion-layer-code",
+    jaLabel: "垂直祈り層 (P1–P5)",
+    enLabel: "DevotionLayerCode",
+    question: "その地点に証拠付けられる信仰・祭祀の質的結晶はどの相か？",
+    values: DEVOTION_LAYERS.map((layer) => layer.code),
+    codeSymbol: "DEVOTION_LAYERS",
+    sourceFile: "apps/web/src/domain/review/devotion/model.ts",
+    mustNotConflateWith: ["stratum-code", "lens-perspective", "map-role"],
   },
   {
     id: "lens-perspective",

@@ -141,7 +141,7 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
       {
         era: "近世（寛政13年／1801年）",
         description:
-          "筑前福岡藩第10代藩主・黒田斉清により、全国唯一の建築様式「香椎造」の現本殿が再建される。",
+          "筑前福岡藩第10代藩主・黒田斉清により、全国唯一の建築様式「香椎造」の現本殿が再建される。本宮と浜男・香椎宮頓宮を結ぶ隔年の「春季氏子大祭・神幸式」と氏子奉仕の「香椎宮奉納獅子楽」（福岡県指定無形民俗文化財）、および秋季氏子大祭「おくんち」・流鏑馬神事を継承。",
         certaintyTier: "A",
       },
       {
@@ -162,6 +162,10 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
       routeAndPoliticalContext:
         "博多湾東岸（香椎潟）の海陸結節点であり、大宰府から糟屋評・宗像・瀬戸内へと抜ける古代官道および対外遣使の奉幣ルート。",
       certaintyTier: "A",
+    },
+    formationAnalysis: {
+      ritualPracticeOrigin:
+        "隔年4月の「春季氏子大祭・神幸式」（本宮〜香椎宮頓宮の御神幸）と氏子社中が奏する「香椎宮奉納獅子楽」（福岡県指定無形民俗文化財）、秋季大祭おくんち・流鏑馬神事を継承（典拠：香椎宮公式・福岡市の文化財）。",
     },
     historicalNature: "A_BEDROCK_CONTINUITY",
     formationModel: "composite",

@@ -78,19 +78,19 @@ export const STRATUM_GROUNDING_TIER_META: Readonly<
   },
   B_ANCIENT_TEXTUAL: {
     code: "B_ANCIENT_TEXTUAL",
-    shortLabel: "重みB: 古典文献・古伝承",
-    badgeLabel: "重みB · 古典/古伝承",
+    shortLabel: "重みB: 8世紀以前古典文献",
+    badgeLabel: "重みB · 記紀/風土記",
     countsTowardLayerTotal: true,
     description:
-      "8世紀以前の基礎文献（古事記・日本書紀・古代風土記・万葉集・続日本紀）の明記、または中世以前の古歌・記録・明確な自然祭祀実態（聖樹・注連縄巨岩・洞穴祭祀等）に裏付けられた根拠。",
+      "8世紀以前の基礎文献（古事記・日本書紀・古代風土記・万葉集・続日本紀）に明記された根拠。中近世の聖樹・注連縄巨岩・お潮井等の自然信仰は重みC参考枠および直交軸「祈り層 P1（自然・依代）」で評価します。",
   },
   C_FOLK_NATURE_TRADITION: {
     code: "C_FOLK_NATURE_TRADITION",
-    shortLabel: "重みC: 民俗・後世自然伝承（参考）",
+    shortLabel: "重みC: 民俗・自然祭祀参考",
     badgeLabel: "重みC · 民俗/後世伝承（層数外）",
     countsTowardLayerTotal: false,
     description:
-      "お潮井・近世御神木・巨樹・霊石（帆柱石・鏡石・刻線の石等）など自然信仰や民俗習俗は確認できるが、先史考古物証や中世以前文献には遡れない参考要素。時代地層の層数カウントからは分離して記録します。",
+      "お潮井・綾杉・御神木/巨樹・注連縄巨岩・霊石（帆柱石・鏡石・刻線の石等）など自然信仰や民俗習俗は確認できるが、先史考古物証や8世紀以前文献には遡れない参考要素。時代地層の層数カウントからは分離し、直交軸「祈り層 P1」へ接続して記録します。",
   },
   C_LATER_LEGEND_TRADITION: {
     code: "C_LATER_LEGEND_TRADITION",
@@ -110,7 +110,7 @@ export type SpotStratumLayerDetail = {
   layer: StratumLayer;
   matched: boolean;
   basis?: StratumMatchBasis;
-  /** L1/L2（古層）の根拠重み（A: 考古・遺構 / B: 古典文献・古伝承 / C: 民俗・後世社伝［層数外］） */
+  /** L1/L2（古層）の根拠重み（A: 考古・遺構 / B: 8世紀古典文献 / C: 民俗・自然祭祀・後世社伝［層数外］） */
   groundingTier?: StratumGroundingTier;
   /** 層数カウント外の民俗・後世社伝（重みC）が観察される場合の参考根拠 */
   referenceBasis?: StratumMatchBasis;
@@ -172,10 +172,10 @@ export const BASE_STRATA_DEFINITIONS = [
     code: "animism" as const,
     eraName: "先史・縄文〜弥生",
     title: "原初自然崇拝・アニミズム層",
-    subtitle: "考古・磐座/神体山（重みA）および古典文献・中世以前古伝承の自然信仰（重みB）",
+    subtitle: "考古・磐座/神体山（重みA）および8世紀以前古典文献の自然神信仰（重みB）",
     description:
-      "先史〜弥生の考古物証や磐座・神体山・孤島（重みA）、および記紀・古代風土記や中世以前の古歌・記録・巨岩祭祀実態に裏付けられた自然信仰（重みB）を基底層として判定します。お潮井・近世御神木・霊石（帆柱石・鏡石・刻線の石等）の民俗自然要素は重みC（層数外・参考）として分離記録します。",
-    keyConcepts: ["考古・弥生遺構", "磐座・神体山", "記紀・風土記", "古歌・中世神木・巨岩祭祀", "民俗自然伝承（別枠）"],
+      "先史〜弥生の考古物証や磐座・神体山・孤島（重みA）、および記紀・古代風土記・万葉集に明記された自然神・境界祭祀（重みB）を時代軸の基底層として判定します。お潮井・綾杉・御神木・注連縄巨岩・霊石等は重みC参考枠（層数外）とし、直交軸「祈り層 P1」で厚みを可視化します。",
+    keyConcepts: ["考古・弥生遺構", "磐座・神体山", "記紀・風土記・万葉", "境界・海神祭祀", "自然依代（祈り層P1）"],
     associatedTopicIds: ["religion-concepts"],
     targetSpotKinds: ["遺跡", "遺跡・古墳", "遺跡・歴史公園", "神社"],
   },

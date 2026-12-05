@@ -51,7 +51,8 @@ flowchart TB
 | 2. 基礎知識正本 | `lens-assertion` | 根拠付き関係主張 | `LensAssertionSchema` (`domain/lens-packs/schema.ts`) | ADR-0005, 0015, 0023 |
 | 2. 基礎知識正本 | `stratigraphy-profile` | 祭祀史7項目層序プロファイル | `SacredSiteStratigraphyProfileSchema` (`domain/knowledge/source-evaluation.ts`) | ADR-0018, 0019, 0023, 0030 |
 | 3. 直交認識軸 | `source-evaluation` | 史料批判・歴史的性格軸 | `SOURCE_CATEGORY_META` (`domain/knowledge/source-evaluation.ts`) | ADR-0002, 0003, 0018, 0023 |
-| 4. 垂直地層投影 | `stratum-layer` | 垂直時代地層 (L1–L5) | `BASE_STRATA_DEFINITIONS` (`domain/review/stratum/model.ts`) | ADR-0018, 0021, 0026, 0030 |
+| 4. 垂直地層投影 | `stratum-layer` | 垂直時代地層 (L1–L5) | `BASE_STRATA_DEFINITIONS` (`domain/review/stratum/model.ts`) | ADR-0018, 0021, 0026, 0030, 0032 |
+| 4. 垂直地層投影 | `devotion-layer` | 垂直祈り層 (P1–P5) | `DEVOTION_LAYERS` (`domain/review/devotion/model.ts`) | ADR-0023, 0032 |
 | 5. 水平観点投影 | `lens-topic` | 水平LENSトピック | `canonicalKnowledgePackTopicMappings` (`domain/lens-packs/knowledge-registry.ts`) | ADR-0008, 0010, 0017, 0021, 0029 |
 | 6. 空間・フロンティア | `visit-state-binding` | 三空間双射バインド | `resolveEntityVisitState` (`domain/lens-packs/entity-visit-state.ts`) | ADR-0014, 0022, 0026 |
 | 6. 空間・フロンティア | `map-connection` | 空間投影接続 | `ReviewAtlasConnection` (`domain/review/types.ts`) | ADR-0006, 0012, 0027, 0028 |
@@ -59,9 +60,9 @@ flowchart TB
 
 ---
 
-## 3. 禁止される軸の混同（7つの直交公理）
+## 3. 禁止される軸の混同（10の直交公理）
 
-ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）」によって支えられている。以下の 7 公理はコードおよび CI で強制される。
+ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）」によって支えられている。以下の 10 公理はコードおよび CI で強制される。
 
 | 公理 ID | 軸 A | 軸 B | 不変条件（禁止される混同） | 根拠 ADR |
 | :--- | :--- | :--- | :--- | :--- |
@@ -72,6 +73,9 @@ ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）�
 | `no-journey-as-semantic-relation` | `ReviewJourney`（移動範囲） | `LensAssertion`（意味的歴史関係） | 同一旅行での訪問だけを根拠に歴史的接続線を引かない | ADR-0011, 0028 |
 | `no-primary-precinct-bleed` | 主座（Primary Site） | 下宮・境内社・衛星社殿 | 1 プロファイルは複数スポットの主座を兼ねない。下宮等は固有根拠で判定 | ADR-0019, 0026, 0030 |
 | `no-nonspatial-map-line` | 物理経路・流通網・仮説ルート | 概念対比・資料館比較・境内連携 | 物理移動を持たない関係を `displayMode: "line"` で結ばない | ADR-0027, 0028 |
+| `no-tool-driven-ontology-leak` | `CoordinateSource` | 外部ツール空間判定（陸/海フラグ等） | 逆ジオコーダ都合の属性をドメインエンティティへ逆流させない | ADR-0031 |
+| `no-era-as-devotion` | 時代層 (`StratumCode` L1–L5) | 祈り層 (`DevotionLayerCode` P1–P5) | 時代深度と祈りの凝集度・質的結晶を混同・優劣換算しない | ADR-0032 |
+| `no-borrowed-motif-as-indigenous-devotion` | 土地固有の祈りの結晶 | 引用・模倣モチーフ（構想先行配置） | 他社・他宗派の引用・模倣要素を土地固有の祈り層 P1–P5 へ算入しない | ADR-0023, 0032 |
 
 ---
 
@@ -94,14 +98,14 @@ ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）�
 
 ---
 
-## 5. 全 ADR（0001–0030）のオントロジー配置
+## 5. 全 ADR（0001–0032）のオントロジー配置
 
 > 以下の網羅性は CI テスト（`Invariant O1`）で `docs/decisions/*.md` と 100% 突合される。新規 ADR 追加時は `apps/web/src/domain/ontology/adr-index.ts` への登録が必須。
 
 - **1. 一次体験正本**: ADR-0001, ADR-0004, ADR-0007, ADR-0009, ADR-0011, ADR-0020
 - **2. 基礎知識正本**: ADR-0005, ADR-0013, ADR-0015, ADR-0016, ADR-0019
-- **3. 直交認識軸**: ADR-0002, ADR-0003, ADR-0023
-- **4. 垂直地層投影 (STRATUM)**: ADR-0018, ADR-0026, ADR-0030
+- **3. 直交認識軸**: ADR-0002, ADR-0003, ADR-0023, ADR-0031
+- **4. 垂直地層投影 (STRATUM)**: ADR-0018, ADR-0026, ADR-0030, ADR-0032
 - **5. 水平観点投影 (LENS)**: ADR-0008, ADR-0010, ADR-0017, ADR-0021, ADR-0029
 - **6. 空間投影・フロンティア**: ADR-0006, ADR-0012, ADR-0014, ADR-0022, ADR-0024, ADR-0025, ADR-0027, ADR-0028
 

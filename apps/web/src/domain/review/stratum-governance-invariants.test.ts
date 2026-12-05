@@ -135,7 +135,7 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(report.l2LaterLegendInflationViolations).toEqual([]);
   });
 
-  it("enforces ADR-0030 Criterion 7 (Option B): separates L1 archaeological (A) and classical/pre-medieval nature worship (B) from folk/later references (C)", () => {
+  it("enforces ADR-0030 Criterion 7 & ADR-0032: purifies L1 to archaeological (A) and 8th-century classical texts (B) while isolating folk/medieval nature elements to Tier C", () => {
     const claimsById = buildClaimsByIdMap(claims);
     const l1Of = (spotId: string) => {
       const spot = spots.find((s) => s.id === spotId);
@@ -153,7 +153,7 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(sumiyoshiL1.matched).toBe(true);
     expect(sumiyoshiL1.groundingTier).toBe("A_ARCHAEOLOGICAL");
 
-    // 重みB: 8世紀以前基礎文献および中世以前の古歌・記録・明確な自然祭祀実態（案B・L1成立）
+    // 重みB: 8世紀以前の基礎文献（記紀・古代風土記・万葉集）による自然神信仰（L1成立）
     const chikushiL1 = l1Of("spot-entity-20c6c6a47c1356d70583");
     expect(chikushiL1.matched).toBe(true);
     expect(chikushiL1.groundingTier).toBe("B_ANCIENT_TEXTUAL");
@@ -163,20 +163,13 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(shikaumiL1.groundingTier).toBe("B_ANCIENT_TEXTUAL");
     expect(shikaumiL1.referenceBasis?.matchedToken).toBe("お潮井");
 
+    // 中世以降の聖樹・洞穴・巨岩伝承（香椎宮綾杉・宇美神木・和布刈巨岩・天開稲荷奥の院）およびお潮井・霊石は
+    // 時代層 L1 重みC（層数外参考枠）に分離され、直交軸「祈り層 P1」側で結晶する
     for (const [spotId, tokenPattern] of [
       ["spot-kashii-gu", /綾杉/],
-      ["spot-umi-hachimangu", /鎌倉.*神木/],
+      ["spot-umi-hachimangu", /湯蓋の森|神木/],
       ["spot-mekari-jinja", /注連縄が掛けられた巨岩/],
       ["spot-tenkai-inari-okunoin", /巨石で組まれた洞穴/],
-    ] as const) {
-      const l1 = l1Of(spotId);
-      expect(l1.matched, `${spotId} should ground L1 via Tier B pre-medieval documented nature worship`).toBe(true);
-      expect(l1.groundingTier).toBe("B_ANCIENT_TEXTUAL");
-      expect(l1.basis?.matchedToken).toMatch(tokenPattern);
-    }
-
-    // 重みC: お潮井・近世御神木/巨樹・帆柱石・鏡石・刻線の石等はL1層数外としつつ参考根拠を構造化保持
-    for (const [spotId, tokenPattern] of [
       ["spot-hakozaki-gu", /お潮井/],
       ["spot-najima-jinja", /帆柱石/],
       ["spot-taiso-jinja-gegu", /巨樹/],
@@ -185,7 +178,7 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
       ["spot-dazaifu-tenmangu", /御神木/],
     ] as const) {
       const l1 = l1Of(spotId);
-      expect(l1.matched, `${spotId} must not inflate L1 layer count from Tier C folk nature`).toBe(false);
+      expect(l1.matched, `${spotId} must not inflate chronological L1 from Tier C nature worship`).toBe(false);
       expect(l1.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
       expect(l1.referenceBasis?.matchedToken).toMatch(tokenPattern);
     }

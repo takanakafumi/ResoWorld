@@ -77,7 +77,7 @@ export const MUNAKATA_KANMON_CHIKUHO_STRATIGRAPHY_PROFILES: readonly SacredSiteS
       {
         era: "中世〜近世（鎌倉・戦国・江戸期）",
         description:
-          "宗像大宮司家による神仏習合・社領経営、戦国期の焼失と小早川隆景による辺津宮本殿再建（1590年）、筑前福岡藩による保護。",
+          "宗像大宮司家による神仏習合・社領経営、戦国期の焼失と小早川隆景による辺津宮本殿再建（1590年）、筑前福岡藩による保護。宗像七浦の漁業者が奉仕する大島中津宮から神湊港への海上神幸と辺津宮への陸上神幸を伝える秋季大祭「みあれ祭」（田島放生会・10月1日〜3日・宗像市指定無形民俗文化財）を継承。",
         certaintyTier: "A",
       },
       {
@@ -102,6 +102,10 @@ export const MUNAKATA_KANMON_CHIKUHO_STRATIGRAPHY_PROFILES: readonly SacredSiteS
       routeAndPoliticalContext:
         "九州本土（辺津宮）— 大島（中津宮）— 沖ノ島（沖津宮）— 朝鮮半島（伽耶・百済・新羅・唐）を結ぶ玄界灘・海北道中の海上交通大動脈。",
       certaintyTier: "A",
+    },
+    formationAnalysis: {
+      ritualPracticeOrigin:
+        "秋季大祭（田島放生会・10月1日〜3日）冒頭の「みあれ祭」では、宗像七浦の漁船群が沖津宮・中津宮の神璽を大島から本土・神湊港へ迎える海上神幸と辺津宮への陸上神幸を継承（典拠：宗像大社公式・文化遺産オンライン）。",
     },
     historicalNature: "A_BEDROCK_CONTINUITY",
     formationModel: "accumulated",

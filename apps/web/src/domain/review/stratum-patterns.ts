@@ -2,6 +2,7 @@ import {
   SACRED_SITE_STRATIGRAPHY_PROFILES,
   resolveSpotStratigraphyProfile,
 } from "@/domain/knowledge/stratigraphy-profiles";
+import { resolveSiteCategory } from "@/domain/ontology/site-category";
 import {
   CHRONOLOGICAL_STRATA,
   isTierCReferenceGrounding,
@@ -10,6 +11,21 @@ import {
   type StratumLayer,
 } from "./stratum-types";
 import type { ReviewAtlasSpot } from "./types";
+
+/**
+ * 時代地層パターン一覧の 2 トラック分類（ADR-0032）
+ * - sanctuary: 聖域（神社・寺院・自然祭祀聖域）— 多層・飛び石・単層の比較対象
+ * - baseline: 地域の考古・歴史基盤（古墳・弥生遺跡・古代山城・城跡・旧宅・史跡）— 古墳等が「古層単独型」に混在して見えにくくなるのを防ぐ
+ */
+export type StratumPatternTrack = "sanctuary" | "baseline";
+
+export function classifyStratumTrack(spot: ReviewAtlasSpot): StratumPatternTrack {
+  const category = resolveSiteCategory(spot);
+  if (category === "shrine" || category === "temple" || category === "natural_landmark") {
+    return "sanctuary";
+  }
+  return "baseline";
+}
 
 /**
  * 重層パターン分類ルール（宣言的データ）
@@ -130,6 +146,10 @@ export type StratumTierCReferenceGroup = {
 export type StratumPatternProjection = {
   totalSpots: number;
   groups: readonly StratumPatternGroup[];
+  sanctuaryTotalSpots: number;
+  sanctuaryGroups: readonly StratumPatternGroup[];
+  baselineTotalSpots: number;
+  baselineGroups: readonly StratumPatternGroup[];
   complexes: readonly SanctuaryComplex[];
   tierCReferenceGroups: readonly StratumTierCReferenceGroup[];
 };
@@ -145,7 +165,7 @@ const TIER_C_GROUP_DEFINITIONS: ReadonlyArray<{
     layerOrder: 1,
     label: "L1 自然信仰・民俗要素（重みC・層数外）",
     insight:
-      "お潮井・近世御神木・巨樹・霊石（帆柱石・鏡石・刻線の石等）など自然信仰要素はあるが、先史考古物証・中世以前文献とは区分し層数外に置いた地点",
+      "お潮井・綾杉・御神木・注連縄巨岩・霊石（帆柱石・鏡石・刻線の石等）など自然信仰要素はあるが、先史考古物証・8世紀以前古典文献とは区分し時代軸では層数外に置いた地点（直交軸「祈り層 P1」では結晶として可視化）",
   },
   {
     stratumCode: "ancient-state",
@@ -185,9 +205,28 @@ const compareTierCMembers = (a: StratumTierCReferenceSpot, b: StratumTierCRefere
   (b.spot.claimIds?.length ?? 0) - (a.spot.claimIds?.length ?? 0) ||
   a.spot.name.localeCompare(b.spot.name, "ja");
 
+function materializePatternGroups(
+  membersByRuleId: ReadonlyMap<string, StratumPatternSpot[]>,
+): StratumPatternGroup[] {
+  const groups: StratumPatternGroup[] = [];
+  for (const rule of STRATUM_PATTERN_RULES) {
+    const members = [...(membersByRuleId.get(rule.id) ?? [])].sort(compareMembers);
+    if (members.length === 0) continue;
+    groups.push({
+      rule,
+      members,
+      layerHitCounts: CHRONOLOGICAL_STRATA.map(
+        (layer) =>
+          members.filter((m) => m.membership.strata.some((s) => s.id === layer.id)).length,
+      ),
+    });
+  }
+  return groups;
+}
+
 /**
- * 全地点の地層所属から「重層パターン」「聖域複合体の分業」「重みC参考要素の比較一覧」を一括で事前実体化する。
- * UI は結果を描画するだけにして、レンダリング経路で全地点を走査しない（ADR-0021）。
+ * 全地点の地層所属から「重層パターン（聖域 / 考古・歴史基盤の2トラック）」「聖域複合体の分業」「重みC参考要素の比較一覧」を一括で事前実体化する。
+ * UI は結果を描画するだけにして、レンダリング経路で全地点を走査しない（ADR-0021 / ADR-0032）。
  * memberships は地層フィルタで絞らない全層分を渡すこと（パターンは構造全体の性質のため）。
  */
 export function buildStratumPatternProjection(
@@ -195,6 +234,8 @@ export function buildStratumPatternProjection(
   memberships: ReadonlyMap<string, SpotStratumMembership>,
 ): StratumPatternProjection {
   const membersByRuleId = new Map<string, StratumPatternSpot[]>();
+  const sanctuaryByRuleId = new Map<string, StratumPatternSpot[]>();
+  const baselineByRuleId = new Map<string, StratumPatternSpot[]>();
   const spotsByProfileId = new Map<string, StratumPatternSpot[]>();
   const tierCMembersByCode = new Map<"animism" | "ancient-state", StratumTierCReferenceSpot[]>([
     ["animism", []],
@@ -205,6 +246,8 @@ export function buildStratumPatternProjection(
     ["ancient-state", 0],
   ]);
   let totalSpots = 0;
+  let sanctuaryTotalSpots = 0;
+  let baselineTotalSpots = 0;
 
   for (const spot of spots) {
     const membership = memberships.get(spot.id);
@@ -217,6 +260,19 @@ export function buildStratumPatternProjection(
       const list = membersByRuleId.get(rule.id) ?? [];
       list.push(entry);
       membersByRuleId.set(rule.id, list);
+
+      const track = classifyStratumTrack(spot);
+      if (track === "sanctuary") {
+        sanctuaryTotalSpots += 1;
+        const sList = sanctuaryByRuleId.get(rule.id) ?? [];
+        sList.push(entry);
+        sanctuaryByRuleId.set(rule.id, sList);
+      } else {
+        baselineTotalSpots += 1;
+        const bList = baselineByRuleId.get(rule.id) ?? [];
+        bList.push(entry);
+        baselineByRuleId.set(rule.id, bList);
+      }
     }
 
     const profile = resolveSpotStratigraphyProfile(spot);
@@ -244,19 +300,9 @@ export function buildStratumPatternProjection(
     }
   }
 
-  const groups: StratumPatternGroup[] = [];
-  for (const rule of STRATUM_PATTERN_RULES) {
-    const members = [...(membersByRuleId.get(rule.id) ?? [])].sort(compareMembers);
-    if (members.length === 0) continue;
-    groups.push({
-      rule,
-      members,
-      layerHitCounts: CHRONOLOGICAL_STRATA.map(
-        (layer) =>
-          members.filter((m) => m.membership.strata.some((s) => s.id === layer.id)).length,
-      ),
-    });
-  }
+  const groups = materializePatternGroups(membersByRuleId);
+  const sanctuaryGroups = materializePatternGroups(sanctuaryByRuleId);
+  const baselineGroups = materializePatternGroups(baselineByRuleId);
 
   const complexes: SanctuaryComplex[] = [];
   for (const profile of SACRED_SITE_STRATIGRAPHY_PROFILES) {
@@ -281,5 +327,14 @@ export function buildStratumPatternProjection(
     });
   }
 
-  return { totalSpots, groups, complexes, tierCReferenceGroups };
+  return {
+    totalSpots,
+    groups,
+    sanctuaryTotalSpots,
+    sanctuaryGroups,
+    baselineTotalSpots,
+    baselineGroups,
+    complexes,
+    tierCReferenceGroups,
+  };
 }

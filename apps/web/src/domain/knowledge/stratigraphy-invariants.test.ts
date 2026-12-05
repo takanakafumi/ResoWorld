@@ -187,12 +187,13 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
       });
       const matchedCodes = report.matchedLayers.map((l) => l.code);
 
-      // 1. 鎌倉初期の神木記録（L1重みB・案B）と中世薬師像/神仏習合（L4）は正当に検出され、
-      //    神功皇后後世社伝（L2重みC）は L2 層数カウントへ水増しせず参考枠（C_LATER_LEGEND_TRADITION）へ分離されること
-      expect(matchedCodes).toEqual(expect.arrayContaining(["animism", "syncretism"]));
+      // 1. 中世神木/森伝承（L1重みC・時代層外）と神功皇后後世社伝（L2重みC・時代層外）は参考枠へ分離され、
+      //    中世薬師像/神仏習合（L4）が時代地層として正当に検出されること（ADR-0032: 祈り層 P1 側で自然依代を評価）
+      expect(matchedCodes).toContain("syncretism");
+      expect(matchedCodes).not.toContain("animism");
       const l1 = report.details.find((d) => d.layer.code === "animism");
-      expect(l1?.matched).toBe(true);
-      expect(l1?.groundingTier).toBe("B_ANCIENT_TEXTUAL");
+      expect(l1?.matched).toBe(false);
+      expect(l1?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
       const l2 = report.details.find((d) => d.layer.code === "ancient-state");
       expect(l2?.matched).toBe(false);
       expect(l2?.groundingTier).toBe("C_LATER_LEGEND_TRADITION");

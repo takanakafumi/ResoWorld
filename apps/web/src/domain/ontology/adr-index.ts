@@ -230,4 +230,11 @@ export const ADR_ONTOLOGY_INDEX: readonly AdrOntologyEntry[] = [
     conceptIds: ["atlas-spot", "lens-entity"],
     summary: "座標根拠優先（Provenance-First）・ツール都合のオントロジー逆流禁止・オフラインSSOT不変条件C1–C6・sync:checkを定める",
   },
+  {
+    adrNumber: "ADR-0032",
+    fileName: "0032-dual-vertical-stratum-era-and-devotion-orthogonality.md",
+    layer: "vertical-stratum",
+    conceptIds: ["stratum-layer", "devotion-layer", "stratigraphy-profile"],
+    summary: "垂直STRATUM二軸直交（時代層L1–L5 ⇄ 祈り層P1–P5）・L1純化・2トラック分離・引用モチーフ分離を定める",
+  },
 ];

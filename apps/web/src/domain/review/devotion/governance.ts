@@ -1,0 +1,205 @@
+import type { Claim } from "@/domain/knowledge/schema";
+import { resolveSiteCategory } from "@/domain/ontology/site-category";
+import { buildClaimsByIdMap } from "../stratum/model";
+import type { ReviewAtlasSpot } from "../types";
+import type { DevotionLayerCode } from "./model";
+import { getSpotDevotionMemberships } from "./matcher";
+import {
+  BORROWED_MOTIF_PATTERNS,
+  DEVOTION_EVIDENCE_RULES,
+  isDevotionEvidenceExempt,
+} from "./rules";
+
+export type DevotionConceptionLeakViolation = {
+  spotId: string;
+  spotName: string;
+  devotionCount: number;
+};
+
+export type DevotionIneligibleSpotViolation = {
+  spotId: string;
+  spotName: string;
+  siteCategory: string;
+  devotionCount: number;
+};
+
+export type DevotionRoutineSonshaViolation = {
+  spotId: string;
+  spotName: string;
+  matchedToken: string;
+  evidenceQuote: string;
+};
+
+export type DevotionUnsafeRegexViolation = {
+  layerCode: DevotionLayerCode | "borrowed_motif";
+  patternSource: string;
+  sample: string;
+  reason: string;
+};
+
+export type DevotionBorrowedMotifLeakViolation = {
+  spotId: string;
+  spotName: string;
+  layerCode: DevotionLayerCode;
+  matchedToken: string;
+};
+
+export type DevotionGovernanceReport = {
+  conceptionLeakViolations: DevotionConceptionLeakViolation[];
+  ineligibleSpotViolations: DevotionIneligibleSpotViolation[];
+  routineSonshaP4Violations: DevotionRoutineSonshaViolation[];
+  unsafeRegexViolations: DevotionUnsafeRegexViolation[];
+  borrowedMotifLeakViolations: DevotionBorrowedMotifLeakViolation[];
+};
+
+const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
+  layerCode: DevotionLayerCode;
+  sample: string;
+  reason: string;
+}> = [
+  {
+    layerCode: "nature_vessel",
+    sample: "2023年に発見された線刻石棺墓",
+    reason: "線刻石棺墓に誤一致する無境界の線刻石パターンが含まれています",
+  },
+  {
+    layerCode: "lord_sect",
+    sample: "権現塚古墳（前方後円墳）",
+    reason: "権現塚古墳に誤一致する無境界の権現パターンが含まれています",
+  },
+  {
+    layerCode: "state_public",
+    sample: "明治期に村社に列格した地域神社",
+    reason: "全国一律の明治期「村社」を P4（国家・公儀）に算入するパターンが含まれています",
+  },
+  {
+    layerCode: "narrative_memory",
+    sample: "近世地誌『筑前国続風土記』に記される",
+    reason: "江戸時代の『筑前国続風土記』に誤一致する風土記パターンが含まれています",
+  },
+  {
+    layerCode: "narrative_memory",
+    sample: "日本書紀に筑紫に大堤を築き水城を築造した",
+    reason: "水城の筑紫築堤記事に誤一致する無境界の筑紫パターンが含まれています",
+  },
+];
+
+/**
+ * ADR-0032: 祈り層（P1〜P5）判定の純粋ガバナンス監査器。
+ * 全スポット・全ルールを走査し、構想先行漏洩・対象外施設漏洩・村社P4水増し・危険正規表現・引用モチーフ混入を 0 件に保つ。
+ */
+export function auditDevotionGovernance(input: {
+  spots: readonly ReviewAtlasSpot[];
+  claims: readonly Claim[];
+}): DevotionGovernanceReport {
+  const claimsById = buildClaimsByIdMap(input.claims);
+  const memberships = getSpotDevotionMemberships(input.spots, undefined, { claimsById });
+
+  const conceptionLeakViolations: DevotionConceptionLeakViolation[] = [];
+  const ineligibleSpotViolations: DevotionIneligibleSpotViolation[] = [];
+  const routineSonshaP4Violations: DevotionRoutineSonshaViolation[] = [];
+  const unsafeRegexViolations: DevotionUnsafeRegexViolation[] = [];
+  const borrowedMotifLeakViolations: DevotionBorrowedMotifLeakViolation[] = [];
+
+  for (const spot of input.spots) {
+    const m = memberships.get(spot.id);
+    if (!m) continue;
+    const category = resolveSiteCategory(spot);
+
+    if (m.isConceptionDrivenSuppressed && m.devotionCount > 0) {
+      conceptionLeakViolations.push({
+        spotId: spot.id,
+        spotName: spot.name,
+        devotionCount: m.devotionCount,
+      });
+    }
+
+    if (
+      (category === "museum" || category === "infrastructure" || category === "area_region") &&
+      m.devotionCount > 0
+    ) {
+      ineligibleSpotViolations.push({
+        spotId: spot.id,
+        spotName: spot.name,
+        siteCategory: category,
+        devotionCount: m.devotionCount,
+      });
+    }
+
+    for (const detail of m.details) {
+      if (!detail.matched || !detail.basis) continue;
+      if (detail.layer.code === "state_public") {
+        if (
+          /村社/.test(detail.basis.matchedToken) ||
+          isDevotionEvidenceExempt(
+            detail.basis.evidenceQuote,
+            "state_public",
+            detail.basis.matchedToken,
+          )
+        ) {
+          routineSonshaP4Violations.push({
+            spotId: spot.id,
+            spotName: spot.name,
+            matchedToken: detail.basis.matchedToken,
+            evidenceQuote: detail.basis.evidenceQuote,
+          });
+        }
+      }
+
+      if (
+        isDevotionEvidenceExempt(
+          detail.basis.evidenceQuote,
+          detail.layer.code,
+          detail.basis.matchedToken,
+        )
+      ) {
+        borrowedMotifLeakViolations.push({
+          spotId: spot.id,
+          spotName: spot.name,
+          layerCode: detail.layer.code,
+          matchedToken: detail.basis.matchedToken,
+        });
+      }
+    }
+  }
+
+  for (const testCase of STATIC_REGEX_SAFETY_CASES) {
+    for (const pattern of DEVOTION_EVIDENCE_RULES[testCase.layerCode]) {
+      if (pattern.test(testCase.sample)) {
+        unsafeRegexViolations.push({
+          layerCode: testCase.layerCode,
+          patternSource: pattern.source,
+          sample: testCase.sample,
+          reason: testCase.reason,
+        });
+      }
+    }
+  }
+
+  for (const pattern of BORROWED_MOTIF_PATTERNS) {
+    if (pattern.test("一般的な分類手法としての構想先行型")) {
+      unsafeRegexViolations.push({
+        layerCode: "borrowed_motif",
+        patternSource: pattern.source,
+        sample: "一般的な分類手法としての構想先行型",
+        reason: "方法論説明の裸の「構想先行型」に誤一致しています",
+      });
+    }
+    if (pattern.test("木片を用いた民間伝承")) {
+      unsafeRegexViolations.push({
+        layerCode: "borrowed_motif",
+        patternSource: pattern.source,
+        sample: "木片を用いた民間伝承",
+        reason: "裸の「木片」に誤一致しています",
+      });
+    }
+  }
+
+  return {
+    conceptionLeakViolations,
+    ineligibleSpotViolations,
+    routineSonshaP4Violations,
+    unsafeRegexViolations,
+    borrowedMotifLeakViolations,
+  };
+}

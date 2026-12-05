@@ -148,12 +148,29 @@ describe("stratum pattern projection (static materialization)", () => {
       }
     }
 
-    // 代表地点の収録確認: 筥崎宮(お潮井)・名島神社(帆柱石)はL1重みC、宇美八幡宮・筥崎宮はL2重みC
+    // 代表地点の収録確認: 筥崎宮(お潮井)・名島神社(帆柱石)・香椎宮(綾杉)はL1重みC、宇美八幡宮・筥崎宮はL2重みC
     expect(l1Group!.members.map((m) => m.spot.id)).toEqual(
-      expect.arrayContaining(["spot-hakozaki-gu", "spot-najima-jinja"]),
+      expect.arrayContaining(["spot-hakozaki-gu", "spot-najima-jinja", "spot-kashii-gu"]),
     );
     expect(l2Group!.members.map((m) => m.spot.id)).toEqual(
       expect.arrayContaining(["spot-hakozaki-gu", "spot-umi-hachimangu"]),
     );
+  });
+
+  it("partitions layered spots cleanly into sanctuary track vs archaeological/historic baseline track", () => {
+    expect(projection.sanctuaryTotalSpots + projection.baselineTotalSpots).toBe(
+      projection.totalSpots,
+    );
+    const sanctuaryIds = new Set(
+      projection.sanctuaryGroups.flatMap((g) => g.members.map((m) => m.spot.id)),
+    );
+    const baselineIds = new Set(
+      projection.baselineGroups.flatMap((g) => g.members.map((m) => m.spot.id)),
+    );
+    for (const id of sanctuaryIds) {
+      expect(baselineIds.has(id)).toBe(false);
+    }
+    expect(sanctuaryIds).toContain("spot-shikaumi-jinja");
+    expect(baselineIds).toContain("spot-iwatoyama-kofun");
   });
 });

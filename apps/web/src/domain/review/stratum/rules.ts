@@ -204,28 +204,27 @@ export const L1_ARCHAEOLOGICAL_PATTERNS: readonly RegExp[] = [
 ];
 
 /**
- * ADR-0030 基準7（案B）: L1（原初自然崇拝層）における古典文献・中世以前伝承・自然祭祀実態パターン（重みB）。
- * 1. 8世紀以前の基礎文献（記紀・古代風土記・万葉集）に明記された自然神・境界祭祀・海神信仰。
- * 2. 中世以前の古歌・記録・明確な自然祭祀実態（綾杉・鎌倉期神木記録・注連縄巨岩・巨石洞穴祭祀等）に裏付けられた自然崇拝。
+ * ADR-0030 基準7 / ADR-0032: L1（原初自然崇拝層・時代軸）における古典文献パターン（重みB）。
+ * 8世紀以前の基礎文献（記紀・古代風土記・万葉集）に明記された自然神・境界祭祀・海神信仰のみを対象とし、
+ * 中世以降に確認される自然祭祀実態（綾杉・鎌倉神木・注連縄巨岩・洞穴等）は重みC参考枠および直交軸「祈り層 P1」で扱う。
  */
 export const L1_ANCIENT_TEXTUAL_PATTERNS: readonly RegExp[] = [
   /峠の.*神|境の.*神|坂の神|荒ぶる神.*(?:鎮|命)|人の命を尽くす神|境界祭祀/,
   /(?:古事記|日本書紀|(?<!続)風土記|万葉集)[^。]*?(?:綿津見|海神|道中[^。]*?三女神|荒ぶる神|坂の神)/,
-  /綾杉|(?:新古今|古今|後撰|拾遺|万葉)[^。]*?(?:御神木|神木|杉|楠|松)/,
-  /(?:平安|鎌倉|中世)[^。]*?(?:神木|御神木|巨木|子安の石)|(?:神木|御神木)[^。]*?(?:平安|鎌倉|中世)/,
-  /注連縄が掛けられた巨岩|巨岩[^。]*?祭祀景観|巨石で組まれた洞穴/,
 ];
 
 /**
- * ADR-0030 基準7: 民俗習俗・近世自然伝承パターン（重みC・L1層数カウント外・参考枠表示）。
- * お潮井（海浜清め）・近世御神木/巨樹・霊石/帆柱石/鏡石/刻線の石などは、
- * 先史考古物証（重みA）や古典文献・中世以前古伝承（重みB）とは直交分離して「自然信仰・民俗要素（参考）」として可視化する。
- * ※ 修験僧坊名「亀石坊」に誤一致しないよう `亀石(?!坊)` で境界保護する。
+ * ADR-0030 基準7 / ADR-0032: 民俗習俗・中近世自然祭祀・霊石伝承パターン（重みC・L1層数カウント外・参考枠表示）。
+ * お潮井・綾杉・御神木/巨樹・注連縄巨岩・洞穴・霊石（帆柱石・鏡石・刻線の石等）は、
+ * 時代軸 L1（先史考古・8世紀古典文献）の層数カウントとは分離して参考表示し、直交する「祈り層 P1（自然・依代）」で正当に評価する。
+ * ※ 修験僧坊名「亀石坊」に誤一致しないよう `亀石(?!坊)`、線刻石棺墓に誤一致しないよう `線刻石(?!棺)` で境界保護する。
  */
 export const L1_FOLK_NATURE_REFERENCE_PATTERNS: readonly RegExp[] = [
   /お潮井|お汐井/,
+  /綾杉|(?:新古今|古今|後撰|拾遺|万葉)[^。]*?(?:御神木|神木|杉|楠|松)/,
   /御神木|神木|巨樹/,
-  /帆柱石|湧出石|鏡石|子安の石|刻線の石|線刻石|亀石(?!坊)|馬蹄石|勢比石/,
+  /注連縄が掛けられた巨岩|巨岩[^。]*?祭祀景観|巨石で組まれた洞穴/,
+  /帆柱石|湧出石|鏡石|子安の石|刻線の石|線刻石(?!棺)|亀石(?!坊)|馬蹄石|勢比石/,
 ];
 
 /**
@@ -240,7 +239,7 @@ export function isL1FolkNatureOnlyToken(token: string): boolean {
 }
 
 /**
- * L1（animism）成立根拠が重みA（考古・物理的磐座/神体山）か重みB（古典文献・中世以前古伝承・自然祭祀実態）かを決定論的に分類する。
+ * L1（animism）成立根拠が重みA（考古・物理的磐座/神体山）か重みB（8世紀以前古典文献）かを決定論的に分類する。
  */
 export function classifyAnimismGroundingTier(
   matchedToken: string,
@@ -251,10 +250,10 @@ export function classifyAnimismGroundingTier(
     /磐座|神体山|遥拝所|禁足地|環濠|弥生|縄文|甕棺|王墓|貝塚|墳丘墓|銅戈|自然の聖地|根源層|海中の石鳥居|満潮時の渡航遮断|遺跡|孤島|島嶼|弥山|駒ヶ林|沖ノ島|三輪山|厳島|大嶽山/.test(
       matchedToken,
     );
-  const isTextualOrPreMedievalTradition = L1_ANCIENT_TEXTUAL_PATTERNS.some(
+  const isAncientTextual = L1_ANCIENT_TEXTUAL_PATTERNS.some(
     (pattern) => pattern.test(matchedToken) || pattern.test(evidenceQuote),
   );
-  if (isTextualOrPreMedievalTradition && !isPhysicalOrArchaeologicalToken) {
+  if (isAncientTextual && !isPhysicalOrArchaeologicalToken) {
     return "B_ANCIENT_TEXTUAL";
   }
   return "A_ARCHAEOLOGICAL";
