@@ -1,5 +1,6 @@
 export {
   BASE_STRATA_DEFINITIONS,
+  STRATUM_GROUNDING_TIER_META,
   buildClaimsByIdMap,
   formatStratumDepthSummary,
   type SpotStratumDetailReport,
@@ -7,6 +8,7 @@ export {
   type SpotStratumMembership,
   type StratumClaimEvidence,
   type StratumCode,
+  type StratumGroundingTier,
   type StratumLayer,
   type StratumMatchBasis,
   type StratumMatchBasisKind,
@@ -22,12 +24,16 @@ export {
 } from "./stratum/eligibility";
 
 export {
+  L1_ANCIENT_TEXTUAL_PATTERNS,
+  L1_FOLK_NATURE_REFERENCE_PATTERNS,
   NON_PREHISTORIC_L1_KIND_BLOCK_TOKENS,
   STRATUM_CALENDAR_YEAR_BOUNDS,
   STRATUM_EVIDENCE_RULES,
+  classifyAnimismGroundingTier,
   isCalendarTimeWithinStratumBounds,
   isClaimEraAlignedWithStratum,
   isClaimEvidenceExemptOrNegated,
+  isL1FolkNatureOnlyToken,
   isNonPrehistoricSpotForL1Kind,
   isUmbrellaCrossSpotClaimForSpot,
 } from "./stratum/rules";

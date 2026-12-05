@@ -122,7 +122,7 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     );
   });
 
-  it("locks all 7 ADR-0030 governance metrics at ZERO violations across the entire live Atlas dataset (#50)", () => {
+  it("locks all 8 ADR-0030 governance metrics at ZERO violations across the entire live Atlas dataset (#50 + L1 3-tier grounding)", () => {
     const report = auditStratumGovernance({ spots, claims });
     expect(report.calendarYearViolations).toEqual([]);
     expect(report.umbrellaClaimBleedViolations).toEqual([]);
@@ -131,6 +131,62 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(report.archetypeSubstringViolations).toEqual([]);
     expect(report.multiPrecinctPrimaryViolations).toEqual([]);
     expect(report.categoryCClaimedOriginAncientViolations).toEqual([]);
+    expect(report.l1FolkNatureInflationViolations).toEqual([]);
+  });
+
+  it("enforces ADR-0030 Criterion 7: separates L1 archaeological (A) and Kiki/Fudoki (B) from folk/nature references (C)", () => {
+    const claimsById = buildClaimsByIdMap(claims);
+    const l1Of = (spotId: string) => {
+      const spot = spots.find((s) => s.id === spotId);
+      expect(spot, `Expected spot ${spotId}`).toBeDefined();
+      const report = getSpotStratumDetailReport(spot!, CHRONOLOGICAL_STRATA, { claimsById });
+      return report.details.find((d) => d.layer.code === "animism")!;
+    };
+
+    // 重みA: 考古物証・物理的祭祀場（L1成立）
+    const munakataL1 = l1Of("munakata-taisha");
+    expect(munakataL1.matched).toBe(true);
+    expect(munakataL1.groundingTier).toBe("A_ARCHAEOLOGICAL");
+
+    const sumiyoshiL1 = l1Of("spot-sumiyoshi-hakata");
+    expect(sumiyoshiL1.matched).toBe(true);
+    expect(sumiyoshiL1.groundingTier).toBe("A_ARCHAEOLOGICAL");
+
+    // 重みB: 8世紀以前の基礎文献（記紀・風土記）による自然神・境界祭祀（L1成立）
+    const chikushiL1 = l1Of("spot-entity-20c6c6a47c1356d70583");
+    expect(chikushiL1.matched).toBe(true);
+    expect(chikushiL1.groundingTier).toBe("B_ANCIENT_TEXTUAL");
+
+    const shikaumiL1 = l1Of("spot-shikaumi-jinja");
+    expect(shikaumiL1.matched).toBe(true);
+    expect(shikaumiL1.groundingTier).toBe("B_ANCIENT_TEXTUAL");
+    expect(shikaumiL1.referenceBasis?.matchedToken).toBe("お潮井");
+
+    // 重みC: お潮井・御神木/巨樹・帆柱石等はL1層数外としつつ参考根拠（referenceBasis）を構造化保持
+    for (const [spotId, tokenPattern] of [
+      ["spot-hakozaki-gu", /お潮井/],
+      ["spot-najima-jinja", /帆柱石/],
+      ["spot-umi-hachimangu", /神木|巨樹/],
+      ["spot-kashii-gu", /御神木|神木|綾杉/],
+      ["spot-taiso-jinja-gegu", /巨樹/],
+      ["spot-nata-shikishiki", /お潮井/],
+    ] as const) {
+      const l1 = l1Of(spotId);
+      expect(l1.matched, `${spotId} must not inflate L1 layer count from Tier C folk nature`).toBe(false);
+      expect(l1.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
+      expect(l1.referenceBasis?.matchedToken).toMatch(tokenPattern);
+    }
+
+    // 静的ルール監査: お潮井・神木を L1 成立ルールへ逆流させた場合は即座に検知されること
+    const injectedAnimismRules = {
+      ...STRATUM_EVIDENCE_RULES,
+      animism: {
+        ...STRATUM_EVIDENCE_RULES.animism,
+        claimEvidencePatterns: [...STRATUM_EVIDENCE_RULES.animism.claimEvidencePatterns, /お潮井/],
+      },
+    };
+    const injectedReport = auditStratumGovernance({ spots: [], claims: [], rules: injectedAnimismRules });
+    expect(injectedReport.unsafeRegexRuleViolations.some((v) => v.stratumCode === "animism")).toBe(true);
   });
 
   it("verifies horizontal cleanup of L1 spot_kind and L4 umbrella Claim false positives across Atlas (#50)", () => {

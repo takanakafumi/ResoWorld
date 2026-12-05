@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
 import {
   CHRONOLOGICAL_STRATA,
+  STRATUM_GROUNDING_TIER_META,
   formatStratumDepthSummary,
   getSpotStratumDetailReport,
   resolveNonStratumReason,
@@ -35,9 +36,9 @@ export function StratumIndicatorDots({
 }: {
   details: readonly SpotStratumLayerDetail[];
 }) {
-  const layerMap = new Map<number, boolean>();
+  const detailByOrder = new Map<number, SpotStratumLayerDetail>();
   for (const d of details) {
-    layerMap.set(d.layer.order, d.matched);
+    detailByOrder.set(d.layer.order, d);
   }
 
   const CIRCLE_NUMBERS: Record<number, string> = {
@@ -51,15 +52,27 @@ export function StratumIndicatorDots({
   return (
     <span className={localStyles.stratumIndicatorDots} aria-label="充足地層インジケーター">
       {[1, 2, 3, 4, 5].map((order) => {
-        const isMatched = layerMap.get(order) ?? false;
+        const detail = detailByOrder.get(order);
+        const isMatched = detail?.matched ?? false;
+        const isFolkReference =
+          !isMatched && detail?.groundingTier === "C_FOLK_NATURE_TRADITION";
+        const tierMeta = detail?.groundingTier
+          ? STRATUM_GROUNDING_TIER_META[detail.groundingTier]
+          : undefined;
+        const title = isMatched
+          ? `第${order}層: 充足${tierMeta ? `（${tierMeta.shortLabel}）` : ""}`
+          : isFolkReference
+            ? `第${order}層: ${tierMeta?.shortLabel ?? "民俗・自然伝承（参考・層数外）"}`
+            : `第${order}層: 未確認`;
         return (
           <span
             key={order}
             className={localStyles.stratumIndicatorDot}
             data-active={isMatched ? "true" : "false"}
-            title={`第${order}層: ${isMatched ? "充足" : "未確認"}`}
+            data-reference={isFolkReference ? "true" : undefined}
+            title={title}
           >
-            {isMatched ? CIRCLE_NUMBERS[order] : "·"}
+            {isMatched ? CIRCLE_NUMBERS[order] : isFolkReference ? "◌" : "·"}
           </span>
         );
       })}
@@ -344,16 +357,19 @@ export function StratigraphicColumnCard({
 
       <div className={localStyles.stratigraphicColumnStack}>
         {report.details.map((detail) => {
-          const { layer, matched, basis, layerClaims = [] } = detail;
+          const { layer, matched, basis, groundingTier, referenceBasis, layerClaims = [] } = detail;
           const isSelected = selectedStratumId === layer.id;
           const basisMeta = basis ? BASIS_KIND_LABELS[basis.kind] : undefined;
+          const tierMeta = groundingTier ? STRATUM_GROUNDING_TIER_META[groundingTier] : undefined;
+          const isFolkReferenceOnly =
+            !matched && groundingTier === "C_FOLK_NATURE_TRADITION" && Boolean(referenceBasis);
           const extraClaims =
             basis?.kind === "claim_observation" && basis.claimId
               ? layerClaims.filter((lc) => lc.claimId !== basis.claimId)
               : layerClaims;
 
-          // compactモードで未確認の層は1行スリム表示にしてスペース効率を最大化
-          if (compact && !matched) {
+          // compactモードで未確認（かつ重みC参考要素もなし）の層は1行スリム表示にしてスペース効率を最大化
+          if (compact && !matched && !isFolkReferenceOnly) {
             return (
               <div
                 key={layer.id}
@@ -380,11 +396,13 @@ export function StratigraphicColumnCard({
               key={layer.id}
               className={localStyles.stratigraphicLayerItem}
               data-matched={matched ? "true" : "false"}
+              data-reference={isFolkReferenceOnly ? "true" : undefined}
+              data-grounding-tier={groundingTier}
               data-selected={isSelected ? "true" : undefined}
               data-layer-order={layer.order}
               data-compact={compact ? "true" : undefined}
             >
-              {/* 上段バー: 左にオーダー・時代、右に根拠バッジ＆層内記録件数 */}
+              {/* 上段バー: 左にオーダー・時代、右に根拠重み＆根拠バッジ＆層内記録件数 */}
               <div className={localStyles.stratigraphicLayerTopBar}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <span className={localStyles.stratigraphicLayerOrderBadge}>
@@ -396,6 +414,15 @@ export function StratigraphicColumnCard({
                 </div>
 
                 <div className={localStyles.stratigraphicLayerStatusCol}>
+                  {matched && tierMeta ? (
+                    <span
+                      className={localStyles.stratigraphicGroundingBadge}
+                      data-tier={tierMeta.code}
+                      title={tierMeta.description}
+                    >
+                      {tierMeta.badgeLabel}
+                    </span>
+                  ) : null}
                   {matched && layerClaims.length >= 2 ? (
                     <span
                       className={localStyles.stratigraphicDensityBadge}
@@ -413,6 +440,14 @@ export function StratigraphicColumnCard({
                     ) : (
                       <span className={localStyles.stratigraphicMatchedBadge}>充足</span>
                     )
+                  ) : isFolkReferenceOnly && tierMeta ? (
+                    <span
+                      className={localStyles.stratigraphicGroundingBadge}
+                      data-tier={tierMeta.code}
+                      title={tierMeta.description}
+                    >
+                      🌿 {tierMeta.badgeLabel}
+                    </span>
                   ) : (
                     <span className={localStyles.stratigraphicUnmatchedBadge}>
                       未確認
@@ -459,6 +494,11 @@ export function StratigraphicColumnCard({
                       </Link>
                     ) : null}
                   </div>
+                  {referenceBasis ? (
+                    <p className={localStyles.stratigraphicFolkReferenceNote}>
+                      🌿 併存する民俗・自然伝承（重みC）: {referenceBasis.matchedToken}
+                    </p>
+                  ) : null}
                   {extraClaims.length > 0 ? (
                     <details
                       className={localStyles.stratigraphicLayerClaimsDetails}
@@ -496,6 +536,34 @@ export function StratigraphicColumnCard({
                       </ul>
                     </details>
                   ) : null}
+                </div>
+              ) : isFolkReferenceOnly && referenceBasis ? (
+                <div className={localStyles.stratigraphicEvidenceBlock}>
+                  <p className={localStyles.stratigraphicFolkReferenceNote}>
+                    自然信仰・民俗習俗（{referenceBasis.matchedToken}）は確認できますが、先史考古物証・8世紀以前文献とは区分し、L1層数カウント外（参考）として記録しています。
+                  </p>
+                  <p className={localStyles.stratigraphicEvidenceQuote}>
+                    「{referenceBasis.evidenceQuote}」
+                  </p>
+                  <div className={localStyles.stratigraphicEvidenceMeta}>
+                    <span className={localStyles.stratigraphicTokenTag}>
+                      参考検出語: {referenceBasis.matchedToken}
+                    </span>
+                    {referenceBasis.sourceTitle ? (
+                      <span className={localStyles.stratigraphicSourceTag}>
+                        史料: {referenceBasis.sourceTitle}
+                      </span>
+                    ) : null}
+                    {referenceBasis.claimId ? (
+                      <Link
+                        href={`/review?view=graph&claim=${encodeURIComponent(referenceBasis.claimId)}`}
+                        className={localStyles.stratigraphicClaimLink}
+                        title="Evidence GraphでこのClaimの根拠を確認"
+                      >
+                        根拠Claimを見る →
+                      </Link>
+                    ) : null}
+                  </div>
                 </div>
               ) : !compact ? (
                 <div className={localStyles.stratigraphicEmptyBlock}>

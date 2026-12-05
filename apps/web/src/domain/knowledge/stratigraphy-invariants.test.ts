@@ -178,8 +178,14 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
       });
       const matchedCodes = report.matchedLayers.map((l) => l.code);
 
-      // 1. 実際に観察・史料根拠のある層（自然崇拝・神功皇后伝承・鎌倉期薬師像/子安の石）は正当に検出されること
-      expect(matchedCodes).toEqual(expect.arrayContaining(["animism", "ancient-state", "syncretism"]));
+      // 1. 実際に観察・史料根拠のある層（神功皇后伝承・鎌倉期薬師像/子安の石）は正当に検出され、
+      //    神木・巨木伝承（重みC）は L1 層数カウントへ水増しせず参考枠（C_FOLK_NATURE_TRADITION）へ分離されること
+      expect(matchedCodes).toEqual(expect.arrayContaining(["ancient-state", "syncretism"]));
+      expect(matchedCodes).not.toContain("animism");
+      const l1 = report.details.find((d) => d.layer.code === "animism");
+      expect(l1?.matched).toBe(false);
+      expect(l1?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
+      expect(l1?.referenceBasis?.matchedToken).toMatch(/神木|巨樹|子安の石/);
 
       // 2. 式内社・官社ではないため、律令神祇層（ritsuryo）へキーワード等で不当に水増しされないこと
       expect(matchedCodes).not.toContain("ritsuryo");

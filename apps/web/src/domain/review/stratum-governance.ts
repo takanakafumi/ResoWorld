@@ -13,6 +13,7 @@ import {
   buildClaimsByIdMap,
   getSpotStratumMemberships,
   isCalendarTimeWithinStratumBounds,
+  isL1FolkNatureOnlyToken,
   isNonPrehistoricSpotForL1Kind,
   isUmbrellaCrossSpotClaimForSpot,
   type StratumCode,
@@ -88,6 +89,13 @@ export type CategoryCClaimedOriginAncientViolation = {
   matchedToken: string;
 };
 
+export type L1FolkNatureInflationViolation = {
+  spotId: string;
+  spotName: string;
+  matchedToken: string;
+  reason: string;
+};
+
 export type StratumGovernanceReport = {
   calendarYearViolations: CalendarYearViolation[];
   umbrellaClaimBleedViolations: UmbrellaClaimBleedViolation[];
@@ -96,6 +104,7 @@ export type StratumGovernanceReport = {
   archetypeSubstringViolations: ArchetypeSubstringViolation[];
   multiPrecinctPrimaryViolations: MultiPrecinctPrimaryViolation[];
   categoryCClaimedOriginAncientViolations: CategoryCClaimedOriginAncientViolation[];
+  l1FolkNatureInflationViolations: L1FolkNatureInflationViolation[];
 };
 
 export type StratumGovernanceAuditInput = {
@@ -145,6 +154,7 @@ export function auditStratumGovernance(
   const archetypeSubstringViolations: ArchetypeSubstringViolation[] = [];
   const multiPrecinctPrimaryViolations: MultiPrecinctPrimaryViolation[] = [];
   const categoryCClaimedOriginAncientViolations: CategoryCClaimedOriginAncientViolation[] = [];
+  const l1FolkNatureInflationViolations: L1FolkNatureInflationViolation[] = [];
 
   // 1–3, 5, 7: スポット別判定根拠の監査
   for (const spot of input.spots) {
@@ -234,6 +244,28 @@ export function auditStratumGovernance(
           matchedToken: detail.basis.matchedToken,
         });
       }
+
+      // (8) ADR-0030 基準7: L1（animism）成立根拠が重みC（お潮井・神木/巨樹・霊石伝承等）のみで水増しされていないか監査
+      if (code === "animism") {
+        if (
+          detail.groundingTier !== "A_ARCHAEOLOGICAL" &&
+          detail.groundingTier !== "B_ANCIENT_TEXTUAL"
+        ) {
+          l1FolkNatureInflationViolations.push({
+            spotId: spot.id,
+            spotName: spot.name,
+            matchedToken: detail.basis.matchedToken,
+            reason: `L1成立スポットが重みA/B以外の groundingTier (${detail.groundingTier ?? "undefined"}) を保持しています`,
+          });
+        } else if (isL1FolkNatureOnlyToken(detail.basis.matchedToken)) {
+          l1FolkNatureInflationViolations.push({
+            spotId: spot.id,
+            spotName: spot.name,
+            matchedToken: detail.basis.matchedToken,
+            reason: `重みC（民俗・後世自然伝承）トークン「${detail.basis.matchedToken}」のみで L1 が成立しています（層数外の参考枠へ分離してください）`,
+          });
+        }
+      }
     }
   }
 
@@ -271,7 +303,21 @@ export function auditStratumGovernance(
     });
   }
 
-  // (4) ルール辞書の危険短語・無境界部分一致の静的監査
+  // (4) ルール辞書の危険短語・無境界部分一致および L1 重みC 混入の静的監査
+  const animismRule = rules.animism;
+  if (animismRule) {
+    for (const pattern of animismRule.claimEvidencePatterns) {
+      if (pattern.test("お潮井") || pattern.test("神木") || pattern.test("巨樹") || pattern.test("帆柱石")) {
+        unsafeRegexRuleViolations.push({
+          stratumCode: "animism",
+          field: "claimEvidencePatterns",
+          patternSource: pattern.source,
+          reason: "重みC（お潮井・神木・巨樹・帆柱石）を L1 層数成立パターンへ直接含めることは禁止されています（L1_FOLK_NATURE_REFERENCE_PATTERNS へ分離）",
+        });
+      }
+    }
+  }
+
   const syncretismRule = rules.syncretism;
   if (syncretismRule) {
     for (const pattern of syncretismRule.claimEvidencePatterns) {
@@ -312,5 +358,6 @@ export function auditStratumGovernance(
     archetypeSubstringViolations,
     multiPrecinctPrimaryViolations,
     categoryCClaimedOriginAncientViolations,
+    l1FolkNatureInflationViolations,
   };
 }

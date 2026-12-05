@@ -180,6 +180,53 @@ export function isClaimEraAlignedWithStratum(
 }
 
 /**
+ * ADR-0030 基準7: L1（原初自然崇拝層）における8世紀以前の基礎文献（記紀・風土記・万葉集）裏付けパターン（重みB）。
+ * 考古物証とは一段区分しつつ、「少なくとも8世紀時点で自然神・境界祭祀・海神信仰として認識されていた」年代下限を示す。
+ */
+export const L1_ANCIENT_TEXTUAL_PATTERNS: readonly RegExp[] = [
+  /峠の.*神|境の.*神|坂の神|荒ぶる神.*(?:鎮|命)|人の命を尽くす神|境界祭祀/,
+  /(?:古事記|日本書紀|風土記|万葉集)[^。]*?(?:綿津見|海神|道中[^。]*?三女神|荒ぶる神|坂の神)/,
+];
+
+/**
+ * ADR-0030 基準7: 民俗習俗・後世自然伝承パターン（重みC・L1層数カウント外・参考枠表示）。
+ * お潮井（海浜清め）・御神木/巨樹・霊石/帆柱石/鏡石/子安の石などは、
+ * 先史考古物証（重みA）や8世紀以前文献（重みB）とは直交分離して「自然信仰・民俗要素（参考）」として可視化する。
+ */
+export const L1_FOLK_NATURE_REFERENCE_PATTERNS: readonly RegExp[] = [
+  /お潮井|お汐井/,
+  /御神木|神木|巨樹|綾杉/,
+  /帆柱石|湧出石|鏡石|子安の石|亀石|馬蹄石|勢比石/,
+];
+
+/**
+ * 検出語が重みC（民俗習俗・後世自然伝承のみ）に属するか判定する。
+ */
+export function isL1FolkNatureOnlyToken(token: string): boolean {
+  return L1_FOLK_NATURE_REFERENCE_PATTERNS.some((pattern) => pattern.test(token));
+}
+
+/**
+ * L1（animism）成立根拠が重みA（考古・物理的祭祀場）か重みB（8世紀以前の古代基礎文献）かを決定論的に分類する。
+ */
+export function classifyAnimismGroundingTier(
+  matchedToken: string,
+  evidenceQuote: string,
+): "A_ARCHAEOLOGICAL" | "B_ANCIENT_TEXTUAL" {
+  const isTextualToken = L1_ANCIENT_TEXTUAL_PATTERNS.some(
+    (pattern) => pattern.test(matchedToken) || pattern.test(evidenceQuote),
+  );
+  const isPhysicalOrArchaeologicalToken =
+    /磐座|巨石|巨岩|神体山|遥拝所|禁足地|環濠|弥生時代|縄文|甕棺|王墓|貝塚|墳丘墓|銅戈|古神殿跡|自然の聖地|根源層|海中の石鳥居|満潮時の渡航遮断|刻線の石|線刻石|遺跡|弥山|駒ヶ林|沖ノ島|三輪山|厳島|大嶽山/.test(
+      matchedToken,
+    );
+  if (isTextualToken && !isPhysicalOrArchaeologicalToken) {
+    return "B_ANCIENT_TEXTUAL";
+  }
+  return "A_ARCHAEOLOGICAL";
+}
+
+/**
  * 各地層の成立条件（特定の旅程や社名の優遇ではなく、遺構・史料・Claimテキストの根拠パターンで統一判定）
  */
 export const STRATUM_EVIDENCE_RULES: Record<
@@ -207,12 +254,12 @@ export const STRATUM_EVIDENCE_RULES: Record<
       /磐座/,
       /巨石|巨岩/,
       /神体山|遥拝所/,
-      /巨樹|神木|禁足地/,
-      /環濠|弥生時代|甕棺|王墓/,
+      /禁足地/,
+      /環濠|弥生時代|縄文|甕棺|王墓/,
       /古神殿跡|自然の聖地|根源層/,
-      /お潮井|海中の石鳥居|満潮時の渡航遮断/,
+      /海中の石鳥居|満潮時の渡航遮断/,
       /刻線の石|線刻石/,
-      /峠の.*神|境の.*神|坂の神|荒ぶる神.*(?:鎮|命)|人の命を尽くす神|境界祭祀/,
+      ...L1_ANCIENT_TEXTUAL_PATTERNS,
     ],
     knownSpotTokens: ["弥山", "沖ノ島", "三輪山", "平塚川添遺跡", "吉野ヶ里", "厳島", "大嶽山", "駒ヶ林", "平原遺跡", "三雲南小路遺跡"],
   },

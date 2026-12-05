@@ -50,10 +50,57 @@ export type StratumClaimEvidence = {
   matchedToken?: string;
 };
 
+export type StratumGroundingTier =
+  | "A_ARCHAEOLOGICAL"
+  | "B_ANCIENT_TEXTUAL"
+  | "C_FOLK_NATURE_TRADITION";
+
+export const STRATUM_GROUNDING_TIER_META: Readonly<
+  Record<
+    StratumGroundingTier,
+    {
+      code: StratumGroundingTier;
+      shortLabel: string;
+      badgeLabel: string;
+      countsTowardLayerTotal: boolean;
+      description: string;
+    }
+  >
+> = {
+  A_ARCHAEOLOGICAL: {
+    code: "A_ARCHAEOLOGICAL",
+    shortLabel: "重みA: 考古・祭祀場",
+    badgeLabel: "重みA · 考古/祭祀場",
+    countsTowardLayerTotal: true,
+    description:
+      "先史〜弥生の考古遺構・出土品、または磐座・神体山・孤島など物理的な原初祭祀場が確認できる根拠。",
+  },
+  B_ANCIENT_TEXTUAL: {
+    code: "B_ANCIENT_TEXTUAL",
+    shortLabel: "重みB: 古代文献（記紀・風土記）",
+    badgeLabel: "重みB · 記紀/風土記",
+    countsTowardLayerTotal: true,
+    description:
+      "8世紀以前の古代基礎文献（古事記・日本書紀・風土記・万葉集）に自然神・境界祭祀・海神信仰が記され、後世の後付けではない年代下限が確認できる根拠。",
+  },
+  C_FOLK_NATURE_TRADITION: {
+    code: "C_FOLK_NATURE_TRADITION",
+    shortLabel: "重みC: 民俗・後世自然伝承（参考）",
+    badgeLabel: "重みC · 民俗/自然伝承（層数外）",
+    countsTowardLayerTotal: false,
+    description:
+      "お潮井・御神木・巨樹・霊石・帆柱石など自然信仰や民俗習俗は確認できるが、先史考古物証や8世紀以前の基礎文献には遡れない参考要素。時代地層の層数カウントからは分離して記録します。",
+  },
+};
+
 export type SpotStratumLayerDetail = {
   layer: StratumLayer;
   matched: boolean;
   basis?: StratumMatchBasis;
+  /** L1（原初自然崇拝層）の根拠重み（A: 考古・祭祀場 / B: 記紀・風土記 / C: 民俗・後世自然伝承） */
+  groundingTier?: StratumGroundingTier;
+  /** 層数カウント外の民俗・後世自然伝承（重みC）が観察される場合の参考根拠 */
+  referenceBasis?: StratumMatchBasis;
   /** この地層に一致または時期整合する観察Claim一覧（層内の時間的厚み可視化用） */
   layerClaims?: readonly StratumClaimEvidence[];
 };
@@ -107,10 +154,10 @@ export const BASE_STRATA_DEFINITIONS = [
     code: "animism" as const,
     eraName: "先史・縄文〜弥生",
     title: "原初自然崇拝・アニミズム層",
-    subtitle: "巨石（磐座）・神体山・沖合孤島・海浜の自然祭祀景観",
+    subtitle: "考古遺構・磐座・神体山・孤島・8世紀以前文献（記紀/風土記）に基づく原初祭祀景観",
     description:
-      "社殿建築を持たず、巨石・霊山・孤島・海浜そのものを神聖領域として感得した原初の信仰景観。後世の神社祭祀の基底に眠る最古の地層です。",
-    keyConcepts: ["巨石信仰（磐座）", "神体山", "島嶼祭祀", "アニミズム", "海浜清め"],
+      "先史〜弥生の考古物証や磐座・神体山・孤島（重みA）、および記紀・風土記に刻まれた原初・自然神信仰（重みB）を基底層として判定します。お潮井・御神木・霊石伝承などの民俗自然要素は重みC（層数外・参考）として分離記録します。",
+    keyConcepts: ["考古・弥生遺構", "磐座・神体山", "島嶼祭祀", "記紀・風土記自然神", "民俗自然伝承（別枠）"],
     associatedTopicIds: ["religion-concepts"],
     targetSpotKinds: ["遺跡", "遺跡・古墳", "遺跡・歴史公園", "神社"],
   },

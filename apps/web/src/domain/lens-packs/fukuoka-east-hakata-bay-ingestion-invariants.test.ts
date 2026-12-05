@@ -158,23 +158,31 @@ describe("2026-12-05 Fukuoka Plain East & Hakata Bay Ingestion Semantic Invarian
     const hakozakiProfile = resolveSpotStratigraphyProfile(hakozaki);
     expect(hakozakiProfile?.id).toBe("stratigraphy-hakozaki-gu");
     expect(isPrimarySiteForStratigraphy(hakozaki, hakozakiProfile!)).toBe(true);
+    const hakozakiReport = getSpotStratumDetailReport(hakozaki, CHRONOLOGICAL_STRATA, { claimsById });
     const hakozakiCodes = matchedStratumCodes(hakozaki, claimsById);
-    expect(hakozakiCodes.has("animism")).toBe(true);
+    expect(hakozakiCodes.has("animism")).toBe(false);
     expect(hakozakiCodes.has("ancient-state")).toBe(false);
     expect(hakozakiCodes.has("ritsuryo")).toBe(true);
     expect(hakozakiCodes.has("syncretism")).toBe(true);
     expect(hakozakiCodes.has("modern-reconstruction")).toBe(true);
+    const hakozakiL1 = hakozakiReport.details.find((d) => d.layer.code === "animism");
+    expect(hakozakiL1?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
+    expect(hakozakiL1?.referenceBasis?.matchedToken).toBe("お潮井");
 
     const najima = spotById.get("spot-najima-jinja")!;
     const najimaProfile = resolveSpotStratigraphyProfile(najima);
     expect(najimaProfile?.id).toBe("stratigraphy-najima-jinja");
     expect(najimaProfile?.historicalNature).toBe("C_LATER_RECONSTITUTION");
+    const najimaReport = getSpotStratumDetailReport(najima, CHRONOLOGICAL_STRATA, { claimsById });
     const najimaCodes = matchedStratumCodes(najima, claimsById);
     expect(najimaCodes.has("animism")).toBe(false);
     expect(najimaCodes.has("ancient-state")).toBe(false);
     expect(najimaCodes.has("ritsuryo")).toBe(false);
     expect(najimaCodes.has("syncretism")).toBe(true);
     expect(najimaCodes.has("modern-reconstruction")).toBe(true);
+    const najimaL1 = najimaReport.details.find((d) => d.layer.code === "animism");
+    expect(najimaL1?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
+    expect(najimaL1?.referenceBasis?.matchedToken).toBe("帆柱石");
 
     for (const templeId of ["spot-ekoin-torodo", "spot-soei-ji-najima-benzaiten"] as const) {
       const codes = matchedStratumCodes(spotById.get(templeId)!, claimsById);
@@ -185,16 +193,28 @@ describe("2026-12-05 Fukuoka Plain East & Hakata Bay Ingestion Semantic Invarian
       expect(codes.has("modern-reconstruction")).toBe(true);
     }
 
-    const homanCodes = matchedStratumCodes(spotById.get("spot-kanenokuma-homan-gu")!, claimsById);
+    const homan = spotById.get("spot-kanenokuma-homan-gu")!;
+    const homanCodes = matchedStratumCodes(homan, claimsById);
     expect([...homanCodes]).toEqual(["modern-reconstruction"]);
+    const homanL1 = getSpotStratumDetailReport(homan, CHRONOLOGICAL_STRATA, { claimsById }).details.find(
+      (d) => d.layer.code === "animism",
+    );
+    expect(homanL1?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
+    expect(homanL1?.referenceBasis?.matchedToken).toBe("鏡石");
 
     const nakaCodes = matchedStratumCodes(spotById.get("spot-naka-hachiman-kofun")!, claimsById);
     expect(nakaCodes.has("animism")).toBe(true);
     expect(nakaCodes.has("ancient-state")).toBe(true);
 
-    const kanenokumaCodes = matchedStratumCodes(spotById.get("spot-kanenokuma-ruins")!, claimsById);
+    const kanenokumaRuins = spotById.get("spot-kanenokuma-ruins")!;
+    const kanenokumaCodes = matchedStratumCodes(kanenokumaRuins, claimsById);
     expect(kanenokumaCodes.has("animism")).toBe(true);
     expect(kanenokumaCodes.has("ancient-state")).toBe(true);
+    expect(
+      getSpotStratumDetailReport(kanenokumaRuins, CHRONOLOGICAL_STRATA, { claimsById }).details.find(
+        (d) => d.layer.code === "animism",
+      )?.groundingTier,
+    ).toBe("A_ARCHAEOLOGICAL");
 
     const imazatoCodes = matchedStratumCodes(spotById.get("spot-imazato-fudo-kofun")!, claimsById);
     expect(imazatoCodes.has("animism")).toBe(false);
@@ -211,6 +231,7 @@ describe("2026-12-05 Fukuoka Plain East & Hakata Bay Ingestion Semantic Invarian
     expect(stratumReport.archetypeSubstringViolations).toEqual([]);
     expect(stratumReport.multiPrecinctPrimaryViolations).toEqual([]);
     expect(stratumReport.categoryCClaimedOriginAncientViolations).toEqual([]);
+    expect(stratumReport.l1FolkNatureInflationViolations).toEqual([]);
 
     const lensReport = auditLensTopicGovernance();
     expect(lensReport.missingExplicitSpatialScaleTopicIds).toEqual([]);

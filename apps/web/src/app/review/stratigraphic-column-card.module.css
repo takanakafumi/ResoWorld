@@ -24,6 +24,11 @@
   text-shadow: 0 0 6px rgba(213, 180, 109, 0.4);
 }
 
+.stratumIndicatorDot[data-reference="true"] {
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
 .stratigraphicColumnCard {
   background: linear-gradient(165deg, rgba(14, 26, 26, 0.94), rgba(8, 16, 16, 0.97));
   border: 1px solid rgba(213, 180, 109, 0.42);
@@ -143,8 +148,53 @@
   opacity: 0.65;
 }
 
+.stratigraphicLayerItem[data-matched="false"][data-reference="true"] {
+  background: rgba(12, 26, 28, 0.62);
+  border: 1px dashed rgba(125, 211, 252, 0.45);
+  border-left: 3px dashed #7dd3fc;
+  opacity: 0.94;
+}
+
 .stratigraphicLayerItem[data-matched="false"]:hover {
   opacity: 0.85;
+}
+
+.stratigraphicLayerItem[data-matched="false"][data-reference="true"]:hover {
+  opacity: 1;
+}
+
+.stratigraphicGroundingBadge {
+  border-radius: 4px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.stratigraphicGroundingBadge[data-tier="A_ARCHAEOLOGICAL"] {
+  background: rgba(52, 211, 153, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.48);
+  color: #6ee7b7;
+}
+
+.stratigraphicGroundingBadge[data-tier="B_ANCIENT_TEXTUAL"] {
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fde047;
+}
+
+.stratigraphicGroundingBadge[data-tier="C_FOLK_NATURE_TRADITION"] {
+  background: rgba(125, 211, 252, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  color: #7dd3fc;
+}
+
+.stratigraphicFolkReferenceNote {
+  color: rgba(186, 230, 253, 0.86);
+  font-size: 10.5px;
+  line-height: 1.45;
+  margin: 0;
 }
 
 .stratigraphicLayerTopBar {

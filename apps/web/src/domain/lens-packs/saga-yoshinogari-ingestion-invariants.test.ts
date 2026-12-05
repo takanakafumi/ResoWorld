@@ -119,10 +119,14 @@ describe("Saga & Yoshinogari 2026-11-24 Travelogue Ingestion & Tri-Space Invaria
 
     const claimsById = buildClaimsByIdMap(claims);
     const memberships = getSpotStratumMemberships(spots, CHRONOLOGICAL_STRATA, { claimsById });
-    const yodohimeStrata = memberships.get("spot-yodohime-jinja")?.strata.map((l) => l.code) ?? [];
+    const yodohimeMembership = memberships.get("spot-yodohime-jinja");
+    const yodohimeStrata = yodohimeMembership?.strata.map((l) => l.code) ?? [];
     expect(yodohimeStrata).toContain("ritsuryo");
-    expect(yodohimeStrata).toContain("animism");
+    expect(yodohimeStrata).not.toContain("animism");
     expect(yodohimeStrata.length).toBeGreaterThanOrEqual(3);
+    const yodohimeL1 = yodohimeMembership?.details?.find((d) => d.layer.code === "animism");
+    expect(yodohimeL1?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
+    expect(yodohimeL1?.referenceBasis?.matchedToken).toMatch(/御神木|神木/);
 
     const yoshinogariStrata = memberships.get("spot-yoshinogari-site")?.strata.map((l) => l.code) ?? [];
     expect(yoshinogariStrata).toContain("animism");
