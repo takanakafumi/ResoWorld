@@ -57,6 +57,10 @@ test.describe("Pages Static Export — Tri-Mode Real-Browser Smoke (OVERVIEW / S
     const multiStratumCount = await multiStratumBadges.count();
     expect(multiStratumCount).toBeGreaterThanOrEqual(20);
     await expect(multiStratumBadges.first()).toContainText(/[2-5]層/);
+    const markerPosition = await multiStratumBadges
+      .first()
+      .evaluate((el) => getComputedStyle(el).position);
+    expect(markerPosition).toBe("absolute");
 
     // 0-layer inactive spots must remain in DOM with CSS dimming applied (opacity < 0.6)
     const zeroLayerMarkers = page.locator(

@@ -357,7 +357,7 @@ describe("Workspace UI Invariants (ADR-0021 & Anti-Fragility Protections)", () =
   });
 
   describe("5. MapLibre Marker DOM & CSS Transformation Invariant (Lag & Drift Prevention)", () => {
-    it("ensures map marker root elements never declare CSS transforms or transitions on transform", async () => {
+    it("ensures map marker root elements never override MapLibre position:absolute or declare CSS transforms or transitions on transform", async () => {
       const fs = await import("node:fs");
       const path = await import("node:path");
       const css = fs
@@ -374,6 +374,7 @@ describe("Workspace UI Invariants (ADR-0021 & Anti-Fragility Protections)", () =
         /\.mapSuggestionMarker\b/,
         /\.mapRouteMarker\b/,
         /\.mapGhostDot\b/,
+        /\.mapUserLocationMarker\b/,
         /\.mapFocusedOriginMarker\b/,
         /@keyframes\s+focusedOriginMapPulse\b/,
       ];
@@ -389,6 +390,7 @@ describe("Workspace UI Invariants (ADR-0021 & Anti-Fragility Protections)", () =
         // Check if selector targets marker root element (and is not an inner child like > strong, .mapSpotNumber, .mapOriginBadge)
         const isMarkerRoot = markerRootPatterns.some((pattern) => pattern.test(selector));
         const isChildElement = />|\.mapSpotNumber|\.mapSuggestionLabel|\.mapMarkerIcon|\.mapOriginBadge|\.mapMultiStratumBadge/.test(selector);
+        const isPseudoElement = /::(?:before|after)\b/.test(selector);
 
         if (isMarkerRoot && !isChildElement) {
           // Invariant 1: Root marker must never declare transform (e.g. scale, translate)
@@ -406,6 +408,15 @@ describe("Workspace UI Invariants (ADR-0021 & Anti-Fragility Protections)", () =
             expect(
               /\btransition\s*:[^;]*\ball\b/.test(body),
               `Marker root selector "${selector}" must not transition all (found: ${body.trim()})`
+            ).toBe(false);
+          }
+
+          // Invariant 3: Root marker must never override MapLibre's `.maplibregl-marker { position: absolute }`
+          // with relative/static/fixed/sticky, which pushes pins into vertical flow and drifts coordinates.
+          if (!isPseudoElement) {
+            expect(
+              /\bposition\s*:\s*(?!absolute\b)/.test(body),
+              `Marker root selector "${selector}" must not override MapLibre position:absolute (found: ${body.trim()})`
             ).toBe(false);
           }
         }
