@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import publishedDataset from "@/data/published-review-dataset.json";
-import { SACRED_SITE_STRATIGRAPHY_PROFILES } from "@/domain/knowledge/stratigraphy-profiles";
 import { registeredLensKnowledgePacks } from "@/domain/lens-packs/knowledge-registry";
 import { getAllLoadedKnowledgePacks } from "@/domain/lens-packs/pack-loader";
 import type { LensKnowledgePack } from "@/domain/lens-packs/schema";
@@ -13,7 +12,7 @@ import {
 import type { ReviewAtlasSpot, ReviewExplorationSuggestion } from "@/domain/review/types";
 
 /**
- * Atlas ⇔ LENS 座標 SSOT 不変条件テスト（Issue #60 / #61）
+ * Atlas ⇔ LENS 座標 SSOT 不変条件テスト（ADR-0031 / Issue #60 / #61 / #63）
  *
  * 原則㉑準拠：成長する正本データに対し総件数ハードコードを行わず、
  * オフラインCI上で成立すべき意味的不変条件のみを検証する。
@@ -50,7 +49,7 @@ function isWithinArchivalBounds(latitude: number, longitude: number): boolean {
   );
 }
 
-describe("Coordinate integrity & Atlas-LENS SSOT invariants (Issue #60 / #61)", () => {
+describe("Coordinate integrity & Atlas-LENS SSOT invariants (ADR-0031 / Issue #60 / #61 / #63)", () => {
   const spots = publishedDataset.atlas.spots as ReviewAtlasSpot[];
   const suggestions = (publishedDataset.atlas.suggestions ?? []) as ReviewExplorationSuggestion[];
   const packs = collectAllPacks();
@@ -206,35 +205,16 @@ describe("Coordinate integrity & Atlas-LENS SSOT invariants (Issue #60 / #61)", 
     expect(collapseViolations, "Geocoder fallback centroid collapse detected").toEqual([]);
   });
 
-  it("C6: Every flagship SacredSiteStratigraphyProfile primary Atlas spot carries a verified coordinateSource", () => {
-    const spotById = new Map(spots.map((spot) => [spot.id, spot]));
-    const primarySpotIds = new Set<string>();
-    for (const profile of SACRED_SITE_STRATIGRAPHY_PROFILES) {
-      for (const id of profile.primarySpotIds ?? []) {
-        primarySpotIds.add(id);
-      }
-      if (profile.primarySpotId) {
-        primarySpotIds.add(profile.primarySpotId);
-      }
-      if (!profile.primarySpotIds?.length && !profile.primarySpotId && profile.targetSpotIds?.length) {
-        primarySpotIds.add(profile.targetSpotIds[0]);
-      }
-    }
+  it("C6: Every Atlas spot carries a verified coordinateSource (100% provenance coverage)", () => {
+    expect(spots.length).toBeGreaterThanOrEqual(1);
 
-    expect(primarySpotIds.size).toBeGreaterThanOrEqual(1);
-
-    const unverifiedPrimaries: string[] = [];
-    for (const spotId of primarySpotIds) {
-      const spot = spotById.get(spotId);
-      if (!spot) continue;
-      if (!isVerifiedCoordinateSource(spot.coordinateSource)) {
-        unverifiedPrimaries.push(`${spot.id} (${spot.name})`);
-      }
-    }
+    const unverifiedSpots = spots
+      .filter((spot) => !isVerifiedCoordinateSource(spot.coordinateSource))
+      .map((spot) => `${spot.id} (${spot.name})`);
 
     expect(
-      unverifiedPrimaries,
-      "Flagship stratigraphy primary Atlas spots missing verified coordinateSource",
+      unverifiedSpots,
+      "Atlas spots missing verified coordinateSource",
     ).toEqual([]);
   });
 });

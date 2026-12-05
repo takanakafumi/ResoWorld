@@ -10,6 +10,7 @@
     "build": "next build",
     "build:pages": "tsx scripts/build-static-pages.ts",
     "sync:dataset": "tsx scripts/sync-dataset.ts",
+    "sync:check": "tsx scripts/sync-dataset.ts --check",
     "sync:from-published": "tsx scripts/sync-dataset.ts --from-published",
     "sync:to-published": "tsx scripts/sync-dataset.ts --to-published",
     "audit:coordinates": "tsx scripts/audit-coordinates.ts",

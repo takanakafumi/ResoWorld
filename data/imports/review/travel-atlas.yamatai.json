@@ -659,8 +659,8 @@
       "region": "宗像",
       "kind": "古墳群",
       "siteCategory": "archaeological_site",
-      "latitude": 33.802,
-      "longitude": 130.492,
+      "latitude": 33.816356,
+      "longitude": 130.488827,
       "claimIds": [
         "MZ-007",
         "MZ-008",
@@ -668,7 +668,12 @@
         "claim-manual-02b56f225290747a9fa3"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "heritage-db",
+        "reference": "世界遺産・国指定史跡 新原・奴山古墳群 福岡県福津市奴山1382（NAVITIME/福岡県観光連盟・GSI 40224 奴山確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "oita-history-museum",
@@ -676,14 +681,19 @@
       "region": "宇佐",
       "kind": "博物館",
       "siteCategory": "museum",
-      "latitude": 33.532,
-      "longitude": 131.35,
+      "latitude": 33.542404,
+      "longitude": 131.365244,
       "claimIds": [
         "USA-004",
         "USA-005"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 大分県立歴史博物館（大分県宇佐市大字高森字京塚・GSI 44211 大字高森確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "usa-jingu",
@@ -717,13 +727,18 @@
       "region": "宇佐",
       "kind": "生活圏・温泉",
       "siteCategory": "infrastructure",
-      "latitude": 33.433,
-      "longitude": 131.354,
+      "latitude": 33.443986,
+      "longitude": 131.348498,
       "claimIds": [
         "USA-009"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "宇佐市家族旅行村 安心院温泉 大分県宇佐市安心院町下毛1046（NAVITIME・GSI 44211 安心院町下毛確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "omoto-jinja",
@@ -731,8 +746,8 @@
       "region": "宇佐",
       "kind": "山岳祭祀・磐座",
       "siteCategory": "shrine",
-      "latitude": 33.477,
-      "longitude": 131.382,
+      "latitude": 33.489722,
+      "longitude": 131.405278,
       "claimIds": [
         "USA-011",
         "KN-001",
@@ -740,7 +755,12 @@
         "KN-011"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "宇佐神宮奥宮 御許山・大元神社 大分県宇佐市大字正覚寺（標高647m山頂・GSI 44211 大字正覚寺・標高645.1m確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "kumano-magaibutsu",
@@ -818,7 +838,12 @@
         "claim-10a3b86a18491ef4c045"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字江向",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-geocode-d7a2a9b9c25b",
@@ -834,7 +859,12 @@
         "claim-d60ea3bf608cb3cd2a67"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35201 山口県下関市 南部町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-geocode-31e9bf970d19",
@@ -851,7 +881,12 @@
         "claim-94d044fcc0fcfa7d895f"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35203 山口県山口市 亀山町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-geocode-3cbf98a10e3e",
@@ -865,7 +900,12 @@
         "claim-ef79640e36a9f1edc321"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40133 福岡県福岡市中央区 天神一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-geocode-b2b4f06ed8af",
@@ -889,7 +929,12 @@
         "claim-b10ad8ebf2f0cae2e2e2"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35211 山口県長門市 東深川",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-geocode-4c04e938d38a",
@@ -912,7 +957,12 @@
         "claim-10a3b86a18491ef4c045"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35211 山口県長門市 深川湯本",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-geocode-54fce6a9b371",
@@ -929,7 +979,12 @@
         "claim-c522af168472127c9d0a"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35201 山口県下関市 唐戸町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-geocode-be4996360d42",
@@ -962,7 +1017,12 @@
         "claim-93443a101374078301d7"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 恵美須ヶ鼻造船所跡（35204 山口県萩市 大字椿東確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-geocode-8dce4c37f870",
@@ -977,7 +1037,12 @@
         "claim-e1a437e13bdf394f0862"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35201 山口県下関市 大字吉田",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-geocode-a8f51c2bbf0f",
@@ -991,7 +1056,12 @@
         "claim-93443a101374078301d7"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 萩反射炉（35204 山口県萩市 大字椿東確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-geocode-13a0f27fd0e2",
@@ -1006,7 +1076,12 @@
         "claim-dfae6a98b65d14a3ab4f"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 旧萩藩校明倫館（35204 山口県萩市 大字江向確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-hagi-castle",
@@ -1020,7 +1095,12 @@
         "claim-ef79640e36a9f1edc321"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字堀内",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-shokasonjuku",
@@ -1034,7 +1114,12 @@
         "claim-98a1e9d85b1c7ad47752"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 松下村塾（35204 山口県萩市 大字椿東確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-yoshida-shoin-house",
@@ -1048,7 +1133,12 @@
         "claim-manual-fa4a0a0de9f250e72e53"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字椿東",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-ito-hirobumi-house",
@@ -1062,7 +1152,12 @@
         "claim-98a1e9d85b1c7ad47752"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 伊藤博文旧宅（35204 山口県萩市 大字椿東確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kido-takayoshi-house",
@@ -1076,7 +1171,12 @@
         "claim-98a1e9d85b1c7ad47752"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 木戸孝允旧宅（35204 山口県萩市 大字呉服町二丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-takasugi-shinsaku-birthplace",
@@ -1090,7 +1190,12 @@
         "claim-98a1e9d85b1c7ad47752"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字南古萩町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-entity-79dbfb4c50ff70f5fe8e",
@@ -1111,7 +1216,12 @@
         "claim-chieftain-yamato-006"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 伊都国歴史博物館（40230 福岡県糸島市 井原確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-entity-c7a88993fa1035fe5cf1",
@@ -1136,7 +1246,12 @@
         "claim-a498a8aeda7b08b0725a"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 高祖神社（40230 福岡県糸島市 高祖確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-entity-a53cfb5c6869c4a342d4",
@@ -1155,7 +1270,12 @@
         "claim-7b9e49bcd7262375f078"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40218 福岡県春日市 弥生一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-entity-2fda2d47da754ebf2516",
@@ -1173,7 +1293,12 @@
         "claim-manual-3d58a9f207d78d8b7f2e"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 光正寺古墳（40341 福岡県宇美町 光正寺三丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-entity-8d06af58cd3c1b063460",
@@ -1192,7 +1317,12 @@
         "claim-586d0cf58e1830410fe8"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40230 福岡県糸島市 三雲",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-entity-d38bce00cec0036effc7",
@@ -1218,7 +1348,12 @@
         "claim-51748175bb1d16655866"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40230 福岡県糸島市 有田",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-entity-0c392070234e783c7103",
@@ -1238,7 +1373,12 @@
         "claim-4fa4c871184164257165"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40230 福岡県糸島市 三雲",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-entity-4719c69900eeecde2958",
@@ -1253,7 +1393,12 @@
         "claim-658167294f7e56ed7d40"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40218 福岡県春日市 岡本六丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-entity-20c6c6a47c1356d70583",
@@ -1306,7 +1451,12 @@
         "claim-a312220264ba08719336"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40218 福岡県春日市 岡本三丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-entity-872826ac2b5728aa7095",
@@ -1320,7 +1470,12 @@
         "claim-5949b2209be0934a5cb3"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40230 福岡県糸島市 三雲",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-ff7ade7e",
@@ -1339,7 +1494,12 @@
         "claim-a498a8aeda7b08b0725a"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 高祖山（40230 福岡県糸島市 高祖確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-08ac9840",
@@ -1357,7 +1517,12 @@
         "claim-d8c924afd85421b94950"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県宇美町（40341 福岡県宇美町 宇美五丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-3d9879b8",
@@ -1382,7 +1547,12 @@
         "claim-698ff2e97f908a1bf454"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県筑紫野市（40217 福岡県筑紫野市 石崎一丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-shoin-memorial-museum",
@@ -1396,7 +1566,12 @@
         "claim-ef79640e36a9f1edc321"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字椿",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-hagi-museum",
@@ -1410,7 +1585,12 @@
         "claim-ef79640e36a9f1edc321"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 萩博物館（35204 山口県萩市 大字堀内確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kikugahama",
@@ -1424,7 +1604,12 @@
         "claim-ef79640e36a9f1edc321"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字今魚店町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-shoin-jinja",
@@ -1438,7 +1623,12 @@
         "claim-98a1e9d85b1c7ad47752"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 松陰神社（35204 山口県萩市 大字椿東確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-yukawa-residence",
@@ -1452,7 +1642,12 @@
         "claim-98a1e9d85b1c7ad47752"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字川島",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-hagi-seamart",
@@ -1466,7 +1661,12 @@
         "claim-98a1e9d85b1c7ad47752"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字椿東",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kikuya-residence",
@@ -1480,7 +1680,12 @@
         "claim-98a1e9d85b1c7ad47752"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字呉服町一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kubota-residence",
@@ -1494,7 +1699,12 @@
         "claim-98a1e9d85b1c7ad47752"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字呉服町一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-senza-kitchen",
@@ -1508,7 +1718,12 @@
         "claim-fa2e78123c8fc9eca5a7"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35211 山口県長門市 仙崎",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-nagato-whale-museum",
@@ -1522,7 +1737,12 @@
         "claim-fa2e78123c8fc9eca5a7"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35211 山口県長門市 仙崎",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-senjojiki-nagato",
@@ -1536,7 +1756,12 @@
         "claim-fa2e78123c8fc9eca5a7"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 千畳敷（35211 山口県長門市 日置中確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-taineiji",
@@ -1550,7 +1775,12 @@
         "claim-e48e61d761dce1d9dd5f"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 大寧寺（35211 山口県長門市 深川湯本確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-toyota-firefly-museum",
@@ -1564,7 +1794,12 @@
         "claim-d60ea3bf608cb3cd2a67"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35201 山口県下関市 豊田町大字殿敷",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-hotaru-kaido-nishinoichi",
@@ -1578,7 +1813,12 @@
         "claim-d60ea3bf608cb3cd2a67"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35201 山口県下関市 豊田町大字中村",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-takasugi-grave",
@@ -1592,7 +1832,12 @@
         "claim-d60ea3bf608cb3cd2a67"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35201 山口県下関市 大字吉田",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-yamamura-bekkan",
@@ -1606,7 +1851,12 @@
         "claim-fa2e78123c8fc9eca5a7"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35211 山口県長門市 深川湯本",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-nakoku-history-museum",
@@ -1624,7 +1874,12 @@
         "claim-f2329fb69e4583c3f1c1"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40218 福岡県春日市 岡本三丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kyushu-history-museum",
@@ -1647,7 +1902,12 @@
         "claim-chieftain-yamato-010"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 九州歴史資料館（40216 福岡県小郡市 三沢確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-chikushino-history-museum",
@@ -1662,7 +1922,12 @@
         "claim-b923ac93f474a888ddb4"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40217 福岡県筑紫野市 二日市南一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-umi-history-folklore-museum",
@@ -1677,7 +1942,12 @@
         "claim-manual-60cc4083e0dcfc618cd2"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40341 福岡県宇美町 宇美二丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-bf6c7dfe",
@@ -1707,7 +1977,12 @@
         "claim-chieftain-yamato-004"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 大己貴神社（40447 福岡県筑前町 弥永確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-f38afd8f",
@@ -1721,7 +1996,12 @@
         "claim-71148b80e55aa7e49114"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40228 福岡県朝倉市 平塚",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-608c9e65",
@@ -1747,7 +2027,12 @@
         "claim-12a6973308594b0399bd"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 平塚川添遺跡（40228 福岡県朝倉市 平塚確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-43d9c22c",
@@ -1763,7 +2048,12 @@
         "claim-720b02de20c0b2bf2f97"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40228 福岡県朝倉市 平塚",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-eea73b37",
@@ -1784,7 +2074,12 @@
         "claim-70abc01b4f2f4256004f"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40228 福岡県朝倉市 林田",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-62468b86",
@@ -1800,7 +2095,12 @@
         "claim-12a6973308594b0399bd"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40228 福岡県朝倉市 甘木",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-bb33a786",
@@ -1814,7 +2114,12 @@
         "claim-b88e41793ba49dc1cd7d"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40228 福岡県朝倉市 甘木",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-0a92b956",
@@ -1829,7 +2134,12 @@
         "claim-66a9721137d320f26799"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 広島県廿日市市宮島口（34213 広島県廿日市市 宮島口一丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-3048de44",
@@ -1875,7 +2185,12 @@
         "claim-19f6d33fdbae2d8bd0f6"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-93854014",
@@ -1907,7 +2222,12 @@
         "KN-002"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-ce8f62f9",
@@ -1932,7 +2252,12 @@
         "claim-82bba0e397b2557376c7"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-ce520293",
@@ -1947,7 +2272,12 @@
         "claim-67fb0be7612380b73cec"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-a754a46c",
@@ -1961,7 +2291,12 @@
         "claim-537de52df3c97a663aed"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 駒ヶ林（34213 広島県廿日市市 宮島町確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-d053db18",
@@ -1976,7 +2311,12 @@
         "claim-4f7c867d9cd9b2bbf10d"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-d739d15a",
@@ -1991,7 +2331,12 @@
         "claim-0bb225d7706b8a4dbe9b"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-368d8f47",
@@ -2007,7 +2352,12 @@
         "claim-8550d8057cf538f3bb11"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-1b5f7bbe",
@@ -2024,7 +2374,12 @@
         "claim-8c29efb034400ec4f288"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 神戸市立博物館（28110 兵庫県神戸市中央区 海岸通確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-a59d95db",
@@ -2038,7 +2393,12 @@
         "claim-d03d8ccf8ce2cd7fe889"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 28110 兵庫県神戸市中央区 新港町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-947f9059",
@@ -2052,7 +2412,12 @@
         "claim-3b3d3ab25692dfeb675b"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 元町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-9d3b1f0c",
@@ -2068,7 +2433,12 @@
         "claim-a09b85c5b4a631079012"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 伏見町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-373cb40e",
@@ -2085,7 +2455,12 @@
         "claim-6c6870603d2902a5bab9"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 広島県立歴史博物館（34207 広島県福山市 三之丸町確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-2eb325e0",
@@ -2100,7 +2475,12 @@
         "claim-5801e9746bf76aff177b"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 丸之内一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-03315fdd",
@@ -2115,7 +2495,12 @@
         "claim-415a2698195ea7484b7a"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 城見町二丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-cb883a9c",
@@ -2131,7 +2516,12 @@
         "claim-c4a6c08748dc1c94ba72"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 丸之内一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-dcb38264",
@@ -2151,7 +2541,12 @@
         "claim-2ae92906a3f3ac6f7903"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町鞆",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-f6a56bb0",
@@ -2165,7 +2560,12 @@
         "claim-9c9192081bf11705217e"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町鞆",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-ce08302d",
@@ -2180,7 +2580,12 @@
         "claim-d8ede13454690edbd555"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町鞆",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-60a6b15a",
@@ -2195,7 +2600,12 @@
         "claim-89c5948aedb67cd51793"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町後地",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-25b5bc32",
@@ -2210,7 +2620,12 @@
         "claim-8d9fe9d91d8293a217bb"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町鞆",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-24fd201d",
@@ -2224,7 +2639,12 @@
         "claim-be19cb15f344f3ae5ded"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福山駅（34207 広島県福山市 三之丸町確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-166598d0",
@@ -2238,7 +2658,12 @@
         "claim-8d9fe9d91d8293a217bb"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町後地",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-f56878c3",
@@ -2252,7 +2677,12 @@
         "claim-40bd91e99665d53cbdba"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34103 広島県広島市南区 京橋町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-fd5e524f",
@@ -2267,7 +2697,12 @@
         "claim-922ec0d164446ac13718"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 広島駅（34103 広島県広島市南区 松原町確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-c29d7254",
@@ -2283,7 +2718,12 @@
         "claim-83287952375574e5aa7d"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 薬研堀",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-cc1d6898",
@@ -2298,7 +2738,12 @@
         "claim-c8dbc000d74994b549ba"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 薬研堀",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-4f91bc94",
@@ -2312,7 +2757,12 @@
         "claim-62879ecc18a0809e8422"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 薬研堀",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-825b963f",
@@ -2338,7 +2788,12 @@
         "claim-78990f4a1352b4c08fca"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 大手町二丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-f3754697",
@@ -2354,7 +2809,12 @@
         "claim-bf39839bb3b497dbfe17"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 中島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-6bc2290b",
@@ -2368,7 +2828,12 @@
         "claim-19cbfca7e362acc7695e"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 中島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-0f006893",
@@ -2382,7 +2847,12 @@
         "claim-19cbfca7e362acc7695e"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 中島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-726e7d67",
@@ -2401,7 +2871,12 @@
         "claim-6a109fcca73aee3980a9"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 大手町一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-import-d164b4f8",
@@ -2415,7 +2890,12 @@
         "claim-356d294a1b06f2908d6c"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 中島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-quick-7f78b183ba010594",
@@ -2429,7 +2909,12 @@
         "claim-manual-7f78b183ba010594"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 大聖院（34213 広島県廿日市市 宮島町確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-wajiro-oogami",
@@ -2444,7 +2929,12 @@
         "claim-shika-002"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 和白東一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-wajiro-yonsha",
@@ -2472,13 +2962,18 @@
       "region": "福岡県 · 福岡市東区",
       "kind": "神社・神仏習合",
       "siteCategory": "shrine",
-      "latitude": 33.7028,
-      "longitude": 130.4342,
+      "latitude": 33.705736,
+      "longitude": 130.416719,
       "claimIds": [
         "claim-shika-005"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡市文化財・福岡神社参拝帳 №0306 綿津見神社 福岡県福岡市東区三苫6丁目21-19（GSI 40131 三苫八丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-nata-shikishiki",
@@ -2576,7 +3071,12 @@
         "claim-shika-015"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 大字弘",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-okitsumiya",
@@ -2609,22 +3109,32 @@
         "claim-kasuya-001"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 八田二丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-hebi-hachiman",
       "name": "部木八幡神社・部木古墳群",
-      "region": "福岡県 · 糟屋郡久山町",
+      "region": "福岡県 · 福岡市東区蒲田",
       "kind": "神社・古墳",
       "siteCategory": "archaeological_site",
-      "latitude": 33.6432,
-      "longitude": 130.4892,
+      "latitude": 33.632699,
+      "longitude": 130.486601,
       "claimIds": [
         "claim-kasuya-002",
         "claim-kasuya-003"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳 №0317 部木八幡神社 福岡県福岡市東区蒲田3丁目18-8（GSI 40131 蒲田三丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-okuma-goryo",
@@ -2638,7 +3148,12 @@
         "claim-kasuya-004"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40349 福岡県粕屋町 大字大隈",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kurodono-maruyama",
@@ -2652,7 +3167,12 @@
         "claim-kasuya-005"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40349 福岡県粕屋町 大字大隈",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-wada-hachimangu",
@@ -2667,7 +3187,12 @@
         "claim-kasuya-007"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40342 福岡県篠栗町 田中四丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-tsubakuro-goryo",
@@ -2681,7 +3206,12 @@
         "claim-kasuya-008"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40342 福岡県篠栗町 津波黒一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kiyose-jinja",
@@ -2695,7 +3225,12 @@
         "claim-kasuya-009"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字久原",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-otomiya-kofun",
@@ -2710,7 +3245,12 @@
         "claim-kasuya-011"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字久原",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-ino-tenshoko-daijingu",
@@ -2744,7 +3284,12 @@
         "claim-kasuya-014"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字山田",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-saniwa-jinja",
@@ -2758,7 +3303,12 @@
         "claim-kasuya-015"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字山田",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-rokushogu-ato",
@@ -2772,7 +3322,12 @@
         "claim-kasuya-016"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字山田",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-shita-hara-otoshigami",
@@ -2786,7 +3341,12 @@
         "claim-kashii-koga-001"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 下原二丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-washio-daigongen",
@@ -2800,7 +3360,12 @@
         "claim-kashii-koga-002"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 大字下原",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-sarutahiko-koshinzuka-kashii",
@@ -2814,7 +3379,12 @@
         "claim-kashii-koga-003"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 下原三丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-oyamada-saigu",
@@ -2828,7 +3398,12 @@
         "claim-kashii-koga-004"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 小山田",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-aitaka-jinja",
@@ -2843,7 +3418,12 @@
         "claim-kashii-koga-006"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 谷山",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-oyamatsumi-jinja-taniyama",
@@ -2857,7 +3437,12 @@
         "claim-kashii-koga-007"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 谷山",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-taniyama-hachimangu",
@@ -2871,7 +3456,12 @@
         "claim-kashii-koga-008"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 谷山",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-funabaru-kofun",
@@ -2886,7 +3476,12 @@
         "claim-kashii-koga-010"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 谷山",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-yakuoji-shirahige",
@@ -2900,7 +3495,12 @@
         "claim-kashii-koga-011"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 薬王寺",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-koga-jinja",
@@ -2914,7 +3514,12 @@
         "claim-kashii-koga-012"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 駅東二丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-koseki-miya",
@@ -2949,7 +3554,12 @@
         "claim-kashii-koga-016"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 美明二丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kasuya-history-museum",
@@ -2965,7 +3575,12 @@
         "claim-kasuya-sue-wakasugi-003"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40349 福岡県粕屋町 若宮一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-sue-history-museum",
@@ -2980,7 +3595,12 @@
         "claim-kasuya-sue-wakasugi-005"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40344 福岡県須恵町 大字上須惠",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-homan-shinguji",
@@ -3137,7 +3757,12 @@
         "claim-fukuoka-020"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40132 福岡県福岡市博多区 板付三丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-onojo-history-museum",
@@ -3153,7 +3778,12 @@
         "claim-fukuoka-020"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40219 福岡県大野城市 曙町二丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-zenichida-kofun-cluster",
@@ -3219,7 +3849,12 @@
         "claim-fukuoka-020"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 国分二丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-goryo-homan-jinja",
@@ -3281,7 +3916,12 @@
         "claim-fukuoka-020"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40341 福岡県宇美町 明神坂一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kyushu-national-museum",
@@ -3299,7 +3939,12 @@
         "claim-dazaifu-024"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 九州国立博物館（40221 福岡県太宰府市 石坂四丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-dazaifu-tenmangu",
@@ -3337,7 +3982,12 @@
         "claim-dazaifu-024"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 宰府六丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-dazaifu-shiga-sha",
@@ -3353,7 +4003,12 @@
         "claim-dazaifu-024"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 宰府四丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-dazaifu-kyakukan",
@@ -3361,14 +4016,19 @@
       "region": "福岡県 · 太宰府市朱雀",
       "kind": "古代官衙遺跡・迎賓施設",
       "siteCategory": "archaeological_site",
-      "latitude": 33.5133,
-      "longitude": 130.521,
+      "latitude": 33.505253,
+      "longitude": 130.516983,
       "claimIds": [
         "claim-dazaifu-014",
         "claim-dazaifu-024"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "heritage-db",
+        "reference": "国特別史跡 大宰府跡 客館跡史跡広場 福岡県太宰府市朱雀3丁目13（太宰府市公式・GSIジオコーダ 朱雀三丁目13番確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-enoki-sha",
@@ -3432,7 +4092,12 @@
         "claim-fcm-2026-018"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 大字志賀島",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-moko-zuka",
@@ -3503,7 +4168,12 @@
         "claim-sumiyoshi-010"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40132 福岡県福岡市博多区 住吉三丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kashii-gu",
@@ -3545,7 +4215,12 @@
         "claim-kashii-016"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 香椎一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kashiigata-manyo-monument",
@@ -3562,7 +4237,12 @@
         "claim-kashii-016"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 香椎一丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-hamao-shrine",
@@ -3570,8 +4250,8 @@
       "region": "福岡県 · 福岡市東区香椎浜",
       "kind": "神社・境外末社",
       "siteCategory": "shrine",
-      "latitude": 33.6588,
-      "longitude": 130.4372,
+      "latitude": 33.656131,
+      "longitude": 130.443182,
       "claimIds": [
         "claim-kashii-011",
         "claim-kashii-012",
@@ -3579,7 +4259,12 @@
         "claim-kashii-016"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "香椎宮境外末社・福岡神社参拝帳 №0388 濱男神社 福岡県福岡市東区香椎駅前1丁目3-20（GSI 40131 香椎駅前一丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-mishima-shrine",
@@ -3620,7 +4305,12 @@
         "claim-kashii-016"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 大字香椎",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kashii-makioto-shrine",
@@ -3636,7 +4326,12 @@
         "claim-kashii-016"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 香椎三丁目",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-fukuoka-city-museum",
@@ -3667,7 +4362,12 @@
         "claim-fcm-2026-018"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡市博物館（40137 福岡県福岡市早良区 百道浜三丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-nagasaki-museum",
@@ -3675,8 +4375,8 @@
       "region": "長崎県 · 長崎市",
       "kind": "博物館",
       "siteCategory": "museum",
-      "latitude": 32.7528,
-      "longitude": 129.8828,
+      "latitude": 32.752923,
+      "longitude": 129.879463,
       "claimIds": [
         "claim-ngs-2026-001",
         "claim-ngs-2026-002",
@@ -3684,7 +4384,12 @@
         "claim-ngs-2026-018"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 長崎歴史文化博物館（長崎県長崎市立山1-1-1・GSI 42201 立山一丁目確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-suwa-shrine-nagasaki",
@@ -3753,7 +4458,12 @@
         "claim-ngs-2026-018"
       ],
       "mapRole": "visited-place",
-      "positionStatus": "confirmed"
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 42201 長崎県長崎市 出島町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-gionyama-kofun",
@@ -3772,7 +4482,12 @@
         "claim-krs-2026-024"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-tsubuteyama-kofun",
@@ -3786,7 +4501,12 @@
         "claim-krs-2026-004"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kora-taisha",
@@ -3856,7 +4576,12 @@
         "claim-krs-2026-024"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kora-san-okunoin",
@@ -3872,7 +4597,12 @@
         "claim-krs-2026-023"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-ise-amaterasu-kurume",
@@ -3907,7 +4637,12 @@
         "claim-krs-2026-023"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-yasutake-hachimangu",
@@ -3943,7 +4678,12 @@
         "claim-cy-2026-006"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 大善寺町宮本",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-gongenzuka-kofun",
@@ -3958,7 +4698,12 @@
         "claim-cy-2026-006"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 大善寺町宮本",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-daizenji-tamataregu",
@@ -3994,7 +4739,12 @@
         "claim-cy-2026-011"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40544 福岡県広川町 大字一條",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kokadani-kofun",
@@ -4008,7 +4758,12 @@
         "claim-cy-2026-012"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 弘化谷古墳（40544 福岡県広川町 大字広川確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-sekijinsan-kofun",
@@ -4023,7 +4778,12 @@
         "claim-cy-2026-014"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 石人山古墳（40544 福岡県広川町 大字一條確認）",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-iwai-no-sato",
@@ -4040,7 +4800,12 @@
         "claim-cy-2026-025"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40210 福岡県八女市 吉田",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-iwatoyama-kofun",
@@ -4054,7 +4819,12 @@
         "claim-cy-2026-017"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40210 福岡県八女市 吉田",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-yoshida-daijingu",
@@ -4088,7 +4858,12 @@
         "claim-cy-2026-020"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40210 福岡県八女市 本町",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-donanzan-kofun",
@@ -4103,7 +4878,12 @@
         "claim-cy-2026-022"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40210 福岡県八女市 山内",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-bengara-mura",
@@ -4117,7 +4897,12 @@
         "claim-cy-2026-023"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40210 福岡県八女市 宮野",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-yodohime-jinja",
@@ -4212,7 +4997,12 @@
         "claim-chikuho-museum-05"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40205 福岡県飯塚市 柏の森",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-ozuka-kofun",
@@ -4293,7 +5083,12 @@
         "claim-homan-akanoi-prebuddhist-question"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字内山",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-homan-kameishibo-rock-hotel",
@@ -4307,7 +5102,12 @@
         "claim-homan-kameishibo-rock-hotel-stratigraphy"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字内山",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-homan-chugu-ato",
@@ -4322,7 +5122,12 @@
         "claim-homan-chugu-haibutsu-kishaku"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字北谷",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-homan-bateiseki",
@@ -4336,7 +5141,12 @@
         "claim-homan-bateiseki-engi-legend"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字北谷",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-homan-kongobyoekutsu",
@@ -4350,7 +5160,12 @@
         "claim-homan-kongobyoekutsu-cave-worship"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字北谷",
+        "verifiedAt": "2026-12-05"
+      }
     },
     {
       "id": "spot-kamado-jinja-jogu",
@@ -4387,7 +5202,12 @@
         "claim-mikasa-no-yu-post-climb"
       ],
       "positionStatus": "confirmed",
-      "mapRole": "visited-place"
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字太宰府",
+        "verifiedAt": "2026-12-05"
+      }
     }
   ],
   "connections": [

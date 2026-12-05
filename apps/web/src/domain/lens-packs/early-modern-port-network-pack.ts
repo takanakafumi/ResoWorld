@@ -105,7 +105,7 @@ export const earlyModernPortNetworkPack = LensKnowledgePackSchema.parse({
       label: "長崎歴史文化博物館",
       aliases: ["長崎奉行所跡・長崎歴史文化博物館", "長崎奉行所立山役所"],
       description: "旧長崎奉行所立山役所跡に立ち、近世長崎の対外貿易・奉行所行政・マリア観音などの都市記憶を集約する博物館。",
-      coordinates: { latitude: 32.7528, longitude: 129.8828 },
+      coordinates: { latitude: 32.752923, longitude: 129.879463 },
       primarySpotId: "spot-nagasaki-museum",
     },
     {

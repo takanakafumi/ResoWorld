@@ -223,4 +223,11 @@ export const ADR_ONTOLOGY_INDEX: readonly AdrOntologyEntry[] = [
     conceptIds: ["stratigraphy-profile", "stratum-layer"],
     summary: "STRATUM時代地層判定の7指標ガバナンス・単一主座規則・史料C遮断を定める",
   },
+  {
+    adrNumber: "ADR-0031",
+    fileName: "0031-coordinate-provenance-and-advisory-audit.md",
+    layer: "epistemic-axes",
+    conceptIds: ["atlas-spot", "lens-entity"],
+    summary: "座標根拠優先（Provenance-First）・ツール都合のオントロジー逆流禁止・オフラインSSOT不変条件C1–C6・sync:checkを定める",
+  },
 ];

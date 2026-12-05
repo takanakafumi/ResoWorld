@@ -179,7 +179,7 @@ export const CORE_ONTOLOGY_CONCEPTS: readonly OntologyConceptDefinition[] = [
     definition: "物理座標と行動事実（mapRole）・座標確定度（positionStatus）・紐づくClaimを持つ実空間ノード。",
     codeSymbol: "ReviewAtlasSpot",
     sourceFile: "apps/web/src/domain/review/types.ts",
-    governingAdrs: ["ADR-0007", "ADR-0022", "ADR-0026"],
+    governingAdrs: ["ADR-0007", "ADR-0022", "ADR-0026", "ADR-0031"],
   },
   {
     id: "journey",
@@ -212,7 +212,7 @@ export const CORE_ONTOLOGY_CONCEPTS: readonly OntologyConceptDefinition[] = [
     definition: "神格・人物・場所・政体・概念等の知識空間ノード。物理地点はprimarySpotId/spatialGranularityで地上と結合する。",
     codeSymbol: "LensEntitySchema",
     sourceFile: "apps/web/src/domain/lens-packs/schema.ts",
-    governingAdrs: ["ADR-0014", "ADR-0022", "ADR-0027"],
+    governingAdrs: ["ADR-0014", "ADR-0022", "ADR-0027", "ADR-0031"],
   },
   {
     id: "lens-assertion",
@@ -371,5 +371,13 @@ export const FORBIDDEN_CONFLATIONS: readonly ForbiddenConflationAxiom[] = [
     rule: "移動軌道を持たない概念比較や境内連携を displayMode:'line' で結ばず、focus-only または3地点以上の hull を用いる。",
     governingAdrs: ["ADR-0027", "ADR-0028"],
     enforcedBy: "apps/web/src/domain/lenses/all-lens-topic-integrity.test.ts",
+  },
+  {
+    id: "no-tool-driven-ontology-leak",
+    axisA: "CoordinateSource (座標の一次根拠・Provenance)",
+    axisB: "外部検査ツール都合の空間分類 (GSIポリゴン内外 = 陸/海フラグ等)",
+    rule: "座標の正確性は入口での一次根拠(coordinateSource)で担保し、逆ジオコーダのポリゴン内外をドメイン属性(spatialMedium等)へ逆流させない。",
+    governingAdrs: ["ADR-0031"],
+    enforcedBy: "apps/web/src/domain/map/coordinate-integrity-invariants.test.ts",
   },
 ];

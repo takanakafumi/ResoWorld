@@ -3,10 +3,10 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export type DatasetSyncMode = "auto" | "to-published" | "from-published";
+export type DatasetSyncMode = "auto" | "to-published" | "from-published" | "check";
 
 export interface SyncDatasetResult {
-  direction: "in-sync" | "to-published" | "from-published" | "skipped";
+  direction: "in-sync" | "to-published" | "from-published" | "out-of-sync" | "skipped";
   spotsCount: number;
   claimsCount: number;
   message: string;
@@ -109,6 +109,26 @@ export function syncReviewDatasets(
     return { direction: "in-sync", spotsCount: pubSpots, claimsCount: pubClaims, message };
   }
 
+  if (mode === "check") {
+    const missingTargets = [
+      !localDatasetExists ? "data/imports/tomono-review-draft.json" : null,
+      !localAtlasExists ? "data/imports/review/travel-atlas.yamatai.json" : null,
+    ].filter((x): x is string => Boolean(x));
+
+    const detail =
+      missingTargets.length > 0
+        ? `missing: ${missingTargets.join(", ")}`
+        : "contents differ between published-review-dataset.json and data/imports/";
+    const message = `[sync-dataset] Datasets are OUT OF SYNC (${detail}). Run \`pnpm --dir apps/web run sync:dataset\` to synchronize.`;
+    if (shouldLog) console.error(message);
+    return {
+      direction: "out-of-sync",
+      spotsCount: pubSpots,
+      claimsCount: pubClaims,
+      message,
+    };
+  }
+
   let resolvedDirection: "to-published" | "from-published";
   if (mode === "from-published") {
     resolvedDirection = "from-published";
@@ -198,6 +218,7 @@ export function syncReviewDatasets(
 }
 
 function parseCliMode(argv: readonly string[]): DatasetSyncMode {
+  if (argv.includes("--check")) return "check";
   if (argv.includes("--from-published")) return "from-published";
   if (argv.includes("--to-published")) return "to-published";
   return "auto";
@@ -209,5 +230,8 @@ const isMainModule =
 
 if (isMainModule) {
   const mode = parseCliMode(process.argv.slice(2));
-  syncReviewDatasets(mode);
+  const result = syncReviewDatasets(mode);
+  if (mode === "check" && result.direction !== "in-sync") {
+    process.exit(1);
+  }
 }

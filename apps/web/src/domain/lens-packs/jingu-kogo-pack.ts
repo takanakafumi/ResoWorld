@@ -400,7 +400,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       aliases: ["浜男神社", "香椎浜 濱男神社"],
       description:
         "福岡県福岡市東区香椎浜。香椎潟の海岸に位置し、海上の御島神社（綿津見神）を陸側から遥拝・補完する祭祀拠点。",
-      coordinates: { latitude: 33.6588, longitude: 130.4372 },
+      coordinates: { latitude: 33.656131, longitude: 130.443182 },
       primarySpotId: "spot-hamao-shrine",
     },
     {

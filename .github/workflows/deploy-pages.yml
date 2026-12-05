@@ -38,9 +38,10 @@ jobs:
         working-directory: apps/web
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck and run tests
+      - name: Sync check, typecheck, and run tests
         working-directory: apps/web
         run: |
+          pnpm run sync:check
           pnpm run typecheck
           pnpm test
 
