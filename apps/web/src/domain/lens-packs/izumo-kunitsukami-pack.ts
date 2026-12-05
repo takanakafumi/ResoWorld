@@ -167,6 +167,7 @@ export const izumoKunitsukamiPack = LensKnowledgePackSchema.parse({
       aliases: ["出雲大社", "杵築大社", "出雲大社（島根）", "天日隅宮", "出雲国一宮"],
       description: "島根県出雲市大社町杵築東。国譲り神話において大国主大神が『幽（かくり）の世界』を司るために造営された天日隅宮の起源を持つ、出雲国一宮。",
       coordinates: { latitude: 35.4014, longitude: 132.6856 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 32203 島根県 出雲市 大社町杵築東", verifiedAt: "2026-12-05" },
     },
     {
       id: "inasa-no-hama",
@@ -175,6 +176,7 @@ export const izumoKunitsukamiPack = LensKnowledgePackSchema.parse({
       aliases: ["稲佐の浜", "出雲 稲佐の浜", "国譲り 稲佐の浜"],
       description: "島根県出雲市大社町修理免。建御雷神と大国主神が国譲りの談判を行った神話の舞台。旧暦10月の神在月には全国の八百万の神を迎える神迎神事の浜。",
       coordinates: { latitude: 35.3975, longitude: 132.6739 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 32203 島根県 出雲市 大社町杵築西", verifiedAt: "2026-12-05" },
     },
     {
       id: "miho-shrine",
@@ -183,6 +185,7 @@ export const izumoKunitsukamiPack = LensKnowledgePackSchema.parse({
       aliases: ["美保神社", "美保関 美保神社", "えびす総本社 美保神社"],
       description: "島根県松江市美保関町美保関。大国主神の第一の御子神・事代主神と三穂津姫命を祀り、全国のえびす神社の総本社。国譲りの和協と海上交通の守護神。",
       coordinates: { latitude: 35.5606, longitude: 133.2842 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 32201 島根県 松江市 美保関町雲津", verifiedAt: "2026-12-05" },
     },
     {
       id: "oomiwa-shrine",
@@ -191,6 +194,7 @@ export const izumoKunitsukamiPack = LensKnowledgePackSchema.parse({
       aliases: ["大神神社", "大和三輪山 大神神社", "三輪明神"],
       description: "奈良県桜井市三輪。本殿を持たず三輪山をご神体とする日本最古の神社。大国主神自らの和魂である大物主大神を祀り、大和の国家守護神として君臨。",
       coordinates: { latitude: 34.5306, longitude: 135.8525 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 29206 奈良県 桜井市 大字三輪", verifiedAt: "2026-12-05" },
     },
     {
       id: "kamosu-shrine",
@@ -199,6 +203,7 @@ export const izumoKunitsukamiPack = LensKnowledgePackSchema.parse({
       aliases: ["神魂神社", "出雲 神魂神社", "大庭 神魂神社"],
       description: "島根県松江市大庭町。天穂日命が降臨して創祀したと伝わり、現存日本最古の大社造本殿（国宝）を有する古社。出雲国造の私祭の場。",
       coordinates: { latitude: 35.4269, longitude: 133.0847 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 32201 島根県 松江市 大庭町", verifiedAt: "2026-12-05" },
     },
     {
       id: "area-izumo-shimane-peninsula",
@@ -207,6 +212,7 @@ export const izumoKunitsukamiPack = LensKnowledgePackSchema.parse({
       aliases: ["出雲地域", "島根半島"],
       description: "出雲大社・稲佐の浜から神魂神社・美保関へ連なる、国譲り神話と出雲国造祭祀が展開した広域神話圏。",
       coordinates: { latitude: 35.445, longitude: 132.92 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 32203 島根県 出雲市 美野町", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 28 },
     },
@@ -217,6 +223,7 @@ export const izumoKunitsukamiPack = LensKnowledgePackSchema.parse({
       aliases: ["三輪山周辺", "奈良盆地東南部"],
       description: "三輪山（大神神社）を中心に大物主神（大国主の和魂）信仰と大和王権初期祭祀が重層する広域聖域圏。",
       coordinates: { latitude: 34.535, longitude: 135.845 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 29206 奈良県 桜井市 大字芝", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 10 },
     },

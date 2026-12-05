@@ -58,6 +58,11 @@
       "coordinates": {
         "latitude": 34.412172,
         "longitude": 131.417347
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県 萩市 大字椿東",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -72,6 +77,11 @@
       "coordinates": {
         "latitude": 33.9961,
         "longitude": 130.9856
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35201 山口県 下関市 長府侍町一丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -86,6 +96,11 @@
       "coordinates": {
         "latitude": 33.955,
         "longitude": 130.925
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35201 山口県 下関市 長崎新町",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -100,6 +115,11 @@
       "coordinates": {
         "latitude": 34.0758,
         "longitude": 131.1408
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35216 山口県 山陽小野田市 大字山川",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -114,6 +134,11 @@
       "coordinates": {
         "latitude": 34.0433,
         "longitude": 131.5764
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35206 山口県 防府市 三田尻二丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -128,6 +153,11 @@
       "coordinates": {
         "latitude": 34.1758,
         "longitude": 131.4722
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35203 山口県 山口市 中央二丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -142,6 +172,11 @@
       "coordinates": {
         "latitude": 34.4139,
         "longitude": 131.3917
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県 萩市 大字堀内",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -156,6 +191,11 @@
       "coordinates": {
         "latitude": 34.411043,
         "longitude": 131.418108
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35204 山口県 萩市 大字椿東",
+        "verifiedAt": "2026-12-05"
       }
     }
   ],

@@ -29,6 +29,11 @@
       "coordinates": {
         "latitude": 33.5147,
         "longitude": 130.5153
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県 太宰府市 観世音寺四丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -61,6 +66,11 @@
       "coordinates": {
         "latitude": 33.5283,
         "longitude": 130.505
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県 太宰府市 大字国分",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -75,6 +85,11 @@
       "coordinates": {
         "latitude": 33.4475,
         "longitude": 130.5236
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40217 福岡県 筑紫野市 大字原田",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -89,6 +104,11 @@
       "coordinates": {
         "latitude": 34.2961,
         "longitude": 129.2736
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 42209 長崎県 対馬市 美津島町黒瀬",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -103,6 +123,11 @@
       "coordinates": {
         "latitude": 33.0039,
         "longitude": 130.7786
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 43208 熊本県 山鹿市 菊鹿町木野",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -117,6 +142,11 @@
       "coordinates": {
         "latitude": 34.3589,
         "longitude": 134.0994
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 37201 香川県 高松市 屋島東町",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -131,6 +161,11 @@
       "coordinates": {
         "latitude": 34.6186,
         "longitude": 135.6592
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 29342 奈良県 平群町 大字久安寺",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -145,6 +180,11 @@
       "coordinates": {
         "latitude": 33.5019,
         "longitude": 130.2289
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40230 福岡県 糸島市 雷山",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -214,6 +254,11 @@
       "coordinates": {
         "latitude": 33.677538,
         "longitude": 130.732713
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40205 福岡県 飯塚市 鹿毛馬",
+        "verifiedAt": "2026-12-05"
       }
     },
     {

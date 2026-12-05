@@ -226,6 +226,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       aliases: ["福津 宮地嶽神社", "宮地嶽古墳", "宮地嶽神社"],
       description: "福岡県福津市宮司元町。玄界灘へ真っ直ぐ伸びる参道『光の道』と、日本最大級の横穴式石室（国宝巨石古墳）を有する古社。",
       coordinates: { latitude: 33.7808, longitude: 130.4853 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40224 福岡県 福津市 宮司元町", verifiedAt: "2026-12-05" },
     },
     {
       id: "mekari-shrine",
@@ -243,6 +244,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       aliases: ["大島 中津宮", "中津宮", "宗像大社 中津宮", "宗像大社 中津宮（大島）", "大島（中津宮）"],
       description: "福岡県宗像市大島。玄界灘の大島に鎮座し湍津姫神を祀る。沖ノ島を望む沖津宮遥拝所を擁する中継聖地。",
       coordinates: { latitude: 33.8967, longitude: 130.4285 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40220 福岡県 宗像市 大島", verifiedAt: "2026-12-05" },
     },
     {
       id: "okitsumiya-yohai",
@@ -251,6 +253,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       aliases: ["沖津宮遥拝所", "大島 沖津宮遥拝所", "宗像大社 沖津宮遥拝所", "大島 遥拝所"],
       description: "福岡県宗像市大島。玄界灘の絶海に浮かび渡航が禁じられた沖ノ島（沖津宮）を大島北端から直接海越しに拝むための遥拝所。",
       coordinates: { latitude: 33.9083, longitude: 130.4167 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40220 福岡県 宗像市 大島", verifiedAt: "2026-12-05" },
     },
     {
       id: "munakata-okitsumiya",
@@ -259,6 +262,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       aliases: ["沖ノ島 沖津宮", "沖津宮", "宗像大社 沖津宮", "宗像大社 沖津宮（沖ノ島）", "沖ノ島（沖津宮）"],
       description: "福岡県宗像市沖ノ島。玄界灘の絶海に浮かび田心姫神を祀る。島全体が神域で女人禁制が守られ国宝8万点が出土した『海の正倉院』。",
       coordinates: { latitude: 34.2447, longitude: 130.1039 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40220 福岡県 宗像市 大島", verifiedAt: "2026-12-05" },
     },
     {
       id: "sakurainoura-futamigaura",
@@ -311,6 +315,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       description:
         "大阪府大阪市住吉区。難波・大阪湾に面する古代海上交通の要衝に鎮座。津守氏が代々祭祀を司り王権の対外航海・軍神・国家祭祀と深く結びつく大社。",
       coordinates: { latitude: 34.6126, longitude: 135.4935 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 27120 大阪府 大阪市 住吉区 住吉二丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "hotaka-shrine-azumino",
@@ -320,6 +325,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       description:
         "長野県安曇野市穂高。綿津見神の子・穂高見命（阿曇氏祖神）を祀り、内陸山岳地域でありながら船形の山車を曳く『御船祭』を継承する阿曇氏広域展開の結節点。",
       coordinates: { latitude: 36.3392, longitude: 137.9008 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 20220 長野県 安曇野市 穂高", verifiedAt: "2026-12-05" },
     },
     {
       id: "notsu-miyake-site",
@@ -329,6 +335,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       description:
         "福岡県福岡市博多区。6世紀前半磐井の乱後に設置されたヤマト王権の直轄港湾・交通拠点。対外軍事・外交・兵站管理の中枢。",
       coordinates: { latitude: 33.596, longitude: 130.404 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40132 福岡県 福岡市 博多区 須崎町", verifiedAt: "2026-12-05" },
     },
     {
       id: "tsumori-clan",
@@ -412,6 +419,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       description:
         "愛媛県今治市大三島。瀬戸内海の中央に位置する芸予諸島・大三島に鎮座する伊予国一宮・日本総鎮守。大山積神（三島大明神）を祀り、古代中世の瀬戸内海人・水軍が甲冑・刀剣（国宝多数）を奉納した瀬戸内海神・水軍祭祀の最高峰。",
       coordinates: { latitude: 34.2497, longitude: 133.0062 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 38202 愛媛県 今治市 大三島町宮浦", verifiedAt: "2026-12-05" },
     },
     {
       id: "koso-hachimangu",
@@ -441,6 +449,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       description:
         "山口県下関市長府宮の内町。仲哀天皇・神功皇后の長門豊浦宮の故地。海峡東口に浮かぶ満珠島・干珠島を飛び地境内として保持し、古代王権の海原渡航と潮流掌握の祭祀を伝える。",
       coordinates: { latitude: 33.9961, longitude: 130.9856 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 35201 山口県 下関市 長府侍町一丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "sumiyoshi-shrine-nagato",
@@ -450,6 +459,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       description:
         "山口県下関市一の宮住吉。長門国一宮・日本三大住吉。神功皇后が住吉三神の荒魂を祀り、関門海峡・日本海航路の鎮護とした軍神・海神祭祀の最高峰。国宝本殿（九間社流造）を擁する。",
       coordinates: { latitude: 33.9983, longitude: 130.9525 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 35201 山口県 下関市 一の宮本町二丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "manju-kanju-islands",

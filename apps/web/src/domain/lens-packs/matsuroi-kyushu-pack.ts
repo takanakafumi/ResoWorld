@@ -216,6 +216,7 @@ export const matsuroiKyushuPack = LensKnowledgePackSchema.parse({
       description:
         "福岡県みやま市瀬高町大草（みやま市内に老松神社が複数あるため大草の大塚老松神社を特定）。鳥居脇に石室中心部が残る市指定文化財「蜘蛛塚（大塚）」。往時は「女王塚」と呼ばれ後世に改称、祭神は菅原道真という「敗者の塚が勝者側神社の入口に残る」構造を現地で体感できる。",
       coordinates: { latitude: 33.1628, longitude: 130.4895 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40229 福岡県 みやま市 瀬高町文廣", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-zoyama-kogoishi",
@@ -225,6 +226,7 @@ export const matsuroiKyushuPack = LensKnowledgePackSchema.parse({
       description:
         "福岡県みやま市瀬高町大草の国指定史跡（7世紀後半の古代山城）。田油津媛と結ぶ一次史料はないが、大塚老松神社に近接し地元では「山門の女首長」伝承圏としてセットで語られる（史料直結は厳禁）。",
       coordinates: { latitude: 33.163306, longitude: 130.518978 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40229 福岡県 みやま市 瀬高町大草", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-matsuo-hachimangu",
@@ -234,6 +236,7 @@ export const matsuroiKyushuPack = LensKnowledgePackSchema.parse({
       description:
         "福岡県朝倉郡筑前町栗田605。『日本書紀』で神功皇后が羽白熊鷲討伐のため橿日宮から遷った松峡宮跡と伝え、勝利後の「我が心則ち安し」が夜須（安）の地名起源とされる。羽白熊鷲側の墓・祠は未確認で、勝者側記念地のみ残る非対称の現場。",
       coordinates: { latitude: 33.4658, longitude: 130.6317 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40447 福岡県 筑前町 畑嶋", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-kengun-shrine",
@@ -243,6 +246,7 @@ export const matsuroiKyushuPack = LensKnowledgePackSchema.parse({
       description:
         "熊本市東区健軍本町13-1。熊本市最古と称する阿蘇四社の一つ。現社伝の本線は欽明天皇19年（558）の阿蘇神社勧請であり、境内国造社の神・火国造の祖健緒組を元祭神と見る説は【学説・一説レベル】として区別する。",
       coordinates: { latitude: 32.784853, longitude: 130.755306 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 43102 熊本県 熊本市 東区 健軍本町", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-asakoyama",
@@ -252,6 +256,7 @@ export const matsuroiKyushuPack = LensKnowledgePackSchema.parse({
       description:
         "熊本県益城町・御船町境（標高464.5m）。『肥前国風土記』総記・『肥後国風土記』逸文で土蜘蛛の打猴・頸猴が180余人を率いて籠もった「朝来名峰」の比定地（山上の土蜘蛛関連遺構は未確認、地名現場確認地）。",
       coordinates: { latitude: 32.7611, longitude: 130.8617 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 43441 熊本県 御船町 大字田代", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-oni-no-iwaya-beppu",
@@ -261,6 +266,7 @@ export const matsuroiKyushuPack = LensKnowledgePackSchema.parse({
       description:
         "大分県別府市上人西町の国指定史跡（6世紀後半の装飾古墳2基）。『大分の伝説』等で『日本書紀』『豊後国風土記』の青・白が棲んだ「鼠の石窟」に比定されるが、考古学的根拠なき【伝承比定】として扱う。",
       coordinates: { latitude: 33.315667, longitude: 131.492306 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 44202 大分県 別府市 上人西", verifiedAt: "2026-12-05" },
     },
 
     // --- 広域比定圏エンティティ（spatialGranularity: "area"） ---
@@ -272,6 +278,7 @@ export const matsuroiKyushuPack = LensKnowledgePackSchema.parse({
       description:
         "『日本書紀』景行12年9月条で神夏磯媛の帰順と豊前4首長誅殺の後に景行天皇が行宮を置き「京（みやこ）」と名づけたとされる長峡縣比定圏（現・福岡県行橋市・京都郡一帯）。",
       coordinates: { latitude: 33.712, longitude: 130.968 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40213 福岡県 行橋市 西泉七丁目", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 8 },
     },
@@ -283,6 +290,7 @@ export const matsuroiKyushuPack = LensKnowledgePackSchema.parse({
       description:
         "『日本書紀』『豊後国風土記』で打猿・八田・国摩侶らが立てこもり、降伏の願いを拒絶されて澗谷へ投じたとされる直入縣禰疑野の比定圏（現・大分県竹田市菅生付近【推測】）。",
       coordinates: { latitude: 32.976, longitude: 131.34 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 44208 大分県 竹田市 大字下志土知", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 10 },
     },

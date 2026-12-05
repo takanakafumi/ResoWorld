@@ -162,6 +162,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["那津官家", "那津官家跡"],
       description: "磐井の乱（527年）鎮圧後の536年に博多湾岸へ設置され、朝鮮半島外交・軍政と食糧備蓄を担ったヤマト王権の北部九州直轄拠点。",
       coordinates: { latitude: 33.596, longitude: 130.404 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40132 福岡県 福岡市 博多区 須崎町", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-ishizukayama",
@@ -170,6 +171,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["石塚山古墳", "苅田石塚山古墳"],
       description: "周防灘西岸・京都平野北端の海に臨む初期大型前方後円墳（3世紀後半〜4世紀）。三角縁神獣鏡が出土し周防灘入口のヤマト提携拠点を示す。",
       coordinates: { latitude: 33.7844, longitude: 130.9856 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40621 福岡県 苅田町 磯浜町一丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "goshoyama-kofun",
@@ -178,6 +180,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["御所山古墳", "京都平野御所山古墳"],
       description: "5世紀中葉（古墳中期）の前方後円墳（全長約120m・周濠完備）。九州北東部でも上位規模を持ち京都平野首長層の隆盛を示す。",
       coordinates: { latitude: 33.758734, longitude: 130.980728 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40621 福岡県 苅田町 大字与原", verifiedAt: "2026-12-05" },
     },
     {
       id: "goshogatani-kogoishi",
@@ -186,6 +189,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["御所ヶ谷神籠石", "御所ヶ谷古代山城"],
       description: "7世紀後半に京都平野南西の御所ヶ谷山中に築かれた列石・水門を伴う古代山城。古墳期首長墓とは別次元の7世紀国家軍事防衛施設。",
       coordinates: { latitude: 33.6745, longitude: 130.931167 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40213 福岡県 行橋市 大字津積", verifiedAt: "2026-12-05" },
     },
     {
       id: "buzen-kokufu-park",
@@ -194,6 +198,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["豊前国府跡", "豊前国府跡公園", "豊前国分寺跡"],
       description: "律令国家期（7世紀末〜奈良時代）の豊前国統治中枢。豊前国分寺とともに周防灘西岸の海陸交通・行政結節点を構成する。",
       coordinates: { latitude: 33.686121, longitude: 130.983776 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40625 福岡県 みやこ町 国作", verifiedAt: "2026-12-05" },
     },
     {
       id: "oyamazumi-shrine",
@@ -202,6 +207,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["大山祇神社", "大三島"],
       description: "芸予諸島の最要衝・大三島に鎮座し、来島・鼻栗瀬戸など急潮狭水道を往来する航路守護・海人祭祀を担った総鎮守。",
       coordinates: { latitude: 34.24869, longitude: 133.006376 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 38202 愛媛県 今治市 大三島町宮浦", verifiedAt: "2026-12-05" },
     },
     {
       id: "tsukuriyama-kofun-kibi",
@@ -210,6 +216,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["造山古墳", "備中造山古墳"],
       description: "5世紀前半築造・墳長約350mで全国第4位を誇る巨大前方後円墳。吉備勢力が大和中枢と並ぶ大規模動員力・瀬戸内経済基盤を有した証左。",
       coordinates: { latitude: 34.673748, longitude: 133.803686 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 33101 岡山県 岡山市 北区 新庄下", verifiedAt: "2026-12-05" },
     },
     {
       id: "sakuyama-kofun-soja",
@@ -218,6 +225,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["作山古墳", "備中作山古墳"],
       description: "5世紀中葉の巨大前方後円墳（墳長約286m）。造山古墳に続き吉備の自立的勢力の持続を示すが、5世紀末以降はヤマトへの再編が進む。",
       coordinates: { latitude: 34.664199, longitude: 133.769006 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 33208 岡山県 総社市 三須", verifiedAt: "2026-12-05" },
     },
     {
       id: "kibitsu-shrine",
@@ -226,6 +234,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["吉備津神社", "備中国一宮 吉備津神社"],
       description: "大吉備津彦命を祀り王権統合後の吉備の祭祀的記憶を体現する古社。吉備の反乱・平定伝承や温羅伝承と結びつく。",
       coordinates: { latitude: 34.671362, longitude: 133.851499 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 33101 岡山県 岡山市 北区 吉備津", verifiedAt: "2026-12-05" },
     },
     {
       id: "sumiyoshi-taisha-osaka",
@@ -234,6 +243,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["摂津国一宮 住吉大社", "住吉大社", "難波津"],
       description: "瀬戸内海東端・大阪湾岸に位置するヤマト王権の対外窓口・難波津を守護する国家的大社（津守氏奉斎）。",
       coordinates: { latitude: 34.6126, longitude: 135.4935 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 27120 大阪府 大阪市 住吉区 住吉二丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-hashihaka",
@@ -242,6 +252,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["箸墓古墳", "纒向", "大和中枢"],
       description: "大和盆地東南部・纒向に位置する初期巨大前方後円墳。瀬戸内海と大和川水系を経て列島各地の資源・外交・同盟網が集積した王権中枢。",
       coordinates: { latitude: 34.5392, longitude: 135.8422 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 29206 奈良県 桜井市 大字箸中", verifiedAt: "2026-12-05" },
     },
 
     // === Geographic Area Zones (spatialGranularity: "area" with radiusKm — Line & Area Network) ===
@@ -252,6 +263,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["玄界灘沿岸", "博多湾圏"],
       description: "志賀島・宗像・那津を擁し、朝鮮半島・大陸交流の窓口と海人祭祀・航海技術を担った北部九州玄界灘側の広域海域圏。",
       coordinates: { latitude: 33.7, longitude: 130.42 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40131 福岡県 福岡市 東区 三苫六丁目", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 24 },
     },
@@ -262,6 +274,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["京都平野", "周防灘西岸"],
       description: "現在の行橋市・苅田町・みやこ町にまたがり、周防灘海上交通と筑豊・宇佐内陸交通を結ぶ海陸結節平野圏（古墳群と7世紀国家施設が時代差をもって重層）。",
       coordinates: { latitude: 33.725, longitude: 130.97 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40213 福岡県 行橋市 西宮市二丁目", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 13 },
     },
@@ -272,6 +285,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["備後灘潮待ち圏", "鞆の浦周辺"],
       description: "瀬戸内海中央部で満ち潮・引き潮がぶつかり反転する潮流変換点に位置し、風待ち・潮待ちと航路情報交換を担った中継海域圏。",
       coordinates: { latitude: 34.383, longitude: 133.383 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 34207 広島県 福山市 鞆町鞆", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 10 },
     },
@@ -282,6 +296,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["吉備中枢", "備讃瀬戸"],
       description: "造山・作山の巨大古墳群と吉備津の祭祀中枢を擁し、瀬戸内海中央部の交通・製鉄資源を背景に独自の政治基盤を形成した広域圏。",
       coordinates: { latitude: 34.668, longitude: 133.815 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 33101 岡山県 岡山市 北区 津寺", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 16 },
     },
@@ -292,6 +307,7 @@ export const setouchiMaritimeNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["大阪湾岸", "難波圏"],
       description: "瀬戸内海航路の東端に位置し、住吉大社・難波津を通じて大和川・淀川水系から王権中枢（大和盆地）へ接続する畿内玄関口圏。",
       coordinates: { latitude: 34.645, longitude: 135.485 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 27122 大阪府 大阪市 西成区 津守一丁目", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 14 },
     },

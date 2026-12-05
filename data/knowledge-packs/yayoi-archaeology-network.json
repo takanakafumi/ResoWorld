@@ -132,6 +132,11 @@
       "coordinates": {
         "latitude": 33.7917,
         "longitude": 129.7431
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 42210 長崎県 壱岐市 芦辺町中野郷東触",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -146,6 +151,11 @@
       "coordinates": {
         "latitude": 34.5701,
         "longitude": 135.7987
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 29363 奈良県 田原本町 大字唐古",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -160,6 +170,11 @@
       "coordinates": {
         "latitude": 34.4998,
         "longitude": 135.4297
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 27219 大阪府 和泉市 池上町三丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -174,6 +189,11 @@
       "coordinates": {
         "latitude": 34.5446,
         "longitude": 135.8407
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 29206 奈良県 桜井市 大字辻",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -192,6 +212,11 @@
       "spatialGranularity": "area",
       "areaScope": {
         "radiusKm": 24
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 41203 佐賀県 鳥栖市 轟木町",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -210,6 +235,11 @@
       "spatialGranularity": "area",
       "areaScope": {
         "radiusKm": 16
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40136 福岡県 福岡市 城南区 干隈二丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -228,6 +258,11 @@
       "spatialGranularity": "area",
       "areaScope": {
         "radiusKm": 24
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 27222 大阪府 羽曳野市 駒ケ谷",
+        "verifiedAt": "2026-12-05"
       }
     }
   ],

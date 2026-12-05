@@ -215,6 +215,7 @@ export const korasanSacredLandscapePack = LensKnowledgePackSchema.parse({
       description:
         "久留米市諏訪野町1830-6に所在する文化財調査・展示拠点。祇園山古墳の出土品（1号甕棺の銅鏡片・勾玉・管玉等）や高良山神籠石・筑後国府の発掘成果を一次資料で確認できる未訪候補地。",
       coordinates: { latitude: 33.306075, longitude: 130.52298 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40203 福岡県 久留米市 諏訪野町", verifiedAt: "2026-12-05" },
     },
 
     // --- Plan A Clean Non-Place Entities (NO coordinates / NO primarySpotId) ---

@@ -36,8 +36,8 @@ ResoWorld の過去データを取り扱う過程で、旅行記・LENS パッ�
 - GSI 逆ジオコーダのポリゴン内外（`null` か否か）を根拠とした `spatialMedium` 等の陸・海分類属性をドメインスキーマ・UI・推論ロジックへ追加することを **永久に禁止** する。
 - 橋梁・潮間帯・海上小島・海外拠点であっても、検証済み `coordinateSource` を持てば正当な座標として扱う。
 
-### 原則 C: オフライン CI SSOT 不変条件（`C1`〜`C6`）
-[`coordinate-integrity-invariants.test.ts`](../../apps/web/src/domain/map/coordinate-integrity-invariants.test.ts) において、外部ネットワークに依存しない 6 項目の意味的不変条件を毎回検証する（総件数の固定値ハードコードは禁止）。
+### 原則 C: オフライン CI SSOT 不変条件（`C1`〜`C7`）
+[`coordinate-integrity-invariants.test.ts`](../../apps/web/src/domain/map/coordinate-integrity-invariants.test.ts) において、外部ネットワークに依存しない 7 項目の意味的不変条件を毎回検証する（総件数の固定値ハードコードは禁止）。
 
 | ID | 不変条件の内容 |
 |---|---|
@@ -47,6 +47,7 @@ ResoWorld の過去データを取り扱う過程で、旅行記・LENS パッ�
 | **`C4`** | 同一 `primarySpotId` を共有する複数 LENS パック間で座標乖離が **`0.5 km` 以内** であること |
 | **`C5`** | 無関係な複数スポットがジオコーダの市代表点等へ一点集約（Centroid Collapse：`>= 3` 件または複数都道府県混在で距離 `< 1 m`）していないこと |
 | **`C6`** | **全 Atlas スポットが検証済み `coordinateSource`（`provider !== "unverified"`）を保持** していること（100% カバレッジ強制） |
+| **`C7`** | **全 LENS パックの座標付きエンティティ（100%）** が [`resolveLensEntityCoordinateSource`](../../apps/web/src/domain/map/coordinate-provenance.ts) を通じて検証済み `coordinateSource` へ解決すること（`primarySpotId` 紐付け済みは検証済み Atlas スポットから SSOT 継承、未訪問・未紐付けエンティティは明示的な検証済み `coordinateSource` を保持） |
 
 ### 原則 D: 助言的セーフティネット CLI（`audit-coordinates.ts`）
 - [`audit-coordinates.ts`](../../apps/web/scripts/audit-coordinates.ts) は GSI 逆ジオコーダおよび `AddressSearch` を参照する **助言専用（常に終了コード `0`）** の CLI として位置づける。
@@ -62,10 +63,11 @@ ResoWorld の過去データを取り扱う過程で、旅行記・LENS パッ�
 ## 3. Consequences & Verification (影響と継続検証)
 
 - **Positive**:
-  - Atlas 全スポットの座標が一次根拠と検証日付きで追跡可能となり、GSI の仕様境界に左右されない安定したドメインモデルを維持できる。
-  - `C1`〜`C6` のオフライン CI と `sync:check` により、再配置漏れや LENS 間のズレ（`0.5 km` 超過）・正本 3 ファイルの片側更新がマージ前に機械的に阻止される。
+  - Atlas 全スポットおよび全 LENS パック座標付きエンティティ（100%）の座標が一次根拠と検証日付きで追跡可能となり、GSI の仕様境界に左右されない安定したドメインモデルを維持できる。
+  - `primarySpotId` 紐付け済み LENS エンティティは Atlas 正本の `coordinateSource` を SSOT 継承するため、重複記述によるドリフトを生じさせない。
+  - `C1`〜`C7` のオフライン CI と `sync:check` により、再配置漏れや LENS 間のズレ（`0.5 km` 超過）・正本 3 ファイルの片側更新がマージ前に機械的に阻止される。
 - **Trade-off**:
-  - 新規スポット追加や既存座標更新の際は、必ず有効な `coordinateSource` の記録と、`primarySpotId` で紐づく LENS パック／`sync:dataset` の同期が必要になる（意図した規律）。
+  - 新規スポット・未訪問 LENS エンティティ追加や既存座標更新の際は、必ず有効な `coordinateSource` の記録と、`primarySpotId` で紐づく LENS パック／`sync:dataset` の同期が必要になる（意図した規律）。
 - **Verification**:
   - 不変条件テスト: `pnpm --dir apps/web run test`（`coordinate-integrity-invariants.test.ts` および `sync-dataset.test.ts` を含む）
   - 同期チェック: `pnpm --dir apps/web run sync:check`

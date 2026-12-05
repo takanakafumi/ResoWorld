@@ -6,6 +6,7 @@ import { getAllLoadedKnowledgePacks } from "../src/domain/lens-packs/pack-loader
 import type { LensKnowledgePack } from "../src/domain/lens-packs/schema";
 import {
   isVerifiedCoordinateSource,
+  resolveLensEntityCoordinateSource,
   type CoordinateSource,
 } from "../src/domain/map/coordinate-provenance";
 import type { ReviewAtlasSpot, ReviewDataset } from "../src/domain/review/types";
@@ -250,9 +251,9 @@ async function runAdvisoryAudit(options: { json: boolean; includeLens: boolean }
     }));
 
     for (const { packId, entity, geo } of entityGeos) {
-      const boundSpot = entity.primarySpotId ? spotById.get(entity.primarySpotId) : undefined;
-      const effectiveSource = entity.coordinateSource ?? boundSpot?.coordinateSource;
-      const provenanceStatus = isVerifiedCoordinateSource(effectiveSource)
+      const resolved = resolveLensEntityCoordinateSource(entity, spotById);
+      const effectiveSource = resolved?.source ?? entity.coordinateSource;
+      const provenanceStatus = resolved
         ? ("verified" as const)
         : ("unverified" as const);
 

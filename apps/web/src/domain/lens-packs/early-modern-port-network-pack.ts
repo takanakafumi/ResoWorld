@@ -133,6 +133,7 @@ export const earlyModernPortNetworkPack = LensKnowledgePackSchema.parse({
       aliases: ["平戸蘭館跡", "平戸オランダ商館"],
       description: "1609年に開設され、1641年の長崎出島移転まで日蘭貿易の初期窓口を担った国指定史跡。",
       coordinates: { latitude: 33.3728, longitude: 129.5536 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 42207 長崎県 平戸市 鏡川町", verifiedAt: "2026-12-05" },
     },
     {
       id: "tomonoura-port",

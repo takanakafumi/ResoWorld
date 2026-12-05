@@ -56,6 +56,11 @@
       "coordinates": {
         "latitude": 33.8647,
         "longitude": 130.7619
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40109 福岡県 北九州市 八幡西区 黒崎五丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -71,6 +76,11 @@
       "coordinates": {
         "latitude": 34.3986,
         "longitude": 132.5056
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34302 広島県 府中町 本町四丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -106,6 +116,11 @@
       "coordinates": {
         "latitude": 34.6931,
         "longitude": 135.6428
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 27227 大阪府 東大阪市 日下町四丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -121,6 +136,11 @@
       "coordinates": {
         "latitude": 33.7228,
         "longitude": 135.9861
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 30207 和歌山県 新宮市 神倉一丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -136,6 +156,11 @@
       "coordinates": {
         "latitude": 34.4881,
         "longitude": 135.7944
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 29205 奈良県 橿原市 久米町",
+        "verifiedAt": "2026-12-05"
       }
     }
   ],

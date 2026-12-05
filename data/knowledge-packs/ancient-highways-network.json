@@ -20,6 +20,11 @@
       "coordinates": {
         "latitude": 34.4286,
         "longitude": 132.7431
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34212 広島県 東広島市 西条栄町",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -35,6 +40,11 @@
       "coordinates": {
         "latitude": 34.5125,
         "longitude": 132.5028
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34105 広島県 広島市 安佐南区 八木町",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -50,6 +60,11 @@
       "coordinates": {
         "latitude": 34.0583,
         "longitude": 131.5722
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35206 山口県 防府市 栄町二丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -65,6 +80,11 @@
       "coordinates": {
         "latitude": 34.0536,
         "longitude": 131.1642
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35216 山口県 山陽小野田市 厚狭一丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -80,6 +100,11 @@
       "coordinates": {
         "latitude": 33.9583,
         "longitude": 130.9389
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35201 山口県 下関市 田中町",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -95,6 +120,11 @@
       "coordinates": {
         "latitude": 33.8569,
         "longitude": 130.6861
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40382 福岡県 水巻町 朳一丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -110,6 +140,11 @@
       "coordinates": {
         "latitude": 33.8117,
         "longitude": 130.5786
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40220 福岡県 宗像市 三郎丸四丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -125,6 +160,11 @@
       "coordinates": {
         "latitude": 33.5936,
         "longitude": 130.4539
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40132 福岡県 福岡市 博多区 空港前四丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -140,6 +180,11 @@
       "coordinates": {
         "latitude": 33.5858,
         "longitude": 130.3847
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40133 福岡県 福岡市 中央区 城内",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -155,6 +200,11 @@
       "coordinates": {
         "latitude": 33.5147,
         "longitude": 130.5153
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40221 福岡県 太宰府市 観世音寺四丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {

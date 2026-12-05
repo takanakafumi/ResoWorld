@@ -75,6 +75,11 @@
       "coordinates": {
         "latitude": 33.2206,
         "longitude": 131.5458
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 44201 大分県 大分市 大字宮苑",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -126,6 +131,11 @@
       "coordinates": {
         "latitude": 32.9483,
         "longitude": 131.1158
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 43214 熊本県 阿蘇市 一の宮町宮地",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -177,6 +187,11 @@
       "coordinates": {
         "latitude": 33.9983,
         "longitude": 130.9525
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35201 山口県 下関市 一の宮本町二丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -201,6 +216,11 @@
       "coordinates": {
         "latitude": 34.0772,
         "longitude": 131.5422
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35206 山口県 防府市 大字大崎",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -250,6 +270,11 @@
       "coordinates": {
         "latitude": 34.4986,
         "longitude": 129.3364
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 42209 長崎県 対馬市 上県町鹿見",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -274,6 +299,11 @@
       "coordinates": {
         "latitude": 33.7483,
         "longitude": 129.7042
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 42210 長崎県 壱岐市 郷ノ浦町志原西触",
+        "verifiedAt": "2026-12-05"
       }
     },
     {

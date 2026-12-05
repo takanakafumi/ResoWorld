@@ -267,6 +267,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       aliases: ["宮地嶽神社", "福津 宮地嶽神社", "宮地嶽古墳"],
       description: "福岡県福津市宮司元町。息長帯比売命（神功皇后）を主祭神とし、勝村大神・勝頼大神を祀る。渡航祈願の伝承と玄界灘に沈む『光の道』、日本最大級の横穴式石室が共存。",
       coordinates: { latitude: 33.7808, longitude: 130.4853 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40224 福岡県 福津市 宮司元町", verifiedAt: "2026-12-05" },
     },
     {
       id: "onamuchi-shrine",
@@ -284,6 +285,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       aliases: ["忌宮神社", "長府 忌宮神社", "豊浦宮"],
       description: "山口県下関市長府宮の内町。仲哀天皇と神功皇后が滞在した長門豊浦宮の故地。熊襲平定と海原渡航の根拠地であり、境内に『数番踊り』発祥の鬼石が残る。",
       coordinates: { latitude: 33.9961, longitude: 130.9856 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 35201 山口県 下関市 長府侍町一丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "sumiyoshi-shrine-nagato",
@@ -292,6 +294,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       aliases: ["長門国住吉神社", "下関 住吉神社", "長門住吉神社"],
       description: "山口県下関市一の宮住吉。長門国一宮・日本三大住吉。神功皇后が住吉三神の荒魂を祀り、海上交通の鎮護とした古社。国宝本殿（九間社流造）を擁する。",
       coordinates: { latitude: 33.9983, longitude: 130.9525 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 35201 山口県 下関市 一の宮本町二丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "usa-jingu",
@@ -349,6 +352,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       aliases: ["岡湊神社", "岡水門", "芦屋 岡湊神社", "遠賀 岡水門"],
       description: "福岡県遠賀郡芦屋町船頭町。遠賀川河口・古代『岡水門』の比定地。仲哀天皇・神功皇后の筑紫巡幸に際し、在地海人首長・岡県主熊鰐が五百枝の賢木に鏡・剣・玉を掲げて迎えた親征前進拠点。",
       coordinates: { latitude: 33.8967, longitude: 130.6698 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40381 福岡県 芦屋町 山鹿", verifiedAt: "2026-12-05" },
     },
     {
       id: "munakata-hetsumiya",

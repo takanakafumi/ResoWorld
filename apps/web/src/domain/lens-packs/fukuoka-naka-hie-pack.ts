@@ -294,6 +294,7 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
       description:
         "福岡市博多区竹下3丁目（那珂遺跡群内）。6世紀前半〜中頃、墳長約75m・三重周溝（総長約126m）・複室横穴式石室（阿蘇石製石屋形）。周溝から石人破片が出土し磐井の乱後再編との関係が注目されるが被葬者は未確定（※令和6年現在、見学中止中）。",
       coordinates: { latitude: 33.573568, longitude: 130.432594 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40132 福岡県 福岡市 博多区 竹下三丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-naka-moated-site",
@@ -303,6 +304,7 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
       description:
         "福岡市博多区那珂6丁目（福岡市指定史跡）。比恵遺跡群と一体の南北約2km台地遺跡群を構成し、最古級二重環濠や銅戈鋳型・土器交流資料を出土。海岸から少し内陸の台地で集積・生産・交通接続を担った核。",
       coordinates: { latitude: 33.565639, longitude: 130.435806 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40132 福岡県 福岡市 博多区 那珂六丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-ae-kanga-site",
@@ -312,6 +314,7 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
       description:
         "福岡県糟屋郡粕屋町。528年（継体22年）に筑紫君葛子が死罪を免れるため献上したと『日本書紀』に記される糟屋屯倉の最有力比定地。比恵遺跡（那津官家候補）と並ぶ磐井の乱後の博多湾周辺王権拠点。",
       coordinates: { latitude: 33.6067, longitude: 130.4721 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40349 福岡県 粕屋町 仲原一丁目", verifiedAt: "2026-12-05" },
     },
 
     // --- 非地点エンティティ（概念・勢力・人物：Plan A 厳守＝座標・primarySpotId を持たない） ---

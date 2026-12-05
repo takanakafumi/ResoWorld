@@ -8,6 +8,7 @@ import {
   CoordinateSourceSchema,
   haversineDistanceKm,
   isVerifiedCoordinateSource,
+  resolveLensEntityCoordinateSource,
 } from "@/domain/map/coordinate-provenance";
 import type { ReviewAtlasSpot, ReviewExplorationSuggestion } from "@/domain/review/types";
 
@@ -215,6 +216,33 @@ describe("Coordinate integrity & Atlas-LENS SSOT invariants (ADR-0031 / Issue #6
     expect(
       unverifiedSpots,
       "Atlas spots missing verified coordinateSource",
+    ).toEqual([]);
+  });
+
+  it("C7: Every coordinate-bearing LENS entity across all packs resolves to a verified coordinateSource (explicit or Atlas SSOT inheritance)", () => {
+    expect(packs.length).toBeGreaterThanOrEqual(1);
+    const spotById = new Map(spots.map((spot) => [spot.id, spot]));
+
+    let coordinateBearingCount = 0;
+    const unverifiedLensEntities: string[] = [];
+
+    for (const pack of packs) {
+      for (const entity of pack.entities) {
+        if (!entity.coordinates) continue;
+        coordinateBearingCount += 1;
+        const resolved = resolveLensEntityCoordinateSource(entity, spotById);
+        if (!resolved) {
+          unverifiedLensEntities.push(
+            `${pack.id}::${entity.id} (${entity.label}) @ ${entity.coordinates.latitude}, ${entity.coordinates.longitude}`,
+          );
+        }
+      }
+    }
+
+    expect(coordinateBearingCount).toBeGreaterThanOrEqual(1);
+    expect(
+      unverifiedLensEntities,
+      "LENS entities missing verified coordinateSource (neither explicit nor Atlas SSOT inherited)",
     ).toEqual([]);
   });
 });

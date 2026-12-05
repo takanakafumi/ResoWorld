@@ -42,6 +42,37 @@ export function resolvePositionStatusFromProvenance(
   return isVerifiedCoordinateSource(source) ? "confirmed" : "candidate";
 }
 
+export type ResolvedLensCoordinateSource = {
+  source: CoordinateSource;
+  /** primarySpotId で紐づく検証済み Atlas スポットから SSOT 継承した場合、そのスポットID */
+  inheritedFromAtlasSpotId?: string;
+};
+
+/**
+ * LENS エンティティの有効な検証済み座標根拠を単一SSOTルールで解決する（ADR-0031）。
+ * 1. エンティティ自身に検証済み coordinateSource があればそれを優先する。
+ * 2. 未付与でも primarySpotId で紐づく Atlas スポットが検証済み coordinateSource を持つ場合は SSOT 継承する
+ *    （Atlas⇔LENS 間の距離整合 <= 0.5km は不変条件 C3 で強制済み）。
+ */
+export function resolveLensEntityCoordinateSource(
+  entity: { coordinateSource?: CoordinateSource | null; primarySpotId?: string },
+  atlasSpotById: ReadonlyMap<string, { id: string; coordinateSource?: CoordinateSource | null }>,
+): ResolvedLensCoordinateSource | undefined {
+  if (isVerifiedCoordinateSource(entity.coordinateSource) && entity.coordinateSource) {
+    return { source: entity.coordinateSource };
+  }
+  if (entity.primarySpotId) {
+    const boundSpot = atlasSpotById.get(entity.primarySpotId);
+    if (boundSpot && isVerifiedCoordinateSource(boundSpot.coordinateSource) && boundSpot.coordinateSource) {
+      return {
+        source: boundSpot.coordinateSource,
+        inheritedFromAtlasSpotId: boundSpot.id,
+      };
+    }
+  }
+  return undefined;
+}
+
 export function haversineDistanceKm(
   latA: number,
   lonA: number,

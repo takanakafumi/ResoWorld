@@ -145,6 +145,7 @@ export const genpeiDannouraPack = LensKnowledgePackSchema.parse({
       aliases: ["阿弥陀寺", "安徳天皇阿弥陀寺陵", "赤間宮"],
       description: "壇ノ浦に入水した安徳天皇を祀り、境内に平家七盛塚と阿弥陀寺陵を擁する関門海峡北岸の鎮魂聖地。",
       coordinates: { latitude: 33.959729, longitude: 130.948526 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 35201 山口県 下関市 阿弥陀寺町", verifiedAt: "2026-12-05" },
     },
     {
       id: "dannoura-battlefield",
@@ -153,6 +154,7 @@ export const genpeiDannouraPack = LensKnowledgePackSchema.parse({
       aliases: ["壇ノ浦", "みもすそ川公園", "早鞆瀬戸"],
       description: "寿永4年（1185年）3月24日、源平最後の海戦が繰り広げられた関門海峡最狭部・早鞆の瀬戸。",
       coordinates: { latitude: 33.9678, longitude: 130.9614 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 35201 山口県 下関市 みもすそ川町", verifiedAt: "2026-12-05" },
     },
     {
       id: "tomonoura",
@@ -197,6 +199,7 @@ export const genpeiDannouraPack = LensKnowledgePackSchema.parse({
       aliases: ["忌宮神社", "長府 忌宮神社", "豊浦宮"],
       description: "長門豊浦宮の故地。古代の神功皇后西征拠点であると同時に、中世には源氏・串崎船ら水軍勢力の長府側後方拠点・戦勝祈願所として海峡を渡る軍勢を支えた。",
       coordinates: { latitude: 33.9961, longitude: 130.9856 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 35201 山口県 下関市 長府侍町一丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "manju-kanju-islands",

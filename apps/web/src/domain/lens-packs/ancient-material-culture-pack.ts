@@ -118,6 +118,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "黒塚古墳",
       aliases: ["天理黒塚古墳"],
       coordinates: { latitude: 34.5619, longitude: 135.8344 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 29204 奈良県 天理市 柳本町", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-tsubai-otsukayama",
@@ -125,6 +126,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "椿井大塚山古墳",
       aliases: ["山城椿井大塚山"],
       coordinates: { latitude: 34.7578, longitude: 135.8078 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 26214 京都府 木津川市 山城町上狛", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-bizen-kurumazuka",
@@ -132,6 +134,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "備前車塚古墳",
       aliases: ["湯迫車塚古墳"],
       coordinates: { latitude: 34.6864, longitude: 133.9572 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 33102 岡山県 岡山市 中区 高島新屋敷", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-ishizukayama",
@@ -139,6 +142,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "石塚山古墳",
       aliases: ["苅田石塚山古墳"],
       coordinates: { latitude: 33.7844, longitude: 130.9856 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40621 福岡県 苅田町 磯浜町一丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-hashihaka",
@@ -146,6 +150,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "箸墓古墳",
       aliases: ["倭迹迹日百襲姫命墓"],
       coordinates: { latitude: 34.5392, longitude: 135.8422 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 29206 奈良県 桜井市 大字箸中", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-hirabaru",
@@ -161,6 +166,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "若杉山辰砂採掘遺跡",
       aliases: ["阿南若杉山"],
       coordinates: { latitude: 33.8864, longitude: 134.5386 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 36204 徳島県 阿南市 加茂町", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-itoigawa-jade",
@@ -168,6 +174,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "糸魚川ヒスイ原産地",
       aliases: ["長者ヶ原遺跡", "小滝川硬玉産地"],
       coordinates: { latitude: 36.9856, longitude: 137.8592 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 15216 新潟県 糸魚川市 大字西川原", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-kasenyama-jasper",
@@ -175,6 +182,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "出雲花仙山・玉作跡",
       aliases: ["花仙山", "玉造温泉玉作跡"],
       coordinates: { latitude: 35.4092, longitude: 133.0089 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 32201 島根県 松江市 玉湯町玉造", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-gaya-iron",
@@ -198,6 +206,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "丹生都比売神社",
       aliases: ["天野大社", "水銀朱の神"],
       coordinates: { latitude: 34.2625, longitude: 135.5253 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 30341 和歌山県 かつらぎ町 大字上天野", verifiedAt: "2026-12-05" },
     },
     {
       id: "shrine-munakata-taisha",
@@ -213,6 +222,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "玉作湯神社",
       aliases: ["出雲玉作湯神社"],
       coordinates: { latitude: 35.4144, longitude: 133.0094 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 32201 島根県 松江市 玉湯町玉造", verifiedAt: "2026-12-05" },
     },
     {
       id: "shrine-nunakawa-hime",
@@ -220,6 +230,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "奴奈川神社",
       aliases: ["糸魚川奴奈川姫神社"],
       coordinates: { latitude: 37.0397, longitude: 137.8631 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 15216 新潟県 糸魚川市 一の宮一丁目", verifiedAt: "2026-12-05" },
     },
     {
       id: "place-kyushu-national-museum",

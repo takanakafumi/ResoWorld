@@ -109,6 +109,7 @@ export const kunisakiSyncretismPack = LensKnowledgePackSchema.parse({
       aliases: ["富貴寺大堂", "六郷満山 本山本寺 富貴寺"],
       description: "平安時代後期に宇佐神宮大宮司家の関与のもと創建された九州最古の木造建築（阿弥陀堂）を伝える国東・六郷満山の代表的寺院。",
       coordinates: { latitude: 33.5382, longitude: 131.529 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 44209 大分県 豊後高田市 田染蕗", verifiedAt: "2026-12-05" },
     },
     {
       id: "joshinin",
@@ -147,6 +148,7 @@ export const kunisakiSyncretismPack = LensKnowledgePackSchema.parse({
       aliases: ["国東半島", "六郷満山圏"],
       description: "両子山を中心に放射状に伸びる谷（六郷）へ寺院・磨崖仏・岩窟行場が展開する神仏習合の広域山岳霊場圏。",
       coordinates: { latitude: 33.545, longitude: 131.565 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 44210 大分県 杵築市 大田小野", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 16 },
     },
@@ -157,6 +159,7 @@ export const kunisakiSyncretismPack = LensKnowledgePackSchema.parse({
       aliases: ["宇佐平野", "宇佐地域"],
       description: "宇佐神宮・弥勒寺跡を核に周防灘沿岸と山岳霊場を媒介した八幡信仰の起源地域。",
       coordinates: { latitude: 33.525, longitude: 131.377 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 44211 大分県 宇佐市 大字南宇佐", verifiedAt: "2026-12-05" },
       spatialGranularity: "area",
       areaScope: { radiusKm: 9 },
     },
@@ -212,6 +215,7 @@ export const kunisakiSyncretismPack = LensKnowledgePackSchema.parse({
       aliases: ["英彦山", "英彦山神宮", "彦山権現"],
       description: "福岡県添田町・標高1,199mの霊峰英彦山。九州修験道（彦山修験）の総本山であり、宝満山・求菩提山・戸上山と峯入り・山伏組織を共有した国史跡。",
       coordinates: { latitude: 33.4765, longitude: 130.9255 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40602 福岡県 添田町 大字英彦山", verifiedAt: "2026-12-05" },
     },
     {
       id: "kubote-san-shugendo",
@@ -220,6 +224,7 @@ export const kunisakiSyncretismPack = LensKnowledgePackSchema.parse({
       aliases: ["求菩提山", "求菩提山修験道遺跡"],
       description: "福岡県豊前市・標高782mの豊前修験中核霊山。五窟・護国寺跡・850段石段・銅板法華経（国宝）など中世山岳修験の空間構成が濃密に残る国史跡。",
       coordinates: { latitude: 33.5416, longitude: 131.0124 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 40214 福岡県 豊前市 大字求菩提", verifiedAt: "2026-12-05" },
     },
   ],
   assertions: [

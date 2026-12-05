@@ -221,6 +221,11 @@
       "coordinates": {
         "latitude": 34.3592,
         "longitude": 132.3135
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 34213 広島県 廿日市市 上平良",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -244,6 +249,11 @@
       "coordinates": {
         "latitude": 34.0583,
         "longitude": 131.5739
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 35206 山口県 防府市 天神二丁目",
+        "verifiedAt": "2026-12-05"
       }
     },
     {

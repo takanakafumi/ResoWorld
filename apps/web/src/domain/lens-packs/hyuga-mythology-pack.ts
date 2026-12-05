@@ -135,6 +135,7 @@ export const hyugaMythologyPack = LensKnowledgePackSchema.parse({
       aliases: ["日向 高千穂神社", "高千穂郷総社", "高千穂神社"],
       description: "宮崎県西臼杵郡高千穂町大字三田井。天孫ニニギノミコトが降臨したとされる槵触の峰を控え、高千穂郷八十八社の総社として信仰される古社。",
       coordinates: { latitude: 32.7058, longitude: 131.3039 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 45441 宮崎県 高千穂町 大字三田井", verifiedAt: "2026-12-05" },
     },
     {
       id: "amanoyasu-kawara",
@@ -143,6 +144,7 @@ export const hyugaMythologyPack = LensKnowledgePackSchema.parse({
       aliases: ["天安河原", "天岩戸神社", "天岩戸神社・天安河原"],
       description: "宮崎県西臼杵郡高千穂町岩戸。天照大御神の岩戸隠れの舞台となった仰慕ヶ窟（ぎょうぼがいわや）と、八百万の神が集い神議りを行った河原。",
       coordinates: { latitude: 32.7336, longitude: 131.3533 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 45441 宮崎県 高千穂町 大字岩戸", verifiedAt: "2026-12-05" },
     },
     {
       id: "kirishima-jingu",
@@ -151,6 +153,7 @@ export const hyugaMythologyPack = LensKnowledgePackSchema.parse({
       aliases: ["薩摩 霧島神宮", "高千穂峰 霧島神宮", "霧島神宮"],
       description: "鹿児島県霧島市霧島田口。天孫降臨の霊峰・高千穂峰を背後に控え、ニニギノミコトを主祭神として火山の噴火と共生してきた南九州屈指の大社。",
       coordinates: { latitude: 31.8581, longitude: 130.8694 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 46218 鹿児島県 霧島市 霧島田口", verifiedAt: "2026-12-05" },
     },
     {
       id: "aoshima-shrine",
@@ -172,6 +175,7 @@ export const hyugaMythologyPack = LensKnowledgePackSchema.parse({
       aliases: ["日南 鵜戸神宮", "鵜戸山", "鵜戸神宮"],
       description: "宮崎県日南市大字宮浦。日南海岸の太平洋を望む海食洞内に社殿が鎮座。豊玉姫がウガヤフキアエズ尊を出産した産殿伝承とお乳岩が残る。",
       coordinates: { latitude: 31.6508, longitude: 131.4672 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 45204 宮崎県 日南市 大字宮浦", verifiedAt: "2026-12-05" },
     },
     {
       id: "miyazaki-jingu",
@@ -180,6 +184,7 @@ export const hyugaMythologyPack = LensKnowledgePackSchema.parse({
       aliases: ["日向 宮崎神宮", "神武天皇宮崎宮", "宮崎神宮"],
       description: "宮崎県宮崎市神宮。神武天皇（イワレビコ）が東征前に都とした宮崎宮の伝承地に鎮座。大淀川流域の日向平野における政治・祭祀の拠点。",
       coordinates: { latitude: 31.9367, longitude: 131.4244 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 45201 宮崎県 宮崎市 神宮二丁目", verifiedAt: "2026-12-05" },
     },
   ],
   assertions: [
