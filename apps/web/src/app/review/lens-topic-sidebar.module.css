@@ -217,11 +217,29 @@
 .lensTopicSidebarItemFooter {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 .lensTopicSidebarItemArchetype {
   color: var(--muted);
   font-size: 10px;
+}
+
+.lensTopicSidebar3dBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  color: #a5f3fc;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 

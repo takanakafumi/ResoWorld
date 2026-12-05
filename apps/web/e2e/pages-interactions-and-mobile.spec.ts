@@ -80,6 +80,17 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
 
     await expect(page.locator("svg").first()).toBeVisible({ timeout: 10_000 });
 
+    // Topic-level 3D Paleo Viewshed strip surfaces Homan-san 3D lightbox cleanly
+    const viewshedStrip = page.getByTestId("topic-viewshed-strip");
+    await expect(viewshedStrip).toBeVisible({ timeout: 10_000 });
+    await viewshedStrip.locator('button[data-topic-viewshed-spot="spot-kamado-jinja-jogu"]').click();
+
+    const lightbox = page.getByTestId("paleo-viewshed-lightbox");
+    await expect(lightbox).toBeVisible({ timeout: 10_000 });
+    await expect(lightbox).toContainText("宝満山・竈門神社上宮からの古代視界");
+    await lightbox.getByRole("button", { name: "拡大ビューを閉じる" }).click();
+    await expect(lightbox).toBeHidden({ timeout: 10_000 });
+
     await lensNav.getByRole("button", { name: "政治・社会", exact: true }).click();
     await expect
       .poll(async () => page.locator('button[data-kind="visited"]').count(), { timeout: 10_000 })

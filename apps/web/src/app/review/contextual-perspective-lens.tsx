@@ -23,6 +23,7 @@ import { HubSpokeTopologyLens } from "./hub-spoke-topology-lens";
 import { LensTopicSidebar } from "./lens-topic-sidebar";
 import { PackRelationshipLens } from "./pack-relationship-lens";
 import { SequenceRouteLens } from "./sequence-route-lens";
+import { TopicViewshedStrip } from "./topic-viewshed-strip";
 
 export type ContextualPerspectiveLensProps = {
   perspectiveId: LensPerspectiveId;
@@ -214,6 +215,13 @@ export const ContextualPerspectiveLens = memo(function ContextualPerspectiveLens
           lensLabel={config.label}
         />
         <div className={localStyles.contextualLensMainArea}>
+          <TopicViewshedStrip
+            topicId={selectedTopic.id}
+            topicLabel={selectedTopic.label}
+            selectedSpotId={selectedSpotId}
+            onSelectSpot={onSelectSpot}
+            onHoverSpotIds={onHoverSpotIds}
+          />
       {selectedTopic.archetype === "sequence" ? (
         <SequenceRouteLens
           key={selectedTopic.id}

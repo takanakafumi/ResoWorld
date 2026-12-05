@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useMemo, useState } from "react";
+import { resolveViewshedsForTopic } from "@/domain/lenses/topic-viewsheds";
 import type { ResolvedLensTopic } from "@/domain/lenses/topic-resolver";
 import styles from "./lens-topic-sidebar.module.css";
 
@@ -131,6 +132,8 @@ export const LensTopicSidebar = memo(function LensTopicSidebar({
               ? `${topic.spotIds.length}地点`
               : "未訪";
 
+          const viewshedCount = resolveViewshedsForTopic(topic.id).length;
+
           return (
             <button
               type="button"
@@ -140,7 +143,7 @@ export const LensTopicSidebar = memo(function LensTopicSidebar({
               data-active={isActive}
               className={styles.lensTopicSidebarItem}
               onClick={() => onSelectTopic(topic.id)}
-              title={`${topic.label} (${topic.focusLabel} / ${topic.archetypeLabel} / ${topic.spotIds.length}地点)`}
+              title={`${topic.label} (${topic.focusLabel} / ${topic.archetypeLabel} / ${topic.spotIds.length}地点${viewshedCount > 0 ? ` / 3D×${viewshedCount}` : ""})`}
             >
               <div className={styles.lensTopicSidebarItemIconCol}>
                 <span className={styles.lensTopicSidebarItemIcon} aria-hidden="true">
@@ -170,6 +173,15 @@ export const LensTopicSidebar = memo(function LensTopicSidebar({
                     <span className={styles.lensTopicSidebarItemArchetype}>
                       {topic.archetypeLabel}
                     </span>
+                    {viewshedCount > 0 ? (
+                      <span
+                        className={styles.lensTopicSidebar3dBadge}
+                        data-topic-viewshed-badge="true"
+                        title={`3D古代地形・視界 ${viewshedCount}件`}
+                      >
+                        3D{viewshedCount > 1 ? `·${viewshedCount}` : ""}
+                      </span>
+                    ) : null}
                   </div>
                 </div>
               )}

@@ -5,6 +5,7 @@ import {
   PALEO_VIEWSHED_MANIFEST,
   filterViewshedLandmarks,
   hasViewshedForSpot,
+  resolveInitialViewshedSeaMix,
   resolveViewshedForSpot,
   resolveViewshedScenarioPair,
   resolveViewshedTourNav,
@@ -503,11 +504,6 @@ export function PaleoViewshedCardView({
   );
 }
 
-function getInitialSeaMix(spot: PaleoViewshedSpot): number {
-  const pair = resolveViewshedScenarioPair(spot);
-  return pair && spot.defaultScenarioTag === pair.elevatedScenario.tag ? 1 : 0;
-}
-
 function PaleoViewshedCardInner({
   spot,
   onSelectSpot,
@@ -523,7 +519,7 @@ function PaleoViewshedCardInner({
 
   const [trackedSpotId, setTrackedSpotId] = useState(spot.spotId);
   const [viewMode, setViewMode] = useState<PaleoViewshedViewMode>("diorama");
-  const [seaMix, setSeaMix] = useState<number>(() => getInitialSeaMix(spot));
+  const [seaMix, setSeaMix] = useState<number>(() => resolveInitialViewshedSeaMix(spot));
   const [visibleOnly, setVisibleOnly] = useState<boolean>(false);
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
   const [activeLandmarkName, setActiveLandmarkName] = useState<string | null>(
@@ -532,7 +528,7 @@ function PaleoViewshedCardInner({
 
   if (trackedSpotId !== spot.spotId) {
     setTrackedSpotId(spot.spotId);
-    setSeaMix(getInitialSeaMix(spot));
+    setSeaMix(resolveInitialViewshedSeaMix(spot));
     setActiveLandmarkName(
       (viewMode === "eye" ? spot.eyeLandmarks : spot.dioramaLandmarks)[0]?.name ?? null,
     );

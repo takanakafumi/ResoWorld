@@ -1,0 +1,114 @@
+/* Colocated styles for TopicViewshedStrip (LENS Topic -> 3D Paleo Viewshed entry strip) */
+
+.topicViewshedStrip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(8, 22, 30, 0.86);
+  border-bottom: 1px solid rgba(103, 232, 249, 0.18);
+  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.topicViewshedHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.topicViewshedTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.topicViewshedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  color: #a5f3fc;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.topicViewshedCaption {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.topicViewshedChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.topicViewshedChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #e0f2fe;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 140ms ease;
+  max-width: 100%;
+}
+
+.topicViewshedChip:hover,
+.topicViewshedChip:focus-visible {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(103, 232, 249, 0.72);
+  color: #ffffff;
+  outline: 2px solid rgba(103, 232, 249, 0.6);
+  outline-offset: 1px;
+}
+
+.topicViewshedChipActive {
+  background: rgba(244, 217, 152, 0.18);
+  border-color: rgba(244, 217, 152, 0.65);
+  color: #fef3c7;
+}
+
+.topicViewshedChipRoot {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(104, 199, 189, 0.18);
+  color: #99f6e4;
+}
+
+.topicViewshedChipExpand {
+  font-size: 11px;
+  color: #7dd3fc;
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .topicViewshedStrip {
+    padding: 6px 10px;
+  }
+
+  .topicViewshedChip {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
