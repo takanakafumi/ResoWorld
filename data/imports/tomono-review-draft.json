@@ -431,6 +431,17 @@
       "observedAt": "2026-11-29",
       "documentedAt": "2026-11-29",
       "dateStatus": "known"
+    },
+    {
+      "id": "document-cf925f4d8de8f21a",
+      "title": "2026年12月5日 福岡平野東部・博多湾岸の探索記録",
+      "path": "旅行記/福岡平野東部・博多湾岸探索記録_2026-12-05.md",
+      "sha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+      "authorType": "user-authored",
+      "privacy": "private",
+      "observedAt": "2026-12-05",
+      "documentedAt": "2026-12-05",
+      "dateStatus": "known"
     }
   ],
   "sources": [],
@@ -60513,6 +60524,2066 @@
         }
       ],
       "createdAt": "2026-11-29T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-kanenokuma-homan-01",
+      "statement": "金隈宝満宮は明治5年（1872年）に村社に指定され、大正3年（1914年）に字隈下の熊野神社・菅原神社・老松神社を合祀し、元禄14年（1701年）発見の「鏡石」の記録も伝わる。",
+      "subject": {
+        "id": "spot-kanenokuma-homan-gu",
+        "name": "金隈宝満宮",
+        "type": "Place"
+      },
+      "predicate": "reorganized_and_merged_at",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "明治5年村社指定・大正3年合祀・鏡石",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "元禄14年〜大正3年（1701〜1914年）",
+        "startYear": 1701,
+        "endYear": 1914,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kanenokuma-homan-gu",
+          "name": "金隈宝満宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 751,
+            "endLine": 751,
+            "quote": "- **金隈宝満宮**: 明治5年（1872年）村社指定。大正3年（1914年）に字隈下の無格社・熊野神社（祭神：伊弉冉命）および字ヤクラの菅原神社・老松神社を合祀。境内の「鏡石」は元禄14年（1701年）発見の記録が残る。",
+            "passageSha256": "946ee10270a4377358e2852eda247d70d24e0e731862c5c9a404693a1a8dc35b"
+          },
+          "note": "明治5年村社指定と大正3年の熊野神社等合祀、元禄14年発見の鏡石記録"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-kanenokuma-homan-02",
+      "statement": "金隈宝満宮の明治42年（1909年）由来書には、里人が「隈の山の古塚」から折れた刀剣を取り出したところ疫病が流行したため、埋め戻して熊野社を建てた伝承と鏡石の帆影伝承が記される（ただし現在の祭神を弥生時代へ遡らせることはできない）。",
+      "subject": {
+        "id": "spot-kanenokuma-homan-gu",
+        "name": "金隈宝満宮",
+        "type": "Place"
+      },
+      "predicate": "records_tradition_of",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "隈の山の古塚と熊野社創建伝承",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "元禄14年〜明治42年（1701〜1909年記録）",
+        "startYear": 1701,
+        "endYear": 1909,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kanenokuma-homan-gu",
+          "name": "金隈宝満宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Tradition",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 99,
+            "endLine": 117,
+            "quote": "明治42年の由来書には、次の伝承が記されていた。\n\n> 隈の山に古塚あり里人之を発して刀剣の折たるものを取りしかば村中に疫癘流行せり依て刀剣を本の如く埋みて小祠を建て熊野社と稱す\n\n古塚を開き、刀剣を取り出したところ疫病が流行したため、刀剣を埋め戻して熊野社を建てたという伝承である。\n\nまた、境内付近の鏡石には、かつて海上を行く舟の帆影を映したという伝承がある。野火で石面が焦げ、映らなくなったとされる。\n\n現在の祭神は応神天皇・玉依姫命・菅原神・神功皇后・伊弉冉命・嶌田忠臣など。明治・大正期の合祀の履歴も記録されている。\n\nここで注意したいのは、現在の祭神を弥生時代まで遡らせないこと。\n\nまた、古塚の伝承と金隈遺跡の甕棺墓群や横穴式石室古墳が同一のものかどうかも分からない。\n\nこの場所で考えたこと\n\n弥生時代の墓域があり、数百年後には別の古墳が築かれ、さらに後世の人々が古塚を発見して祀った可能性がある。\n\n古代の墓そのものの歴史と、それを後世の人々がどう受け止めたかという歴史は分けて考える必要がある。",
+            "passageSha256": "dc41c8fea551b0aa127ece8837271f5a62b6bef2693aad639dc378ec154f5e57"
+          },
+          "note": "明治42年由来書の古塚再埋納伝承と鏡石伝承（史料批判上の時期区別）"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-kanenokuma-ruins-01",
+      "statement": "金隈遺跡は弥生時代前期後半から終末期まで約400年利用された大規模な共同墓地であり、土壙墓・木棺墓・石棺墓から中期最盛期の甕棺墓へと移行し、成人と子どもの小集団を含む人骨136体が確認された。",
+      "subject": {
+        "id": "spot-kanenokuma-ruins",
+        "name": "金隈遺跡（カメ棺展示館）",
+        "type": "Place"
+      },
+      "predicate": "exhibits_archaeological_burial",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "弥生甕棺墓群と人骨136体",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "弥生時代前期後半〜終末期（紀元前2世紀〜3世紀）",
+        "startYear": -200,
+        "endYear": 250,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-kanenokuma-ruins",
+          "name": "金隈遺跡（カメ棺展示館）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 51,
+            "endLine": 65,
+            "quote": "金隈遺跡は、弥生時代前期後半から終末期まで利用された大規模な墓域である。\n\n確認された墓制は、土壙墓・木棺墓・石棺墓・甕棺墓。金隈では土壙墓が最も古く、その後、甕棺墓が主体となった。\n\n* 甕棺墓の最盛期は弥生中期。\n\n* 成人と子どもの墓からなる複数のまとまりが存在。\n\n* 中期末以降は減少するが、終末期まで墓地利用が続く。\n\n* 人骨136体が確認されている。\n\n* 成人男性の平均身長162.7cm、女性151.3cm。\n\n* 人骨の特徴から、渡来系弥生人とも呼ばれる人々の存在がうかがえる。",
+            "passageSha256": "16bcb695cf04eaadc0d6a42d7e76df01ddd6fd32048049c4fd1163be90c6195c"
+          },
+          "note": "金隈遺跡の弥生時代墓制変遷と人骨136体"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-kanenokuma-ruins-02",
+      "statement": "金隈遺跡では成人男性右腕に2点、5〜6歳幼児墓に1点の南海産ゴホウラ製貝輪が出土し南方海域との交流を示す一方、石鏃も確認されるが死因や祭祀役割の世襲までは確定できない。",
+      "subject": {
+        "id": "spot-kanenokuma-ruins",
+        "name": "金隈遺跡（カメ棺展示館）",
+        "type": "Place"
+      },
+      "predicate": "yields_maritime_artifact",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "ゴホウラ製貝輪と南方交流",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "弥生時代中期頃",
+        "startYear": -100,
+        "endYear": 200,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-kanenokuma-ruins",
+          "name": "金隈遺跡（カメ棺展示館）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 77,
+            "endLine": 95,
+            "quote": "奄美・沖縄以南のサンゴ礁に生息する大型巻貝を加工した貝輪が出土している。\n\n* 成人男性の右腕に装着されたものが2点。\n\n* 5～6歳の幼児墓にも1点。\n\n* 成人男性について、展示ではムラ全体の祭祀を担う特別な人物だった可能性が示されていた。\n\n* 幼児についても、将来祭祀を担う存在だった可能性が紹介されていた。\n\n南方海域との交流を示す重要な資料である。\n\nただし、貝輪を持つ人物が自ら航海したことや、祭祀役割が世襲されていたことまでは証明しない。\n\n戦闘の痕跡\n\n石製剣や鏃の先端部が確認されている。武器を副葬したというより、戦闘による傷ではないかという考え方も広まっている。\n\nただし、ゴホウラ貝輪を伴う成人男性のそばから出た磨製石鏃についても、死因は不明である。",
+            "passageSha256": "141696cf211da2325dd02e5fdbffa475345fed1010bb48a687317935a7aa82b5"
+          },
+          "note": "ゴホウラ製貝輪と戦闘痕跡に関する考古観察・解釈留保"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-kanenokuma-ruins-03",
+      "statement": "金隈遺跡と同一の丘陵上には古墳時代後期（600〜700年）の横穴式石室古墳（石室幅2.7m・奥行3m）も築かれた。",
+      "subject": {
+        "id": "spot-kanenokuma-ruins",
+        "name": "金隈遺跡（カメ棺展示館）",
+        "type": "Place"
+      },
+      "predicate": "contains_later_kofun",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "丘陵上横穴式石室古墳",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代後期（600〜700年）",
+        "startYear": 600,
+        "endYear": 700,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-kanenokuma-ruins",
+          "name": "金隈遺跡（カメ棺展示館）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 752,
+            "endLine": 752,
+            "quote": "- **金隈遺跡**: 同丘陵上には古墳時代後期（600〜700年）の横穴式石室古墳（石室幅2.7m・奥行3m）も築かれた。",
+            "passageSha256": "4a502444d1e75a7559ca6f4c74a847255768ce0102d71c2b5704660984bbb17e"
+          },
+          "note": "弥生墓地丘陵上の古墳時代後期横穴式石室"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-imazato-fudo-01",
+      "statement": "今里不動古墳は6世紀末〜7世紀初頭築造の直径約34mの円墳で、花崗岩巨石を用いた前室・玄室・羨道から成る複室構造の両袖型横穴式石室（全長約11.2m）を備え、御笠川中流域の有力豪族墓と推定される。",
+      "subject": {
+        "id": "spot-imazato-fudo-kofun",
+        "name": "今里不動古墳",
+        "type": "Place"
+      },
+      "predicate": "exhibits_kofun_architecture",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "複室両袖型横穴式石室（全長11.2m）",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代後期（6世紀末〜7世紀初頭）",
+        "startYear": 580,
+        "endYear": 630,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-imazato-fudo-kofun",
+          "name": "今里不動古墳",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 123,
+            "endLine": 133,
+            "quote": "* 6世紀末～7世紀初頭の円墳。\n\n* 直径約34m。\n\n* 両袖型横穴式石室。\n\n* 前室を持つ複室構造。\n\n* 福岡平野でも最大級の石室。\n\n* 御笠川中流域を治めた有力豪族の墓と考えられる。",
+            "passageSha256": "be0dbbc2e057db4bfb21d415c0b49f5f1654929803d6b55c4a0aee81a32bc6a0"
+          },
+          "note": "月隈丘陵西端の今里不動古墳の墳丘・複室横穴式石室規模"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-imazato-fudo-02",
+      "statement": "今里不動古墳では石室奥壁に不動明王像と複数の石仏が安置され、埋葬施設が後世の仏教信仰空間へ転用された（安置開始年代は現地資料に未記載）。",
+      "subject": {
+        "id": "spot-imazato-fudo-kofun",
+        "name": "今里不動古墳",
+        "type": "Place"
+      },
+      "predicate": "repurposed_as_buddhist_worship_space",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "石室内不動明王像・石仏群",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "中世以降（安置時期未詳）",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-imazato-fudo-kofun",
+          "name": "今里不動古墳",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 135,
+            "endLine": 137,
+            "quote": "石室内部には不動明王像が祀られ、現在は信仰空間として使われている。\n\nここでは、古代の埋葬施設が後世の仏教信仰の場所へ転用されたことが確認できた。",
+            "passageSha256": "897346dade21e0909b30468fb6f6e769e3d40967f53074cd3c71bf6f238c8166"
+          },
+          "note": "横穴式石室の不動尊・仏教信仰空間への後世転用"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-imazato-fudo-03",
+      "statement": "福岡市博多区井相田・金隈境の月隈丘陵に築かれた全長約11.2mの横穴式石室は、比恵遺跡群の6〜7世紀官的施設と時期が重なるが直接の支配関係は確定できない。",
+      "subject": {
+        "id": "spot-imazato-fudo-kofun",
+        "name": "今里不動古墳",
+        "type": "Place"
+      },
+      "predicate": "contextualized_beside",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "6〜7世紀福岡平野首長と官的施設",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "hypothesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "6世紀末〜7世紀",
+        "startYear": 580,
+        "endYear": 699,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-imazato-fudo-kofun",
+          "name": "今里不動古墳",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 139,
+            "endLine": 143,
+            "quote": "また、築造年代は比恵遺跡群の大型倉庫群など、官的施設が整備された時期と重なる。\n\n地域首長層の墓と、王権に関係する可能性のある施設が同時代に存在していたことは、地域勢力と中央権力の関係を考える材料になる。\n\nただし、今里不動古墳の被葬者が中央の官的施設と直接どのような関係にあったかは分からない。",
+            "passageSha256": "96462519cde2222a884092ca51bd8171cd91247e218447bdd247c26ca8303fea"
+          },
+          "note": "比恵大型倉庫群と同時代並存に関する慎重な比較視点"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-shinmei-daijingu-01",
+      "statement": "神命大神宮九州別宮は1976年始まりの神命愛心会に属し1997年に建立された近現代の宗教施設であり、天照大御神を主祭神として独自の神格体系を持ち、古代からの地域神社とは区別される。",
+      "subject": {
+        "id": "spot-shinmei-daijingu-kyushu",
+        "name": "神命大神宮 九州別宮",
+        "type": "Place"
+      },
+      "predicate": "established_in_modern_era",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "1997年建立の現代宗教施設",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "1976年創始〜1997年建立",
+        "startYear": 1976,
+        "endYear": 1997,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-shinmei-daijingu-kyushu",
+          "name": "神命大神宮 九州別宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 149,
+            "endLine": 157,
+            "quote": "神命大神宮九州別宮は、神命愛心会に属する近現代の宗教施設である。\n\n公開情報では、神命愛心会は1976年に始まり、九州別宮は1997年建立とされる。\n\n主祭神は天照大御神とされ、独自の神格体系を持つ。\n\n今回の探索では、古代から地域に継承されてきた神社と、近現代の宗教団体が独自に設けた神社形式の施設を区別する必要性を感じた。\n\nこれは古層祭祀景観の分析において、成立年代と宗教的背景を確認する重要性を再認識する事例だった。",
+            "passageSha256": "933f32b51eae4fc0c814ece69017130810b66be92c937b422057e34d97fef53a"
+          },
+          "note": "近現代成立の神社形式宗教施設としての識別（古層との分離）"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-morooka-01",
+      "statement": "諸岡B遺跡は標高約23mの丘陵上に営まれ、旧石器時代ナイフ形石器に加え、弥生時代の朝鮮系無文土器・貝輪・細形銅剣を副葬した甕棺墓が出土しており複数方向の交流を示す。",
+      "subject": {
+        "id": "spot-morooka-b-hachimangu",
+        "name": "諸岡B遺跡・諸岡八幡宮",
+        "type": "Place"
+      },
+      "predicate": "exhibits_multi_directional_exchange",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "細形銅剣・貝輪・朝鮮系無文土器",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "旧石器〜弥生時代（紀元前2世紀〜2世紀中心）",
+        "startYear": -200,
+        "endYear": 200,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-morooka-b-hachimangu",
+          "name": "諸岡B遺跡・諸岡八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 163,
+            "endLine": 187,
+            "quote": "諸岡B遺跡は、御笠川と那珂川の間にある標高約23mの丘陵上に位置する複合遺跡である。\n\n確認された時代は旧石器時代から室町時代まで及ぶ。\n\n* 旧石器時代のナイフ形石器\n\n* 弥生時代の朝鮮系無文土器\n\n* 甕棺墓・土壙墓\n\n* 貝輪副葬墓\n\n* 細形銅剣\n\n* 古墳時代の円墳5基\n\n* 室町時代の地下式横穴墓\n\n特に、貝輪と細形銅剣の副葬例が注目される。\n\n金隈でもゴホウラ製貝輪が出土しており、南方海域との交流という点で共通する。\n\n一方、諸岡では朝鮮系無文土器や細形銅剣も確認されており、複数方向の交流を考えることができる。\n\nただし、これらの遺物だけで被葬者自身の移動や、具体的な交易ルートを確定することはできない。",
+            "passageSha256": "a28652165ad1028d9aeaa3e9e30a2cc070c8e5ddec1118e90adf76c486128d29"
+          },
+          "note": "弥生諸岡B遺跡における南方貝輪と朝鮮系青銅器・無文土器の並存"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-morooka-02",
+      "statement": "丘陵上には古墳時代の円墳5基が築かれ、諸岡八幡宮の裏手に円墳1基が現存する（ただし古墳時代から現在の神社祭祀への連続性までは確認できない）。",
+      "subject": {
+        "id": "spot-morooka-b-hachimangu",
+        "name": "諸岡B遺跡・諸岡八幡宮",
+        "type": "Place"
+      },
+      "predicate": "preserves_kofun_adjacent_to_shrine",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "古墳時代の円墳5基と現存1基",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代（4〜6世紀）",
+        "startYear": 300,
+        "endYear": 600,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-morooka-b-hachimangu",
+          "name": "諸岡B遺跡・諸岡八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 177,
+            "endLine": 193,
+            "quote": "* 古墳時代の円墳5基\n\n* 室町時代の地下式横穴墓\n\n特に、貝輪と細形銅剣の副葬例が注目される。\n\n金隈でもゴホウラ製貝輪が出土しており、南方海域との交流という点で共通する。\n\n一方、諸岡では朝鮮系無文土器や細形銅剣も確認されており、複数方向の交流を考えることができる。\n\nただし、これらの遺物だけで被葬者自身の移動や、具体的な交易ルートを確定することはできない。\n\n### 諸岡八幡宮\n\n丘陵上には諸岡八幡宮があり、その裏には古墳時代の円墳が1基残る。\n\n現在の神社と古墳は近接しているが、古墳時代から神社祭祀が連続していたとは確認できない。",
+            "passageSha256": "ac9e93c4a25490e30804ef4098a1d159526c368f094029d10c720529eb15a3ab"
+          },
+          "note": "諸岡八幡宮背後の円墳現存確認と祭祀連続性の留保"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-morooka-03",
+      "statement": "諸岡丘陵では室町時代の地下式横穴墓が確認され、『筑前国続風土記』に建武新政（1333〜1336年）期の合戦伝承（中世戦跡）が記されている。",
+      "subject": {
+        "id": "spot-morooka-b-hachimangu",
+        "name": "諸岡B遺跡・諸岡八幡宮",
+        "type": "Place"
+      },
+      "predicate": "records_medieval_burial_and_battleground",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "建武期合戦伝承と室町地下式横穴墓",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "建武新政期〜室町時代（1333〜1500年）",
+        "startYear": 1333,
+        "endYear": 1500,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-morooka-b-hachimangu",
+          "name": "諸岡B遺跡・諸岡八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 754,
+            "endLine": 754,
+            "quote": "- **諸岡B遺跡・諸岡八幡宮**: 昭和28年の忠魂社建立時に細形銅剣と貝輪を副葬した甕棺墓が出土。『筑前国続風土記』に記される建武新政（1333〜1336年）期の合戦伝承を伝える。南側斜面に諸岡八幡宮および末社「正一位稲荷 瀧見天神社」が鎮座。",
+            "passageSha256": "31c348b0509a4a86ee749ffcfe2e30ff9bd3d9507b999ae68bf7fe1ffd57719a"
+          },
+          "note": "『筑前国続風土記』記載の建武合戦伝承と室町時代地下式横穴墓"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-morooka-04",
+      "statement": "南側斜面に諸岡八幡宮および末社「正一位稲荷 瀧見天神社」（創建時期・由来未確認）が鎮座し、昭和28年（1953年）には忠魂社が建立された。",
+      "subject": {
+        "id": "spot-morooka-b-hachimangu",
+        "name": "諸岡B遺跡・諸岡八幡宮",
+        "type": "Place"
+      },
+      "predicate": "hosts_modern_shrine_and_chokonsha",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "諸岡八幡宮・末社・昭和28年忠魂社",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "近代〜昭和28年（1872〜1953年）",
+        "startYear": 1872,
+        "endYear": 1953,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-morooka-b-hachimangu",
+          "name": "諸岡B遺跡・諸岡八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 195,
+            "endLine": 201,
+            "quote": "### 正一位稲荷瀧見天神社\n\n諸岡八幡宮の近くには、正一位稲荷瀧見天神社がある。\n\n稲荷・瀧見・天神という複数の要素が見えるが、創建時期や由来は未確認。\n\n「正一位」という称号も、必ずしも個々の神社に朝廷から正式に授与されたことを示すものではない。",
+            "passageSha256": "e5adc086c7340461f04da0ffac1db07e69e44dfd60453689fa07066d4119ac23"
+          },
+          "note": "末社瀧見天神社と昭和28年忠魂社建立（正一位称号への批判的注記含む）"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-naka-hachiman-01",
+      "statement": "那珂八幡古墳地点からは弥生時代中期の銅戈鋳型片も出土しており、古墳築造以前からこの台地が青銅器文化に関わる活動域だった可能性がある。",
+      "subject": {
+        "id": "spot-naka-hachiman-kofun",
+        "name": "那珂八幡古墳・那珂八幡宮",
+        "type": "Place"
+      },
+      "predicate": "exhibits_yayoi_bronze_mold",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "弥生時代中期の銅戈鋳型片",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "弥生時代中期（紀元前1〜後1世紀）",
+        "startYear": -100,
+        "endYear": 100,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-naka-hachiman-kofun",
+          "name": "那珂八幡古墳・那珂八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 239,
+            "endLine": 239,
+            "quote": "また、弥生中期の銅戈鋳型片も出土しており、古墳築造以前からこの台地が青銅器文化に関係する活動域だった可能性がある。",
+            "passageSha256": "5c4a70cda5f20e8a615c9fc5f0a33450a865ca8f92fa01f55a82014ec7973936"
+          },
+          "note": "那珂八幡古墳下層・同一地点の弥生中期銅戈鋳型片"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-naka-hachiman-02",
+      "statement": "那珂八幡古墳は4世紀前半・推定全長約85〜86m（後円部径約50m・高さ15m）の福岡平野最古級の前方後円墳で、主体部北側の別の木棺墓から三角縁神獣鏡1面・硬玉製勾玉1・碧玉製管玉2・ガラス小玉1が出土した（鏡のみでヤマト王権従属は断定不可）。",
+      "subject": {
+        "id": "spot-naka-hachiman-kofun",
+        "name": "那珂八幡古墳・那珂八幡宮",
+        "type": "Place"
+      },
+      "predicate": "exhibits_early_keyhole_kofun",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "4世紀前半前方後円墳と北側木棺墓三角縁神獣鏡",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代前期初頭（4世紀前半）",
+        "startYear": 300,
+        "endYear": 350,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-naka-hachiman-kofun",
+          "name": "那珂八幡古墳・那珂八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 213,
+            "endLine": 237,
+            "quote": "那珂から比恵にかけての台地に築かれた、福岡平野最古級の前方後円墳。\n\n* 築造時期：4世紀前半頃\n\n* 推定全長：約85～86m\n\n* 後円部径：約50m\n\n* 主体部は社殿下で構造不明\n\n* 主体部北側の別の木棺墓から三角縁神獣鏡などが出土\n\n副葬品として確認されたものは次の通り。\n\n* 三角縁神獣鏡1面\n\n* 硬玉製勾玉1個\n\n* 碧玉製管玉2個\n\n* ガラス製小玉1個\n\n重要なのは、これらが主たる被葬者の主体部ではなく、主体部北側の別の木棺墓から出土した点である。\n\n三角縁神獣鏡は広域政治関係を考える資料だが、それだけで被葬者の政治的所属やヤマト王権への従属を確定できない。",
+            "passageSha256": "b8837043b9dd5c8321045c1dbce0ca6eb204dc02da0f085ccdab4eb9364bfa87"
+          },
+          "note": "出現期前方後円墳の構造および北側木棺墓出土の三角縁神獣鏡（主体部とは別）"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-naka-hachiman-03",
+      "statement": "那珂八幡古墳では鎌倉時代の土師皿・石鍋も確認され、現在の那珂八幡宮（祭神：八幡神・神功皇后・玉依姫）の縁起自体は祭祀開始時期を不明としている。",
+      "subject": {
+        "id": "spot-naka-hachiman-kofun",
+        "name": "那珂八幡古墳・那珂八幡宮",
+        "type": "Place"
+      },
+      "predicate": "preserves_medieval_and_shrine_layers",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "鎌倉期遺物と後世那珂八幡宮重層",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "鎌倉時代〜後世神社化（1185〜1333年遺物）",
+        "startYear": 1185,
+        "endYear": 1333,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-naka-hachiman-kofun",
+          "name": "那珂八幡古墳・那珂八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 755,
+            "endLine": 755,
+            "quote": "- **那珂八幡古墳**: 高さ15m（昭和60年調査時は全長75m・後円部径約47mと記載）。同一地点から鎌倉時代の土師皿・石鍋も確認されている。",
+            "passageSha256": "23f59a2161ee9adbb19e6386aa4c91ef121addf772e00547bffce644453e5ace"
+          },
+          "note": "鎌倉時代の土師皿・石鍋および古墳と神社祭祀の時間的分離"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-naka-hachiman-04",
+      "statement": "現在の那珂八幡宮は八幡神・神功皇后・玉依姫を祀るが、縁起自身が祭祀開始時期を不明としており、古墳の造営時期と現在の神社祭祀は時間的に分けて考える必要がある。",
+      "subject": {
+        "id": "spot-naka-hachiman-kofun",
+        "name": "那珂八幡古墳・那珂八幡宮",
+        "type": "Place"
+      },
+      "predicate": "hosts_later_hachiman_shrine",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "那珂八幡宮（縁起上祭祀開始時期不明）",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "後世神社重層（祭祀開始時期不明）"
+      },
+      "places": [
+        {
+          "entityId": "spot-naka-hachiman-kofun",
+          "name": "那珂八幡古墳・那珂八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 241,
+            "endLine": 241,
+            "quote": "現在の那珂八幡宮は八幡神・神功皇后・玉依姫を祀るが、縁起自身が祭祀開始時期を不明としている。",
+            "passageSha256": "1648e9b32311d18554c157d01b4884bfabf395c06a02fa86d69acf874e010f3e"
+          },
+          "note": "古墳と現在の八幡宮祭祀の非連続性整理"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-hie-01",
+      "statement": "国指定史跡・比恵遺跡では6世紀後半〜7世紀後半の大型高床式倉庫（総柱建物）10棟と3本柱一組の柵状遺構が検出されている。",
+      "subject": {
+        "id": "spot-hie-warehouse-site",
+        "name": "比恵遺跡（大型倉庫群）",
+        "type": "Place"
+      },
+      "predicate": "exhibits_planned_warehouse_complex",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "大型総柱高床倉庫10棟と3本柱柵列",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "6世紀後半〜7世紀後半",
+        "startYear": 550,
+        "endYear": 699,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-hie-warehouse-site",
+          "name": "比恵遺跡（大型倉庫群）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 756,
+            "endLine": 756,
+            "quote": "- **那珂・比恵遺跡群（比恵遺跡・大型倉庫群）**: 那珂・比恵台地上に展開する複合遺跡。比恵遺跡（国指定史跡）では6世紀後半〜7世紀後半の大型高床式倉庫（総柱建物）10棟と3本柱一組の柵状遺構が検出されており、『日本書紀』宣化元年（536年）条の「那津官家」に関連する王権の行政・物流拠点に位置づけられる。",
+            "passageSha256": "ffcf8fa4a6d928e54fff190c79ff115916c74602d58d04eeca8051193ec9f9df"
+          },
+          "note": "比恵遺跡群の発掘調査で確認された6〜7世紀大型倉庫群"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-hie-02",
+      "statement": "比恵遺跡の大型倉庫群と柵列は、『日本書紀』宣化元年（536年）条の「那津官家」に関連する王権の行政・物流拠点に位置づけられる（※那津官家そのものとの断定は留保）。",
+      "subject": {
+        "id": "spot-hie-warehouse-site",
+        "name": "比恵遺跡（大型倉庫群）",
+        "type": "Place"
+      },
+      "predicate": "associated_with_nanotsu_miyake",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "日本書紀宣化元年「那津官家」関連拠点",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "hypothesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "536年設置記事〜7世紀後半",
+        "startYear": 536,
+        "endYear": 699,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-hie-warehouse-site",
+          "name": "比恵遺跡（大型倉庫群）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 756,
+            "endLine": 756,
+            "quote": "- **那珂・比恵遺跡群（比恵遺跡・大型倉庫群）**: 那珂・比恵台地上に展開する複合遺跡。比恵遺跡（国指定史跡）では6世紀後半〜7世紀後半の大型高床式倉庫（総柱建物）10棟と3本柱一組の柵状遺構が検出されており、『日本書紀』宣化元年（536年）条の「那津官家」に関連する王権の行政・物流拠点に位置づけられる。",
+            "passageSha256": "ffcf8fa4a6d928e54fff190c79ff115916c74602d58d04eeca8051193ec9f9df"
+          },
+          "note": "那津官家関連の行政・物流拠点としての比恵遺跡"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-hakozaki-01",
+      "statement": "筥崎宮の由緒上の創建は延長元年（923年）であり、『延喜式』神名帳に記載される名神大社（祭神：応神天皇・神功皇后・玉依姫命）である。",
+      "subject": {
+        "id": "spot-hakozaki-gu",
+        "name": "筥崎宮",
+        "type": "Place"
+      },
+      "predicate": "attested_as_myojin_taisha",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "延長元年創建・延喜式名神大社",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "延長元年（923年）〜延長5年（927年）",
+        "startYear": 923,
+        "endYear": 927,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-hakozaki-gu",
+          "name": "筥崎宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 259,
+            "endLine": 263,
+            "quote": "* 由緒上の創建は延長元年（923年）。\n\n* 祭神は応神天皇・神功皇后・玉依姫命。\n\n* 延喜式神名帳に記載される名神大社。",
+            "passageSha256": "e8ddc07d11cb1aeea81a63a2c1f6e4f137445b781edc67ee9488e475c4d3ebac"
+          },
+          "note": "延長元年創建と延喜式名神大社の律令官社位置づけ"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-hakozaki-02",
+      "statement": "筥崎宮の放生会は720年の隼人反乱鎮圧後の死者慰霊に由来する宇佐八幡宮の系譜を受け、仏教の不殺生思想と結びついて征服された側の鎮魂を祭祀に組み込んだ構造を持つ（宇佐と筥崎の成立経緯は区別する）。",
+      "subject": {
+        "id": "spot-hakozaki-gu",
+        "name": "筥崎宮",
+        "type": "Place"
+      },
+      "predicate": "incorporates_pacification_ritual",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "放生会と隼人慰霊・神仏習合系譜",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "平安期〜中世（放生会展開・923年以後）",
+        "startYear": 923,
+        "endYear": 1185,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-hakozaki-gu",
+          "name": "筥崎宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 293,
+            "endLine": 311,
+            "quote": "放生会は仏教の不殺生戒に基づく儀礼であり、宇佐八幡宮の放生会には、720年の隼人の反乱と鎮圧後の慰霊に結びつく由来が伝わる。\n\n歴史的な構造は次のように整理できる。\n\n* 隼人が中央の支配に抵抗する。\n\n* 朝廷側が軍事的に鎮圧する。\n\n* 多くの死者が生じる。\n\n* 隼人の霊を慰める必要が生じる。\n\n* 八幡信仰と仏教の不殺生思想が結びつき、放生会の由来となる。\n\nここには、征服した側の祭祀に、征服された側の死者の慰霊が組み込まれるという構造がある。\n\n子どもの頃には生き物を大切にする祭りという印象だった放生会が、実は征服と慰霊の歴史に結びついていた。\n\nただし、宇佐の放生会の由来と、筥崎宮の放生会の具体的な成立・伝播の経緯は区別する必要がある。",
+            "passageSha256": "26c41be89013b5d25a451e280ebb36425343dc54073b17ef5d5ee682ef0c9e59"
+          },
+          "note": "隼人鎮圧後の慰霊と仏教不殺生思想の放生会への統合"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-hakozaki-03",
+      "statement": "筥崎宮は文永の役（1274年）で焼失し、現存する本殿・拝殿は天文15年（1546年）大内義隆再建、楼門は文禄3年（1594年）小早川隆景造営であり、境内には朝鮮全羅南道天冠山と同種凝灰岩の蒙古軍船碇石や謡曲『唐船』ゆかりの唐船塔も残る。",
+      "subject": {
+        "id": "spot-hakozaki-gu",
+        "name": "筥崎宮",
+        "type": "Place"
+      },
+      "predicate": "rebuilt_after_mongol_invasion",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "文永の役焼失・戦国期社殿再建・蒙古碇石・唐船塔",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "文永11年〜文禄3年（1274〜1594年）",
+        "startYear": 1274,
+        "endYear": 1594,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-hakozaki-gu",
+          "name": "筥崎宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 265,
+            "endLine": 282,
+            "quote": "* 本殿・拝殿は天文15年（1546）、大内義隆による再建。\n\n* 楼門は文禄3年（1594）、小早川隆景による造営。\n\n* 石造一ノ鳥居は慶長14年（1609）、黒田長政建立。\n\n「敵国降伏」の楼門は、八幡信仰と元寇の記憶を象徴する存在である。\n\nただし、元寇当時の建築がそのまま残っているわけではなく、現在の社殿・楼門は戦国期の再建である。\n\n### 元寇の記憶\n\n境内には蒙古軍船碇石、亀山上皇御神像の原型、元寇歌曲碑などがある。\n\nこれらは異なる時代の記念物である。\n\n* 碇石：元軍船に由来するという説明がある。石材の産地推定と船由来の同定は分ける必要がある。",
+            "passageSha256": "d0cf930daad8d4fff08e2a6f3958517c77e7fdef7b920890e7a48a43550fd4ae"
+          },
+          "note": "元寇による社殿焼失、大内・小早川の戦国期再建、碇石・唐船塔"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-hakozaki-04",
+      "statement": "慶長14年（1609年）に黒田長政が石造一ノ鳥居を建立し、近代には明治期顕彰の亀山上皇御神像原型や昭和56年（1981年）建立の元寇歌曲碑が加わり、箱崎浜の真砂を用いるお潮井取りや東西末社が地域の生活信仰を担う。",
+      "subject": {
+        "id": "spot-hakozaki-gu",
+        "name": "筥崎宮",
+        "type": "Place"
+      },
+      "predicate": "accumulates_early_modern_and_modern_layers",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "慶長14年一ノ鳥居・明治近代顕彰・お潮井取り",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "慶長14年〜昭和56年（1609〜1981年）",
+        "startYear": 1609,
+        "endYear": 1981,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-hakozaki-gu",
+          "name": "筥崎宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 269,
+            "endLine": 319,
+            "quote": "* 石造一ノ鳥居は慶長14年（1609）、黒田長政建立。\n\n「敵国降伏」の楼門は、八幡信仰と元寇の記憶を象徴する存在である。\n\nただし、元寇当時の建築がそのまま残っているわけではなく、現在の社殿・楼門は戦国期の再建である。\n\n### 元寇の記憶\n\n境内には蒙古軍船碇石、亀山上皇御神像の原型、元寇歌曲碑などがある。\n\nこれらは異なる時代の記念物である。\n\n* 碇石：元軍船に由来するという説明がある。石材の産地推定と船由来の同定は分ける必要がある。\n\n* 亀山上皇御神像：明治期の元寇顕彰運動によって制作された。\n\n* 元寇歌曲碑：昭和56年（1981）建立。近代・昭和期の元寇の記憶を表す。\n\n元寇は国外からの軍事侵攻であり、国内の地域勢力が中央に抵抗した「まつろわぬもの」とは区別する。\n\n### 放生会と隼人\n\n今回、最も重要な発見の一つだった。\n\n放生会は仏教の不殺生戒に基づく儀礼であり、宇佐八幡宮の放生会には、720年の隼人の反乱と鎮圧後の慰霊に結びつく由来が伝わる。\n\n歴史的な構造は次のように整理できる。\n\n* 隼人が中央の支配に抵抗する。\n\n* 朝廷側が軍事的に鎮圧する。\n\n* 多くの死者が生じる。\n\n* 隼人の霊を慰める必要が生じる。\n\n* 八幡信仰と仏教の不殺生思想が結びつき、放生会の由来となる。\n\nここには、征服した側の祭祀に、征服された側の死者の慰霊が組み込まれるという構造がある。\n\n子どもの頃には生き物を大切にする祭りという印象だった放生会が、実は征服と慰霊の歴史に結びついていた。\n\nただし、宇佐の放生会の由来と、筥崎宮の放生会の具体的な成立・伝播の経緯は区別する必要がある。\n\n### 唐船塔・お潮井・末社\n\n* 唐船塔：謡曲『唐船』に基づく唐人祖慶官人の物語。異文化接触・捕虜・家族・帰国を描く文学的な記憶。\n\n* お潮井：箱崎浜の真砂を用いる習俗。厄除け、地鎮、農耕など生活に結びつく。\n\n* 東西末社：海上交通、農耕、商売、子育て、健康、火除けなど、地域の願いを受け止める。",
+            "passageSha256": "e2b29f709bb32f4e3c9c1b9db95e145b509a3031b07f02058099cf7a42440d2c"
+          },
+          "note": "黒田長政一ノ鳥居、近代元寇顕彰運動、生活密着型のお潮井習俗"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-ekoin-01",
+      "statement": "恵光院燈籠堂はもともと筥崎宮境内にあった仏教施設で、承元2年（1208年）建立伝承を持つ三重建物（上層に燈籠・各層に観音像）、石造十一面観音の本尊、天正15年（1587年）の豊臣秀吉・千利休茶会伝承を伝える。",
+      "subject": {
+        "id": "spot-ekoin-torodo",
+        "name": "恵光院燈籠堂",
+        "type": "Place"
+      },
+      "predicate": "originally_served_hakozaki_syncretism",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "旧筥崎宮境内の燈籠堂・石造十一面観音",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "承元2年〜天正15年（1208〜1587年）",
+        "startYear": 1208,
+        "endYear": 1587,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-ekoin-torodo",
+          "name": "恵光院燈籠堂",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 327,
+            "endLine": 335,
+            "quote": "恵光院燈籠堂は、もともと筥崎宮境内にあった仏教施設である。\n\n* 承元2年（1208）の建立伝承。\n\n* 当初は三重建物で、上層に燈籠、各層に観音像を安置したとされる。\n\n* 本尊は海中から出現したと伝わる石造十一面観音。\n\n* 1587年、豊臣秀吉を迎えた千利休の茶会が燈籠堂前で催されたという伝承。",
+            "passageSha256": "2ca5953dc48bc38f1ca962fd1eb5c9ed1c273bae1571bc769f8836fc89a97af8"
+          },
+          "note": "神仏習合時代の筥崎宮境内仏堂としての燈籠堂"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-ekoin-02",
+      "statement": "寛永年間に恵光院が建立された後、明治3年（1870年）の神仏分離・廃仏毀釈に伴い燈籠堂および筥崎宮・社坊の仏像・仏具・経文が恵光院へ移され保護された。",
+      "subject": {
+        "id": "spot-ekoin-torodo",
+        "name": "恵光院燈籠堂",
+        "type": "Place"
+      },
+      "predicate": "relocated_and_preserved_under_shinbutsu_bunri",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "寛永建立と明治3年神仏分離移築保護",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "寛永年間〜明治3年（1624〜1870年）",
+        "startYear": 1624,
+        "endYear": 1870,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-ekoin-torodo",
+          "name": "恵光院燈籠堂",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 337,
+            "endLine": 343,
+            "quote": "* 明治3年（1870）、神仏分離に伴い筥崎宮境内から恵光院へ移された。\n\n明治初期の廃仏毀釈の際には、筥崎宮や社坊にあった仏像・仏具・経文・仏画などが恵光院へ移され、保護された。\n\nここは、神仏習合時代の筥崎宮の姿を現在に伝える場所である。\n\n筥崎宮の放生会と仏教の不殺生思想、神社境内にあった燈籠堂、そして明治の神仏分離を合わせて考えると、神社と寺院の関係が制度によって大きく組み替えられたことが分かる。",
+            "passageSha256": "7f3308e4ccdfbc6da2e22a9189c61a1bbd36f06bb75d399e2eacec91ecf90868"
+          },
+          "note": "明治3年神仏分離による燈籠堂移築と筥崎宮仏教資料保護"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-najima-jinja-01",
+      "statement": "名島神社は宗像三柱姫大神を祀り、もともと神宮ヶ峯山頂にあったが戦国時代の天正16年（1588年）に小早川隆景の名島城築城に伴い現在地の海辺へ移され、神仏習合・本地垂迹思想のもと「名島弁財天社」と称された（社伝には神功皇后伝承を含む）。",
+      "subject": {
+        "id": "spot-najima-jinja",
+        "name": "名島神社",
+        "type": "Place"
+      },
+      "predicate": "relocated_with_castle_and_syncretism",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "1588年神宮ヶ峯からの移転と名島弁財天社",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "戦国末期（天正16年／1588年移転）",
+        "startYear": 1588,
+        "endYear": 1600,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-najima-jinja",
+          "name": "名島神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 353,
+            "endLine": 390,
+            "quote": "祭神は宗像三柱姫大神。\n\n由緒では、仲哀天皇9年、神功皇后の三韓征伐に際して当地で宗像三女神を祀り、戦勝を祈願したことが起源とされる。\n\nまた、後世には宗像三女神を弁財天の本地仏とし、名島弁財天と称した。\n\n明治維新の神仏分離によって名島神社と改称された。\n\nここで重要なのは、神社の由緒に神功皇后伝承がある一方、宗像三女神という地域の神格が祭祀の中心に置かれていることだ。\n\n神功皇后の遠征をそのまま史実として扱うのではなく、地域の神が後世の神話体系にどう組み込まれたかを考える。\n\n### 海岸に展開する伝承\n\n『名島神社之圖』には、神功皇后に関係する地名・自然物が記されていた。\n\n| 場所  | 伝承                        |\n| --- | ------------------------- |\n| 帆柱石 | 神功皇后の船の帆柱が石化した            |\n| 繫岩  | 船を繫いだ岩                    |\n| 艫ノ石 | 神功皇后が船に乗った場所              |\n| 妙見嶋 | 兵器を納めた場所                  |\n| 皆打濱 | 帰還した兵士たちの逸話に由来する地名        |\n| 相宜亭 | 名島城二の丸跡の茶亭。周辺の山・海・島を見渡す場所 |\n\n帆柱石は、地質学的には約3,500万年前の珪化木であり、国天然記念物である。\n\n自然物としての地質学的事実と、神功皇后の物語が結びついている。\n\nこのように、名島では神社の由緒だけでなく、海岸の岩や島、浜にまで神話的な意味が付与されている。\n\n### 神宮ヶ峯から海辺へ\n\n名島神社は、もともと神宮ヶ峯山頂にあったとされる。\n\n天正16年（1588）、小早川隆景が名島城を築く際に、現在地へ移転した。\n\nこれは、城郭建設によって既存の祭祀空間が移動した事例として重要である。",
+            "passageSha256": "0d953b4222449e1abc98009499ab784be39b7d02f7b71313269e93e206506a0b"
+          },
+          "note": "名島城築城による祭祀空間移転と宗像三女神＝弁財天の神仏習合"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-najima-jinja-02",
+      "statement": "銅版絵図碑『名島神社之圖』には海岸の帆柱石・繫岩・艫ノ石・妙見嶋・皆打濱・相宜亭など神功皇后伝承地が記され、国天然記念物「名島帆柱石」は約3,500万年前の珪化木として自然物と神話伝承が結合している。",
+      "subject": {
+        "id": "spot-najima-jinja",
+        "name": "名島神社",
+        "type": "Place"
+      },
+      "predicate": "links_geological_landmark_to_legend",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "名島帆柱石（約3,500万年前珪化木）と海浜伝承群",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "近世絵図伝承〜現代国天然記念物確認",
+        "startYear": 1700,
+        "endYear": 1990,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-najima-jinja",
+          "name": "名島神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 367,
+            "endLine": 382,
+            "quote": "『名島神社之圖』には、神功皇后に関係する地名・自然物が記されていた。\n\n| 場所  | 伝承                        |\n| --- | ------------------------- |\n| 帆柱石 | 神功皇后の船の帆柱が石化した            |\n| 繫岩  | 船を繫いだ岩                    |\n| 艫ノ石 | 神功皇后が船に乗った場所              |\n| 妙見嶋 | 兵器を納めた場所                  |\n| 皆打濱 | 帰還した兵士たちの逸話に由来する地名        |\n| 相宜亭 | 名島城二の丸跡の茶亭。周辺の山・海・島を見渡す場所 |\n\n帆柱石は、地質学的には約3,500万年前の珪化木であり、国天然記念物である。\n\n自然物としての地質学的事実と、神功皇后の物語が結びついている。\n\nこのように、名島では神社の由緒だけでなく、海岸の岩や島、浜にまで神話的な意味が付与されている。",
+            "passageSha256": "ea1dcabf9323c974d348aad295f4b477e437afd86a3d83b3dae68d1fbfe7e107"
+          },
+          "note": "『名島神社之圖』と名島海岸の天然記念物珪化木（帆柱石）"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-najima-jinja-03",
+      "statement": "明治維新の神仏分離令により、名島弁財天社は「名島神社」と改称され、弁才天尊像と神社祭祀が制度的に分離された。",
+      "subject": {
+        "id": "spot-najima-jinja",
+        "name": "名島神社",
+        "type": "Place"
+      },
+      "predicate": "renamed_under_meiji_separation",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "明治神仏分離による名島神社改称",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "明治初年〜明治7年（1868〜1874年）",
+        "startYear": 1868,
+        "endYear": 1874,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-najima-jinja",
+          "name": "名島神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 359,
+            "endLine": 359,
+            "quote": "明治維新の神仏分離によって名島神社と改称された。",
+            "passageSha256": "a345a952b7f117fdec9978ce4e9998f18e3848754e40618d53d8c21847f92427"
+          },
+          "note": "明治神仏分離における名島弁財天社からの復古・分離"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-najima-kofun-01",
+      "statement": "名島小学校近くの丘陵にあった名島古墳は古墳時代初期の前方後円墳で、三角縁神獣鏡・鉄剣・土器・赤色顔料片が出土した（ただし鏡のみで被葬者とヤマト王権の政治的従属関係は断定不可）。",
+      "subject": {
+        "id": "spot-najima-kofun",
+        "name": "名島古墳",
+        "type": "Place"
+      },
+      "predicate": "yields_early_kofun_mirror",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "初期前方後円墳・三角縁神獣鏡・鉄剣",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代前期（4世紀前半頃）",
+        "startYear": 300,
+        "endYear": 360,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-najima-kofun",
+          "name": "名島古墳",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 398,
+            "endLine": 414,
+            "quote": "名島小学校近くの丘陵に初期の前方後円墳があった。\n\n確認された副葬品は、\n\n* 三角縁神獣鏡\n\n* 鉄剣\n\n* 土器\n\n* 赤色顔料片\n\nなど。\n\n福岡平野の地域首長層と、古墳時代初期の広域政治秩序との関係を考える資料である。\n\nただし、鏡の存在だけで被葬者の政治的所属やヤマト王権との関係を断定できない。",
+            "passageSha256": "fb8ab44b50e262d62c6ebaa7445dad9c9dfeb1a9076a788b173b515acce35a96"
+          },
+          "note": "多々良川河口丘陵の出現期・前期前方後円墳と三角縁神獣鏡出土"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-najima-castle-01",
+      "statement": "名島南側の多々良浜周辺は博多湾岸の要衝として、元寇防塁、建武3年（1336年）の足利尊氏と菊池武敏の合戦、永禄12年（1569年）の戦国大名間の対陣と異なる時代の戦場となった。",
+      "subject": {
+        "id": "spot-najima-castle-ruins",
+        "name": "名島城跡",
+        "type": "Place"
+      },
+      "predicate": "served_as_medieval_battlefield_and_defense",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "元寇防塁・多々良浜の合戦（1336/1569）",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "鎌倉後期〜戦国期（1274〜1569年）",
+        "startYear": 1274,
+        "endYear": 1569,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-najima-castle-ruins",
+          "name": "名島城跡",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 418,
+            "endLine": 430,
+            "quote": "名島の南側に広がる多々良浜は、博多湾岸の交通・経済的な要衝だった。\n\n* 元寇後：博多湾岸に防塁が築かれる。\n\n* 建武3年（1336）：足利尊氏と菊池武敏が多々良浜で戦う。\n\n* 永禄12年（1569）：毛利氏と大友氏が多々良浜を挟んで対陣。\n\nそれぞれ異なる政治的背景を持つ戦いである。\n\n元寇は国外からの侵攻、建武期は政権をめぐる武士勢力の争い、戦国期は大名間の勢力争いであり、これらを一括して「まつろわぬもの」とは呼ばない。\n\n共通するのは、博多湾岸の交通・経済的価値が、異なる時代の政治勢力にとって重要だったことだ。",
+            "passageSha256": "0ce177f88709794de5be0e380b86f817aba854bc1014491cec9525073373991d"
+          },
+          "note": "元寇防塁・建武3年多々良浜合戦・永禄12年対陣の歴史的区別"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-najima-castle-02",
+      "statement": "名島城は戦国時代の天正16年（1588年）に小早川隆景が築城を開始し、1590年代の朝鮮出兵で名護屋城への補給基地となった織豊系城郭であり、2008年第6次調査により本丸東側のL字石垣（勾配約70度）と幅2〜3mの裏込め・大手口構造が確認された。",
+      "subject": {
+        "id": "spot-najima-castle-ruins",
+        "name": "名島城跡",
+        "type": "Place"
+      },
+      "predicate": "built_as_shokuho_supply_fortress",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "1588年小早川隆景築城・本丸大手口L字石垣と裏込め",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "天正16年〜慶長5年（1588〜1600年）",
+        "startYear": 1588,
+        "endYear": 1600,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-najima-castle-ruins",
+          "name": "名島城跡",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 434,
+            "endLine": 474,
+            "quote": "天正16年（1588）、小早川隆景が名島城の築城を開始。\n\n* 東西約750m\n\n* 南北約250～400m\n\n* 三の丸・二の丸・本丸を連続して配置\n\n* 東・北・西を海に囲まれる\n\n* 南側は多々良川につながる堀割\n\n名島城は、豊臣政権による九州支配の拠点だった。\n\n文禄・慶長の役では、名護屋城へ向かう軍勢の物資・人員を支える補給基地として機能した。\n\n### 発掘調査で分かった名島城\n\n従来は「名島引け」によって城の痕跡がほとんど失われたと考えられていた。\n\nしかし、2008年の第6次調査などで、本丸東側の石垣と大手口の構造が確認された。\n\n* 石垣は南北約19m。\n\n* 南端でL字状に折れ、東西方向に7m以上続く。\n\n* 石垣の勾配は約70度。\n\n* 背面に幅2～3mの裏込めが存在。\n\n* 石垣前面には整地面と側溝。\n\n* 本丸から一段下がった通路。\n\n* 石垣上部には瓦葺き建物が存在した可能性。\n\n裏込めは、石垣と斜面の間に礫を詰める構造で、排水機能を担っていた。\n\n名島城は、織田・豊臣期に発展した織豊系城郭の特徴を持ち、九州では貴重な遺構である。\n\n「名島引け」に伴う石材の流出なのか、廃城時の意図的な破壊なのかは、まだ確定できない。",
+            "passageSha256": "faefa521d608480c1d3a47e7215be037e5c4798219b22367466f1dee766f269a"
+          },
+          "note": "織豊系城郭名島城と2008年第6次発掘調査石垣・排水裏込め構造"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-najima-castle-03",
+      "statement": "慶長5年（1600年）の黒田長政筑前入国・福岡城築城に伴い「名島引け」で資材が移されたと伝わり、近代には1920年名島火力発電所・1929年名島水上飛行場・1933年名島橋が置かれ近代公共事業・交通の拠点が続いた。",
+      "subject": {
+        "id": "spot-najima-castle-ruins",
+        "name": "名島城跡",
+        "type": "Place"
+      },
+      "predicate": "reused_and_modernized_as_infrastructure_hub",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "名島引けと近代発電所・水上飛行場・名島橋",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "慶長5年〜昭和35年（1600〜1960年）",
+        "startYear": 1600,
+        "endYear": 1960,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-najima-castle-ruins",
+          "name": "名島城跡",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 478,
+            "endLine": 498,
+            "quote": "慶長5年（1600）、黒田長政が筑前に入国。福岡城の築城に伴い、名島城の建物や石垣などが移されたと伝わる。\n\n名島城は廃城になっただけではなく、福岡城の建設資材として再利用された可能性がある。\n\n### 近代の名島\n\n名島の歴史は近代にも続く。\n\n* 1920年：名島火力発電所操業開始。\n\n* 1929年：名島水上飛行場完成。\n\n* 1931年：リンドバーグ飛来。\n\n* 1933年：名島橋完成、国道3号整備。\n\n* 1936年：雁ノ巣飛行場開場に伴い名島水上飛行場閉鎖。\n\n* 1960年：名島火力発電所廃止。\n\n古代から近代まで、名島は海上交通・軍事・産業の拠点として利用され続けた。",
+            "passageSha256": "f0799e5a544e6de85e18dfcffde989f00a3213934513ae0431fe9358b80b3071"
+          },
+          "note": "黒田長政の福岡城資材移転と大正・昭和期のインフラ重層"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-soeiji-01",
+      "statement": "天台宗向春山宗栄寺は貞和7年（1351年）・応永年間の福岡市指定文化財「梵字板碑」を伝え、江戸時代までは名島弁才天宮の別当寺・神宮寺の末寺として位置づけられていた。",
+      "subject": {
+        "id": "spot-soei-ji-najima-benzaiten",
+        "name": "宗栄寺（名島弁財天）",
+        "type": "Place"
+      },
+      "predicate": "preserves_medieval_itabi_and_tendai_lineage",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "貞和7年・応永梵字板碑と神宮寺末寺体制",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "貞和7年〜江戸初頭（1351〜1600年）",
+        "startYear": 1351,
+        "endYear": 1600,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-soei-ji-najima-benzaiten",
+          "name": "宗栄寺（名島弁財天）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 528,
+            "endLine": 534,
+            "quote": "江戸時代まで\n\n* 名島に弁才天宮が存在。\n\n* 神宮寺が別当寺として関係。\n\n* 宗栄寺は神宮寺の末寺だった。",
+            "passageSha256": "87775d9adfcf53884fa768f78b1925b9bb70378aae0e6b30b4d85c106c1028b8"
+          },
+          "note": "名島弁才天の旧神宮寺・末寺体制および中世梵字板碑（補遺に詳記）"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-soeiji-02",
+      "statement": "江戸時代前期の寛永15年（1638年）、島原・天草一揆で戦死した福岡藩将・岡田半左衛門利良父子を弔うため名島の古塁（廃城名島城）の麓に建立され、本尊は薬師瑠璃光如来・別本尊は弁才天である。",
+      "subject": {
+        "id": "spot-soei-ji-najima-benzaiten",
+        "name": "宗栄寺（名島弁財天）",
+        "type": "Place"
+      },
+      "predicate": "founded_for_shimabara_war_dead_memorial",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "寛永15年岡田半左衛門利良父子戦死供養と宗栄寺建立",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "江戸時代前期（寛永15年／1638年建立）",
+        "startYear": 1638,
+        "endYear": 1660,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-soei-ji-najima-benzaiten",
+          "name": "宗栄寺（名島弁財天）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 508,
+            "endLine": 522,
+            "quote": "宗栄寺の解説板によると、宗栄寺の本尊は薬師瑠璃光如来、別本尊は弁才天である。\n\n### 宗栄寺の成立\n\n寛永15年（1638）、島原・天草一揆の戦いで、福岡藩の将・岡田半左衛門利良とその子・佐右衛門が戦死した。\n\n利良の妻は二人の菩提を弔うため尼となり、父子の遺品を名島の古塁の麓に納めて精舎を建てた。\n\n比叡山で修行していた心性坊俊道を招き、開基としたのが宗栄寺である。\n\n妻の追号「宗栄」が寺名になったと説明されている。\n\nここでいう名島の古塁は、廃城となった名島城跡を指すと考えられる。\n\nつまり、名島城跡は戦国末期の軍事拠点から、江戸時代前期には戦死者を弔う場所へと意味を変えていた。",
+            "passageSha256": "10dec07d54085095508f36c24d5b52702449bc26d1904c3cce57a9ff9bfaae2e"
+          },
+          "note": "宗栄寺解説板に基づく創建由来と廃城跡の供養空間化"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-20261205-soeiji-03",
+      "statement": "明治初年の神仏分離令で神宮寺が廃寺となり弁才天尊が没収・転々とした後、明治7年（1874年）1月に名島地区民の強い要請と運動により名島へ還御し、宗栄寺が別当寺として現在も鳥居の奥のお堂で祀り続けている。",
+      "subject": {
+        "id": "spot-soei-ji-najima-benzaiten",
+        "name": "宗栄寺（名島弁財天）",
+        "type": "Place"
+      },
+      "predicate": "restored_benzaiten_through_resident_petition",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "明治7年地域住民運動による弁才天還御",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "明治初年〜明治7年（1868〜1874年）",
+        "startYear": 1868,
+        "endYear": 1874,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-soei-ji-najima-benzaiten",
+          "name": "宗栄寺（名島弁財天）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-cf925f4d8de8f21a",
+            "documentSha256": "cf925f4d8de8f21a0420f28296fe60f89228f1dc002a0983beae8f1f5a94140e",
+            "startLine": 536,
+            "endLine": 554,
+            "quote": "明治初年\n\n* 神仏分離令によって神宮寺が廃寺。\n\n* 弁才天社は名島神社となる。\n\n* 弁才天尊は没収され、博多・芦屋などを転々とした。\n\n明治7年（1874）1月\n\n* 名島地区民の強い要請と運動によって弁才天尊が名島へ戻る。\n\n* 宗栄寺が別当寺となり、現在まで祀り続けている。\n\nこれは、神仏分離によって地域の信仰対象が一度失われ、その後、地域住民の運動によって取り戻されたという歴史である。\n\n名島神社と宗栄寺は、現在は別々の宗教施設だが、かつての名島弁才天という一体の祭祀空間の歴史を共有している。\n\nこの事実は、今回の探索の中でも特に重要な発見である。",
+            "passageSha256": "8e214dcfb96cce4da8898dc1036698a2a87433bcd5a0842f8352587304d0bd8b"
+          },
+          "note": "神仏分離による没収と明治7年1月住民還御運動・鳥居の奥のお堂配置"
+        }
+      ],
+      "createdAt": "2026-12-05T12:00:00Z"
     }
   ]
 }

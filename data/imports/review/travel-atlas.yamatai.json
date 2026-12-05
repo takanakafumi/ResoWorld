@@ -627,6 +627,31 @@
       "connectionIds": [
         "itinerary-homan-kamado-2026-11-29"
       ]
+    },
+    {
+      "id": "journey-fukuoka-east-hakata-bay-2026-12-05",
+      "label": "2026-12-05 福岡平野東部・博多湾岸探索（金隈・今里・諸岡・那珂・比恵・筥崎・名島）",
+      "documentIds": [
+        "document-cf925f4d8de8f21a"
+      ],
+      "spotIds": [
+        "spot-kanenokuma-homan-gu",
+        "spot-kanenokuma-ruins",
+        "spot-imazato-fudo-kofun",
+        "spot-shinmei-daijingu-kyushu",
+        "spot-morooka-b-hachimangu",
+        "spot-naka-hachiman-kofun",
+        "spot-hie-warehouse-site",
+        "spot-hakozaki-gu",
+        "spot-ekoin-torodo",
+        "spot-najima-jinja",
+        "spot-najima-kofun",
+        "spot-najima-castle-ruins",
+        "spot-soei-ji-najima-benzaiten"
+      ],
+      "connectionIds": [
+        "itinerary-fukuoka-east-hakata-bay-2026-12-05"
+      ]
     }
   ],
   "spots": [
@@ -5208,6 +5233,275 @@
         "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字太宰府",
         "verifiedAt": "2026-12-05"
       }
+    },
+    {
+      "id": "spot-kanenokuma-homan-gu",
+      "name": "金隈宝満宮",
+      "region": "福岡県・福岡市博多区",
+      "kind": "神社・村社合祀",
+      "siteCategory": "shrine",
+      "latitude": 33.564308,
+      "longitude": 130.470764,
+      "claimIds": [
+        "claim-20261205-kanenokuma-homan-01",
+        "claim-20261205-kanenokuma-homan-02"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市博多区金の隈一丁目８番",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-kanenokuma-ruins",
+      "name": "金隈遺跡（カメ棺展示館）",
+      "region": "福岡県・福岡市博多区",
+      "kind": "弥生墓地遺跡",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.562301,
+      "longitude": 130.472184,
+      "claimIds": [
+        "claim-20261205-kanenokuma-ruins-01",
+        "claim-20261205-kanenokuma-ruins-02",
+        "claim-20261205-kanenokuma-ruins-03"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 金隈遺跡",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-imazato-fudo-kofun",
+      "name": "今里不動古墳",
+      "region": "福岡県・福岡市博多区",
+      "kind": "古墳・石室信仰空間",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.554103,
+      "longitude": 130.478758,
+      "claimIds": [
+        "claim-20261205-imazato-fudo-01",
+        "claim-20261205-imazato-fudo-02",
+        "claim-20261205-imazato-fudo-03"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "heritage-db",
+        "reference": "福岡市指定史跡 今里不動古墳（福岡市博多区大字金隈2-2）",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-shinmei-daijingu-kyushu",
+      "name": "神命大神宮 九州別宮",
+      "region": "福岡県・福岡市博多区",
+      "kind": "現代宗教施設",
+      "siteCategory": "modern_religious",
+      "latitude": 33.55278,
+      "longitude": 130.466965,
+      "claimIds": [
+        "claim-20261205-shinmei-daijingu-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市博多区井相田二丁目１１番２８号",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-morooka-b-hachimangu",
+      "name": "諸岡B遺跡・諸岡八幡宮",
+      "region": "福岡県・福岡市博多区",
+      "kind": "遺跡・神社",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.558655,
+      "longitude": 130.449463,
+      "claimIds": [
+        "claim-20261205-morooka-01",
+        "claim-20261205-morooka-02",
+        "claim-20261205-morooka-03",
+        "claim-20261205-morooka-04"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市博多区諸岡四丁目４番６号",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-naka-hachiman-kofun",
+      "name": "那珂八幡古墳・那珂八幡宮",
+      "region": "福岡県・福岡市博多区",
+      "kind": "前方後円墳・神社",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.57077,
+      "longitude": 130.43541,
+      "claimIds": [
+        "claim-20261205-naka-hachiman-01",
+        "claim-20261205-naka-hachiman-02",
+        "claim-20261205-naka-hachiman-03",
+        "claim-20261205-naka-hachiman-04"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市博多区那珂一丁目４４番",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-hie-warehouse-site",
+      "name": "比恵遺跡（大型倉庫群）",
+      "region": "福岡県・福岡市博多区",
+      "kind": "古代官衙遺跡",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.578017,
+      "longitude": 130.426647,
+      "claimIds": [
+        "claim-20261205-hie-01",
+        "claim-20261205-hie-02"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 比恵遺跡",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-hakozaki-gu",
+      "name": "筥崎宮",
+      "region": "福岡県・福岡市東区",
+      "kind": "神社・筑前国一宮",
+      "siteCategory": "shrine",
+      "latitude": 33.6144,
+      "longitude": 130.42349,
+      "claimIds": [
+        "claim-20261205-hakozaki-01",
+        "claim-20261205-hakozaki-02",
+        "claim-20261205-hakozaki-03",
+        "claim-20261205-hakozaki-04"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 筥崎宮",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-ekoin-torodo",
+      "name": "恵光院燈籠堂",
+      "region": "福岡県・福岡市東区",
+      "kind": "寺院・旧筥崎宮仏教施設",
+      "siteCategory": "temple",
+      "latitude": 33.614601,
+      "longitude": 130.421249,
+      "claimIds": [
+        "claim-20261205-ekoin-01",
+        "claim-20261205-ekoin-02"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市東区馬出五丁目３６番３５号",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-najima-jinja",
+      "name": "名島神社",
+      "region": "福岡県・福岡市東区",
+      "kind": "神社・天然記念物",
+      "siteCategory": "shrine",
+      "latitude": 33.645184,
+      "longitude": 130.42305,
+      "claimIds": [
+        "claim-20261205-najima-jinja-01",
+        "claim-20261205-najima-jinja-02",
+        "claim-20261205-najima-jinja-03"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市東区名島一丁目２６番１号",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-najima-kofun",
+      "name": "名島古墳",
+      "region": "福岡県・福岡市東区",
+      "kind": "前方後円墳",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.640179,
+      "longitude": 130.431168,
+      "claimIds": [
+        "claim-20261205-najima-kofun-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市東区名島四丁目",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-najima-castle-ruins",
+      "name": "名島城跡",
+      "region": "福岡県・福岡市東区",
+      "kind": "城跡・史跡",
+      "siteCategory": "historic_site",
+      "latitude": 33.645863,
+      "longitude": 130.423325,
+      "claimIds": [
+        "claim-20261205-najima-castle-01",
+        "claim-20261205-najima-castle-02",
+        "claim-20261205-najima-castle-03"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市東区名島一丁目１５番",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-soei-ji-najima-benzaiten",
+      "name": "宗栄寺（名島弁財天）",
+      "region": "福岡県・福岡市東区",
+      "kind": "寺院・弁財天信仰",
+      "siteCategory": "temple",
+      "latitude": 33.64463,
+      "longitude": 130.422653,
+      "claimIds": [
+        "claim-20261205-soeiji-01",
+        "claim-20261205-soeiji-02",
+        "claim-20261205-soeiji-03"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市東区名島一丁目２５番",
+        "verifiedAt": "2026-12-05"
+      }
     }
   ],
   "connections": [
@@ -9568,6 +9862,99 @@
             "claim-homan-kongobyoekutsu-cave-worship",
             "claim-homan-jogu-summit-sanctuary",
             "claim-mikasa-no-yu-post-climb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "itinerary-fukuoka-east-hakata-bay-2026-12-05",
+      "connectionKind": "itinerary",
+      "initialStatus": "confirmed",
+      "eyebrow": "現地踏査行程 · 2026-12-05",
+      "title": "福岡平野東部・博多湾岸探索行程（金隈・今里・諸岡・那珂・比恵・筥崎・名島）",
+      "summary": "月隈丘陵〜御笠川・那珂川中流域の弥生・古墳墓域から博多湾岸の古代官社・戦国城郭・神仏分離寺院（筥崎宮⇔恵光院、名島神社⇔宗栄寺）までを辿った現地踏査行程。",
+      "spotIds": [
+        "spot-kanenokuma-homan-gu",
+        "spot-kanenokuma-ruins",
+        "spot-imazato-fudo-kofun",
+        "spot-shinmei-daijingu-kyushu",
+        "spot-morooka-b-hachimangu",
+        "spot-naka-hachiman-kofun",
+        "spot-hie-warehouse-site",
+        "spot-hakozaki-gu",
+        "spot-ekoin-torodo",
+        "spot-najima-jinja",
+        "spot-najima-kofun",
+        "spot-najima-castle-ruins",
+        "spot-soei-ji-najima-benzaiten"
+      ],
+      "claimIds": [
+        "claim-20261205-kanenokuma-homan-01",
+        "claim-20261205-kanenokuma-ruins-01",
+        "claim-20261205-imazato-fudo-01",
+        "claim-20261205-shinmei-daijingu-01",
+        "claim-20261205-morooka-01",
+        "claim-20261205-naka-hachiman-01",
+        "claim-20261205-hie-01",
+        "claim-20261205-hakozaki-01",
+        "claim-20261205-ekoin-01",
+        "claim-20261205-najima-jinja-01",
+        "claim-20261205-najima-kofun-01",
+        "claim-20261205-najima-castle-01",
+        "claim-20261205-soeiji-01"
+      ],
+      "concepts": [
+        "福岡平野弥生墓域比較",
+        "地域首長墓と那津官家仮説",
+        "神功皇后伝承・海域祭祀",
+        "明治神仏分離と地域信仰継承"
+      ],
+      "facets": [
+        {
+          "id": "itinerary",
+          "label": "現地訪問行程",
+          "weight": 4
+        }
+      ],
+      "lensId": "itinerary",
+      "topicId": null,
+      "displayMode": "line",
+      "eras": [
+        {
+          "id": "era-fukuoka-east-hakata-bay-2026-12-05",
+          "label": "2026-12-05 現地踏査（弥生〜近現代）",
+          "range": "2026-12-05",
+          "mapLabel": "2026-12-05 踏査ルート（13地点）",
+          "mapLayer": "present",
+          "spotIds": [
+            "spot-kanenokuma-homan-gu",
+            "spot-kanenokuma-ruins",
+            "spot-imazato-fudo-kofun",
+            "spot-shinmei-daijingu-kyushu",
+            "spot-morooka-b-hachimangu",
+            "spot-naka-hachiman-kofun",
+            "spot-hie-warehouse-site",
+            "spot-hakozaki-gu",
+            "spot-ekoin-torodo",
+            "spot-najima-jinja",
+            "spot-najima-kofun",
+            "spot-najima-castle-ruins",
+            "spot-soei-ji-najima-benzaiten"
+          ],
+          "claimIds": [
+            "claim-20261205-kanenokuma-homan-01",
+            "claim-20261205-kanenokuma-ruins-01",
+            "claim-20261205-imazato-fudo-01",
+            "claim-20261205-shinmei-daijingu-01",
+            "claim-20261205-morooka-01",
+            "claim-20261205-naka-hachiman-01",
+            "claim-20261205-hie-01",
+            "claim-20261205-hakozaki-01",
+            "claim-20261205-ekoin-01",
+            "claim-20261205-najima-jinja-01",
+            "claim-20261205-najima-kofun-01",
+            "claim-20261205-najima-castle-01",
+            "claim-20261205-soeiji-01"
           ]
         }
       ]

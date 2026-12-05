@@ -121,6 +121,16 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       note: "戸上神社海中神像伝承、山頂上宮祭祀、大里宿参勤交代海陸交通安全祈願",
       reviewStatus: "reviewed",
     },
+    {
+      id: "najima-jinja-official",
+      kind: "modern-reference",
+      title: "名島神社 由緒・名島神社之圖・2026年12月5日探索記録",
+      publisher: "名島神社",
+      url: "https://najima-jinja.com/",
+      retrievedAt: "2026-12-05",
+      locator: "宗像三柱姫大神・神功皇后三韓遠征祈願伝承・名島帆柱石（約3,500万年前珪化木・国天然記念物）・天正16年名島城築城移転",
+      reviewStatus: "reviewed",
+    },
   ],
   viewpoints: [
     {
@@ -228,7 +238,27 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       label: "筥崎宮",
       aliases: ["筥崎宮", "博多 筥崎宮", "筑前国一之宮 筥崎宮"],
       description: "福岡県福岡市東区箱崎。筑前国一之宮・日本三大八幡宮。応神天皇誕生時の胞衣を納めた筥を埋めた『筥松』に由来し、延長元年（923年）に穂波郡・大分宮から遷座した歴史を持つ。",
-      coordinates: { latitude: 33.6150, longitude: 130.4225 },
+      primarySpotId: "spot-hakozaki-gu",
+      coordinates: { latitude: 33.6144, longitude: 130.42349 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "国土地理院ジオコーダ 筥崎宮",
+        verifiedAt: "2026-12-05",
+      },
+    },
+    {
+      id: "najima-jinja",
+      kind: "place",
+      label: "名島神社",
+      aliases: ["名島神社", "名島帆柱石"],
+      description: "福岡県福岡市東区名島1丁目26-1（旧名島弁財天社）。仲哀天皇9年・神功皇后の三韓遠征に際し宗像三柱姫大神を祀り戦勝を祈願した伝承と、海岸の帆柱石（約3,500万年前珪化木・国天然記念物）・繫岩等の海上祭祀伝承群を伝える。天正16年（1588年）名島城築城に伴い神宮ヶ峯から海辺へ移転。",
+      primarySpotId: "spot-najima-jinja",
+      coordinates: { latitude: 33.645184, longitude: 130.42305 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "国土地理院ジオコーダ 福岡県福岡市東区名島一丁目２６番１号",
+        verifiedAt: "2026-12-05",
+      },
     },
     {
       id: "miyajidake-shrine",
@@ -868,6 +898,19 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "宇美（応神天皇御降誕地）から米の山峠・律令古官道（伏見駅）を経て大分宮・撃鼓神社へ連なる神功皇后伝承と八幡信仰内陸回廊。",
     },
+    {
+      id: "jingu-037",
+      subjectId: "jingu-kogo",
+      predicate: "associated_with",
+      objectId: "najima-jinja",
+      relationFamily: "association",
+      nature: "reviewed-reference",
+      viewpointIds: ["jingu-chikushi-spatial-view", "jingu-oracle-lineage-view"],
+      sourceIds: ["najima-jinja-official", "nihon-shoki-jingu"],
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "名島神社由緒・『名島神社之圖』における神功皇后の三韓遠征祈願・宗像三女神勧請、および海岸の帆柱石（約3,500万年前珪化木・国天然記念物）・繫岩・艫ノ石・妙見嶋伝承群。",
+    },
   ],
   presets: [
     {
@@ -896,6 +939,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
         "umi-obiegaura-okumiya",
         "daibu-hachimangu",
         "hakozaki-gu",
+        "najima-jinja",
         "miyajidake-shrine",
         "onamuchi-shrine",
         "sumiyoshi-shrine-nagato",
@@ -912,7 +956,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
           id: "jingu-chikushi-birth-corridor",
           label: "神功皇后・筑紫八幡誕生回廊",
           description:
-            "橿日宮（香椎宮・古宮大明神社）・香椎潟（御島神社・濱男神社）での沙庭神託・みづら結いから、久山・山田邑斎宮と審神者神社・伊野天照皇大神宮、古賀・小山田斎宮と皇石宮、応神天皇御降誕地・宇美八幡宮、御胞衣を洗った奥宮・御胞衣ヶ浦、筥崎宮元宮の大分八幡宮、胞衣を納めた筥崎宮、渡海祈願の宮地嶽神社、戦勝祈願の大己貴神社を結ぶ筑紫の聖地回廊。",
+            "橿日宮（香椎宮・古宮大明神社）・香椎潟（御島神社・濱男神社）・名島神社での沙庭神託と三女神奉斎から、久山・山田邑斎宮と審神者神社・伊野天照皇大神宮、古賀・小山田斎宮と皇石宮、応神天皇御降誕地・宇美八幡宮、御胞衣を洗った奥宮・御胞衣ヶ浦、筥崎宮元宮の大分八幡宮、胞衣を納めた筥崎宮、渡海祈願の宮地嶽神社、戦勝祈願の大己貴神社を結ぶ筑紫の聖地回廊。",
           displayMode: "focus-only",
           epistemicRole: "canonical_itinerary",
           contextEntityIds: ["chuai-tenno", "jingu-kogo", "ojin-tenno", "takenouchi-no-sukune", "nakatomi-ikatsuomi"],
@@ -930,6 +974,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "umi-obiegaura-okumiya",
             "daibu-hachimangu",
             "hakozaki-gu",
+            "najima-jinja",
             "miyajidake-shrine",
             "onamuchi-shrine",
           ],
@@ -947,6 +992,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "umi-obiegaura-okumiya": "umi-obiegaura-okumiya",
             "daibu-hachimangu": "daibu-hachimangu",
             "hakozaki-gu": "hakozaki-gu",
+            "najima-jinja": "najima-jinja",
             "miyajidake-shrine": "miyajidake-shrine",
             "onamuchi-shrine": "onamuchi-shrine",
           },
@@ -967,6 +1013,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "jingu-026",
             "jingu-035",
             "jingu-036",
+            "jingu-037",
             "jingu-009",
             "jingu-010",
             "jingu-011",
@@ -1012,6 +1059,10 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "hakozaki-gu": {
               question: "博多湾奥に鎮座する筥崎宮は、応神天皇の胞衣伝承（筥松）と元寇（蒙古襲来）国家鎮護の歴史をどのように重ね合わせてきたか？",
               reason: "筑前国一之宮・日本三大八幡宮。応神天皇誕生時の胞衣を納めた筥を埋めた地に創建され、『敵国降伏』の扁額を掲げる武神・国家鎮護の大社。",
+            },
+            "najima-jinja": {
+              question: "名島神社はなぜ宗像三女神の海浜伝承（帆柱石・繫岩等）と天正16年の名島城築城移転・名島弁財天の神仏分離を重ね持つのか？",
+              reason: "地域の神（宗像三女神）と約3,500万年前の珪化木「帆柱石」が神功皇后伝承と結合し、さらに戦国築城移転と明治神仏分離による空間再編を伝える好例であるため。",
             },
             "miyajidake-shrine": {
               question: "玄界灘の夕陽に向かって真っ直ぐ伸びる『光の道』と国宝巨石古墳を持つ宮地嶽神社は、神功皇后の渡海祈願とどう結びついているか？",

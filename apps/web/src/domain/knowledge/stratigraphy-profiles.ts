@@ -2,6 +2,7 @@ import type { SacredSiteStratigraphyProfile } from "./source-evaluation";
 import { CHIKUGO_HIZEN_STRATIGRAPHY_PROFILES } from "./stratigraphy/chikugo-hizen-profiles";
 import { DAZAIFU_HOMAN_STRATIGRAPHY_PROFILES } from "./stratigraphy/dazaifu-homan-profiles";
 import { FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES } from "./stratigraphy/fukuoka-chikushi-profiles";
+import { FUKUOKA_HAKATA_BAY_STRATIGRAPHY_PROFILES } from "./stratigraphy/fukuoka-hakata-bay-profiles";
 import { KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES } from "./stratigraphy/kyushu-wide-western-japan-profiles";
 import { MUNAKATA_KANMON_CHIKUHO_STRATIGRAPHY_PROFILES } from "./stratigraphy/munakata-kanmon-chikuho-profiles";
 
@@ -18,6 +19,7 @@ export {
 export const SACRED_SITE_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraphyProfile[] = [
   ...MUNAKATA_KANMON_CHIKUHO_STRATIGRAPHY_PROFILES,
   ...FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES,
+  ...FUKUOKA_HAKATA_BAY_STRATIGRAPHY_PROFILES,
   ...DAZAIFU_HOMAN_STRATIGRAPHY_PROFILES,
   ...CHIKUGO_HIZEN_STRATIGRAPHY_PROFILES,
   ...KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES,

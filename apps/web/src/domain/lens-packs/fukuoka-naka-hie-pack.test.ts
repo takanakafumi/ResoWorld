@@ -52,7 +52,7 @@ describe("fukuokaNakaHiePack (Naka-Hie Plateau Hinge & Tokoji Tsurugizuka Kofun)
     }
   });
 
-  it("deterministically binds 7 visited anchor spots (Principle 14) while keeping 5 unvisited frontier candidates unvisited", () => {
+  it("deterministically binds visited anchor spots (Principle 14) while keeping remaining frontier candidates unvisited", () => {
     const projection = projectLensPreset(fukuokaNakaHiePack, topicId);
     const nodeById = new Map(projection.nodes.map((n) => [n.id, n]));
     const explorationLinks = buildLensExplorationLinksByIdentity(dataset.claims, spots, projection.nodes);
@@ -65,6 +65,12 @@ describe("fukuokaNakaHiePack (Naka-Hie Plateau Hinge & Tokoji Tsurugizuka Kofun)
       { nodeId: "place-iwatoyama-kofun", expectedSpotId: "spot-iwatoyama-kofun" },
       { nodeId: "place-sekijinsan-kofun", expectedSpotId: "spot-sekijinsan-kofun" },
       { nodeId: "place-zenichida-kofun", expectedSpotId: "spot-zenichida-kofun-cluster" },
+      { nodeId: "place-naka-hachiman-kofun", expectedSpotId: "spot-naka-hachiman-kofun" },
+      { nodeId: "place-hie-warehouse-site", expectedSpotId: "spot-hie-warehouse-site" },
+      { nodeId: "place-kanenokuma-ruins", expectedSpotId: "spot-kanenokuma-ruins" },
+      { nodeId: "place-morooka-b-site", expectedSpotId: "spot-morooka-b-hachimangu" },
+      { nodeId: "place-najima-kofun", expectedSpotId: "spot-najima-kofun" },
+      { nodeId: "place-imazato-fudo-kofun", expectedSpotId: "spot-imazato-fudo-kofun" },
     ];
 
     for (const { nodeId, expectedSpotId } of visitedExpectations) {
@@ -76,9 +82,7 @@ describe("fukuokaNakaHiePack (Naka-Hie Plateau Hinge & Tokoji Tsurugizuka Kofun)
     }
 
     const unvisitedFieldAnchors = [
-      "place-naka-hachiman-kofun",
       "place-tokoji-tsurugizuka-kofun",
-      "place-hie-warehouse-site",
       "place-naka-moated-site",
       "place-ae-kanga-site",
     ];

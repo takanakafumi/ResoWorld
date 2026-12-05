@@ -215,6 +215,28 @@ export const SANCTUARY_COMPLEXES: readonly SanctuaryComplex[] = [
       { spotId: "kumano-magaibutsu", role: "ritual_site", roleLabel: "磨崖仏・岩屋霊場", shortName: "熊野磨崖仏" },
     ],
   },
+  {
+    id: "complex-hakozaki-gu",
+    name: "筥崎宮・恵光院 聖域群",
+    region: "福岡県・福岡市東区",
+    primarySpotId: "spot-hakozaki-gu",
+    summary: "筑前国一宮・筥崎宮を主座とし、明治3年（1870年）の神仏分離に伴い境内から移築され仏像・仏具を保護した恵光院燈籠堂と対をなす神仏習合〜分離の記憶圏。",
+    members: [
+      { spotId: "spot-hakozaki-gu", role: "primary_precinct", roleLabel: "本宮・筑前一宮（主座）", shortName: "筥崎宮" },
+      { spotId: "spot-ekoin-torodo", role: "sub_precinct", roleLabel: "旧境内仏堂（明治移築）", shortName: "恵光院燈籠堂" },
+    ],
+  },
+  {
+    id: "complex-najima-jinja",
+    name: "名島神社・名島弁財天 聖域群",
+    region: "福岡県・福岡市東区",
+    primarySpotId: "spot-najima-jinja",
+    summary: "旧名島弁財天社（宗像三女神＝弁財天）が明治神仏分離で名島神社へ復古し、明治7年（1874年）の住民運動により弁才天尊が隣接する宗栄寺へ還御・継承された一体祭祀群。",
+    members: [
+      { spotId: "spot-najima-jinja", role: "primary_precinct", roleLabel: "神社側（旧名島弁財天社）", shortName: "名島神社" },
+      { spotId: "spot-soei-ji-najima-benzaiten", role: "sub_precinct", roleLabel: "仏教側別当（明治7年還御）", shortName: "宗栄寺（名島弁財天）" },
+    ],
+  },
 ];
 
 export type SpotSanctuaryMembership = {

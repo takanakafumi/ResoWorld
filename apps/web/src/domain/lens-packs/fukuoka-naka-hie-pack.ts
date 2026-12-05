@@ -80,6 +80,17 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "【作業仮説・考察】博多湾岸⇄那珂・比恵台地⇄春日・筑紫平野の3段結節モデル、4つの調査課題、および5つの慎重な史料留保を整理。",
     },
+    {
+      id: "fukuoka-east-field-2026",
+      kind: "user-input",
+      sourceCategory: "D",
+      title: "福岡平野東部・博多湾岸探索記録（2026年12月5日）",
+      publisher: "ResoWorld 現地踏査記録",
+      publishedAt: "2026-12-05",
+      locator: "金隈遺跡・今里不動古墳・諸岡B遺跡・那珂八幡古墳・比恵遺跡・筥崎宮・名島古墳現地観察",
+      reviewStatus: "reviewed",
+      note: "【現地踏査一次観察】福岡平野東部〜博多湾岸における弥生墓域（金隈・諸岡）・出現期前方後円墳（那珂八幡・名島）・後期複室石室（今里不動）・大型倉庫群（比恵）の実地確認。",
+    },
   ],
   viewpoints: [
     {
@@ -183,17 +194,98 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
       coordinates: { latitude: 33.551833, longitude: 130.496457 },
       primarySpotId: "spot-zenichida-kofun-cluster",
     },
-
-    // --- 未訪問・探索候補（Frontier Suggestions: 5地点） ---
     {
       id: "place-naka-hachiman-kofun",
       kind: "place",
       label: "那珂八幡古墳（3世紀末〜4世紀・三角縁神獣鏡出土）",
-      aliases: ["那珂八幡古墳", "那珂八幡宮"],
+      aliases: ["那珂八幡古墳", "那珂八幡宮", "那珂八幡古墳・那珂八幡宮"],
       description:
-        "福岡市博多区那珂1丁目44（福岡市指定史跡）。御笠川と那珂川に挟まれた当時の半島状丘陵上の撥形前方後円墳（全長約75m以上／推定約86m）。三角縁五神四獣鏡（椿井大塚山・湯迫車塚と同笵）が出土。※卑弥呼からの下賜とは断定不可、また剣塚古墳との直接系譜も未証明。",
-      coordinates: { latitude: 33.57083, longitude: 130.43583 },
+        "福岡市博多区那珂1丁目44（福岡市指定史跡）。4世紀前半・推定全長約85〜86m（後円部径約50m・高さ15m）の撥形前方後円墳。主体部北側の別の木棺墓から三角縁五神四獣鏡（椿井大塚山・湯迫車塚と同笵）が出土し、下層からは弥生中期銅戈鋳型片も確認される（※卑弥呼下賜断定不可／剣塚古墳との直接系譜未証明）。",
+      coordinates: { latitude: 33.57077, longitude: 130.43541 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "国土地理院ジオコーダ 福岡県福岡市博多区那珂一丁目４４番",
+        verifiedAt: "2026-12-05",
+      },
+      primarySpotId: "spot-naka-hachiman-kofun",
     },
+    {
+      id: "place-hie-warehouse-site",
+      kind: "place",
+      label: "比恵遺跡（6〜7世紀大型倉庫群・三重柵列／那津官家候補）",
+      aliases: ["比恵遺跡", "比恵遺跡群", "比恵大型倉庫群", "比恵遺跡（大型倉庫群）"],
+      description:
+        "福岡市博多区博多駅南5丁目（国史跡）。標高5〜7mの台地上に10棟の大型総柱高床倉庫と3本柱一組の柵状遺構（6世紀後半〜7世紀後半）が計画配置され、『日本書紀』宣化元年（536）条の那津官家関連施設に位置づけられる（※那津官家そのものとは断定不可）。",
+      coordinates: { latitude: 33.578017, longitude: 130.426647 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "国土地理院ジオコーダ 比恵遺跡",
+        verifiedAt: "2026-12-05",
+      },
+      primarySpotId: "spot-hie-warehouse-site",
+    },
+    {
+      id: "place-kanenokuma-ruins",
+      kind: "place",
+      label: "金隈遺跡（弥生甕棺墓群136体・ゴホウラ製貝輪）",
+      aliases: ["金隈遺跡", "金隈遺跡（カメ棺展示館）"],
+      description:
+        "福岡市博多区金の隈1丁目39-52（国史跡）。弥生前期後半〜終末期に利用された約400年間の共同墓地（人骨136体・南海産ゴホウラ製貝輪出土）。同一丘陵上に古墳後期横穴式石室古墳も築かれた。",
+      coordinates: { latitude: 33.562301, longitude: 130.472184 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "国土地理院ジオコーダ 金隈遺跡",
+        verifiedAt: "2026-12-05",
+      },
+      primarySpotId: "spot-kanenokuma-ruins",
+    },
+    {
+      id: "place-morooka-b-site",
+      kind: "place",
+      label: "諸岡B遺跡・諸岡八幡宮（細形銅剣・貝輪・朝鮮系無文土器）",
+      aliases: ["諸岡B遺跡", "諸岡B遺跡・諸岡八幡宮", "諸岡八幡宮"],
+      description:
+        "福岡市博多区諸岡4丁目4-6。御笠川・那珂川間の標高約23m丘陵上の複合遺跡。細形銅剣と貝輪副葬の甕棺墓、朝鮮系無文土器、古墳円墳5基（1基現存）、建武期合戦伝承と室町期地下式横穴墓が重なる。",
+      coordinates: { latitude: 33.558655, longitude: 130.449463 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "国土地理院ジオコーダ 福岡県福岡市博多区諸岡四丁目４番６号",
+        verifiedAt: "2026-12-05",
+      },
+      primarySpotId: "spot-morooka-b-hachimangu",
+    },
+    {
+      id: "place-najima-kofun",
+      kind: "place",
+      label: "名島古墳（多々良川河口・前期前方後円墳）",
+      aliases: ["名島古墳"],
+      description:
+        "福岡市東区名島4丁目（名島小学校付近丘陵）。三角縁神獣鏡・鉄剣・土器・赤色顔料片が出土した古墳時代前期の前方後円墳で、那珂八幡古墳と並ぶ福岡平野初期首長墓ネットワークを示す。",
+      coordinates: { latitude: 33.640179, longitude: 130.431168 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "国土地理院ジオコーダ 福岡県福岡市東区名島四丁目",
+        verifiedAt: "2026-12-05",
+      },
+      primarySpotId: "spot-najima-kofun",
+    },
+    {
+      id: "place-imazato-fudo-kofun",
+      kind: "place",
+      label: "今里不動古墳（6世紀末〜7世紀・複室横穴式石室）",
+      aliases: ["今里不動古墳"],
+      description:
+        "福岡市博多区大字金隈2-2（福岡市指定史跡）。月隈丘陵西端の直径約34m円墳で、花崗岩巨石の複室両袖型横穴式石室（全長約11.2m）を備え、比恵大型倉庫群と同時代の御笠川中流域有力豪族墓と考えられる。",
+      coordinates: { latitude: 33.554103, longitude: 130.478758 },
+      coordinateSource: {
+        provider: "heritage-db",
+        reference: "福岡市指定史跡 今里不動古墳（福岡市博多区大字金隈2-2）",
+        verifiedAt: "2026-12-05",
+      },
+      primarySpotId: "spot-imazato-fudo-kofun",
+    },
+
+    // --- 未訪問・探索候補（Frontier Suggestions: 3地点） ---
     {
       id: "place-tokoji-tsurugizuka-kofun",
       kind: "place",
@@ -202,15 +294,6 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
       description:
         "福岡市博多区竹下3丁目（那珂遺跡群内）。6世紀前半〜中頃、墳長約75m・三重周溝（総長約126m）・複室横穴式石室（阿蘇石製石屋形）。周溝から石人破片が出土し磐井の乱後再編との関係が注目されるが被葬者は未確定（※令和6年現在、見学中止中）。",
       coordinates: { latitude: 33.573568, longitude: 130.432594 },
-    },
-    {
-      id: "place-hie-warehouse-site",
-      kind: "place",
-      label: "比恵遺跡（6〜7世紀大型倉庫群・三重柵列／那津官家候補）",
-      aliases: ["比恵遺跡", "比恵遺跡群", "比恵大型倉庫群"],
-      description:
-        "福岡市博多区博多駅南5丁目（国史跡）。標高5〜7mの台地上に10棟の総柱高床倉庫と柵状遺構（6世紀後半〜7世紀後半）が計画配置され、536年設置伝承の那津官家関連施設と推定される（※那津官家そのものとは断定不可）。",
-      coordinates: { latitude: 33.577806, longitude: 130.426306 },
     },
     {
       id: "place-naka-moated-site",
@@ -569,6 +652,70 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "福岡市博物館（既訪）の常設・企画展示（「比恵・那珂モノがたり」「『日本書紀』の時代の筑紫」）を通じて出土遺物・倉庫群復元を現地確認できる。",
     },
+    {
+      id: "nh-018",
+      subjectId: "place-kanenokuma-ruins",
+      predicate: "exhibits_maritime_and_kinship_burial_in",
+      objectId: "polity-nakoku-fukuoka-plain",
+      relationFamily: "historical-context",
+      nature: "reviewed-reference",
+      viewpointIds: ["naka-hie-yayoi-hub"],
+      sourceIds: ["fukuoka-east-field-2026"],
+      historicalTime: { kind: "calendar", label: "弥生前期後半〜終末期（紀元前2世紀〜3世紀）", startYear: -200, endYear: 250, approximate: true },
+      evidenceBasis: "modern-documentation",
+      certaintyTier: "A",
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "人骨136体の甕棺共同墓地と成人男性・幼児墓の南海産ゴホウラ製貝輪。青銅器未出土でも青銅器文化や南方海域交流と無関係とは言えない地域集団多様性を示す。",
+    },
+    {
+      id: "nh-019",
+      subjectId: "place-morooka-b-site",
+      predicate: "shows_multi_directional_exchange_beside",
+      objectId: "place-kanenokuma-ruins",
+      relationFamily: "conceptual-comparison",
+      nature: "reviewed-reference",
+      viewpointIds: ["naka-hie-yayoi-hub"],
+      sourceIds: ["fukuoka-east-field-2026"],
+      historicalTime: { kind: "calendar", label: "弥生時代（細形銅剣・貝輪・朝鮮系無文土器）", startYear: -200, endYear: 200, approximate: true },
+      evidenceBasis: "modern-documentation",
+      certaintyTier: "A",
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "御笠川・那珂川間の標高約23m丘陵上で南海貝輪と朝鮮系無文土器・細形銅剣が並存し、金隈との比較から福岡平野内複数集団の異なる交流圏を示す。",
+    },
+    {
+      id: "nh-020",
+      subjectId: "place-najima-kofun",
+      predicate: "shares_early_keyhole_mirror_horizon_with",
+      objectId: "concept-naka-hachiman-early-network",
+      relationFamily: "conceptual-comparison",
+      nature: "reviewed-reference",
+      viewpointIds: ["naka-hachiman-early-kofun"],
+      sourceIds: ["fukuoka-east-field-2026"],
+      historicalTime: { kind: "calendar", label: "古墳時代前期（4世紀前半頃）", startYear: 300, endYear: 360, approximate: true },
+      evidenceBasis: "modern-documentation",
+      certaintyTier: "A",
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "多々良川河口丘陵の前期前方後円墳（名島古墳）と那珂八幡古墳の双方で三角縁神獣鏡が確認され、古墳時代初期の広域政治・交流網を示す（※鏡のみでヤマト王権従属は断定不可）。",
+    },
+    {
+      id: "nh-021",
+      subjectId: "place-imazato-fudo-kofun",
+      predicate: "coexisted_chronologically_with",
+      objectId: "place-zenichida-kofun",
+      relationFamily: "conceptual-comparison",
+      nature: "reviewed-reference",
+      viewpointIds: ["tsurugizuka-iwai-reorg", "hie-nanotsu-reorganization"],
+      sourceIds: ["fukuoka-east-field-2026"],
+      historicalTime: { kind: "calendar", label: "6世紀末〜7世紀初頭", startYear: 580, endYear: 630, approximate: true },
+      evidenceBasis: "modern-documentation",
+      certaintyTier: "A",
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "全長約11.2mの複室両袖型横穴式石室を備える御笠川中流域有力豪族墓。比恵遺跡群の官的倉庫整備期や善一田古墳群と時期が重なる（※王権施設との直接支配関係は未確定）。",
+    },
   ],
   presets: [
     {
@@ -586,6 +733,10 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
         "place-sugu-okamoto",
         "place-hakata-sumiyoshi",
         "place-iwatoyama-kofun",
+        "place-kanenokuma-ruins",
+        "place-morooka-b-site",
+        "place-najima-kofun",
+        "place-imazato-fudo-kofun",
       ],
       relationFamilies: [
         "historical-context",
@@ -605,9 +756,9 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
       mapConnections: [
         {
           id: "matrix-naka-hie-yayoi-hub",
-          label: "① 弥生・奴国の海陸結節と内陸集積（比恵・那珂×板付・須玖）",
+          label: "① 弥生・奴国の海陸結節と内陸集積（比恵・那珂×板付・須玖・金隈・諸岡）",
           description:
-            "沖積低地の洪水を避けつつ那珂川・御笠川水運と博多湾にアクセスできる洪積台地（那珂・比恵）が、春日・須玖の王墓・工房や板付の農耕環濠と連携した弥生結節モデル。",
+            "沖積低地の洪水を避けつつ那珂川・御笠川水運と博多湾にアクセスできる洪積台地（那珂・比恵）と周辺丘陵（金隈・諸岡）が、春日・須玖の王墓・工房や板付の農耕環濠と連携した弥生結節モデル。",
           displayMode: "focus-only",
           epistemicRole: "evidence_cluster",
           anchorEntityId: "concept-naka-hie-sea-inland-hinge",
@@ -617,8 +768,10 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
             "place-hie-warehouse-site",
             "place-itazuke-ruins",
             "place-sugu-okamoto",
+            "place-kanenokuma-ruins",
+            "place-morooka-b-site",
           ],
-          assertionIds: ["nh-001", "nh-002", "nh-003", "nh-004"],
+          assertionIds: ["nh-001", "nh-002", "nh-003", "nh-004", "nh-018", "nh-019"],
           appearance: {
             color: "#10b981",
             legendLabel: "① 弥生・奴国台地結節",
@@ -634,9 +787,9 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
         },
         {
           id: "matrix-naka-hachiman-emergence",
-          label: "② 3〜4世紀出現期古墳と広域ネットワーク（那珂八幡古墳）",
+          label: "② 3〜4世紀出現期古墳と広域ネットワーク（那珂八幡・名島古墳）",
           description:
-            "弥生末〜古墳初頭の撥形前方後円墳・那珂八幡古墳。北部九州の地域的特徴を保ちつつ三角縁五神四獣鏡を副葬した首長墓を、単純な「まつろわぬもの」ではなく広域ネットワークへの接続として読み解く。",
+            "弥生末〜古墳初頭の撥形前方後円墳・那珂八幡古墳と多々良川河口の名島古墳。北部九州の地域的特徴を保ちつつ三角縁神獣鏡を副葬した首長墓を、単純な「まつろわぬもの」ではなく広域ネットワークへの接続として読み解く。",
           displayMode: "focus-only",
           epistemicRole: "evidence_cluster",
           anchorEntityId: "place-naka-hachiman-kofun",
@@ -646,10 +799,11 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
           ],
           placeEntityIds: [
             "place-naka-hachiman-kofun",
+            "place-najima-kofun",
             "place-naka-moated-site",
             "place-sugu-okamoto",
           ],
-          assertionIds: ["nh-005", "nh-006", "nh-007"],
+          assertionIds: ["nh-005", "nh-006", "nh-007", "nh-020"],
           appearance: {
             color: "#8b5cf6",
             legendLabel: "② 3〜4c出現期古墳・那珂八幡",
@@ -665,9 +819,9 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
         },
         {
           id: "matrix-tsurugizuka-iwai-reorg",
-          label: "③ 6世紀磐井の乱後再編と石人文化（東光寺剣塚×岩戸山・石人山）",
+          label: "③ 6世紀磐井の乱後再編と石人・後期豪族墓（東光寺剣塚×今里不動×岩戸山）",
           description:
-            "527年磐井の乱直後の福岡平野大型前方後円墳・東光寺剣塚古墳（三重周溝・石人破片）。筑後の岩戸山・石人山や大野城善一田古墳群と対比し、福岡平野首長層の再編を考える（※被葬者・磐井との関係は未確定）。",
+            "527年磐井の乱直後の福岡平野大型前方後円墳・東光寺剣塚古墳（三重周溝・石人破片）や6世紀末〜7世紀初頭の今里不動古墳。筑後の岩戸山・石人山や大野城善一田古墳群と対比し、福岡平野首長層の再編を考える（※被葬者・磐井との関係は未確定）。",
           displayMode: "focus-only",
           epistemicRole: "evidence_cluster",
           anchorEntityId: "place-tokoji-tsurugizuka-kofun",
@@ -679,11 +833,12 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
           placeEntityIds: [
             "place-tokoji-tsurugizuka-kofun",
             "place-naka-hachiman-kofun",
+            "place-imazato-fudo-kofun",
             "place-iwatoyama-kofun",
             "place-sekijinsan-kofun",
             "place-zenichida-kofun",
           ],
-          assertionIds: ["nh-008", "nh-009", "nh-010", "nh-011", "nh-012"],
+          assertionIds: ["nh-008", "nh-009", "nh-010", "nh-011", "nh-012", "nh-021"],
           appearance: {
             color: "#ec4899",
             legendLabel: "③ 6c磐井の乱後・東光寺剣塚",

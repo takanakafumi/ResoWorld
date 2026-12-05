@@ -18,9 +18,15 @@
       ],
       "description": "筑前国一之宮。官幣大社・一宮。博多湾奥に鎮座し「敵国降伏」の扁額を掲げる筑前国一之宮。蒙古襲来の戦跡としても名高い国家鎮護の大社。",
       "coordinates": {
-        "latitude": 33.615,
-        "longitude": 130.4225
-      }
+        "latitude": 33.6144,
+        "longitude": 130.42349
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 筥崎宮",
+        "verifiedAt": "2026-12-05"
+      },
+      "primarySpotId": "spot-hakozaki-gu"
     },
     {
       "id": "deity-hakozaki-gu",
