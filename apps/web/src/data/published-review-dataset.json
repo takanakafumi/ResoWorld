@@ -1707,7 +1707,7 @@
           "role": "observed_place"
         },
         {
-          "entityId": "spot-import-93854014",
+          "entityId": "omoto-jinja",
           "name": "大元神社",
           "role": "observed_place"
         }
@@ -1761,7 +1761,8 @@
       "places": [
         {
           "name": "大元神社",
-          "role": "observed_place"
+          "role": "observed_place",
+          "entityId": "omoto-jinja"
         }
       ],
       "evidence": [
@@ -64885,9 +64886,7 @@
           "claim-a34e15071df259cf1419",
           "claim-c10eaa50595415493aff",
           "claim-537de52df3c97a663aed",
-          "claim-82bba0e397b2557376c7",
-          "KN-001",
-          "KN-002"
+          "claim-82bba0e397b2557376c7"
         ],
         "mapRole": "visited-place",
         "positionStatus": "confirmed",

@@ -19,7 +19,9 @@ import {
 } from "./eligibility";
 import {
   L1_FOLK_NATURE_REFERENCE_PATTERNS,
+  L2_LATER_LEGEND_REFERENCE_PATTERNS,
   STRATUM_EVIDENCE_RULES,
+  classifyAncientStateGroundingTier,
   classifyAnimismGroundingTier,
   isClaimEraAlignedWithStratum,
   isClaimEvidenceExemptOrNegated,
@@ -28,23 +30,48 @@ import {
   isUmbrellaCrossSpotClaimForSpot,
 } from "./rules";
 
+function classifyLayerGroundingTier(
+  stratumCode: "animism" | "ancient-state",
+  matchedToken: string,
+  evidenceQuote: string,
+): "A_ARCHAEOLOGICAL" | "B_ANCIENT_TEXTUAL" {
+  return stratumCode === "animism"
+    ? classifyAnimismGroundingTier(matchedToken, evidenceQuote)
+    : classifyAncientStateGroundingTier(matchedToken, evidenceQuote);
+}
+
 /**
- * L1（原初自然崇拝層）の層数カウント外・参考枠（重みC: 民俗習俗・後世自然伝承）を検出する。
- * お潮井・御神木/巨樹・帆柱石/鏡石/子安の石等の観察記録・プロファイル記述を構造化して返す。
+ * L1（民俗・後世自然伝承）および L2（後世社伝・現行祭神名伝承）の
+ * 層数カウント外・参考枠（重みC）を検出する。
  */
-function detectL1FolkNatureReference(
+function detectTierCReferenceForStratum(
+  stratumCode: "animism" | "ancient-state",
   spot: ReviewAtlasSpot,
   profile: ReturnType<typeof resolveSpotStratigraphyProfile>,
   context?: StratumResolutionContext,
+  matchedBasis?: StratumMatchBasis,
 ): StratumMatchBasis | undefined {
+  const patterns =
+    stratumCode === "animism"
+      ? L1_FOLK_NATURE_REFERENCE_PATTERNS
+      : L2_LATER_LEGEND_REFERENCE_PATTERNS;
+
   if (context?.claimsById && spot.claimIds?.length) {
     for (const claimId of spot.claimIds) {
       const claim = context.claimsById.get(claimId);
       if (!claim || claim.temporalScope !== "historical_target") continue;
       if (isUmbrellaCrossSpotClaimForSpot(claim, spot)) continue;
-      for (const pattern of L1_FOLK_NATURE_REFERENCE_PATTERNS) {
+      for (const pattern of patterns) {
         const match = claim.statement.match(pattern);
-        if (match && !isClaimEvidenceExemptOrNegated(claim.statement, "animism", match[0])) {
+        if (match && !isClaimEvidenceExemptOrNegated(claim.statement, stratumCode, match[0])) {
+          // 同一Claimから既にL1重みB（綾杉・鎌倉期神木記録等）が成立している場合、同文の「御神木/神木」を重複表示しない
+          if (
+            stratumCode === "animism" &&
+            matchedBasis?.claimId === claim.id &&
+            /^(?:御神木|神木)$/.test(match[0])
+          ) {
+            continue;
+          }
           return {
             kind: "claim_observation",
             matchedToken: match[0],
@@ -57,14 +84,20 @@ function detectL1FolkNatureReference(
   }
 
   if (profile && isPrimarySiteForStratigraphy(spot, profile)) {
-    const sections = [
-      { statement: profile.archaeologyAndNaturalTarget.statement, sourceTitle: "考古・自然祭祀景観" },
-      { statement: profile.claimedOrigin.statement, sourceTitle: "由緒・社伝" },
-    ];
+    const sections =
+      stratumCode === "animism"
+        ? [
+            { statement: profile.archaeologyAndNaturalTarget.statement, sourceTitle: "考古・自然祭祀景観" },
+            { statement: profile.claimedOrigin.statement, sourceTitle: "由緒・社伝" },
+          ]
+        : [
+            { statement: profile.claimedOrigin.statement, sourceTitle: "由緒・社伝" },
+            { statement: profile.oldestAttestedRecord.statement, sourceTitle: profile.oldestAttestedRecord.sourceTitle },
+          ];
     for (const sec of sections) {
-      for (const pattern of L1_FOLK_NATURE_REFERENCE_PATTERNS) {
+      for (const pattern of patterns) {
         const match = sec.statement.match(pattern);
-        if (match && !isClaimEvidenceExemptOrNegated(sec.statement, "animism", match[0])) {
+        if (match && !isClaimEvidenceExemptOrNegated(sec.statement, stratumCode, match[0])) {
           return {
             kind: "historical_source",
             matchedToken: match[0],
@@ -136,9 +169,9 @@ export function detectSpotStratumMatch(
           if (!basis) {
             basis = candidateBasis;
           } else if (
-            stratum.code === "animism" &&
-            classifyAnimismGroundingTier(basis.matchedToken, basis.evidenceQuote) === "B_ANCIENT_TEXTUAL" &&
-            classifyAnimismGroundingTier(candidateBasis.matchedToken, candidateBasis.evidenceQuote) === "A_ARCHAEOLOGICAL"
+            (stratum.code === "animism" || stratum.code === "ancient-state") &&
+            classifyLayerGroundingTier(stratum.code, basis.matchedToken, basis.evidenceQuote) === "B_ANCIENT_TEXTUAL" &&
+            classifyLayerGroundingTier(stratum.code, candidateBasis.matchedToken, candidateBasis.evidenceQuote) === "A_ARCHAEOLOGICAL"
           ) {
             basis = candidateBasis;
           }
@@ -361,18 +394,24 @@ export function detectSpotStratumMatch(
     }
   }
 
-  const l1FolkReference =
-    stratum.code === "animism"
-      ? detectL1FolkNatureReference(spot, profile, context)
+  const tieredAncientCode: "animism" | "ancient-state" | undefined =
+    stratum.code === "animism" || stratum.code === "ancient-state"
+      ? stratum.code
       : undefined;
+  const tierCReference = tieredAncientCode
+    ? detectTierCReferenceForStratum(tieredAncientCode, spot, profile, context, basis)
+    : undefined;
 
   if (!basis) {
-    if (l1FolkReference) {
+    if (tierCReference && tieredAncientCode) {
       return {
         layer: stratum,
         matched: false,
-        groundingTier: "C_FOLK_NATURE_TRADITION",
-        referenceBasis: l1FolkReference,
+        groundingTier:
+          tieredAncientCode === "animism"
+            ? "C_FOLK_NATURE_TRADITION"
+            : "C_LATER_LEGEND_TRADITION",
+        referenceBasis: tierCReference,
       };
     }
     return { layer: stratum, matched: false };
@@ -396,17 +435,16 @@ export function detectSpotStratumMatch(
     }
   }
 
-  const groundingTier =
-    stratum.code === "animism"
-      ? classifyAnimismGroundingTier(basis.matchedToken, basis.evidenceQuote)
-      : undefined;
+  const groundingTier = tieredAncientCode
+    ? classifyLayerGroundingTier(tieredAncientCode, basis.matchedToken, basis.evidenceQuote)
+    : undefined;
 
   return {
     layer: stratum,
     matched: true,
     basis,
     ...(groundingTier ? { groundingTier } : {}),
-    ...(l1FolkReference ? { referenceBasis: l1FolkReference } : {}),
+    ...(tierCReference ? { referenceBasis: tierCReference } : {}),
     ...(layerClaims.length > 0 ? { layerClaims } : {}),
   };
 }
@@ -482,6 +520,7 @@ export function getSpotStratumDetailReport(
   const matchedLayers = details
     .filter((d) => d.matched)
     .map((d) => d.layer);
+  const hasTierCReference = details.some((d) => Boolean(d.referenceBasis));
 
   return {
     spotId: spot.id,
@@ -491,5 +530,6 @@ export function getSpotStratumDetailReport(
     matchedCount: matchedLayers.length,
     matchedLayers,
     isMultiLayered: matchedLayers.length >= 2,
+    hasTierCReference,
   };
 }

@@ -59,16 +59,17 @@ LENS における ADR-0029（[`taxonomy-governance.ts`](../../apps/web/src/domai
 
 ### 基準 4: ルール辞書・全地点の CI 継続自動監査（`auditStratumGovernance`）
 
-[`auditStratumGovernance`](../../apps/web/src/domain/review/stratum-governance.ts) が以下 8 項目を機械的に監査し、CI および正規取り込みパイプライン（[`ingestTravelogue`](../../apps/web/src/domain/imports/ingest-travelogue.ts)）で 0 違反を保証する：
+[`auditStratumGovernance`](../../apps/web/src/domain/review/stratum-governance.ts) が以下 9 項目を機械的に監査し、CI および正規取り込みパイプライン（[`ingestTravelogue`](../../apps/web/src/domain/imports/ingest-travelogue.ts)）で 0 違反を保証する：
 
 1. `calendarYearViolations`: `calendar` 年代レンジと矛盾する地層マッチの検出
 2. `umbrellaClaimBleedViolations`: 広域まとめ Claim による他地点汚染の検出
 3. `kindMismatchViolations`: 非先史遺構（古墳・官衙・歌碑・城跡等）の L1 `spot_kind` 誤流入および近世城郭の L4 誤流入の検出
-4. `unsafeRegexRuleViolations`: `STRATUM_EVIDENCE_RULES` 内の境界未保護短語（裸の `祇園`・`山城` 等）および L1 重み C 語彙（`お潮井`・`神木`・`巨樹`・`帆柱石`）の静的検出
+4. `unsafeRegexRuleViolations`: `STRATUM_EVIDENCE_RULES` 内の境界未保護短語（裸の `祇園`・`山城`・`筑前国続風土記` に誤一致する `風土記` 等）および L1/L2 重み C 語彙（`お潮井`・`神木`・`巨樹`・`帆柱石`・`神功皇后`・`応神天皇`・`素戔嗚`）の静的検出
 5. `archetypeSubstringViolations`: 名称・地域アーキタイプ部分一致による近世城郭・古代山城の L4 誤流入検出
 6. `multiPrecinctPrimaryViolations`: 同一の `SacredSiteStratigraphyProfile` が物理的に異なる複数拠点（上宮／下宮、奥宮／里宮など異名称または 500m 超離間）に主座適用されていないかの検出
 7. `categoryCClaimedOriginAncientViolations`: 史料カテゴリ C（近世縁起・現代掲示）の `claimedOrigin` 記述が L1/L2 古層を誤発火させていないかの検出
 8. `l1FolkNatureInflationViolations`: L1（`animism`）成立根拠が重み C（民俗習俗・後世自然伝承）のみで水増しされていないか、および成立 L1 が必ず重み A/B の `groundingTier` を保持しているかの検出
+9. `l2LaterLegendInflationViolations`: L2（`ancient-state`）成立根拠が重み C（神功皇后社伝・現行祭神名列挙）のみで水増しされていないか、および成立 L2 が必ず重み A/B の `groundingTier` を保持しているかの検出
 
 ### 基準 5: 複数拠点聖域の単一主座原則と独立プロファイル分離（Multi-Precinct Sanctuary Separation）
 
@@ -82,13 +83,21 @@ LENS における ADR-0029（[`taxonomy-governance.ts`](../../apps/web/src/domai
 
 [`detectSpotStratumMatch`](../../apps/web/src/domain/review/stratum/matcher.ts) において、`profile.claimedOrigin.sourceCategory === "C"`（近世縁起・現代境内掲示）の記述は、プロファイルカード上の文化的伝承としては保持しつつ、**L1（`animism`）・L2（`ancient-state`）の `historical_source` 自動根拠からは構造的に除外**する。これにより、山麓境内掲示に記された神功皇后伝承や巨岩伝承の語彙だけで古層が誤成立する事態を型・エンジンレベルで防止する。
 
-### 基準 7: L1 原初自然崇拝層の 3 段階根拠重み付け（`StratumGroundingTier`）と重み C の層数分離
+### 基準 7: L1 原初自然崇拝層の 3 段階根拠重み付け（`StratumGroundingTier`・案B）と重み C の層数分離
 
-自然物そのものの地質年代や後世の民俗伝承を「先史〜弥生アニミズム（L1）」と混同しないため、L1 判定に直交 Enum [`StratumGroundingTier`](../../apps/web/src/domain/review/stratum/model.ts) を導入する：
+自然物そのものの地質年代や後世の民俗伝承を「先史〜弥生アニミズム（L1）」と混同しない一方、建物や考古遺物が残りにくい自然崇拝（聖樹・海辺巨岩・中世以前神木祭祀）を過度に切り捨てないため、L1 判定に直交 Enum [`StratumGroundingTier`](../../apps/web/src/domain/review/stratum/model.ts) を導入する：
 
-- **重み A（`A_ARCHAEOLOGICAL`・L1 層数カウント対象）**: 先史〜弥生の考古遺構・出土品、または磐座・神体山・孤島など物理的な原初祭祀場が確認できる根拠。
-- **重み B（`B_ANCIENT_TEXTUAL`・L1 層数カウント対象）**: 8 世紀以前の古代基礎文献（記紀・風土記・万葉集）に自然神・境界祭祀・海神信仰が明記され、中近世の後付けではない年代下限が確認できる根拠（重み A と併存する場合は重み A を優先）。
-- **重み C（`C_FOLK_NATURE_TRADITION`・L1 層数カウント外・参考枠表示）**: お潮井（海浜清め）・御神木/巨樹・霊石/帆柱石/鏡石/子安の石など、自然信仰や民俗習俗は確認できるが先史考古物証・8 世紀以前文献には遡れない要素。`matched: false`（層数外）としつつ `referenceBasis` を構造化保持し、地層柱状図 UI（[`StratigraphicColumnCard`](../../apps/web/src/app/review/stratigraphic-column-card.tsx)）で点線参考カードおよび `◌` インジケータとして可視化する。
+- **重み A（`A_ARCHAEOLOGICAL`・L1 層数カウント対象）**: 先史〜弥生の考古遺構・出土品、または磐座・神体山・孤島・山岳巨岩群など物理的な原初祭祀場が確認できる根拠。
+- **重み B（`B_ANCIENT_TEXTUAL`・L1 層数カウント対象）**: 8 世紀以前の古代基礎文献（記紀・古代風土記・万葉集）に自然神・境界祭祀・海神信仰が明記されたもの、または中世以前の古歌・記録・明確な自然祭祀実態（香椎宮綾杉［1205年新古今］・宇美八幡宮鎌倉初期神木記録・和布刈神社注連縄巨岩・天開稲荷奥の院巨石洞穴等）に裏付けられた根拠（重み A と併存する場合は重み A を優先）。
+- **重み C（`C_FOLK_NATURE_TRADITION`・L1 層数カウント外・参考枠表示）**: お潮井（海浜清め）・近世御神木/巨樹・霊石/帆柱石/鏡石/刻線の石など、自然信仰や民俗習俗は確認できるが先史考古物証・中世以前文献には遡れない要素。`matched: false`（層数外）としつつ `referenceBasis` を構造化保持し、地層柱状図 UI（[`StratigraphicColumnCard`](../../apps/web/src/app/review/stratigraphic-column-card.tsx)）で点線参考カードおよび `◌` インジケータとして可視化する（修験僧坊名「亀石坊」の誤一致は `亀石(?!坊)` で境界保護）。
+
+### 基準 8: L2 古代国家形成層の 3 段階根拠重み付け水平展開・近世風土記誤一致遮断・STRATUM 重み C 比較一覧
+
+L1 と同一の根拠認識論を L2（`ancient-state`：古墳〜飛鳥・奈良）へ水平展開する：
+
+- **重み A（`A_ARCHAEOLOGICAL`・L2 層数カウント対象）**: 前方後円墳・円墳・古墳群・古代山城・神籠石・水城・那津官家・大型倉庫群・三角縁神獣鏡等の考古遺構・威信財。
+- **重み B（`B_ANCIENT_TEXTUAL`・L2 層数カウント対象）**: 8 世紀以前の基礎文献（古事記・日本書紀・`(?<!続)風土記`［江戸期の『筑前国続風土記』を境界除外］・万葉集・続日本紀・香椎廟等）による同時代裏付け（否定文脈「〜ではなく」「同一神と確定せず」は除外）。
+- **重み C（`C_LATER_LEGEND_TRADITION`・L2 層数カウント外・参考枠表示）**: 神功皇后・応神天皇・仲哀天皇等の後世社伝や現行祭神名列挙（宗像三女神・綿津見・素戔嗚等）のみの地点。`matched: false` として層数から分離し、[`buildStratumPatternProjection`](../../apps/web/src/domain/review/stratum-patterns.ts) の事前実体化 `tierCReferenceGroups` および [`StratumPatternPanel`](../../apps/web/src/app/review/stratum-pattern-panel.tsx) の「③ 民俗・後世伝承の参考要素（重みC・層数外）」で L1/L2 の重み C 地点を横断比較可能にする。
 
 ---
 
@@ -100,4 +109,5 @@ LENS における ADR-0029（[`taxonomy-governance.ts`](../../apps/web/src/domai
   - `#49`: ADR-0030 制定・原則㉗追記・監査エンジンおよびテスト基盤の導入
   - `#50`: 判定エンジン改修（`calendar` 数値整合・`isUmbrellaCrossSpotClaim`・L1 `spot_kind` 厳格化）と全185地点の監査違反ゼロ固定
   - `2026-11-29`（宝満山・竈門神社監査）: 基準 5（複数拠点聖域の単一主座原則・独立サブプロファイル分離）および基準 6（史料カテゴリ C の L1/L2 誤発火遮断）を追補し、7 項目 CI 自動監査および `travelogue-ingest` スキルへ統合
-  - `2026-12-05`（L1 根拠重み付け改修）: 基準 7（L1 の重み A［考古・祭祀場］／重み B［記紀・風土記］／重み C［民俗・後世自然伝承の層数外参考分離］）を導入し、8 項目 CI 自動監査および `StratigraphicColumnCard` での重み表示を確立
+  - `2026-12-05`（L1 根拠重み付け改修）: 基準 7（L1 の重み A［考古・祭祀場］／重み B［古典文献・古伝承］／重み C［民俗・近世自然伝承の層数外参考分離］）を導入し、8 項目 CI 自動監査および `StratigraphicColumnCard` での重み表示を確立
+  - `2026-12-05`（L2 水平展開・L1案B最適化・全223地点監査）: 基準 8（L2 への重み A/B/C 水平展開、`(?<!続)風土記` 境界保護、9 項目 CI 自動監査、`StratumPatternPanel` での重み C 比較ビュー）、L1 重み B への中世以前伝承・祭祀実態の整理（香椎宮綾杉・宇美神木・和布刈巨岩・天開稲荷奥の院）、および 6 地点以上広域総括 Claim 隔離・宮島大元神社同名誤紐付け修正を完遂

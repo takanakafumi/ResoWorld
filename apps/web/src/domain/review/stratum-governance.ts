@@ -14,6 +14,7 @@ import {
   getSpotStratumMemberships,
   isCalendarTimeWithinStratumBounds,
   isL1FolkNatureOnlyToken,
+  isL2LaterLegendOnlyToken,
   isNonPrehistoricSpotForL1Kind,
   isUmbrellaCrossSpotClaimForSpot,
   type StratumCode,
@@ -96,6 +97,13 @@ export type L1FolkNatureInflationViolation = {
   reason: string;
 };
 
+export type L2LaterLegendInflationViolation = {
+  spotId: string;
+  spotName: string;
+  matchedToken: string;
+  reason: string;
+};
+
 export type StratumGovernanceReport = {
   calendarYearViolations: CalendarYearViolation[];
   umbrellaClaimBleedViolations: UmbrellaClaimBleedViolation[];
@@ -105,6 +113,7 @@ export type StratumGovernanceReport = {
   multiPrecinctPrimaryViolations: MultiPrecinctPrimaryViolation[];
   categoryCClaimedOriginAncientViolations: CategoryCClaimedOriginAncientViolation[];
   l1FolkNatureInflationViolations: L1FolkNatureInflationViolation[];
+  l2LaterLegendInflationViolations: L2LaterLegendInflationViolation[];
 };
 
 export type StratumGovernanceAuditInput = {
@@ -136,7 +145,7 @@ function normalizePrecinctName(name: string): string {
 
 /**
  * ADR-0030: STRATUM 時代地層判定の純粋ガバナンス監査器。
- * 全スポット・プロファイル・ルール辞書を走査し、7カテゴリの構造的誤判定リスクを検出する。
+ * 全スポット・プロファイル・ルール辞書を走査し、9カテゴリの構造的誤判定リスクを検出する。
  */
 export function auditStratumGovernance(
   input: StratumGovernanceAuditInput,
@@ -155,8 +164,9 @@ export function auditStratumGovernance(
   const multiPrecinctPrimaryViolations: MultiPrecinctPrimaryViolation[] = [];
   const categoryCClaimedOriginAncientViolations: CategoryCClaimedOriginAncientViolation[] = [];
   const l1FolkNatureInflationViolations: L1FolkNatureInflationViolation[] = [];
+  const l2LaterLegendInflationViolations: L2LaterLegendInflationViolation[] = [];
 
-  // 1–3, 5, 7: スポット別判定根拠の監査
+  // 1–3, 5, 7–9: スポット別判定根拠の監査
   for (const spot of input.spots) {
     const membership = memberships.get(spot.id);
     if (!membership?.details) continue;
@@ -266,6 +276,28 @@ export function auditStratumGovernance(
           });
         }
       }
+
+      // (9) ADR-0030 基準8: L2（ancient-state）成立根拠が重みC（神功皇后社伝・現行祭神名列挙等）のみで水増しされていないか監査
+      if (code === "ancient-state") {
+        if (
+          detail.groundingTier !== "A_ARCHAEOLOGICAL" &&
+          detail.groundingTier !== "B_ANCIENT_TEXTUAL"
+        ) {
+          l2LaterLegendInflationViolations.push({
+            spotId: spot.id,
+            spotName: spot.name,
+            matchedToken: detail.basis.matchedToken,
+            reason: `L2成立スポットが重みA/B以外の groundingTier (${detail.groundingTier ?? "undefined"}) を保持しています`,
+          });
+        } else if (isL2LaterLegendOnlyToken(detail.basis.matchedToken)) {
+          l2LaterLegendInflationViolations.push({
+            spotId: spot.id,
+            spotName: spot.name,
+            matchedToken: detail.basis.matchedToken,
+            reason: `重みC（後世社伝・祭神伝承）トークン「${detail.basis.matchedToken}」のみで L2 が成立しています（層数外の参考枠へ分離してください）`,
+          });
+        }
+      }
     }
   }
 
@@ -303,7 +335,7 @@ export function auditStratumGovernance(
     });
   }
 
-  // (4) ルール辞書の危険短語・無境界部分一致および L1 重みC 混入の静的監査
+  // (4) ルール辞書の危険短語・無境界部分一致および L1/L2 重みC 混入の静的監査
   const animismRule = rules.animism;
   if (animismRule) {
     for (const pattern of animismRule.claimEvidencePatterns) {
@@ -313,6 +345,28 @@ export function auditStratumGovernance(
           field: "claimEvidencePatterns",
           patternSource: pattern.source,
           reason: "重みC（お潮井・神木・巨樹・帆柱石）を L1 層数成立パターンへ直接含めることは禁止されています（L1_FOLK_NATURE_REFERENCE_PATTERNS へ分離）",
+        });
+      }
+    }
+  }
+
+  const ancientStateRule = rules["ancient-state"];
+  if (ancientStateRule) {
+    for (const pattern of ancientStateRule.claimEvidencePatterns) {
+      if (pattern.test("筑前国続風土記")) {
+        unsafeRegexRuleViolations.push({
+          stratumCode: "ancient-state",
+          field: "claimEvidencePatterns",
+          patternSource: pattern.source,
+          reason: "近世地誌「筑前国続風土記」に誤一致する無境界の風土記パターンが含まれています（(?<!続)風土記 を使用してください）",
+        });
+      }
+      if (pattern.test("神功皇后") || pattern.test("応神天皇") || pattern.test("素戔嗚")) {
+        unsafeRegexRuleViolations.push({
+          stratumCode: "ancient-state",
+          field: "claimEvidencePatterns",
+          patternSource: pattern.source,
+          reason: "重みC（神功皇后社伝・現行祭神名列挙）を L2 層数成立パターンへ直接含めることは禁止されています（L2_LATER_LEGEND_REFERENCE_PATTERNS へ分離）",
         });
       }
     }
@@ -359,5 +413,6 @@ export function auditStratumGovernance(
     multiPrecinctPrimaryViolations,
     categoryCClaimedOriginAncientViolations,
     l1FolkNatureInflationViolations,
+    l2LaterLegendInflationViolations,
   };
 }

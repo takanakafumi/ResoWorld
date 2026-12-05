@@ -29,6 +29,10 @@
   font-weight: 700;
 }
 
+.stratumIndicatorDot[data-reference-tier="C_LATER_LEGEND_TRADITION"] {
+  color: #c4b5fd;
+}
+
 .stratigraphicColumnCard {
   background: linear-gradient(165deg, rgba(14, 26, 26, 0.94), rgba(8, 16, 16, 0.97));
   border: 1px solid rgba(213, 180, 109, 0.42);
@@ -155,6 +159,11 @@
   opacity: 0.94;
 }
 
+.stratigraphicLayerItem[data-matched="false"][data-reference="true"][data-grounding-tier="C_LATER_LEGEND_TRADITION"] {
+  border-color: rgba(196, 181, 253, 0.45);
+  border-left-color: #c4b5fd;
+}
+
 .stratigraphicLayerItem[data-matched="false"]:hover {
   opacity: 0.85;
 }
@@ -188,6 +197,12 @@
   background: rgba(125, 211, 252, 0.14);
   border: 1px solid rgba(125, 211, 252, 0.45);
   color: #7dd3fc;
+}
+
+.stratigraphicGroundingBadge[data-tier="C_LATER_LEGEND_TRADITION"] {
+  background: rgba(196, 181, 253, 0.14);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  color: #c4b5fd;
 }
 
 .stratigraphicFolkReferenceNote {

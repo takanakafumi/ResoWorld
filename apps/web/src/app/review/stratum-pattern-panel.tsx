@@ -175,8 +175,81 @@ export const StratumPatternPanel = memo(function StratumPatternPanel({
         </>
       ) : null}
 
+      {projection.tierCReferenceGroups.length > 0 ? (
+        <>
+          <div className={styles.stratumPatternSectionHeader}>
+            <strong>③ 民俗・後世伝承の参考要素（重みC・層数外）</strong>
+            <span>
+              {projection.tierCReferenceGroups.reduce(
+                (sum, group) => sum + group.members.length,
+                0,
+              )}
+              件
+            </span>
+          </div>
+          {projection.tierCReferenceGroups.map((group) => (
+            <details
+              key={group.stratumCode}
+              className={localStyles.stratumTierCGroup}
+              data-stratum-code={group.stratumCode}
+            >
+              <summary
+                className={localStyles.stratumPatternGroupSummary}
+                onPointerEnter={(event) => {
+                  if (event.pointerType && event.pointerType !== "mouse") return;
+                  onHoverSpotIds?.(group.members.map((member) => member.spot.id));
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType && event.pointerType !== "mouse") return;
+                  onHoverSpotIds?.([]);
+                }}
+              >
+                <span className={localStyles.stratumPatternGroupLabel}>
+                  {group.stratumCode === "animism" ? "🌿 " : "📜 "}
+                  {group.label}
+                </span>
+                <span className={localStyles.stratumTierCCoOccurMeta}>
+                  {group.coOccurringCount > 0 ? `ほかA/B併存 ${group.coOccurringCount}地点` : ""}
+                </span>
+                <span className={styles.stratumPatternGroupCount}>{group.members.length}地点</span>
+                <p className={localStyles.stratumPatternInsight}>{group.insight}</p>
+              </summary>
+              <div className={localStyles.stratumPatternGroupBody}>
+                <div className={styles.stratumSpotChips}>
+                  {group.members.map(({ spot, membership, matchedToken, evidenceQuote }) => (
+                    <button
+                      key={spot.id}
+                      type="button"
+                      className={styles.stratumSpotChip}
+                      data-active={spot.id === selectedSpotId ? "true" : undefined}
+                      data-hovered={hoveredSpotId === spot.id ? "true" : undefined}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType && event.pointerType !== "mouse") return;
+                        onHoverSpotIds?.([spot.id]);
+                      }}
+                      onPointerLeave={(event) => {
+                        if (event.pointerType && event.pointerType !== "mouse") return;
+                        onHoverSpotIds?.([]);
+                      }}
+                      onClick={() => onPickSpot(spot.id)}
+                      title={`${spot.name} — 参考検出語: ${matchedToken}（「${evidenceQuote}」）`}
+                    >
+                      <span className={styles.spotKindBadge}>{spot.kind}</span>
+                      <strong>{spot.name}</strong>
+                      <StratumIndicatorDots details={membership.details ?? []} />
+                      <span className={localStyles.stratumTierCTokenTag}>{matchedToken}</span>
+                      <small>{spot.region}</small>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </details>
+          ))}
+        </>
+      ) : null}
+
       <p className={localStyles.stratumPatternNote}>
-        ⓘ 重層度は登録済みの根拠から判定した時代層の数、「件」は地点に紐づく観察記録（Claim）数です。単一時代でも複数の時代変遷・都市記憶が記録された拠点があります。
+        ⓘ 重層度は登録済みの根拠から判定した時代層の数（L1/L2は重みA・Bのみ算入）、◌は層数外の重みC参考要素、「件」は地点に紐づく観察記録（Claim）数です。
       </p>
     </div>
   );

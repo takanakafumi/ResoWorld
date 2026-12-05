@@ -131,4 +131,29 @@ describe("stratum pattern projection (static materialization)", () => {
     expect(memberIds).not.toContain("spot-okitsumiya");
     expect(memberIds).not.toContain("spot-nakatsumiya-kofun");
   });
+
+  it("pre-materializes L1 and L2 Tier C reference groups strictly excluding matched Tier A/B spots", () => {
+    const l1Group = projection.tierCReferenceGroups.find((g) => g.stratumCode === "animism");
+    const l2Group = projection.tierCReferenceGroups.find((g) => g.stratumCode === "ancient-state");
+    expect(l1Group).toBeDefined();
+    expect(l2Group).toBeDefined();
+    expect(l1Group!.members.length).toBeGreaterThanOrEqual(5);
+    expect(l2Group!.members.length).toBeGreaterThanOrEqual(10);
+
+    for (const group of [l1Group!, l2Group!]) {
+      for (const member of group.members) {
+        const detail = member.membership.details?.find((d) => d.layer.code === group.stratumCode);
+        expect(detail?.matched).toBe(false);
+        expect(member.matchedToken.length).toBeGreaterThan(0);
+      }
+    }
+
+    // 代表地点の収録確認: 筥崎宮(お潮井)・名島神社(帆柱石)はL1重みC、宇美八幡宮・筥崎宮はL2重みC
+    expect(l1Group!.members.map((m) => m.spot.id)).toEqual(
+      expect.arrayContaining(["spot-hakozaki-gu", "spot-najima-jinja"]),
+    );
+    expect(l2Group!.members.map((m) => m.spot.id)).toEqual(
+      expect.arrayContaining(["spot-hakozaki-gu", "spot-umi-hachimangu"]),
+    );
+  });
 });

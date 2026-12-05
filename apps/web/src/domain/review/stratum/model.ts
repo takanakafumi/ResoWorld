@@ -53,7 +53,8 @@ export type StratumClaimEvidence = {
 export type StratumGroundingTier =
   | "A_ARCHAEOLOGICAL"
   | "B_ANCIENT_TEXTUAL"
-  | "C_FOLK_NATURE_TRADITION";
+  | "C_FOLK_NATURE_TRADITION"
+  | "C_LATER_LEGEND_TRADITION";
 
 export const STRATUM_GROUNDING_TIER_META: Readonly<
   Record<
@@ -69,37 +70,49 @@ export const STRATUM_GROUNDING_TIER_META: Readonly<
 > = {
   A_ARCHAEOLOGICAL: {
     code: "A_ARCHAEOLOGICAL",
-    shortLabel: "重みA: 考古・祭祀場",
-    badgeLabel: "重みA · 考古/祭祀場",
+    shortLabel: "重みA: 考古・遺構",
+    badgeLabel: "重みA · 考古/遺構",
     countsTowardLayerTotal: true,
     description:
-      "先史〜弥生の考古遺構・出土品、または磐座・神体山・孤島など物理的な原初祭祀場が確認できる根拠。",
+      "先史〜古代の考古遺構・出土品（弥生遺跡・古墳・古代山城・倉庫群）、または磐座・神体山・孤島など物理的な祭祀場が確認できる根拠。",
   },
   B_ANCIENT_TEXTUAL: {
     code: "B_ANCIENT_TEXTUAL",
-    shortLabel: "重みB: 古代文献（記紀・風土記）",
-    badgeLabel: "重みB · 記紀/風土記",
+    shortLabel: "重みB: 古典文献・古伝承",
+    badgeLabel: "重みB · 古典/古伝承",
     countsTowardLayerTotal: true,
     description:
-      "8世紀以前の古代基礎文献（古事記・日本書紀・風土記・万葉集）に自然神・境界祭祀・海神信仰が記され、後世の後付けではない年代下限が確認できる根拠。",
+      "8世紀以前の基礎文献（古事記・日本書紀・古代風土記・万葉集・続日本紀）の明記、または中世以前の古歌・記録・明確な自然祭祀実態（聖樹・注連縄巨岩・洞穴祭祀等）に裏付けられた根拠。",
   },
   C_FOLK_NATURE_TRADITION: {
     code: "C_FOLK_NATURE_TRADITION",
     shortLabel: "重みC: 民俗・後世自然伝承（参考）",
-    badgeLabel: "重みC · 民俗/自然伝承（層数外）",
+    badgeLabel: "重みC · 民俗/後世伝承（層数外）",
     countsTowardLayerTotal: false,
     description:
-      "お潮井・御神木・巨樹・霊石・帆柱石など自然信仰や民俗習俗は確認できるが、先史考古物証や8世紀以前の基礎文献には遡れない参考要素。時代地層の層数カウントからは分離して記録します。",
+      "お潮井・近世御神木・巨樹・霊石（帆柱石・鏡石・刻線の石等）など自然信仰や民俗習俗は確認できるが、先史考古物証や中世以前文献には遡れない参考要素。時代地層の層数カウントからは分離して記録します。",
+  },
+  C_LATER_LEGEND_TRADITION: {
+    code: "C_LATER_LEGEND_TRADITION",
+    shortLabel: "重みC: 後世社伝・祭神伝承（参考）",
+    badgeLabel: "重みC · 後世社伝/祭神伝承（層数外）",
+    countsTowardLayerTotal: false,
+    description:
+      "神功皇后・応神天皇等の後世社伝や現行の祭神名列挙は確認できるが、古墳・古代遺構（重みA）や8世紀以前の基礎文献（重みB）による同時代裏付けが未確認の参考要素。時代地層の層数カウントからは分離して記録します。",
   },
 };
+
+export function isTierCReferenceGrounding(tier?: StratumGroundingTier): boolean {
+  return tier === "C_FOLK_NATURE_TRADITION" || tier === "C_LATER_LEGEND_TRADITION";
+}
 
 export type SpotStratumLayerDetail = {
   layer: StratumLayer;
   matched: boolean;
   basis?: StratumMatchBasis;
-  /** L1（原初自然崇拝層）の根拠重み（A: 考古・祭祀場 / B: 記紀・風土記 / C: 民俗・後世自然伝承） */
+  /** L1/L2（古層）の根拠重み（A: 考古・遺構 / B: 古典文献・古伝承 / C: 民俗・後世社伝［層数外］） */
   groundingTier?: StratumGroundingTier;
-  /** 層数カウント外の民俗・後世自然伝承（重みC）が観察される場合の参考根拠 */
+  /** 層数カウント外の民俗・後世社伝（重みC）が観察される場合の参考根拠 */
   referenceBasis?: StratumMatchBasis;
   /** この地層に一致または時期整合する観察Claim一覧（層内の時間的厚み可視化用） */
   layerClaims?: readonly StratumClaimEvidence[];
@@ -112,6 +125,8 @@ export type SpotStratumDetailReport = {
   matchedCount: number;
   matchedLayers: readonly StratumLayer[];
   isMultiLayered: boolean;
+  /** 層数カウント外の重みC参考要素（L1民俗自然・L2後世社伝）が1つ以上確認されているか */
+  hasTierCReference: boolean;
 };
 
 /**
@@ -121,8 +136,11 @@ export type SpotStratumDetailReport = {
 export function formatStratumDepthSummary(
   layerCount: number,
   claimCount?: number,
+  hasTierCReference?: boolean,
 ): string {
-  if (layerCount <= 0) return "根拠未登録";
+  if (layerCount <= 0) {
+    return hasTierCReference ? "参考要素あり（層数外）" : "根拠未登録";
+  }
   if (layerCount >= BASE_STRATA_DEFINITIONS.length) return "5層フル累重";
   if (layerCount >= 2) return `${layerCount}層累重`;
   return claimCount && claimCount >= 2 ? `単層 · 記録${claimCount}件` : "単層";
@@ -154,10 +172,10 @@ export const BASE_STRATA_DEFINITIONS = [
     code: "animism" as const,
     eraName: "先史・縄文〜弥生",
     title: "原初自然崇拝・アニミズム層",
-    subtitle: "考古遺構・磐座・神体山・孤島・8世紀以前文献（記紀/風土記）に基づく原初祭祀景観",
+    subtitle: "考古・磐座/神体山（重みA）および古典文献・中世以前古伝承の自然信仰（重みB）",
     description:
-      "先史〜弥生の考古物証や磐座・神体山・孤島（重みA）、および記紀・風土記に刻まれた原初・自然神信仰（重みB）を基底層として判定します。お潮井・御神木・霊石伝承などの民俗自然要素は重みC（層数外・参考）として分離記録します。",
-    keyConcepts: ["考古・弥生遺構", "磐座・神体山", "島嶼祭祀", "記紀・風土記自然神", "民俗自然伝承（別枠）"],
+      "先史〜弥生の考古物証や磐座・神体山・孤島（重みA）、および記紀・古代風土記や中世以前の古歌・記録・巨岩祭祀実態に裏付けられた自然信仰（重みB）を基底層として判定します。お潮井・近世御神木・霊石（帆柱石・鏡石・刻線の石等）の民俗自然要素は重みC（層数外・参考）として分離記録します。",
+    keyConcepts: ["考古・弥生遺構", "磐座・神体山", "記紀・風土記", "古歌・中世神木・巨岩祭祀", "民俗自然伝承（別枠）"],
     associatedTopicIds: ["religion-concepts"],
     targetSpotKinds: ["遺跡", "遺跡・古墳", "遺跡・歴史公園", "神社"],
   },
@@ -167,10 +185,10 @@ export const BASE_STRATA_DEFINITIONS = [
     code: "ancient-state" as const,
     eraName: "古墳〜飛鳥・奈良",
     title: "古代国家形成・氏族神祇層",
-    subtitle: "ヤマト王権の拡大、海人族・有力氏族の掌握と首長祭祀・古代防衛網の成立",
+    subtitle: "古墳・古代山城・倉庫群（重みA）および記紀・古代風土記・万葉集・続日本紀（重みB）の古代王権・海人層",
     description:
-      "ヤマト王権の列島統合と対外交通の掌握に伴い、玄界灘の海人族（宗像・阿曇等）や各地の有力氏族の首長祭祀（古墳・神祇）が編成され、白村江後の古代国家防衛網（水城・古代山城）とともに制度化された地層です。",
-    keyConcepts: ["ヤマト王権形成", "古墳・首長祭祀", "海人族・有力氏族神祇", "沖ノ島国家祭祀", "古代国家防衛網（古代山城）"],
+      "前方後円墳・古代山城・大型倉庫群・威信財（重みA）、および8世紀以前の基礎文献に明記された古代国家祭祀・海人拠点（重みB）を判定します。後世社伝のみの神功皇后伝承や現行祭神名列挙は重みC（層数外・参考）として分離記録します。",
+    keyConcepts: ["古墳・首長墓", "古代山城・那津官家", "記紀・古代風土記", "万葉集・続日本紀", "後世社伝（別枠）"],
     associatedTopicIds: ["religion-history", "marine-deities-preset"],
     targetSpotKinds: ["神社", "大社", "神宮", "遺跡・古墳"],
   },

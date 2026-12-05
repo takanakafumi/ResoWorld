@@ -408,19 +408,22 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
         ),
       ).toBe(false);
 
-      // 和田八幡宮（刻線の石）: L1（刻線の石）, L2（八幡神功）, L4（阿弥陀堂習合）は成立し、L5偽陽性は抑制される
+      // 和田八幡宮（刻線の石）: L4（阿弥陀堂習合）は成立し、L5偽陽性は抑制され、
+      // 年代未詳「刻線の石」(L1)および現行祭神名「応神天皇」(L2)は重みC参考枠へ分離される
       const wada = dataset.atlas.spots.find((s) => s.id === "spot-wada-hachimangu");
       expect(wada).toBeDefined();
 
       const wadaReport = getSpotStratumDetailReport(wada as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
-      expect(wadaReport.matchedCount).toBeGreaterThanOrEqual(3);
+      expect(wadaReport.matchedCount).toBeGreaterThanOrEqual(1);
 
       const l1 = wadaReport.details.find((d) => d.layer.order === 1);
-      expect(l1?.matched).toBe(true);
-      expect(l1?.basis?.matchedToken).toContain("刻線の石");
+      expect(l1?.matched).toBe(false);
+      expect(l1?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
+      expect(l1?.referenceBasis?.matchedToken).toContain("刻線の石");
 
       const l2 = wadaReport.details.find((d) => d.layer.order === 2);
-      expect(l2?.matched).toBe(true);
+      expect(l2?.matched).toBe(false);
+      expect(l2?.groundingTier).toBe("C_LATER_LEGEND_TRADITION");
 
       const l3 = wadaReport.details.find((d) => d.layer.order === 3);
       expect(l3?.matched).toBe(false);
@@ -476,14 +479,16 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(isPrimarySiteForStratigraphy(saniwa!, inoProfile!)).toBe(false);
       expect(isPrimarySiteForStratigraphy(rokusho!, inoProfile!)).toBe(false);
 
-      // 地層判定：主座は全層、衛星スポットは個別物証のみで判定（historical_source非継承）
+      // 地層判定：主座は L2〜L5（4層、旧社殿跡は先史L1へ水増ししない）、衛星スポットは個別物証のみで判定（historical_source非継承）
       const inoReport = getSpotStratumDetailReport(ino as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
-      expect(inoReport.details.every((d) => d.matched)).toBe(true);
+      expect(inoReport.matchedLayers.map((l) => l.code)).toEqual(
+        expect.arrayContaining(["ancient-state", "ritsuryo", "syncretism", "modern-reconstruction"]),
+      );
 
-      // 山田邑斎宮：『日本書紀』神功皇后・斎宮伝承（L2）
+      // 山田邑斎宮：『日本書紀』小山田邑斎宮伝承（L2重みB）
       assertSatelliteIsolation(yamada as ReviewAtlasSpot, ["ancient-state"]);
-      // 審神者神社：『日本書紀』神功皇后・中臣（L2）＋ 慶長（L5）
-      assertSatelliteIsolation(saniwa as ReviewAtlasSpot, ["ancient-state", "modern-reconstruction"]);
+      // 審神者神社：慶長（L5）＋ 神功皇后・中臣伝承（L2重みC参考）
+      assertSatelliteIsolation(saniwa as ReviewAtlasSpot, ["modern-reconstruction"]);
       // 六所宮跡：慶長年間移転・黒田藩（L5）
       assertSatelliteIsolation(rokusho as ReviewAtlasSpot, ["modern-reconstruction"]);
 
@@ -529,14 +534,19 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(isPrimarySiteForStratigraphy(misenShrine!, itsukushimaProfile!)).toBe(false);
       expect(isPrimarySiteForStratigraphy(daishoin!, itsukushimaProfile!)).toBe(false);
 
-      // 厳島神社は全層充足
+      // 厳島神社: L1(磐座)・L3(811年日本後紀/延喜式)・L4(平清盛/神仏習合)・L5(近代再編)の4層＋L2重みC（推古朝社伝/宗像三女神）
       const itsukushimaReport = getSpotStratumDetailReport(itsukushima as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
-      expect(itsukushimaReport.details.every((d) => d.matched)).toBe(true);
+      expect(itsukushimaReport.matchedLayers.map((l) => l.code)).toEqual(
+        expect.arrayContaining(["animism", "ritsuryo", "syncretism", "modern-reconstruction"]),
+      );
+      expect(itsukushimaReport.details.find((d) => d.layer.code === "ancient-state")?.groundingTier).toBe(
+        "C_LATER_LEGEND_TRADITION",
+      );
 
       // 弥山山頂：自然山岳（L1）＋ 空海・修験霊場（L4）
       assertSatelliteIsolation(misenSummit as ReviewAtlasSpot, ["animism", "syncretism"]);
-      // 御山神社：巨岩（L1）＋ 宗像三女神（L2）
-      assertSatelliteIsolation(misenShrine as ReviewAtlasSpot, ["animism", "ancient-state"]);
+      // 御山神社：磐座（L1）＋ 宗像三女神（L2重みC参考）
+      assertSatelliteIsolation(misenShrine as ReviewAtlasSpot, ["animism"]);
       // 大聖院：寺院・真言密教（L4）
       assertSatelliteIsolation(daishoin as ReviewAtlasSpot, ["syncretism"]);
     });
@@ -584,7 +594,7 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(kogaL5?.matched).toBe(true);
       expect(kogaL5?.basis?.matchedToken).toMatch(/合祀/);
 
-      // 2. 山田邑斎宮（小山田斎宮跡）: 神功皇后・記紀伝承・古代国家祭祀
+      // 2. 山田邑斎宮（小山田斎宮跡）: 『日本書紀』小山田邑斎宮（L2重みB）
       const yamadaSaigu = dataset.atlas.spots.find((s) => s.id === "spot-yamada-saigu");
       expect(yamadaSaigu).toBeDefined();
 
@@ -593,14 +603,18 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       const saiguL2 = saiguReport.details.find((d) => d.layer.code === "ancient-state");
       expect(saiguL2?.matched).toBe(true);
 
-      // 3. 太祖神社 下宮: 古代神功伝承・若杉山麓祭祀（L2）＋ 中世神仏習合修験配祀（L4）＋ 近代再建（L5）の重層性
+      // 3. 太祖神社 下宮: 中世神仏習合修験配祀（L4）＋ 近代再建（L5）の重層性＋巨樹(L1重みC)/神功皇后社伝(L2重みC)
+      //    （※江戸時代の『筑前国続風土記』がL2古代風土記へ誤一致しないことも併せて保証）
       const taisoGegu = dataset.atlas.spots.find((s) => s.id === "spot-taiso-jinja-gegu");
       expect(taisoGegu).toBeDefined();
 
       const taisoReport = getSpotStratumDetailReport(taisoGegu as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
-      expect(taisoReport.matchedCount).toBeGreaterThanOrEqual(3);
+      expect(taisoReport.matchedCount).toBeGreaterThanOrEqual(2);
       expect(taisoReport.matchedLayers.map((l) => l.code)).toEqual(
-        expect.arrayContaining(["ancient-state", "syncretism", "modern-reconstruction"]),
+        expect.arrayContaining(["syncretism", "modern-reconstruction"]),
+      );
+      expect(taisoReport.details.find((d) => d.layer.code === "ancient-state")?.groundingTier).toBe(
+        "C_LATER_LEGEND_TRADITION",
       );
 
       // 4. 三雲南小路遺跡・平原遺跡（伊都国王墓）: 首長墓・王墓・副葬鏡群による古代国家・首長層（L2）および原初弥生層（L1）への正当なマッチ
@@ -616,16 +630,21 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(hirabaruReport.matchedCount).toBeGreaterThanOrEqual(1);
       expect(hirabaruReport.matchedLayers.map((l) => l.code)).toContain("ancient-state");
 
-      // 5. 太宰府天満宮: 非式内社分離と重層性検証（L1自然崇拝、L2古代氏族海神、L4中世御霊神仏習合、L5近代再編／L3式内社は非該当）
-      // ※ 第3層（式内社・律令官幣）は、延喜式神名帳（927年）時点で安楽寺廟堂であったため式外であり非該当
+      // 5. 太宰府天満宮（903年道真薨去・平安創建）: L4中世御霊神仏習合、L5近世近代再編（L3式外非該当、L1飛梅・L2志賀社綿津見は重みC参考）
       const dazaifu = dataset.atlas.spots.find((s) => s.id === "spot-dazaifu-tenmangu");
       expect(dazaifu).toBeDefined();
       const dazaifuReport = getSpotStratumDetailReport(dazaifu as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
-      expect(dazaifuReport.matchedCount).toBeGreaterThanOrEqual(4);
+      expect(dazaifuReport.matchedCount).toBeGreaterThanOrEqual(2);
       expect(dazaifuReport.matchedLayers.map((l) => l.code)).toEqual(
-        expect.arrayContaining(["animism", "ancient-state", "syncretism", "modern-reconstruction"]),
+        expect.arrayContaining(["syncretism", "modern-reconstruction"]),
       );
       expect(dazaifuReport.details.find((d) => d.layer.code === "ritsuryo")?.matched).toBe(false);
+      expect(dazaifuReport.details.find((d) => d.layer.code === "animism")?.groundingTier).toBe(
+        "C_FOLK_NATURE_TRADITION",
+      );
+      expect(dazaifuReport.details.find((d) => d.layer.code === "ancient-state")?.groundingTier).toBe(
+        "C_LATER_LEGEND_TRADITION",
+      );
 
       // 6. 筑紫神社: 全層貫通の重層性検証
       const chikushi = dataset.atlas.spots.find((s) => s.name === "筑紫神社");

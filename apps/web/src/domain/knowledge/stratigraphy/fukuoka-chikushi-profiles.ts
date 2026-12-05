@@ -1300,12 +1300,11 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
     ],
     archaeologyAndNaturalTarget: {
       statement:
-        "天満宮本殿墓所地、境内最古の志賀社社殿（1458年国重文）、巨石石室状の天開稲荷社奥の院洞穴構造、御神木飛梅。",
+        "天満宮本殿墓所地、境内最古の志賀社社殿（1458年国重文）、本殿（1591年国重文）、御神木飛梅（なお境内奥の天開稲荷社奥の院は別スポットとして独立管理）。",
       features: [
         "志賀社社殿（1458年・国重文）",
         "本殿（1591年小早川隆景再建・国重文）",
-        "天開稲荷社奥の院（巨石洞穴祭祀空間）",
-        "飛梅",
+        "飛梅（御神木）",
         "菅家祖先・地域小祠群",
       ],
       certaintyTier: "A",

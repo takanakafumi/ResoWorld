@@ -4,6 +4,7 @@ import {
 } from "@/domain/knowledge/stratigraphy-profiles";
 import {
   CHRONOLOGICAL_STRATA,
+  isTierCReferenceGrounding,
   type SpotStratumMembership,
   type StratumCode,
   type StratumLayer,
@@ -107,11 +108,53 @@ export type SanctuaryComplex = {
   members: readonly StratumPatternSpot[];
 };
 
+export type StratumTierCReferenceSpot = {
+  spot: ReviewAtlasSpot;
+  membership: SpotStratumMembership;
+  matchedToken: string;
+  evidenceQuote: string;
+  sourceTitle?: string;
+};
+
+export type StratumTierCReferenceGroup = {
+  stratumCode: "animism" | "ancient-state";
+  layerOrder: number;
+  label: string;
+  insight: string;
+  /** 重みC単独（層数カウント外）として分離された地点一覧 */
+  members: readonly StratumTierCReferenceSpot[];
+  /** 同層が重みA/Bで成立済みかつ重みC要素も併存する地点数 */
+  coOccurringCount: number;
+};
+
 export type StratumPatternProjection = {
   totalSpots: number;
   groups: readonly StratumPatternGroup[];
   complexes: readonly SanctuaryComplex[];
+  tierCReferenceGroups: readonly StratumTierCReferenceGroup[];
 };
+
+const TIER_C_GROUP_DEFINITIONS: ReadonlyArray<{
+  stratumCode: "animism" | "ancient-state";
+  layerOrder: number;
+  label: string;
+  insight: string;
+}> = [
+  {
+    stratumCode: "animism",
+    layerOrder: 1,
+    label: "L1 自然信仰・民俗要素（重みC・層数外）",
+    insight:
+      "お潮井・近世御神木・巨樹・霊石（帆柱石・鏡石・刻線の石等）など自然信仰要素はあるが、先史考古物証・中世以前文献とは区分し層数外に置いた地点",
+  },
+  {
+    stratumCode: "ancient-state",
+    layerOrder: 2,
+    label: "L2 後世社伝・祭神伝承（重みC・層数外）",
+    insight:
+      "神功皇后・応神天皇などの後世社伝や現行祭神名列挙はあるが、古墳・古代遺構や8世紀以前文献の裏付けが未確認の地点",
+  },
+];
 
 export function classifyStratumPattern(
   strata: readonly StratumLayer[],
@@ -137,8 +180,13 @@ const compareMembers = (a: StratumPatternSpot, b: StratumPatternSpot) =>
   (b.spot.claimIds?.length ?? 0) - (a.spot.claimIds?.length ?? 0) ||
   a.spot.name.localeCompare(b.spot.name, "ja");
 
+const compareTierCMembers = (a: StratumTierCReferenceSpot, b: StratumTierCReferenceSpot) =>
+  b.membership.strataCount - a.membership.strataCount ||
+  (b.spot.claimIds?.length ?? 0) - (a.spot.claimIds?.length ?? 0) ||
+  a.spot.name.localeCompare(b.spot.name, "ja");
+
 /**
- * 全地点の地層所属から「重層パターン」と「聖域複合体の分業」を一括で事前実体化する。
+ * 全地点の地層所属から「重層パターン」「聖域複合体の分業」「重みC参考要素の比較一覧」を一括で事前実体化する。
  * UI は結果を描画するだけにして、レンダリング経路で全地点を走査しない（ADR-0021）。
  * memberships は地層フィルタで絞らない全層分を渡すこと（パターンは構造全体の性質のため）。
  */
@@ -148,6 +196,14 @@ export function buildStratumPatternProjection(
 ): StratumPatternProjection {
   const membersByRuleId = new Map<string, StratumPatternSpot[]>();
   const spotsByProfileId = new Map<string, StratumPatternSpot[]>();
+  const tierCMembersByCode = new Map<"animism" | "ancient-state", StratumTierCReferenceSpot[]>([
+    ["animism", []],
+    ["ancient-state", []],
+  ]);
+  const tierCCoOccurringByCode = new Map<"animism" | "ancient-state", number>([
+    ["animism", 0],
+    ["ancient-state", 0],
+  ]);
   let totalSpots = 0;
 
   for (const spot of spots) {
@@ -168,6 +224,23 @@ export function buildStratumPatternProjection(
       const list = spotsByProfileId.get(profile.id) ?? [];
       list.push(entry);
       spotsByProfileId.set(profile.id, list);
+    }
+
+    for (const detail of membership.details ?? []) {
+      const code = detail.layer.code;
+      if (code !== "animism" && code !== "ancient-state") continue;
+      if (!detail.referenceBasis) continue;
+      if (detail.matched) {
+        tierCCoOccurringByCode.set(code, (tierCCoOccurringByCode.get(code) ?? 0) + 1);
+      } else if (isTierCReferenceGrounding(detail.groundingTier)) {
+        tierCMembersByCode.get(code)!.push({
+          spot,
+          membership,
+          matchedToken: detail.referenceBasis.matchedToken,
+          evidenceQuote: detail.referenceBasis.evidenceQuote,
+          sourceTitle: detail.referenceBasis.sourceTitle,
+        });
+      }
     }
   }
 
@@ -193,5 +266,20 @@ export function buildStratumPatternProjection(
     complexes.push({ profileId: profile.id, title: profile.title, members });
   }
 
-  return { totalSpots, groups, complexes };
+  const tierCReferenceGroups: StratumTierCReferenceGroup[] = [];
+  for (const def of TIER_C_GROUP_DEFINITIONS) {
+    const members = [...(tierCMembersByCode.get(def.stratumCode) ?? [])].sort(compareTierCMembers);
+    const coOccurringCount = tierCCoOccurringByCode.get(def.stratumCode) ?? 0;
+    if (members.length === 0 && coOccurringCount === 0) continue;
+    tierCReferenceGroups.push({
+      stratumCode: def.stratumCode,
+      layerOrder: def.layerOrder,
+      label: def.label,
+      insight: def.insight,
+      members,
+      coOccurringCount,
+    });
+  }
+
+  return { totalSpots, groups, complexes, tierCReferenceGroups };
 }

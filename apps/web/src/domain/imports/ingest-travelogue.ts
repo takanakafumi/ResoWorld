@@ -430,6 +430,7 @@ export function ingestTravelogue(params: {
           multiPrecinctPrimaryViolations: [],
           categoryCClaimedOriginAncientViolations: [],
           l1FolkNatureInflationViolations: [],
+          l2LaterLegendInflationViolations: [],
         }
       : auditStratumGovernance({ spots: finalSpots, claims: nextClaims });
 
@@ -454,6 +455,7 @@ export function ingestTravelogue(params: {
     stratumReport.multiPrecinctPrimaryViolations.length +
     stratumReport.categoryCClaimedOriginAncientViolations.length +
     stratumReport.l1FolkNatureInflationViolations.length +
+    stratumReport.l2LaterLegendInflationViolations.length +
     lensReport.missingExplicitSpatialScaleTopicIds.length +
     lensReport.unusedTopicFocusKeys.length +
     lensReport.registryDriftViolations.length +

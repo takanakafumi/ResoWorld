@@ -218,12 +218,13 @@ describe("Domain Core Ontology Invariants (Ontology Lv.1 & Lv.2)", () => {
     expect(sumiyoshiProfile?.id).toBe("stratigraphy-sumiyoshi");
     expect(isPrimarySiteForStratigraphy(sumiyoshiSpot!, sumiyoshiProfile!)).toBe(true);
 
-    // Phase 1-A: Zero under_investigation spots remain across all live Atlas spots
+    // Phase 1-A + ADR-0030 Criteria 7-8: Zero under_investigation spots remain across all live Atlas spots
+    // (shrines grounded via Tier C folk-nature or later-legend references are intentionally separated outside layer counts, not ungrounded)
     const claimsById = buildClaimsByIdMap(dataset.claims);
     const underInvestigationSpotIds = (dataset.atlas?.spots ?? [])
       .filter((spot) => {
         const rep = getSpotStratumDetailReport(spot, CHRONOLOGICAL_STRATA, { claimsById });
-        if (rep.matchedCount > 0) return false;
+        if (rep.matchedCount > 0 || rep.hasTierCReference) return false;
         const prof = resolveSpotStratigraphyProfile(spot);
         return resolveNonStratumReason(spot, prof) === "under_investigation";
       })

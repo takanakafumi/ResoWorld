@@ -56,14 +56,15 @@ export function isCalendarTimeWithinStratumBounds(
 
 /**
  * ADR-0030 基準2: 広域まとめ・複数地点横断 Claim 判定。
- * `claimKind`（synthesis / observation / hypothesis 等）を問わず、
- * 3地点以上（または synthesis かつ 2地点以上）を横断し、主語（Place）が評価対象スポットと異なる場合 true。
+ * 1. `claimKind` を問わず 6地点以上を横断する広域総括 Claim は、代表主語への誤波及を含め常に隔離する。
+ * 2. 3地点以上（または synthesis かつ 2地点以上）を横断し、主語（Place）が評価対象スポットと異なる場合 true。
  */
 export function isUmbrellaCrossSpotClaimForSpot(
   claim: Claim,
   spot: Pick<ReviewAtlasSpot, "id" | "name">,
 ): boolean {
   const placeCount = claim.places?.length ?? 0;
+  if (placeCount >= 6) return true;
   const isCrossSpotScope =
     placeCount >= 3 || (claim.claimKind === "synthesis" && placeCount >= 2);
   if (!isCrossSpotScope) return false;
@@ -176,51 +177,140 @@ export function isClaimEraAlignedWithStratum(
     }
   }
 
+  // 中世限定（鎌倉・室町・戦国・中世末期古縁起等）で古代の明示が無いClaimをL2（古墳〜飛鳥・奈良）へ誤流入させない
+  const isMedievalEraLabel = /(?:中世|鎌倉|室町|戦国)/.test(timeLabel);
+  if (stratumCode === "ancient-state" && isMedievalEraLabel) {
+    const hasAncientSpan = /(?:古墳|飛鳥|奈良|古代|神代|記紀|(?<!\d)[2-8]世紀|(?<!\d)[2-7]\d{2}年)/.test(timeLabel);
+    if (!hasAncientSpan) {
+      return false;
+    }
+  }
+
   return true;
 }
 
 /**
- * ADR-0030 基準7: L1（原初自然崇拝層）における8世紀以前の基礎文献（記紀・風土記・万葉集）裏付けパターン（重みB）。
- * 考古物証とは一段区分しつつ、「少なくとも8世紀時点で自然神・境界祭祀・海神信仰として認識されていた」年代下限を示す。
+ * ADR-0030 基準7: L1（原初自然崇拝層）における先史考古遺構・物理的磐座/神体山パターン（重みA）。
+ * 裸の「巨石」「巨岩」ではなく、山岳磐座・先史遺構文脈を明示することで、近世末社や無関係な石造遺構の誤流入を防ぐ。
  */
-export const L1_ANCIENT_TEXTUAL_PATTERNS: readonly RegExp[] = [
-  /峠の.*神|境の.*神|坂の神|荒ぶる神.*(?:鎮|命)|人の命を尽くす神|境界祭祀/,
-  /(?:古事記|日本書紀|風土記|万葉集)[^。]*?(?:綿津見|海神|道中[^。]*?三女神|荒ぶる神|坂の神)/,
+export const L1_ARCHAEOLOGICAL_PATTERNS: readonly RegExp[] = [
+  /磐座/,
+  /(?:山頂|山岳|磐座|岩盤丘陵|中宮・)[^。]{0,16}(?:巨石|巨岩)|(?:巨石|巨岩)(?:群|祭祀|信仰|の周り|[0-9,]+)/,
+  /神体山|遥拝所/,
+  /禁足地/,
+  /環濠|弥生時代|縄文|甕棺|王墓/,
+  /自然の聖地|根源層/,
+  /海中の石鳥居|満潮時の渡航遮断/,
 ];
 
 /**
- * ADR-0030 基準7: 民俗習俗・後世自然伝承パターン（重みC・L1層数カウント外・参考枠表示）。
- * お潮井（海浜清め）・御神木/巨樹・霊石/帆柱石/鏡石/子安の石などは、
- * 先史考古物証（重みA）や8世紀以前文献（重みB）とは直交分離して「自然信仰・民俗要素（参考）」として可視化する。
+ * ADR-0030 基準7（案B）: L1（原初自然崇拝層）における古典文献・中世以前伝承・自然祭祀実態パターン（重みB）。
+ * 1. 8世紀以前の基礎文献（記紀・古代風土記・万葉集）に明記された自然神・境界祭祀・海神信仰。
+ * 2. 中世以前の古歌・記録・明確な自然祭祀実態（綾杉・鎌倉期神木記録・注連縄巨岩・巨石洞穴祭祀等）に裏付けられた自然崇拝。
+ */
+export const L1_ANCIENT_TEXTUAL_PATTERNS: readonly RegExp[] = [
+  /峠の.*神|境の.*神|坂の神|荒ぶる神.*(?:鎮|命)|人の命を尽くす神|境界祭祀/,
+  /(?:古事記|日本書紀|(?<!続)風土記|万葉集)[^。]*?(?:綿津見|海神|道中[^。]*?三女神|荒ぶる神|坂の神)/,
+  /綾杉|(?:新古今|古今|後撰|拾遺|万葉)[^。]*?(?:御神木|神木|杉|楠|松)/,
+  /(?:平安|鎌倉|中世)[^。]*?(?:神木|御神木|巨木|子安の石)|(?:神木|御神木)[^。]*?(?:平安|鎌倉|中世)/,
+  /注連縄が掛けられた巨岩|巨岩[^。]*?祭祀景観|巨石で組まれた洞穴/,
+];
+
+/**
+ * ADR-0030 基準7: 民俗習俗・近世自然伝承パターン（重みC・L1層数カウント外・参考枠表示）。
+ * お潮井（海浜清め）・近世御神木/巨樹・霊石/帆柱石/鏡石/刻線の石などは、
+ * 先史考古物証（重みA）や古典文献・中世以前古伝承（重みB）とは直交分離して「自然信仰・民俗要素（参考）」として可視化する。
+ * ※ 修験僧坊名「亀石坊」に誤一致しないよう `亀石(?!坊)` で境界保護する。
  */
 export const L1_FOLK_NATURE_REFERENCE_PATTERNS: readonly RegExp[] = [
   /お潮井|お汐井/,
-  /御神木|神木|巨樹|綾杉/,
-  /帆柱石|湧出石|鏡石|子安の石|亀石|馬蹄石|勢比石/,
+  /御神木|神木|巨樹/,
+  /帆柱石|湧出石|鏡石|子安の石|刻線の石|線刻石|亀石(?!坊)|馬蹄石|勢比石/,
 ];
 
 /**
  * 検出語が重みC（民俗習俗・後世自然伝承のみ）に属するか判定する。
  */
 export function isL1FolkNatureOnlyToken(token: string): boolean {
-  return L1_FOLK_NATURE_REFERENCE_PATTERNS.some((pattern) => pattern.test(token));
+  const matchesFolk = L1_FOLK_NATURE_REFERENCE_PATTERNS.some((pattern) => pattern.test(token));
+  const matchesHigher =
+    L1_ARCHAEOLOGICAL_PATTERNS.some((pattern) => pattern.test(token)) ||
+    L1_ANCIENT_TEXTUAL_PATTERNS.some((pattern) => pattern.test(token));
+  return matchesFolk && !matchesHigher;
 }
 
 /**
- * L1（animism）成立根拠が重みA（考古・物理的祭祀場）か重みB（8世紀以前の古代基礎文献）かを決定論的に分類する。
+ * L1（animism）成立根拠が重みA（考古・物理的磐座/神体山）か重みB（古典文献・中世以前古伝承・自然祭祀実態）かを決定論的に分類する。
  */
 export function classifyAnimismGroundingTier(
   matchedToken: string,
   evidenceQuote: string,
 ): "A_ARCHAEOLOGICAL" | "B_ANCIENT_TEXTUAL" {
-  const isTextualToken = L1_ANCIENT_TEXTUAL_PATTERNS.some(
-    (pattern) => pattern.test(matchedToken) || pattern.test(evidenceQuote),
-  );
   const isPhysicalOrArchaeologicalToken =
-    /磐座|巨石|巨岩|神体山|遥拝所|禁足地|環濠|弥生時代|縄文|甕棺|王墓|貝塚|墳丘墓|銅戈|古神殿跡|自然の聖地|根源層|海中の石鳥居|満潮時の渡航遮断|刻線の石|線刻石|遺跡|弥山|駒ヶ林|沖ノ島|三輪山|厳島|大嶽山/.test(
+    L1_ARCHAEOLOGICAL_PATTERNS.some((pattern) => pattern.test(matchedToken)) ||
+    /磐座|神体山|遥拝所|禁足地|環濠|弥生|縄文|甕棺|王墓|貝塚|墳丘墓|銅戈|自然の聖地|根源層|海中の石鳥居|満潮時の渡航遮断|遺跡|孤島|島嶼|弥山|駒ヶ林|沖ノ島|三輪山|厳島|大嶽山/.test(
       matchedToken,
     );
-  if (isTextualToken && !isPhysicalOrArchaeologicalToken) {
+  const isTextualOrPreMedievalTradition = L1_ANCIENT_TEXTUAL_PATTERNS.some(
+    (pattern) => pattern.test(matchedToken) || pattern.test(evidenceQuote),
+  );
+  if (isTextualOrPreMedievalTradition && !isPhysicalOrArchaeologicalToken) {
+    return "B_ANCIENT_TEXTUAL";
+  }
+  return "A_ARCHAEOLOGICAL";
+}
+
+/**
+ * ADR-0030 基準8: L2（古墳〜飛鳥・奈良層）の重みA（考古遺構・古墳・古代山城・威信財）パターン。
+ */
+export const L2_ARCHAEOLOGICAL_PATTERNS: readonly RegExp[] = [
+  /古墳|前方後円墳|前方後方墳|竪穴式石室|横穴式石室|首長墓|王墓|墳丘墓/,
+  /古代山城|怡土城|水城|大野城|基肄城|神籠石/,
+  /銅鏡|内行花文鏡|三角縁神獣鏡|副葬品|金印|大型高床式倉庫|大型倉庫群|那津官家|奈良三彩|皇朝十二銭|墨書土器/,
+];
+
+/**
+ * ADR-0030 基準8: L2（古墳〜飛鳥・奈良層）の重みB（8世紀以前の基礎文献：記紀・古代風土記・万葉集・続日本紀）パターン。
+ * ※ 江戸時代の『筑前国続風土記』に誤一致しないよう `(?<!続)風土記` で負の後読みを強制する。
+ */
+export const L2_ANCIENT_TEXTUAL_PATTERNS: readonly RegExp[] = [
+  /日本書紀|古事記|(?<!続)風土記|万葉集|万葉歌|続日本紀|大宰府官人|香椎廟|橿日宮|橿日廟/,
+];
+
+/**
+ * ADR-0030 基準8: L2 の重みC（後世社伝・現行祭神名列挙のみ・L2層数カウント外・参考枠表示）パターン。
+ * 神功皇后・応神天皇・武内宿禰伝承や祭神名列挙のみでは古墳〜奈良の時代層を成立させず参考要素として記録する。
+ */
+export const L2_LATER_LEGEND_REFERENCE_PATTERNS: readonly RegExp[] = [
+  /神功皇后|応神天皇|仲哀天皇|武内宿禰/,
+  /宗像三女神|市杵島姫|田心姫|湍津姫|綿津見|阿曇|海人|志賀三神|住吉三神|塩土老翁/,
+  /大己貴|素戔嗚|事代主|少彦名|国常立|豊玉姫|斎宮|審神者|中臣烏賊津/,
+];
+
+export function isL2LaterLegendOnlyToken(token: string): boolean {
+  const matchesLegend = L2_LATER_LEGEND_REFERENCE_PATTERNS.some((pattern) => pattern.test(token));
+  const matchesArchOrText =
+    L2_ARCHAEOLOGICAL_PATTERNS.some((pattern) => pattern.test(token)) ||
+    L2_ANCIENT_TEXTUAL_PATTERNS.some((pattern) => pattern.test(token));
+  return matchesLegend && !matchesArchOrText;
+}
+
+export function classifyAncientStateGroundingTier(
+  matchedToken: string,
+  evidenceQuote: string,
+): "A_ARCHAEOLOGICAL" | "B_ANCIENT_TEXTUAL" {
+  if (
+    L2_ARCHAEOLOGICAL_PATTERNS.some((pattern) => pattern.test(matchedToken)) ||
+    /古墳|遺跡|沖ノ島|平原|三雲|須玖/.test(matchedToken)
+  ) {
+    return "A_ARCHAEOLOGICAL";
+  }
+  if (
+    L2_ANCIENT_TEXTUAL_PATTERNS.some(
+      (pattern) => pattern.test(matchedToken) || pattern.test(evidenceQuote),
+    ) ||
+    /宗像大社|博多住吉|住吉大社|宇佐神宮|志賀海神社|香椎宮/.test(matchedToken)
+  ) {
     return "B_ANCIENT_TEXTUAL";
   }
   return "A_ARCHAEOLOGICAL";
@@ -249,45 +339,25 @@ export const STRATUM_EVIDENCE_RULES: Record<
       "山・地形",
       "海岸・景勝地",
     ],
-    archetypePatterns: [/磐座/, /神体山/, /孤島/, /巨石/, /環濠/, /弥生遺跡/, /海中/, /島嶼/, /刻線の石/, /王墓/, /墳墓/, /峠祭祀|境界祭祀|坂の神/],
+    archetypePatterns: [/磐座/, /神体山/, /孤島/, /環濠/, /弥生遺跡/, /海中/, /島嶼/, /王墓/, /墳墓/, /峠祭祀|境界祭祀|坂の神/],
     claimEvidencePatterns: [
-      /磐座/,
-      /巨石|巨岩/,
-      /神体山|遥拝所/,
-      /禁足地/,
-      /環濠|弥生時代|縄文|甕棺|王墓/,
-      /古神殿跡|自然の聖地|根源層/,
-      /海中の石鳥居|満潮時の渡航遮断/,
-      /刻線の石|線刻石/,
+      ...L1_ARCHAEOLOGICAL_PATTERNS,
       ...L1_ANCIENT_TEXTUAL_PATTERNS,
     ],
     knownSpotTokens: ["弥山", "沖ノ島", "三輪山", "平塚川添遺跡", "吉野ヶ里", "厳島", "大嶽山", "駒ヶ林", "平原遺跡", "三雲南小路遺跡"],
   },
   "ancient-state": {
     targetKinds: [
-      "大社",
-      "神宮",
       "古墳群",
       "遺跡・古墳",
       "遺跡",
       "神社・古墳",
       "海人首長墓・古墳",
-      "海中島嶼聖域",
-      "神社・阿曇氏総本宮",
-      "神社・海浜祭祀",
     ],
-    archetypePatterns: [/国家祭祀/, /海人族/, /航路/, /王権/, /三女神/, /大社/, /阿曇/, /綿津見/, /斎宮/, /審神者/, /古墳/, /古代山城/, /怡土城/, /伊都国/, /王墓/, /奴国/],
+    archetypePatterns: [/古墳/, /古代山城/, /怡土城/, /伊都国/, /王墓/, /奴国/],
     claimEvidencePatterns: [
-      /古墳|前方後円墳|前方後方墳|竪穴式石室|横穴式石室|首長墓|王墓|墳丘墓/,
-      /日本書紀|古事記|風土記|記紀/,
-      /神功皇后|応神天皇|武内宿禰/,
-      /宗像三女神|市杵島姫|田心姫|湍津姫/,
-      /綿津見|阿曇|海人|志賀三神|住吉三神|塩土老翁/,
-      /大己貴|素戔嗚|事代主|少彦名|国常立|豊玉姫/,
-      /斎宮|審神者|中臣烏賊津/,
-      /古代山城|怡土城|水城|大野城|基肄城/,
-      /銅鏡|内行花文鏡|副葬品|金印/,
-      /万葉集|万葉歌|大宰府官人/,
+      ...L2_ARCHAEOLOGICAL_PATTERNS,
+      ...L2_ANCIENT_TEXTUAL_PATTERNS,
     ],
     knownSpotTokens: ["宗像大社", "沖ノ島", "博多住吉神社", "住吉大社", "宇佐神宮", "志賀海神社", "香椎宮", "平原遺跡", "三雲南小路遺跡", "須玖岡本遺跡群"],
   },
@@ -324,7 +394,7 @@ export const STRATUM_EVIDENCE_RULES: Record<
       /修験|山伏|宝満派|密教|六郷満山|求聞持|別所|御廟|戒壇/,
       /磨崖仏|仏堂|仏像|阿弥陀堂|毘沙門|観音|文殊菩薩|薬師|不動|権現|八大龍王/,
       /八所御霊|御霊信仰|早良親王|崇道天皇|祇園(?:社|祭|信仰|牛頭天王|御霊|宮)/,
-      /中世山城|戦国時代|落城|山城遺構|防衛拠点|(?:^|[^一-龥])山城|高祖城|武家|武士|領主|宮座|惣村|八幡大菩薩|祈祷所|要害/,
+      /室町時代|長禄\d+年|中世山城|戦国時代|落城|山城遺構|防衛拠点|(?:^|[^一-龥])山城|高祖城|武家|武士|領主|宮座|惣村|八幡大菩薩|祈祷所|要害/,
       /文永の役|弘安の役|蒙古襲来|元寇|中世戦跡/,
     ],
     knownSpotTokens: ["大聖院", "弥山", "求聞持", "両子寺", "熊野磨崖仏", "千畳閣", "浄心院", "大寧寺", "東行庵"],
@@ -349,7 +419,7 @@ export const STRATUM_EVIDENCE_RULES: Record<
       /神仏分離|近代社格|官幣|国幣|護国神社|招魂|勅祭社/,
       /(?:大正|昭和)\d*年?.*合祀|合祀され|村社.*合祀|4社.*合祀|神社合祀|合祀/,
       /昭和初期.*復帰|昭和\d+年.*再編|(?:明治|大正|昭和)\d+年.*(?:移転|再編|建立)|公的社名/,
-      /江戸時代.*(?:再建|勧請|創建|再興|築造|遷宮|移転|奉納)|宝永元年|延宝元年|慶長/,
+      /江戸時代.*(?:再建|勧請|創建|再興|築造|遷宮|移転|奉納)|宝永(?:年間|[元\d]+年)|延宝元年|延享\d+年.*移転|慶長/,
       /長崎奉行|出島|オランダ商館|唐絵目利|御用指物師|貿易.*資金|日露戦争|戦利兵器|近代(?:都市|公共事業|インフラ|水道)/,
       /幕末|維新|吉田松陰|高杉晋作|木戸孝允|伊藤博文|松下村塾|明倫館|反射炉|造船所/,
       /海運文化|潮待ち港|鍛冶職人|職人信仰|庚申塚|猿田彦大神.*石塔|石祠|農耕大歳神|供養塔建立|(?:19[0-4]\d年|近代).*供養塔/,
@@ -379,6 +449,18 @@ export function isClaimEvidenceExemptOrNegated(
     ).test(statement);
     if (isImitationOrModernContext) {
       return true; // 古代・中世地層としては除外
+    }
+  }
+
+  if (stratumCode === "ancient-state") {
+    const isNegatedClassicalRef = new RegExp(
+      `${matchedToken}[^。]{0,14}(?:ではなく|ではない|と同一神とは断定しない|と同一神と確定せず)`,
+    ).test(statement);
+    if (isNegatedClassicalRef) {
+      return true;
+    }
+    if (matchedToken === "神籠石" && /(?:結界|古縁起|借宿伝承)/.test(statement)) {
+      return true;
     }
   }
 

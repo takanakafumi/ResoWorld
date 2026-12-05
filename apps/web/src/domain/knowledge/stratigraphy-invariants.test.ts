@@ -109,9 +109,18 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
       });
 
       const layerCodes = report.matchedLayers.map((l) => l.code);
-      expect(layerCodes).toEqual(expect.arrayContaining(["animism", "ancient-state", "syncretism"]));
+      expect(layerCodes).toContain("syncretism");
       expect(layerCodes).not.toContain("ritsuryo");
       expect(layerCodes).not.toContain("modern-reconstruction");
+
+      // 和田八幡宮: 年代未詳の「刻線の石」は L1 重みC、現行祭神名「応神天皇」は L2 重みC（層数外・参考）へ分離
+      const l1 = report.details.find((d) => d.layer.code === "animism");
+      expect(l1?.matched).toBe(false);
+      expect(l1?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
+      expect(l1?.referenceBasis?.matchedToken).toMatch(/刻線の石/);
+      const l2 = report.details.find((d) => d.layer.code === "ancient-state");
+      expect(l2?.matched).toBe(false);
+      expect(l2?.groundingTier).toBe("C_LATER_LEGEND_TRADITION");
 
       // 「神仏分離以前」を根拠とする L5 偽陽性が発生していないことを意味的に保証
       const l5 = report.details.find((d) => d.layer.code === "modern-reconstruction");
@@ -178,14 +187,16 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
       });
       const matchedCodes = report.matchedLayers.map((l) => l.code);
 
-      // 1. 実際に観察・史料根拠のある層（神功皇后伝承・鎌倉期薬師像/子安の石）は正当に検出され、
-      //    神木・巨木伝承（重みC）は L1 層数カウントへ水増しせず参考枠（C_FOLK_NATURE_TRADITION）へ分離されること
-      expect(matchedCodes).toEqual(expect.arrayContaining(["ancient-state", "syncretism"]));
-      expect(matchedCodes).not.toContain("animism");
+      // 1. 鎌倉初期の神木記録（L1重みB・案B）と中世薬師像/神仏習合（L4）は正当に検出され、
+      //    神功皇后後世社伝（L2重みC）は L2 層数カウントへ水増しせず参考枠（C_LATER_LEGEND_TRADITION）へ分離されること
+      expect(matchedCodes).toEqual(expect.arrayContaining(["animism", "syncretism"]));
       const l1 = report.details.find((d) => d.layer.code === "animism");
-      expect(l1?.matched).toBe(false);
-      expect(l1?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
-      expect(l1?.referenceBasis?.matchedToken).toMatch(/神木|巨樹|子安の石/);
+      expect(l1?.matched).toBe(true);
+      expect(l1?.groundingTier).toBe("B_ANCIENT_TEXTUAL");
+      const l2 = report.details.find((d) => d.layer.code === "ancient-state");
+      expect(l2?.matched).toBe(false);
+      expect(l2?.groundingTier).toBe("C_LATER_LEGEND_TRADITION");
+      expect(l2?.referenceBasis?.matchedToken).toMatch(/神功皇后|応神天皇/);
 
       // 2. 式内社・官社ではないため、律令神祇層（ritsuryo）へキーワード等で不当に水増しされないこと
       expect(matchedCodes).not.toContain("ritsuryo");
@@ -252,7 +263,7 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
         {
           name: "審神者神社",
           primaryName: "伊野天照皇大神宮",
-          coreLayers: ["ancient-state", "modern-reconstruction"],
+          coreLayers: ["modern-reconstruction"],
           excludedLayers: ["ritsuryo"],
           profileId: "stratigraphy-ino-yamada-saigu",
         },
@@ -287,7 +298,7 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
         {
           name: "御山神社",
           primaryName: "厳島神社",
-          coreLayers: ["animism", "ancient-state"],
+          coreLayers: ["animism"],
           excludedLayers: ["ritsuryo"],
           profileId: "stratigraphy-itsukushima-misen",
         },

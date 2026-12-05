@@ -122,7 +122,7 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     );
   });
 
-  it("locks all 8 ADR-0030 governance metrics at ZERO violations across the entire live Atlas dataset (#50 + L1 3-tier grounding)", () => {
+  it("locks all 9 ADR-0030 governance metrics at ZERO violations across the entire live Atlas dataset (#50 + L1/L2 3-tier grounding)", () => {
     const report = auditStratumGovernance({ spots, claims });
     expect(report.calendarYearViolations).toEqual([]);
     expect(report.umbrellaClaimBleedViolations).toEqual([]);
@@ -132,9 +132,10 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(report.multiPrecinctPrimaryViolations).toEqual([]);
     expect(report.categoryCClaimedOriginAncientViolations).toEqual([]);
     expect(report.l1FolkNatureInflationViolations).toEqual([]);
+    expect(report.l2LaterLegendInflationViolations).toEqual([]);
   });
 
-  it("enforces ADR-0030 Criterion 7: separates L1 archaeological (A) and Kiki/Fudoki (B) from folk/nature references (C)", () => {
+  it("enforces ADR-0030 Criterion 7 (Option B): separates L1 archaeological (A) and classical/pre-medieval nature worship (B) from folk/later references (C)", () => {
     const claimsById = buildClaimsByIdMap(claims);
     const l1Of = (spotId: string) => {
       const spot = spots.find((s) => s.id === spotId);
@@ -143,7 +144,7 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
       return report.details.find((d) => d.layer.code === "animism")!;
     };
 
-    // 重みA: 考古物証・物理的祭祀場（L1成立）
+    // 重みA: 考古物証・物理的磐座/神体山（L1成立）
     const munakataL1 = l1Of("munakata-taisha");
     expect(munakataL1.matched).toBe(true);
     expect(munakataL1.groundingTier).toBe("A_ARCHAEOLOGICAL");
@@ -152,7 +153,7 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(sumiyoshiL1.matched).toBe(true);
     expect(sumiyoshiL1.groundingTier).toBe("A_ARCHAEOLOGICAL");
 
-    // 重みB: 8世紀以前の基礎文献（記紀・風土記）による自然神・境界祭祀（L1成立）
+    // 重みB: 8世紀以前基礎文献および中世以前の古歌・記録・明確な自然祭祀実態（案B・L1成立）
     const chikushiL1 = l1Of("spot-entity-20c6c6a47c1356d70583");
     expect(chikushiL1.matched).toBe(true);
     expect(chikushiL1.groundingTier).toBe("B_ANCIENT_TEXTUAL");
@@ -162,20 +163,37 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(shikaumiL1.groundingTier).toBe("B_ANCIENT_TEXTUAL");
     expect(shikaumiL1.referenceBasis?.matchedToken).toBe("お潮井");
 
-    // 重みC: お潮井・御神木/巨樹・帆柱石等はL1層数外としつつ参考根拠（referenceBasis）を構造化保持
+    for (const [spotId, tokenPattern] of [
+      ["spot-kashii-gu", /綾杉/],
+      ["spot-umi-hachimangu", /鎌倉.*神木/],
+      ["spot-mekari-jinja", /注連縄が掛けられた巨岩/],
+      ["spot-tenkai-inari-okunoin", /巨石で組まれた洞穴/],
+    ] as const) {
+      const l1 = l1Of(spotId);
+      expect(l1.matched, `${spotId} should ground L1 via Tier B pre-medieval documented nature worship`).toBe(true);
+      expect(l1.groundingTier).toBe("B_ANCIENT_TEXTUAL");
+      expect(l1.basis?.matchedToken).toMatch(tokenPattern);
+    }
+
+    // 重みC: お潮井・近世御神木/巨樹・帆柱石・鏡石・刻線の石等はL1層数外としつつ参考根拠を構造化保持
     for (const [spotId, tokenPattern] of [
       ["spot-hakozaki-gu", /お潮井/],
       ["spot-najima-jinja", /帆柱石/],
-      ["spot-umi-hachimangu", /神木|巨樹/],
-      ["spot-kashii-gu", /御神木|神木|綾杉/],
       ["spot-taiso-jinja-gegu", /巨樹/],
       ["spot-nata-shikishiki", /お潮井/],
+      ["spot-wada-hachimangu", /刻線の石/],
+      ["spot-dazaifu-tenmangu", /御神木/],
     ] as const) {
       const l1 = l1Of(spotId);
       expect(l1.matched, `${spotId} must not inflate L1 layer count from Tier C folk nature`).toBe(false);
       expect(l1.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
       expect(l1.referenceBasis?.matchedToken).toMatch(tokenPattern);
     }
+
+    // バグ再発防止: 水城（664年防衛土塁）・宮島大元神社（宇佐KN-002誤紐付け除去）・亀石坊跡（修験僧坊名）がL1へ誤流入しないこと
+    expect(l1Of("spot-mizuki-fortification").matched).toBe(false);
+    expect(l1Of("spot-import-93854014").matched).toBe(false);
+    expect(l1Of("spot-homan-kameishibo-rock-hotel").referenceBasis).toBeUndefined();
 
     // 静的ルール監査: お潮井・神木を L1 成立ルールへ逆流させた場合は即座に検知されること
     const injectedAnimismRules = {
@@ -187,6 +205,56 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     };
     const injectedReport = auditStratumGovernance({ spots: [], claims: [], rules: injectedAnimismRules });
     expect(injectedReport.unsafeRegexRuleViolations.some((v) => v.stratumCode === "animism")).toBe(true);
+  });
+
+  it("enforces ADR-0030 Criterion 8: separates L2 archaeology (A) & 8th-century texts (B) from later legends/deity lists (C) and guards against 筑前国続風土記", () => {
+    const claimsById = buildClaimsByIdMap(claims);
+    const l2Of = (spotId: string) => {
+      const spot = spots.find((s) => s.id === spotId);
+      expect(spot, `Expected spot ${spotId}`).toBeDefined();
+      const report = getSpotStratumDetailReport(spot!, CHRONOLOGICAL_STRATA, { claimsById });
+      return report.details.find((d) => d.layer.code === "ancient-state")!;
+    };
+
+    // 重みA: 古墳・古代山城・威信財
+    expect(l2Of("spot-gionyama-kofun").matched).toBe(true);
+    expect(l2Of("spot-gionyama-kofun").groundingTier).toBe("A_ARCHAEOLOGICAL");
+    expect(l2Of("spot-mizuki-fortification").matched).toBe(true);
+    expect(l2Of("spot-mizuki-fortification").groundingTier).toBe("A_ARCHAEOLOGICAL");
+
+    // 重みB: 8世紀以前の基礎文献（記紀・古代風土記・万葉集・続日本紀）
+    expect(l2Of("spot-kashii-gu").matched).toBe(true);
+    expect(l2Of("spot-kashii-gu").groundingTier).toBe("B_ANCIENT_TEXTUAL");
+    expect(l2Of("spot-kashii-furumiya-shrine").matched).toBe(true);
+    expect(l2Of("spot-kashii-furumiya-shrine").groundingTier).toBe("B_ANCIENT_TEXTUAL");
+
+    // 重みC: 後世社伝（神功皇后・応神天皇等）や現行祭神名列挙のみはL2層数外・参考枠へ分離
+    for (const spotId of [
+      "spot-umi-hachimangu",
+      "spot-hakozaki-gu",
+      "spot-najima-jinja",
+      "spot-taiso-jinja-gegu",
+      "spot-dazaifu-tenmangu",
+      "spot-wada-hachimangu",
+    ]) {
+      const l2 = l2Of(spotId);
+      expect(l2.matched, `${spotId} must not inflate L2 from later legend/deity list`).toBe(false);
+      expect(l2.groundingTier).toBe("C_LATER_LEGEND_TRADITION");
+      expect(l2.referenceBasis).toBeDefined();
+    }
+
+    // 静的ルール監査: 裸の /風土記/ や /神功皇后/ を L2 成立ルールへ逆流させた場合は即座に検知されること
+    const injectedL2Rules = {
+      ...STRATUM_EVIDENCE_RULES,
+      "ancient-state": {
+        ...STRATUM_EVIDENCE_RULES["ancient-state"],
+        claimEvidencePatterns: [...STRATUM_EVIDENCE_RULES["ancient-state"].claimEvidencePatterns, /風土記/, /神功皇后/],
+      },
+    };
+    const injectedL2Report = auditStratumGovernance({ spots: [], claims: [], rules: injectedL2Rules });
+    expect(
+      injectedL2Report.unsafeRegexRuleViolations.filter((v) => v.stratumCode === "ancient-state").length,
+    ).toBeGreaterThanOrEqual(2);
   });
 
   it("verifies horizontal cleanup of L1 spot_kind and L4 umbrella Claim false positives across Atlas (#50)", () => {

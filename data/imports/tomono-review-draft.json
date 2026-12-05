@@ -1709,7 +1709,7 @@
           "role": "observed_place"
         },
         {
-          "entityId": "spot-import-93854014",
+          "entityId": "omoto-jinja",
           "name": "大元神社",
           "role": "observed_place"
         }
@@ -1763,7 +1763,8 @@
       "places": [
         {
           "name": "大元神社",
-          "role": "observed_place"
+          "role": "observed_place",
+          "entityId": "omoto-jinja"
         }
       ],
       "evidence": [
