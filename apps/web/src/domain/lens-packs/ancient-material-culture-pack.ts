@@ -182,6 +182,11 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       label: "朝鮮半島・伽耶鉄産地",
       aliases: ["弁韓", "伽耶諸国"],
       coordinates: { latitude: 35.2285, longitude: 128.8812 },
+      coordinateSource: {
+        provider: "heritage-db",
+        reference: "大韓民国慶尚南道金海市（伽耶製鉄圏比定中心域・日本GSI国外）",
+        verifiedAt: "2026-12-05",
+      },
       spatialGranularity: "area",
       areaScope: { radiusKm: 40 },
     },

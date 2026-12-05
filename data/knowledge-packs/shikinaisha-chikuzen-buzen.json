@@ -17,8 +17,13 @@
       ],
       "description": "筑前国糟屋郡座。名神大。博多湾の入口・志賀島に鎮座する海人族阿曇氏の総本宮。古代海上交通の守護神。",
       "coordinates": {
-        "latitude": 33.6677,
-        "longitude": 130.3158
+        "latitude": 33.6692,
+        "longitude": 130.3128
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区大字志賀島（Atlas SSOT spot-shikaumi-jinja 同期）",
+        "verifiedAt": "2026-12-05"
       },
       "primarySpotId": "spot-shikaumi-jinja"
     },

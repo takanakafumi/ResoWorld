@@ -18,8 +18,13 @@
       ],
       "description": "日向（宮崎県日向市美々津町）。東征出航地。神武東征のおきよ丸出航伝承地。耳川河口の天然の良港で、瀬戸内・上方へ向かう日向灘の風待ち・潮流待ち拠点。",
       "coordinates": {
-        "latitude": 32.3275,
-        "longitude": 131.6111
+        "latitude": 32.338414,
+        "longitude": 131.611708
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "NAVITIME 02022-10082098・GSI逆ジオコード確認 45206 宮崎県日向市美々津町（立磐神社）",
+        "verifiedAt": "2026-12-05"
       }
     },
     {
@@ -79,8 +84,13 @@
       ],
       "description": "吉備（岡山県岡山市南区宮浦（高島））。吉備軍備拠点。児島湾に浮かぶ高島に位置し、神武軍が数年間滞在して軍船を調達し兵糧を蓄積したとされる吉備の最重要拠点。",
       "coordinates": {
-        "latitude": 34.5986,
-        "longitude": 133.9867
+        "latitude": 34.601675,
+        "longitude": 133.990522
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "岡山県神社庁・GSI逆ジオコード確認 33104 岡山県岡山市南区宮浦（高島神社）",
+        "verifiedAt": "2026-12-05"
       }
     },
     {

@@ -305,7 +305,12 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       label: "満珠島・干珠島",
       aliases: ["満珠島・干珠島", "満珠島", "干珠島", "満珠干珠"],
       description: "山口県下関市沖合（周防灘・関門海峡東口）。神功皇后が阿曇磯良から授かった潮盈珠・潮乾珠を海中に投じて生じたと伝わる二島。忌宮神社飛び地境内。海峡の干満潮汐を司る海人族の神秘的象徴。",
-      coordinates: { latitude: 33.9822, longitude: 130.9972 },
+      coordinates: { latitude: 33.994639, longitude: 131.008194 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "Wikipedia干珠島・GSI逆ジオコード確認 35201 山口県下関市大字豊浦村（満珠島・干珠島）",
+        verifiedAt: "2026-12-05",
+      },
     },
     {
       id: "oka-minato-shrine",

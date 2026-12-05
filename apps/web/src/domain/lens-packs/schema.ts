@@ -7,6 +7,7 @@ import {
   RegionalComparisonEntrySchema,
   SourceCategorySchema,
 } from "../knowledge/source-evaluation";
+import { CoordinateSourceSchema } from "../map/coordinate-provenance";
 
 export const LENS_PACK_SCHEMA_VERSION = "0.1.0" as const;
 
@@ -99,6 +100,7 @@ export const LensEntitySchema = z
     coordinates: z
       .object({ latitude: z.number(), longitude: z.number() })
       .optional(),
+    coordinateSource: CoordinateSourceSchema.optional(),
     primarySpotId: z.string().trim().min(1).optional(),
     spatialGranularity: LensSpatialGranularitySchema.optional(),
     areaScope: LensAreaScopeSchema.optional(),

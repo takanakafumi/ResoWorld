@@ -266,7 +266,12 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       label: "櫻井二見浦",
       aliases: ["糸島 櫻井二見浦", "櫻井神社 夫婦岩", "櫻井二見浦"],
       description: "福岡県糸島市志摩桜井。玄界灘の美しい岩礁景観に夫婦岩が浮かび、伊弉諾尊・伊弉冉尊の神窟伝承を持つ西の夕陽聖地。",
-      coordinates: { latitude: 33.6425, longitude: 130.1983 },
+      coordinates: { latitude: 33.639541, longitude: 130.197898 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "MapFan・GSI逆ジオコード確認 40230 福岡県糸島市志摩桜井（桜井二見ヶ浦）",
+        verifiedAt: "2026-12-05",
+      },
     },
     {
       id: "shirakami-shrine",
@@ -453,7 +458,12 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       aliases: ["満珠島・干珠島", "満珠島", "干珠島", "満珠干珠"],
       description:
         "山口県下関市沖合（周防灘・関門海峡東口）。神功皇后が阿曇磯良から授かった潮盈珠・潮乾珠を海中に投じて生じたと伝わる二島。忌宮神社飛び地境内。海峡の干満潮汐を司る海人族の神秘的象徴。",
-      coordinates: { latitude: 33.9822, longitude: 130.9972 },
+      coordinates: { latitude: 33.994639, longitude: 131.008194 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "Wikipedia干珠島・GSI逆ジオコード確認 35201 山口県下関市大字豊浦村（満珠島・干珠島）",
+        verifiedAt: "2026-12-05",
+      },
     },
     {
       id: "nata-shikishiki-shrine",

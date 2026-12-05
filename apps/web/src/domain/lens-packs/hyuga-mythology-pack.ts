@@ -158,7 +158,12 @@ export const hyugaMythologyPack = LensKnowledgePackSchema.parse({
       label: "青島神社",
       aliases: ["日向 青島神社", "鬼の洗濯板 青島", "青島神社"],
       description: "宮崎県宮崎市青島。日向灘に浮かぶ波状岩『鬼の洗濯板』に囲まれた島。海神宮（綿津見宮）から帰還した山幸彦（ホオリ）が上陸したとされる聖地。",
-      coordinates: { latitude: 31.8053, longitude: 131.4747 },
+      coordinates: { latitude: 31.804531, longitude: 131.474918 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "NAVITIME 02301-1301550・GSI逆ジオコード確認 45201 宮崎県宮崎市青島二丁目（青島神社）",
+        verifiedAt: "2026-12-05",
+      },
     },
     {
       id: "udo-jingu",

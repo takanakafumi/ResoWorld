@@ -251,10 +251,10 @@ async function runAdvisoryAudit(options: { json: boolean; includeLens: boolean }
 
     for (const { packId, entity, geo } of entityGeos) {
       const boundSpot = entity.primarySpotId ? spotById.get(entity.primarySpotId) : undefined;
-      const provenanceStatus =
-        boundSpot && isVerifiedCoordinateSource(boundSpot.coordinateSource)
-          ? ("verified" as const)
-          : ("unverified" as const);
+      const effectiveSource = entity.coordinateSource ?? boundSpot?.coordinateSource;
+      const provenanceStatus = isVerifiedCoordinateSource(effectiveSource)
+        ? ("verified" as const)
+        : ("unverified" as const);
 
       if (!geo) {
         outsidePolygonAdvisories.push({
@@ -265,7 +265,7 @@ async function runAdvisoryAudit(options: { json: boolean; includeLens: boolean }
           latitude: entity.coordinates.latitude,
           longitude: entity.coordinates.longitude,
           provenanceStatus,
-          coordinateSource: boundSpot?.coordinateSource,
+          coordinateSource: effectiveSource,
         });
       }
     }

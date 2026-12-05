@@ -204,7 +204,12 @@ export const genpeiDannouraPack = LensKnowledgePackSchema.parse({
       label: "満珠島・干珠島",
       aliases: ["満珠島・干珠島", "満珠島", "干珠島", "満珠干珠"],
       description: "忌宮神社飛び地境内。神功皇后の干珠・満珠伝承を伝える島嶼であり、壇ノ浦合戦では義経軍・水軍連合が戦況と潮流を窺い集結・待機した海上基地伝承地。",
-      coordinates: { latitude: 33.9822, longitude: 130.9972 },
+      coordinates: { latitude: 33.994639, longitude: 131.008194 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "Wikipedia干珠島・GSI逆ジオコード確認 35201 山口県下関市大字豊浦村（満珠島・干珠島）",
+        verifiedAt: "2026-12-05",
+      },
     },
   ],
   assertions: [
