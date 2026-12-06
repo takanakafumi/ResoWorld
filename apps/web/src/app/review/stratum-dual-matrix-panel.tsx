@@ -2,6 +2,7 @@
 
 import { memo, useState, type CSSProperties } from "react";
 import type {
+  DualMatrixFilter,
   DualMatrixQuadrantId,
   DualMatrixSpotEntry,
   DualStratumMatrixProjection,
@@ -9,28 +10,37 @@ import type {
 import sharedStyles from "./stratum-shared.module.css";
 import localStyles from "./stratum-dual-matrix-panel.module.css";
 
-type MatrixFilter =
-  | { kind: "all" }
-  | { kind: "quadrant"; id: DualMatrixQuadrantId }
-  | { kind: "cell"; key: string };
-
 const DEVOTION_AXIS_LABELS = ["0相", "1相", "2相", "3相", "4相", "5相"] as const;
 const COLLAPSED_LIST_LIMIT = 12;
 
 export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
   projection,
+  activeFilter: controlledFilter,
+  onChangeFilter,
+  onViewOnMap,
   selectedSpotId,
   hoveredSpotId,
   onPickSpot,
   onHoverSpotIds,
 }: {
   projection: DualStratumMatrixProjection;
+  activeFilter?: DualMatrixFilter;
+  onChangeFilter?: (filter: DualMatrixFilter) => void;
+  onViewOnMap?: () => void;
   selectedSpotId?: string;
   hoveredSpotId?: string | null;
   onPickSpot: (spotId: string) => void;
   onHoverSpotIds?: (spotIds: readonly string[]) => void;
 }) {
-  const [activeFilter, setActiveFilter] = useState<MatrixFilter>({ kind: "all" });
+  const [uncontrolledFilter, setUncontrolledFilter] = useState<DualMatrixFilter>({ kind: "all" });
+  const activeFilter = controlledFilter ?? uncontrolledFilter;
+  const applyFilter = (next: DualMatrixFilter) => {
+    if (onChangeFilter) {
+      onChangeFilter(next);
+    } else {
+      setUncontrolledFilter(next);
+    }
+  };
   const [expandedQuadrants, setExpandedQuadrants] = useState<
     Partial<Record<DualMatrixQuadrantId, boolean>>
   >({});
@@ -90,7 +100,7 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
           </strong>
         </div>
         <p className={localStyles.introDesc}>
-          縦軸「⏳ 時代層（L0〜L5）」と横軸「🕯️ 祈り層（P0〜P5）」の直交座標で全聖域・史跡の厚みを同時俯瞰します。セルまたは象限をタップすると該当スポットを地図強調・抽出できます。
+          縦軸「⏳ 時代層（L0〜L5）」と横軸「🕯️ 祈り層（P0〜P5）」の直交座標で全聖域・史跡の厚みを同時俯瞰します。セルまたは象限をタップすると該当スポットを地図へリアルタイム連動抽出・自動フィットします。
         </p>
       </section>
 
@@ -149,8 +159,8 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
                       aria-label={`時代L${cell.eraCount}層 × 祈りP${cell.devotionCount}相（${count}地点）`}
                       style={{ "--cell-heat": heatRatio.toFixed(2) } as CSSProperties}
                       onClick={() =>
-                        setActiveFilter((prev) =>
-                          prev.kind === "cell" && prev.key === cell.key
+                        applyFilter(
+                          activeFilter.kind === "cell" && activeFilter.key === cell.key
                             ? { kind: "all" }
                             : { kind: "cell", key: cell.key },
                         )
@@ -188,8 +198,8 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
               data-active={isActive ? "true" : undefined}
               aria-pressed={isActive}
               onClick={() =>
-                setActiveFilter((prev) =>
-                  prev.kind === "quadrant" && prev.id === q.id
+                applyFilter(
+                  activeFilter.kind === "quadrant" && activeFilter.id === q.id
                     ? { kind: "all" }
                     : { kind: "quadrant", id: q.id },
                 )
@@ -227,13 +237,24 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
               </strong>
               <small>{projection.quadrantById[selectedCell.quadrantId].title}</small>
             </div>
-            <button
-              type="button"
-              className={localStyles.resetBtn}
-              onClick={() => setActiveFilter({ kind: "all" })}
-            >
-              全象限へ戻す
-            </button>
+            <div className={localStyles.resultActions}>
+              {onViewOnMap ? (
+                <button
+                  type="button"
+                  className={localStyles.mapJumpBtn}
+                  onClick={onViewOnMap}
+                >
+                  🗺️ 地図で分布を見る
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className={localStyles.resetBtn}
+                onClick={() => applyFilter({ kind: "all" })}
+              >
+                全象限へ戻す
+              </button>
+            </div>
           </div>
           <div className={sharedStyles.stratumSpotChips}>
             {selectedCell.members.map(renderSpotChip)}
@@ -248,13 +269,24 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
               </strong>
               <small>{selectedQuadrant.insight}</small>
             </div>
-            <button
-              type="button"
-              className={localStyles.resetBtn}
-              onClick={() => setActiveFilter({ kind: "all" })}
-            >
-              全4象限を表示
-            </button>
+            <div className={localStyles.resultActions}>
+              {onViewOnMap ? (
+                <button
+                  type="button"
+                  className={localStyles.mapJumpBtn}
+                  onClick={onViewOnMap}
+                >
+                  🗺️ 地図で分布を見る
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className={localStyles.resetBtn}
+                onClick={() => applyFilter({ kind: "all" })}
+              >
+                全4象限を表示
+              </button>
+            </div>
           </div>
           <div className={sharedStyles.stratumSpotChips}>
             {selectedQuadrant.members.map(renderSpotChip)}

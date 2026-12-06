@@ -29,9 +29,13 @@ export {
 } from "./devotion/matcher";
 
 export {
+  DUAL_MATRIX_QUADRANT_ACCENT_COLORS,
   buildDualStratumMatrixProjection,
   classifyDualMatrixQuadrant,
+  resolveDualMatrixFilterMeta,
   type DualMatrixCell,
+  type DualMatrixFilter,
+  type DualMatrixFilterMeta,
   type DualMatrixQuadrant,
   type DualMatrixQuadrantId,
   type DualMatrixRow,

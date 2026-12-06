@@ -14,6 +14,7 @@ import { AtlasSpotInspector } from "./atlas-spot-inspector";
 import { AtlasTopbar } from "./atlas-topbar";
 import { StratumLandscapeLens } from "./stratum-landscape-lens";
 import { StratumMapInspector } from "./stratum-map-inspector";
+import { StratumMatrixMapBanner } from "./stratum-matrix-map-banner";
 import { SplitPaneDivider } from "./split-pane-divider";
 import { useSplitPane } from "./use-split-pane";
 import type { ArtifactOverlayId } from "@/domain/archaeology/artifact-overlay-types";
@@ -206,16 +207,16 @@ export function AtlasWorkspace({
       ) {
         event.preventDefault();
         handleClearFocus();
+      } else if (ws.activeDualMatrixFilterMeta) {
+        event.preventDefault();
+        ws.clearDualMatrixFilter();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [
-    ws.selection.focus.kind,
-    ws.selection.pinnedConnection,
-    ws.selection.spotId,
-    handleClearFocus,
-  ]);
+  }, [ws.selection.focus.kind, ws.selection.pinnedConnection, ws.selection.spotId, ws.activeDualMatrixFilterMeta, ws.clearDualMatrixFilter, handleClearFocus]);
+
+  const handleViewMatrixOnMap = useCallback(() => handleSelectMobileTab("map"), [handleSelectMobileTab]);
 
   const handleSelectRouteNode = useCallback((id: string) => {
     ws.dispatchSelection({ type: "select-route-node", id });
@@ -287,6 +288,7 @@ export function AtlasWorkspace({
       className={styles.page}
       data-mode={ws.explorationMode}
       data-stratum-axis={ws.explorationMode === "stratum" ? ws.stratumAxis : undefined}
+      data-matrix-quadrant={ws.activeDualMatrixFilterMeta?.quadrantId}
       data-mobile-tab={activeMobileTab}
       style={{
         "--connection-color":
@@ -295,6 +297,7 @@ export function AtlasWorkspace({
               ? "#c084fc"
               : "var(--gold)"
             : ws.connectionColor,
+        "--matrix-accent": ws.activeDualMatrixFilterMeta?.accentColor,
       } as CSSProperties}
     >
       <AtlasTopbar
@@ -369,6 +372,10 @@ export function AtlasWorkspace({
             onHoverSuggestion={setMapHoveredSuggestionId}
             onClearFocus={handleClearFocus}
           >
+            {ws.activeDualMatrixFilterMeta ? (
+              <StratumMatrixMapBanner meta={ws.activeDualMatrixFilterMeta} onClear={ws.clearDualMatrixFilter} />
+            ) : null}
+
             {ws.selectedConnection && !ws.selectedSuggestion && ws.selectedRecognitionLens !== "route" ? (
               <EraSelector
                 eras={ws.selectedConnection.eras}
@@ -489,6 +496,9 @@ export function AtlasWorkspace({
                 patternProjection={ws.stratumPatternProjection}
                 devotionPatternProjection={ws.devotionPatternProjection}
                 dualMatrixProjection={ws.dualMatrixProjection}
+                dualMatrixFilter={ws.dualMatrixFilter}
+                onChangeDualMatrixFilter={ws.setDualMatrixFilter}
+                onViewMatrixOnMap={handleViewMatrixOnMap}
                 surfaceHorizonIndex={ws.surfaceHorizonIndex}
                 stratumContext={ws.stratumContext}
                 onToggleStratum={ws.handleToggleStratum}

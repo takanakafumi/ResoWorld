@@ -23,12 +23,17 @@ import {
   buildDevotionPatternProjection,
   buildDualStratumMatrixProjection,
   getSpotDevotionMemberships,
+  resolveDualMatrixFilterMeta,
   type DevotionPatternProjection,
+  type DualMatrixFilter,
+  type DualMatrixFilterMeta,
   type DualStratumMatrixProjection,
   type SpotDevotionMembership,
   type StratumAxis,
 } from "@/domain/review/devotion-types";
 import type { ReviewAtlasConnection, ReviewAtlasSpot } from "@/domain/review/types";
+
+const MATRIX_LABEL_HIGHLIGHT_LIMIT = 16;
 
 export function useAtlasStratumState({
   explorationMode,
@@ -48,6 +53,11 @@ export function useAtlasStratumState({
   const [selectedDevotionIds, setSelectedDevotionIds] = useState<string[]>(() =>
     DEVOTION_LAYERS.map((l) => l.id),
   );
+  const [dualMatrixFilter, setDualMatrixFilter] = useState<DualMatrixFilter>({ kind: "all" });
+
+  const clearDualMatrixFilter = useCallback(() => {
+    setDualMatrixFilter({ kind: "all" });
+  }, []);
 
   const stratumContext = useMemo<StratumResolutionContext>(() => {
     return {
@@ -104,6 +114,11 @@ export function useAtlasStratumState({
     return buildDualStratumMatrixProjection(spots, fullEraMemberships, fullDevotionMemberships);
   }, [explorationMode, spots, fullEraMemberships, fullDevotionMemberships]);
 
+  const activeDualMatrixFilterMeta = useMemo<DualMatrixFilterMeta | undefined>(() => {
+    if (explorationMode !== "stratum") return undefined;
+    return resolveDualMatrixFilterMeta(dualMatrixProjection, dualMatrixFilter);
+  }, [explorationMode, dualMatrixProjection, dualMatrixFilter]);
+
   // 4象限「表層動態 (Surface Horizon)」を事前実体化し、インスペクター・対比パネル双方で O(1) 参照する（ADR-0021）
   const surfaceHorizonIndex = useMemo<SurfaceHorizonIndex>(() => {
     return buildSurfaceHorizonIndex(spots, stratumContext);
@@ -112,6 +127,17 @@ export function useAtlasStratumState({
   const stratumCountBySpotId = useMemo<ReadonlyMap<string, number> | undefined>(() => {
     if (explorationMode !== "stratum") return undefined;
     const map = new Map<string, number>();
+    if (activeDualMatrixFilterMeta) {
+      for (const spotId of activeDualMatrixFilterMeta.spotIds) {
+        const realCount =
+          stratumAxis === "devotion"
+            ? (fullDevotionMemberships.get(spotId)?.devotionCount ?? 0)
+            : (fullEraMemberships.get(spotId)?.strataCount ?? 0);
+        // 0層/0相セル抽出時でも対象ピンを鮮明に残しつつ、偽の多層バッジ（>=2）は生成しない
+        map.set(spotId, Math.max(1, realCount));
+      }
+      return map;
+    }
     if (stratumAxis === "devotion") {
       for (const [spotId, membership] of spotDevotionMemberships) {
         if (membership.devotionCount >= 1) {
@@ -126,9 +152,22 @@ export function useAtlasStratumState({
       }
     }
     return map;
-  }, [explorationMode, stratumAxis, spotDevotionMemberships, spotStratumMemberships]);
+  }, [
+    explorationMode,
+    activeDualMatrixFilterMeta,
+    stratumAxis,
+    fullDevotionMemberships,
+    fullEraMemberships,
+    spotDevotionMemberships,
+    spotStratumMemberships,
+  ]);
 
   const stratumMatchingSpotIds = useMemo(() => {
+    if (activeDualMatrixFilterMeta) {
+      return activeDualMatrixFilterMeta.spotIds.length <= MATRIX_LABEL_HIGHLIGHT_LIMIT
+        ? [...activeDualMatrixFilterMeta.spotIds]
+        : [];
+    }
     if (stratumAxis === "devotion") {
       if (selectedDevotions.length !== 1) return [];
       return spots
@@ -140,6 +179,7 @@ export function useAtlasStratumState({
       .filter((spot) => (spotStratumMemberships.get(spot.id)?.strataCount ?? 0) >= 1)
       .map((s) => s.id);
   }, [
+    activeDualMatrixFilterMeta,
     spots,
     stratumAxis,
     spotDevotionMemberships,
@@ -149,6 +189,7 @@ export function useAtlasStratumState({
   ]);
 
   const handleToggleStratum = useCallback((stratumId: string) => {
+    setDualMatrixFilter({ kind: "all" });
     setSelectedStratumIds((prev) => {
       const exists = prev.includes(stratumId);
       if (exists) {
@@ -160,6 +201,7 @@ export function useAtlasStratumState({
   }, []);
 
   const handleSelectOnlyStratum = useCallback((stratumId: string) => {
+    setDualMatrixFilter({ kind: "all" });
     setSelectedStratumIds((prev) => {
       if (prev.length === 1 && prev[0] === stratumId) {
         return CHRONOLOGICAL_STRATA.map((s) => s.id);
@@ -169,10 +211,12 @@ export function useAtlasStratumState({
   }, []);
 
   const handleSelectAllStrata = useCallback(() => {
+    setDualMatrixFilter({ kind: "all" });
     setSelectedStratumIds(CHRONOLOGICAL_STRATA.map((s) => s.id));
   }, []);
 
   const handleToggleDevotion = useCallback((devotionId: string) => {
+    setDualMatrixFilter({ kind: "all" });
     setSelectedDevotionIds((prev) => {
       const exists = prev.includes(devotionId);
       if (exists) {
@@ -184,6 +228,7 @@ export function useAtlasStratumState({
   }, []);
 
   const handleSelectOnlyDevotion = useCallback((devotionId: string) => {
+    setDualMatrixFilter({ kind: "all" });
     setSelectedDevotionIds((prev) => {
       if (prev.length === 1 && prev[0] === devotionId) {
         return DEVOTION_LAYERS.map((l) => l.id);
@@ -193,6 +238,7 @@ export function useAtlasStratumState({
   }, []);
 
   const handleSelectAllDevotions = useCallback(() => {
+    setDualMatrixFilter({ kind: "all" });
     setSelectedDevotionIds(DEVOTION_LAYERS.map((l) => l.id));
   }, []);
 
@@ -210,6 +256,10 @@ export function useAtlasStratumState({
     spotDevotionMemberships,
     devotionPatternProjection,
     dualMatrixProjection,
+    dualMatrixFilter,
+    setDualMatrixFilter,
+    clearDualMatrixFilter,
+    activeDualMatrixFilterMeta,
     surfaceHorizonIndex,
     stratumCountBySpotId,
     stratumMatchingSpotIds,

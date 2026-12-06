@@ -130,6 +130,9 @@ export function useAtlasWorkspace({
   });
 
   const handleSelectMode = (mode: "lens" | "stratum") => {
+    if (mode === "lens") {
+      stratumState.clearDualMatrixFilter();
+    }
     if (selection.spotId) {
       dispatchSelection({ type: "clear-focus", preserveCamera: true, resetSpot: false, clearPinned: true });
     } else {
@@ -143,11 +146,13 @@ export function useAtlasWorkspace({
     topicId?: string,
     nodeId?: string,
   ) => {
+    stratumState.clearDualMatrixFilter();
     setExplorationMode("lens");
     selectRecognitionLens(lens, topicId, nodeId);
   };
 
   const selectLensByIdWithMode = (lensId: string, topicId?: string, nodeId?: string) => {
+    stratumState.clearDualMatrixFilter();
     setExplorationMode("lens");
     selectLensById(lensId, topicId, nodeId);
   };
@@ -434,15 +439,43 @@ export function useAtlasWorkspace({
       topicSpotIds: currentTopic?.spotIds,
     });
     if (explorationMode === "stratum") {
+      const meta = stratumState.activeDualMatrixFilterMeta;
+      const matrixPoints = meta
+        ? displaySpots
+            .filter((spot) => meta.spotIdSet.has(spot.id))
+            .map((spot) => ({
+              id: spot.id,
+              label: spot.name,
+              latitude: spot.latitude,
+              longitude: spot.longitude,
+              kind: "visited" as const,
+              spotId: spot.id,
+            }))
+        : [];
+      const camera =
+        meta && !selectedSpot && matrixPoints.length > 0
+          ? {
+              mode: "bounds" as const,
+              reason: "lens" as const,
+              label: `${meta.icon} ${meta.label}（${meta.spotIds.length}地点）`,
+              topicKey: `matrix:${meta.filterKey}`,
+              fitCamera: true,
+              points: matrixPoints,
+              maxZoom: 11.2,
+            }
+          : rawScene.camera;
       return {
         ...rawScene,
         connections: [],
         areaZones: [],
+        camera,
       };
     }
     return rawScene;
   }, [
     explorationMode,
+    stratumState.activeDualMatrixFilterMeta,
+    selectedSpot,
     activeConnections,
     topicFilteredKnowledgeConnections,
     activeSuggestion,

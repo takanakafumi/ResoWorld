@@ -173,7 +173,7 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     await expect(closeBtn).toBeHidden({ timeout: 10_000 });
     await expect(mobileCard).toContainText("地図上のピンをタップすると");
 
-    // Mobile (390x844): Switch to Stratum tab -> 🧭 2軸マトリクス and verify grid fits cleanly with zero horizontal overflow
+    // Mobile (390x844): Switch to Stratum tab -> 🧭 2軸マトリクス, tap Q1, jump to Map, verify banner & dismiss (Issue #66/#67)
     await bottomNav.getByRole("button", { name: /地層・7項目/ }).click();
     const mobileMatrixTab = page.getByRole("tab", { name: /2軸マトリクス/ });
     await expect(mobileMatrixTab).toBeVisible({ timeout: 10_000 });
@@ -183,7 +183,24 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(matrixOverflow).toBeLessThanOrEqual(2);
-    await bottomNav.getByRole("button", { name: /地図/ }).click();
+
+    const q1Card = page.locator('[aria-label="4象限フィルタ"] button[data-quadrant="bedrock_rich_devotion"]');
+    await q1Card.click();
+    const mapJumpBtn = page.getByRole("button", { name: /地図で分布を見る/ });
+    await expect(mapJumpBtn).toBeVisible();
+    await mapJumpBtn.click();
+    await expect(page.locator('main[data-mobile-tab="map"]')).toBeVisible();
+    const mobileBanner = page.locator('[data-matrix-banner="bedrock_rich_devotion"]');
+    await expect(mobileBanner).toBeVisible();
+    const bannerBox = await mobileBanner.boundingBox();
+    expect(bannerBox).not.toBeNull();
+    expect(bannerBox!.x + bannerBox!.width).toBeLessThanOrEqual(392);
+    const mobileMapOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(mobileMapOverflow).toBeLessThanOrEqual(2);
+    await mobileBanner.getByRole("button", { name: "2軸マトリクス絞り込みを解除" }).click();
+    await expect(mobileBanner).toBeHidden();
 
     expect(pageErrors).toEqual([]);
   });

@@ -7,7 +7,9 @@ import {
   classifyDualMatrixQuadrant,
   getSpotDevotionMemberships,
   isSpotDevotionEligible,
+  resolveDualMatrixFilterMeta,
 } from "./devotion-types";
+import { resolveSpotDeityContext } from "@/domain/knowledge/shrine-deity-registry";
 import {
   CHRONOLOGICAL_STRATA,
   buildClaimsByIdMap,
@@ -15,7 +17,7 @@ import {
 } from "./stratum-types";
 import type { ReviewAtlasSpot } from "./types";
 
-describe("Issue #66 Dual-Axis Era × Devotion 2D Matrix & 4-Quadrant Invariants", () => {
+describe("Issue #66/#67/#68 Dual-Axis Era × Devotion 2D Matrix, Live Filter Meta & Stratigraphy Completeness", () => {
   const spots = publishedDataset.atlas.spots as ReviewAtlasSpot[];
   const claims = publishedDataset.claims as Claim[];
   const claimsById = buildClaimsByIdMap(claims);
@@ -77,6 +79,8 @@ describe("Issue #66 Dual-Axis Era × Devotion 2D Matrix & 4-Quadrant Invariants"
       "spot-entity-20c6c6a47c1356d70583",
       "spot-kashii-gu",
       "spot-import-3048de44",
+      "spot-import-bf6c7dfe",
+      "spot-ino-tenshoko-daijingu",
     ]) {
       expect(q1Ids, `Expected ${id} in Q1 bedrock_rich_devotion`).toContain(id);
     }
@@ -87,6 +91,8 @@ describe("Issue #66 Dual-Axis Era × Devotion 2D Matrix & 4-Quadrant Invariants"
       "spot-dazaifu-tenmangu",
       "spot-umi-hachimangu",
       "spot-yodohime-jinja",
+      "spot-daibu-hachimangu",
+      "spot-daizenji-tamataregu",
     ]) {
       expect(q2Ids, `Expected ${id} in Q2 historical_rich_devotion`).toContain(id);
     }
@@ -104,5 +110,56 @@ describe("Issue #66 Dual-Axis Era × Devotion 2D Matrix & 4-Quadrant Invariants"
     expect(q4.length).toBeGreaterThan(0);
     expect(q4[0]!.spot.id).toBe("spot-homan-shinguji");
     expect(q4[0]!.devotionMembership.isModernConceptionSignature).toBe(true);
+  });
+
+  it("resolves live map filter metadata deterministically for cell, quadrant, and all filters (Issue #67)", () => {
+    expect(resolveDualMatrixFilterMeta(matrix, { kind: "all" })).toBeUndefined();
+
+    const cellMeta = resolveDualMatrixFilterMeta(matrix, { kind: "cell", key: "5:5" });
+    expect(cellMeta).toBeDefined();
+    expect(cellMeta?.filterKey).toBe("cell:5:5");
+    expect(cellMeta?.label).toBe("時代L5層 × 祈りP5相");
+    expect(cellMeta?.quadrantId).toBe("bedrock_rich_devotion");
+    expect(cellMeta?.spotIds.length).toBeGreaterThanOrEqual(5);
+    expect(cellMeta?.spotIdSet.has("munakata-taisha")).toBe(true);
+
+    const q2Meta = resolveDualMatrixFilterMeta(matrix, {
+      kind: "quadrant",
+      id: "historical_rich_devotion",
+    });
+    expect(q2Meta).toBeDefined();
+    expect(q2Meta?.filterKey).toBe("quadrant:historical_rich_devotion");
+    expect(q2Meta?.quadrantId).toBe("historical_rich_devotion");
+    expect(q2Meta?.spotIdSet.has("spot-daibu-hachimangu")).toBe(true);
+    expect(q2Meta?.spotIdSet.has("spot-daizenji-tamataregu")).toBe(true);
+  });
+
+  it("ensures 100% of Q1+Q2 shrines have a 7-item stratigraphy profile and preserves Ino Shrine P4 epistemic honesty (Issue #68)", () => {
+    const richShrines = [
+      ...matrix.quadrantById.bedrock_rich_devotion.members,
+      ...matrix.quadrantById.historical_rich_devotion.members,
+    ].filter((entry) => entry.spot.siteCategory === "shrine");
+
+    expect(richShrines.length).toBeGreaterThanOrEqual(20);
+    for (const entry of richShrines) {
+      const ctx = resolveSpotDeityContext({
+        id: entry.spot.id,
+        name: entry.spot.name,
+        kind: entry.spot.kind,
+      });
+      expect(
+        ctx?.hasStratigraphyProfile,
+        `Q1/Q2 shrine ${entry.spot.name} (${entry.spot.id}) must have a 7-item stratigraphy profile`,
+      ).toBe(true);
+    }
+
+    const inoEntry = matrix.quadrantById.bedrock_rich_devotion.members.find(
+      (entry) => entry.spot.id === "spot-ino-tenshoko-daijingu",
+    );
+    expect(inoEntry).toBeDefined();
+    expect(inoEntry?.devotionCount).toBe(4);
+    expect(
+      inoEntry?.devotionMembership.layers.some((layer) => layer.id === "state_public"),
+    ).toBe(false);
   });
 });

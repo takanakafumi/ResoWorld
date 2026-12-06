@@ -245,23 +245,23 @@ export const CHIKUGO_HIZEN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
     currentDeities: "玉垂命（高良玉垂命）・八幡大神・住吉大神（境内合祀：幸神／道祖神）",
     claimedOrigin: {
       statement:
-        "368年（仁徳天皇56年）、藤大臣が賊を討つために火を用いたことに追儺の火祭り「鬼夜」が由来すると伝える。",
-      sourceTitle: "大善寺玉垂宮 現地解説板・社伝",
+        "『吉山旧記』および二幅対の『大善寺玉垂宮縁起』によれば、仁徳天皇56年（368年）1月7日に藤大臣（玉垂命）が賊を討つために火を用いたことが追儺の火祭り「鬼夜」の起源と伝え、神功皇后の三韓出兵に功のあった玉垂命の霊験を語る。",
+      sourceTitle: "『大善寺玉垂宮縁起』『吉山旧記』・現地解説板",
       sourceCategory: "B",
       certaintyTier: "B",
       chronology: {
-        compilationEra: "中近世社伝・現地解説板",
+        compilationEra: "中近世社伝・縁起絵巻・現地解説板",
         targetEra: "4世紀後半伝承期（伝承上の起源年と現行祭礼の成立は峻別）",
       },
     },
     oldestAttestedRecord: {
       statement:
-        "中世〜近世にかけて高峰山大善寺（最盛期45僧坊・3,000町）と一体化した神仏習合社寺として発展。1868年神仏判然令による廃寺と旧庫裏の学校転用・1982年移築復元、1912年幸神合祀、1954年県無形文化財・1994年国重要無形民俗文化財「鬼夜」指定が公的記録で確認される。",
-      sourceTitle: "大善寺玉垂宮現地解説板・文化庁国重要無形民俗文化財記録",
+        "中世〜近世にかけて高峰山大善寺（最盛期45僧坊・3,000町）と一体化した神仏習合社寺として発展。慶長6年（1601年）筑後国主・田中吉政の寺領300石寄進と田中忠政の石造鳥居寄進、久留米藩主有馬豊氏・有馬氏による社領寄進および天明元年（1781年）神幸橋架設、1868年神仏判然令による廃寺、1912年幸神合祀、1954年県無形文化財・1994年国重要無形民俗文化財「鬼夜」指定が公的記録で確認される。",
+      sourceTitle: "久留米市文化財調査資料『大善寺玉垂宮関係の文化財』・文化庁国重要無形民俗文化財記録",
       sourceCategory: "B",
       certaintyTier: "A",
       chronology: {
-        compilationEra: "中世〜現代（1868年廃寺・1912年合祀・1982年移築復元・1994年国指定）",
+        compilationEra: "中世〜現代（1601年田中吉政寄進・1781年神幸橋・1868年廃寺・1994年国指定）",
         targetEra: "中世〜現代",
       },
     },
@@ -272,10 +272,10 @@ export const CHIKUGO_HIZEN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
     },
     reorganizationHistory: [
       {
-        era: "中世〜近世（高峰山大善寺・神仏習合期）",
+        era: "中世〜近世（高峰山大善寺・田中氏・有馬氏庇護と鬼夜）",
         description:
-          "玉垂宮と神宮寺・大善寺（最盛期45僧坊・3,000町）が一体となり、1月7日夜の追儺火祭り「鬼夜」を含む神仏習合空間を形成。",
-        certaintyTier: "B",
+          "玉垂宮と神宮寺・大善寺（最盛期45僧坊・3,000町）が一体となり、田中吉政・久留米藩主有馬氏の庇護のもと、1月7日夜の追儺火祭り「鬼夜」や『大善寺玉垂宮縁起』の絵解き信仰を含む神仏習合空間を形成。",
+        certaintyTier: "A",
       },
       {
         era: "明治〜現代（1868年神仏判然令・1912年合祀・1982年旧庫裏復元）",
@@ -295,7 +295,7 @@ export const CHIKUGO_HIZEN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
       certaintyTier: "A",
     },
     clanAndRouteContext: {
-      clans: ["高峰山大善寺社僧団", "久留米藩・大善寺地域共同体"],
+      clans: ["高峰山大善寺社僧団", "田中吉政・久留米藩主有馬氏・大善寺地域共同体"],
       routeAndPoliticalContext:
         "筑後川下流平野と有明海交通圏に開かれた玉垂命信仰・神仏習合の重要拠点。高良大社と並ぶ玉垂命信仰の二大拠点として比較対象となる。",
       certaintyTier: "A",
@@ -773,4 +773,90 @@ export const CHIKUGO_HIZEN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
     historicalNature: "C_LATER_RECONSTITUTION",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-onamuchi-jinja",
+    primarySpotIds: ["spot-import-bf6c7dfe"],
+    primarySpotNames: ["大己貴神社", "於保奈牟智神社"],
+    targetSpotIds: ["spot-import-bf6c7dfe"],
+    targetRegion: "朝倉・筑前（旧筑前国夜須郡）",
+    spotNames: ["大己貴神社", "於保奈牟智神社"],
+    title: "大己貴神社 古代三輪・出雲系祭祀と秋月藩「おくんち」の重層構造",
+    summary:
+      "『日本書紀』神功皇后摂政前紀の大三輪社伝承を核とし、延長5年（927年）『延喜式』神名帳・筑前国夜須郡「於保奈牟智神社」として官社記載される古社。背後の神体山遥拝所という自然聖域構造を保ちつつ、近世には秋月藩主黒田氏の尊崇と社領六石寄進を受け、大名行列を模した秋季大祭「おくんち」（神幸行列「おくだり」）へと地域の祈りを重ねた性格A（古層連続聖域）。",
+    currentDeities: "大己貴命（大国主命）・天照皇大神・春日大明神",
+    claimedOrigin: {
+      statement:
+        "『日本書紀』神功皇后摂政前紀（9月条）に、神功皇后が橿日宮で羽白熊鷲・土蜘蛛を討ち軍勢を集めるため大三輪社を立て刀矛を奉納したとする「日本最古の大三輪社」伝承を社伝の核とし、背後の神体山遥拝所とともに古代三輪・出雲系国津神祭祀の九州拠点として語り継がれる。",
+      sourceTitle: "『日本書紀』神功皇后摂政前紀・大己貴神社社伝",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "奈良時代（720年成立）",
+        extantManuscriptEra: "平安〜中世写本",
+        targetEra: "古墳時代以前（伝承上の神功皇后期）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "延長5年（927年）成立の『延喜式』神名帳・筑前国夜須郡に「於保奈牟智神社」（小社）として明記される延喜式内社。朝倉・夜須盆地における律令期の公的祭祀拠点として史料上確認できる。",
+      sourceTitle: "『延喜式』神名帳（927年・筑前国夜須郡 於保奈牟智神社）",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "平安時代前期（延長5年・927年）",
+        extantManuscriptEra: "平安後期〜中世写本（九条家本等）",
+        targetEra: "奈良〜平安時代前期（8〜10世紀）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "平安期『延喜式』神名帳（927年）の夜須郡「於保奈牟智神社」比定地として現在地に鎮座し、近世には秋月藩主黒田氏の尊崇と社領六石寄進を受け、本殿・拝殿および背後の神体山遥拝所を今日まで継承している。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "古代・律令期（〜927年）",
+        description:
+          "『日本書紀』大三輪社伝承を背景に、延喜式神名帳に夜須郡「於保奈牟智神社」として登載され官社化。大和三輪山系・出雲系国津神信仰と九州内陸の朝倉・夜須勢力圏を結ぶ要衝となる。",
+        certaintyTier: "A",
+      },
+      {
+        era: "近世（江戸時代・秋月藩政期）",
+        description:
+          "秋月藩主黒田氏の篤い尊崇を受け社領六石の寄進を得て社殿を整備。秋月藩の大名行列を模した毛槍行列・神幸行列（「おくだり」）が秋季大祭「おくんち」へ定着した。",
+        certaintyTier: "A",
+      },
+      {
+        era: "近代〜現代（明治期〜現在）",
+        description:
+          "近代社格制度の整備を経て、毎年10月23日の秋季大祭「おくんち」（神幸行列・浦安の舞）と地域共同体の「おんがさま」信仰が連綿と継承されている。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "筑前町弥永の緩やかな丘陵裾野に位置し、背後に神体山遥拝所を仰ぐ自然地形の聖域構造を保持する。近傍の朝倉・筑前盆地には古墳時代前期〜後期の首長墓群・弥生集落跡が濃密に分布し、古代交通路（太宰府—朝倉—日田）の要衝を占める。",
+      features: [
+        "背後の神体山遥拝所（三輪山型自然崇拝の系譜）",
+        "延喜式内社（筑前国夜須郡・於保奈牟智神社）",
+        "秋季大祭「おくんち」（神幸行列「おくだり」・浦安の舞）",
+        "朝倉・夜須盆地の古代交通結節点立地",
+      ],
+      certaintyTier: "B",
+    },
+    clanAndRouteContext: {
+      clans: [
+        "三輪氏・大三輪系祭祀集団（伝承上の系譜）",
+        "夜須・朝倉地域の古代在地豪族層",
+        "秋月藩主黒田氏（近世の庇護・社領寄進）",
+      ],
+      routeAndPoliticalContext:
+        "博多湾・太宰府方面から夜須・朝倉を経て筑後川中流域・日田方面へ抜ける九州横断内陸回廊の要衝。古代には大和王権・三輪祭祀ネットワークの九州側結節点として機能し、近世には秋月藩の領域守護と民俗祭礼（「おくんち」神幸行列）の核となった。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
 ];
+
+

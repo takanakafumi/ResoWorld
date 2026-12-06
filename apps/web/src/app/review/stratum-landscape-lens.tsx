@@ -33,6 +33,7 @@ import { SurfaceHorizonPanel } from "./surface-horizon-panel";
 import {
   DEVOTION_LAYERS,
   type DevotionPatternProjection,
+  type DualMatrixFilter,
   type DualStratumMatrixProjection,
   type SpotDevotionMembership,
   type StratumAxis,
@@ -54,6 +55,9 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
   patternProjection,
   devotionPatternProjection,
   dualMatrixProjection,
+  dualMatrixFilter,
+  onChangeDualMatrixFilter,
+  onViewMatrixOnMap,
   surfaceHorizonIndex,
   stratumContext,
   onToggleStratum,
@@ -79,6 +83,9 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
   patternProjection?: StratumPatternProjection;
   devotionPatternProjection?: DevotionPatternProjection;
   dualMatrixProjection?: DualStratumMatrixProjection;
+  dualMatrixFilter?: DualMatrixFilter;
+  onChangeDualMatrixFilter?: (filter: DualMatrixFilter) => void;
+  onViewMatrixOnMap?: () => void;
   surfaceHorizonIndex?: SurfaceHorizonIndex;
   stratumContext?: StratumResolutionContext;
   onToggleStratum: (stratumId: string) => void;
@@ -286,6 +293,9 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
         {globalTab === "matrix" && dualMatrixProjection ? (
           <StratumDualMatrixPanel
             projection={dualMatrixProjection}
+            activeFilter={dualMatrixFilter}
+            onChangeFilter={onChangeDualMatrixFilter}
+            onViewOnMap={onViewMatrixOnMap}
             selectedSpotId={selectedSpotId}
             hoveredSpotId={hoveredSpotId}
             onPickSpot={onSelectSpot}

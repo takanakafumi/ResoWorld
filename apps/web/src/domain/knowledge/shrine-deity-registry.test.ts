@@ -68,16 +68,20 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
       expect(koso?.ancientBedrockOrLegend).toContain("高祖城");
     });
 
-    it("resolves Base Registry dictionary for non-profile shrines (大己貴神社, 美奈宜神社, 細石神社)", () => {
+    it("resolves Deep Stratigraphy profile for Onamuchi Shrine (大己貴神社) after Issue #68 promotion", () => {
       const oonamuchi = resolveSpotDeityContext({
+        id: "spot-import-bf6c7dfe",
         name: "大己貴神社",
         kind: "神社",
       });
       expect(oonamuchi).toBeDefined();
-      expect(oonamuchi?.hasStratigraphyProfile).toBe(false);
+      expect(oonamuchi?.hasStratigraphyProfile).toBe(true);
+      expect(oonamuchi?.stratigraphyProfileId).toBe("stratigraphy-onamuchi-jinja");
       expect(oonamuchi?.currentDeities).toContain("大己貴命");
       expect(oonamuchi?.ancientBedrockOrLegend).toContain("日本最古の大三輪社");
+    });
 
+    it("resolves Base Registry dictionary for non-profile shrines (美奈宜神社, 細石神社)", () => {
       const minagi = resolveSpotDeityContext({
         name: "美奈宜神社",
         kind: "神社",

@@ -53,6 +53,29 @@ export type DualStratumMatrixProjection = {
   rows: readonly DualMatrixRow[];
 };
 
+export type DualMatrixFilter =
+  | { kind: "all" }
+  | { kind: "quadrant"; id: DualMatrixQuadrantId }
+  | { kind: "cell"; key: string };
+
+export type DualMatrixFilterMeta = {
+  filterKey: string;
+  label: string;
+  sublabel: string;
+  quadrantId: DualMatrixQuadrantId;
+  icon: string;
+  accentColor: string;
+  spotIds: readonly string[];
+  spotIdSet: ReadonlySet<string>;
+};
+
+export const DUAL_MATRIX_QUADRANT_ACCENT_COLORS: Readonly<Record<DualMatrixQuadrantId, string>> = {
+  bedrock_rich_devotion: "#f0cf80",
+  historical_rich_devotion: "#c084fc",
+  deep_era_quiet_devotion: "#68c7bd",
+  surface_or_conception: "#f5b971",
+};
+
 const QUADRANT_DEFINITIONS: readonly Omit<DualMatrixQuadrant, "members">[] = [
   {
     id: "bedrock_rich_devotion",
@@ -243,3 +266,45 @@ export function buildDualStratumMatrixProjection(
     rows,
   };
 }
+
+/**
+ * アクティブな2軸マトリクスフィルター（セルまたは4象限）を地図連動メタデータへ解決する純粋関数。
+ */
+export function resolveDualMatrixFilterMeta(
+  projection: DualStratumMatrixProjection | undefined,
+  filter: DualMatrixFilter,
+): DualMatrixFilterMeta | undefined {
+  if (!projection || filter.kind === "all") {
+    return undefined;
+  }
+  if (filter.kind === "cell") {
+    const cell = projection.cellsByKey.get(filter.key);
+    if (!cell || cell.members.length === 0) return undefined;
+    const quadrant = projection.quadrantById[cell.quadrantId];
+    const spotIds = cell.members.map((entry) => entry.spot.id);
+    return {
+      filterKey: `cell:${cell.key}`,
+      label: `時代L${cell.eraCount}層 × 祈りP${cell.devotionCount}相`,
+      sublabel: quadrant.title,
+      quadrantId: cell.quadrantId,
+      icon: quadrant.icon,
+      accentColor: DUAL_MATRIX_QUADRANT_ACCENT_COLORS[cell.quadrantId],
+      spotIds,
+      spotIdSet: new Set(spotIds),
+    };
+  }
+  const quadrant = projection.quadrantById[filter.id];
+  if (!quadrant || quadrant.members.length === 0) return undefined;
+  const spotIds = quadrant.members.map((entry) => entry.spot.id);
+  return {
+    filterKey: `quadrant:${quadrant.id}`,
+    label: quadrant.title,
+    sublabel: quadrant.ruleLabel,
+    quadrantId: quadrant.id,
+    icon: quadrant.icon,
+    accentColor: DUAL_MATRIX_QUADRANT_ACCENT_COLORS[quadrant.id],
+    spotIds,
+    spotIdSet: new Set(spotIds),
+  };
+}
+

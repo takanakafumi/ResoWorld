@@ -544,3 +544,6 @@
   border-color: #160c24;
   color: #120820;
 }
+:global([data-matrix-quadrant]) .mapSpotMarker:not([data-stratum-count="0"]):not([data-active="true"]):not(:hover) { border-color: var(--matrix-accent, #f0cf80) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--matrix-accent, #f0cf80) 65%, transparent), 0 0 16px color-mix(in srgb, var(--matrix-accent, #f0cf80) 55%, transparent) !important; }
+:global([data-matrix-quadrant]) .mapMultiStratumBadge { background: var(--matrix-accent, #f0cf80); border-color: #0b1316; color: #0b1316; }
+

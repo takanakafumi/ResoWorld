@@ -110,7 +110,7 @@ test.describe("Pages Static Export — Tri-Mode Real-Browser Smoke (OVERVIEW / S
     await expect(page.getByRole("button", { name: "全5層の累重" })).toBeVisible();
     await expect(multiStratumBadges.first()).toContainText(/[2-5]層/);
 
-    // 2D Era × Devotion Matrix tab & L5×P5 cell cross-filtering (Issue #66)
+    // 2D Era × Devotion Matrix tab & L5×P5 live map cross-filtering + floating banner (Issue #66/#67)
     const matrixTab = page.getByRole("tab", { name: /2軸マトリクス/ });
     await matrixTab.click();
     await expect(page.getByRole("grid", { name: "時代層×祈り層 2軸マトリクス" })).toBeVisible();
@@ -119,11 +119,22 @@ test.describe("Pages Static Export — Tri-Mode Real-Browser Smoke (OVERVIEW / S
     await cell55.click();
     const matrixResults = page.getByRole("region", { name: "選択座標の地点一覧" });
     await expect(matrixResults).toBeVisible();
+    const matrixBanner = page.locator('[data-matrix-banner="bedrock_rich_devotion"]');
+    await expect(matrixBanner).toBeVisible();
+    await expect(matrixBanner).toContainText("時代L5層 × 祈りP5相");
+    await expect
+      .poll(async () => page.locator('button[data-kind="visited"][data-stratum-count="0"]').count(), {
+        timeout: 10_000,
+      })
+      .toBeGreaterThanOrEqual(100);
     await matrixResults.getByRole("button", { name: /宗像大社 辺津宮/ }).click();
     await expect(page.locator('aside[aria-label="選択した地点の時代地層情報"]')).toContainText(
       "宗像大社 辺津宮",
     );
     await page.keyboard.press("Escape");
+    await expect(matrixBanner).toBeVisible();
+    await matrixBanner.getByRole("button", { name: "2軸マトリクス絞り込みを解除" }).click();
+    await expect(matrixBanner).toBeHidden();
     await page.getByRole("tab", { name: /重層・パターン/ }).click();
 
     // -------------------------------------------------------------------------
