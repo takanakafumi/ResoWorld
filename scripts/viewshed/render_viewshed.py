@@ -643,7 +643,10 @@ def main() -> None:
         spot_order.append(sid)
         if args.spot and sid != args.spot:
             continue
-        spots_by_id[sid] = process_spot(spot, args.cache_dir, args.temp_dir)
+        rendered = process_spot(spot, args.cache_dir, args.temp_dir)
+        if sid in existing_by_id and "paleoConcept" in existing_by_id[sid]:
+            rendered["paleoConcept"] = existing_by_id[sid]["paleoConcept"]
+        spots_by_id[sid] = rendered
 
     # Keep only configured spots in spotOrder/spotsById to preserve SSOT with viewshed-config.json
     filtered_spots_by_id = {sid: spots_by_id[sid] for sid in spot_order if sid in spots_by_id}

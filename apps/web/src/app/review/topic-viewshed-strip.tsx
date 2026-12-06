@@ -7,6 +7,7 @@ import {
   type TopicViewshedEntry,
 } from "@/domain/lenses/topic-viewsheds";
 import {
+  hasPaleoConceptForSpot,
   resolveInitialViewshedSeaMix,
   resolveViewshedForSpot,
   type PaleoViewshedLandmark,
@@ -43,6 +44,7 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
   const [viewMode, setViewMode] = useState<PaleoViewshedViewMode>("diorama");
   const [seaMix, setSeaMix] = useState<number>(0);
   const [visibleOnly, setVisibleOnly] = useState<boolean>(false);
+  const [showConceptPins, setShowConceptPins] = useState<boolean>(false);
   const [activeLandmarkName, setActiveLandmarkName] = useState<string | null>(null);
 
   if (trackedTopicId !== topicId) {
@@ -50,6 +52,7 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
     setActiveSpotId(null);
     setViewMode("diorama");
     setVisibleOnly(false);
+    setShowConceptPins(false);
     setActiveLandmarkName(null);
   }
 
@@ -73,6 +76,7 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
       setViewMode("diorama");
       setSeaMix(resolveInitialViewshedSeaMix(entry.spot));
       setVisibleOnly(false);
+      setShowConceptPins(false);
       setActiveLandmarkName(entry.spot.dioramaLandmarks[0]?.name ?? null);
     },
     [onHoverSpotIds],
@@ -115,10 +119,13 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
       const targetSpot = resolveViewshedForSpot(targetSpotId);
       if (!targetSpot) return;
       onHoverSpotIds?.([]);
+      const nextMode =
+        viewMode === "concept" && !hasPaleoConceptForSpot(targetSpot) ? "diorama" : viewMode;
       setActiveSpotId(targetSpotId);
+      setViewMode(nextMode);
       setSeaMix(resolveInitialViewshedSeaMix(targetSpot));
       const nextList =
-        viewMode === "eye" ? targetSpot.eyeLandmarks : targetSpot.dioramaLandmarks;
+        nextMode === "eye" ? targetSpot.eyeLandmarks : targetSpot.dioramaLandmarks;
       setActiveLandmarkName(nextList[0]?.name ?? null);
     },
     [onHoverSpotIds, viewMode],
@@ -208,6 +215,7 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
             viewMode={viewMode}
             seaMix={seaMix}
             visibleOnly={visibleOnly}
+            showConceptPins={showConceptPins}
             activeLandmarkName={activeLandmarkName}
             sliderId={sliderId}
             tourNav={tourNav}
@@ -215,6 +223,7 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
             onChangeViewMode={handleChangeViewMode}
             onChangeSeaMix={setSeaMix}
             onToggleVisibleOnly={setVisibleOnly}
+            onToggleConceptPins={setShowConceptPins}
             onFocusLandmark={handleFocusLandmark}
             onLeaveLandmark={handleLeaveLandmark}
             onSelectLandmark={handleSelectLandmark}

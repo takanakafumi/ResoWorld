@@ -88,6 +88,19 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     const lightbox = page.getByTestId("paleo-viewshed-lightbox");
     await expect(lightbox).toBeVisible({ timeout: 10_000 });
     await expect(lightbox).toContainText("宝満山・竈門神社上宮からの古代視界");
+
+    // Issue #71: Switch to 🎨 古代景観 (+5m) AI paleo-landscape, toggle pins overlay, then return to DEM comparison
+    const conceptBtn = lightbox.locator('button[data-viewshed-mode="concept"]');
+    await expect(conceptBtn).toBeVisible();
+    await conceptBtn.click();
+    const conceptBar = lightbox.getByTestId("paleo-viewshed-concept-bar");
+    await expect(conceptBar).toBeVisible();
+    await expect(lightbox.locator('img[src*="concept-5m.webp"]')).toBeVisible();
+    await lightbox.locator('button[data-viewshed-concept-pins="true"]').click();
+    await expect(lightbox.locator("svg line").first()).toBeVisible();
+    await lightbox.locator('button[data-viewshed-back-to-dem="true"]').click();
+    await expect(conceptBar).toBeHidden();
+
     await lightbox.getByRole("button", { name: "拡大ビューを閉じる" }).click();
     await expect(lightbox).toBeHidden({ timeout: 10_000 });
 

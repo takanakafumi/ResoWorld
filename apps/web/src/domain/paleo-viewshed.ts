@@ -34,6 +34,16 @@ export type PaleoViewshedScenario = {
   dioramaBytes?: number;
 };
 
+export type PaleoViewshedConceptImage = {
+  seaLevelM: number;
+  label: string;
+  dioramaUrl: string;
+  dioramaBytes?: number;
+  eraContext: string;
+  ecologyNote: string;
+  disclaimer: string;
+};
+
 export type PaleoViewshedSpot = {
   spotId: string;
   title: string;
@@ -61,6 +71,7 @@ export type PaleoViewshedSpot = {
     aspectRatio: string;
   };
   scenarios: PaleoViewshedScenario[];
+  paleoConcept?: PaleoViewshedConceptImage;
   eyeLandmarks: PaleoViewshedLandmark[];
   dioramaLandmarks: PaleoViewshedLandmark[];
 };
@@ -92,6 +103,11 @@ export function resolveViewshedForSpot(spotId: string): PaleoViewshedSpot | null
 /** O(1) 判定：指定スポットに事前生成済み古代視界が存在するか */
 export function hasViewshedForSpot(spotId: string): boolean {
   return resolveViewshedForSpot(spotId) !== null;
+}
+
+/** 指定スポットに +5m AI古植生イメージが存在するか */
+export function hasPaleoConceptForSpot(spot: PaleoViewshedSpot | null | undefined): boolean {
+  return Boolean(spot?.paleoConcept?.dioramaUrl);
 }
 
 export type PaleoViewshedScenarioPair = {
