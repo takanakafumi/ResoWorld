@@ -9,6 +9,10 @@ import {
   resolveViewshedForSpot,
 } from "./paleo-viewshed";
 import { PaleoViewshedCardView } from "@/app/review/paleo-viewshed-card";
+import {
+  clampCurtainPercent,
+  resolveEffectiveConceptCompareMode,
+} from "@/app/review/paleo-viewshed-concept-stage";
 
 describe("Paleo Viewshed Phase-3 AI Paleo-Landscape Concept Mode (Issue #71)", () => {
   const publicRoot = path.resolve(__dirname, "../../public");
@@ -137,5 +141,113 @@ describe("Paleo Viewshed Phase-3 AI Paleo-Landscape Concept Mode (Issue #71)", (
     expect(html).not.toContain('data-testid="paleo-viewshed-concept-bar"');
     expect(html).toContain("/maps/viewshed/spot-mizuki-fortification/diorama-5m.webp");
     expect(html).toContain('type="range"');
+  });
+
+  it("clamps curtain percentages and safely falls back side-by-side outside lightbox", () => {
+    expect(clampCurtainPercent(-10)).toBe(0);
+    expect(clampCurtainPercent(140)).toBe(100);
+    expect(clampCurtainPercent(Number.NaN)).toBe(50);
+    expect(clampCurtainPercent(64.6)).toBe(65);
+    expect(resolveEffectiveConceptCompareMode("side-by-side", "inline")).toBe("curtain");
+    expect(resolveEffectiveConceptCompareMode("side-by-side", "lightbox")).toBe("side-by-side");
+    expect(resolveEffectiveConceptCompareMode("curtain", "inline")).toBe("curtain");
+  });
+
+  it("renders DEM/concept curtain wipe with synchronized images, clip-path, slider handle, and omits side-by-side on inline variant", () => {
+    const sumiyoshi = resolveViewshedForSpot("spot-sumiyoshi-hakata")!;
+    const prevBasePath = process.env.NEXT_PUBLIC_BASE_PATH;
+    process.env.NEXT_PUBLIC_BASE_PATH = "/ResoWorld";
+    try {
+      const html = renderToStaticMarkup(
+        createElement(PaleoViewshedCardView, {
+          spot: sumiyoshi,
+          variant: "inline",
+          viewMode: "concept",
+          seaMix: 1,
+          visibleOnly: false,
+          showConceptPins: false,
+          conceptCompareMode: "curtain",
+          conceptCurtainPercent: 65,
+          activeLandmarkName: null,
+          sliderId: "curtain-slider",
+          onChangeViewMode: () => {},
+          onChangeSeaMix: () => {},
+          onToggleVisibleOnly: () => {},
+          onFocusLandmark: () => {},
+          onSelectLandmark: () => {},
+        }),
+      );
+
+      expect(html).toContain('data-concept-compare-mode="curtain"');
+      expect(html).toContain("/ResoWorld/maps/viewshed/spot-sumiyoshi-hakata/diorama-5m.webp");
+      expect(html).toContain("/ResoWorld/maps/viewshed/spot-sumiyoshi-hakata/concept-5m.webp");
+      expect(html).toMatch(/clip-path:\s*inset\(0 35% 0 0\)/);
+      expect(html).toContain('data-viewshed-curtain-handle="true"');
+      expect(html).toContain('aria-valuenow="65"');
+      expect(html).toContain('data-testid="paleo-viewshed-curtain-controls"');
+      expect(html).not.toContain('data-viewshed-compare-mode="side-by-side"');
+    } finally {
+      if (prevBasePath === undefined) {
+        delete process.env.NEXT_PUBLIC_BASE_PATH;
+      } else {
+        process.env.NEXT_PUBLIC_BASE_PATH = prevBasePath;
+      }
+    }
+  });
+
+  it("renders side-by-side comparison inside lightbox with dual lightweight overlays and falls back on inline variant", () => {
+    const sumiyoshi = resolveViewshedForSpot("spot-sumiyoshi-hakata")!;
+
+    const lightboxHtml = renderToStaticMarkup(
+      createElement(PaleoViewshedCardView, {
+        spot: sumiyoshi,
+        variant: "lightbox",
+        viewMode: "concept",
+        seaMix: 1,
+        visibleOnly: false,
+        showConceptPins: true,
+        conceptCompareMode: "side-by-side",
+        conceptCurtainPercent: 50,
+        activeLandmarkName: null,
+        sliderId: "side-by-side-slider",
+        onChangeViewMode: () => {},
+        onChangeSeaMix: () => {},
+        onToggleVisibleOnly: () => {},
+        onFocusLandmark: () => {},
+        onSelectLandmark: () => {},
+      }),
+    );
+
+    expect(lightboxHtml).toContain('data-viewshed-compare-mode="side-by-side"');
+    expect(lightboxHtml).toContain('data-concept-compare-mode="side-by-side"');
+    expect(lightboxHtml).toContain('data-viewshed-pane="dem"');
+    expect(lightboxHtml).toContain('data-viewshed-pane="concept"');
+    expect(lightboxHtml).toContain("/maps/viewshed/spot-sumiyoshi-hakata/diorama-5m.webp");
+    expect(lightboxHtml).toContain("/maps/viewshed/spot-sumiyoshi-hakata/concept-5m.webp");
+    expect((lightboxHtml.match(/<svg/g) ?? []).length).toBe(2);
+    expect(lightboxHtml).toContain("<line");
+
+    const inlineFallbackHtml = renderToStaticMarkup(
+      createElement(PaleoViewshedCardView, {
+        spot: sumiyoshi,
+        variant: "inline",
+        viewMode: "concept",
+        seaMix: 1,
+        visibleOnly: false,
+        showConceptPins: false,
+        conceptCompareMode: "side-by-side",
+        conceptCurtainPercent: 50,
+        activeLandmarkName: null,
+        sliderId: "inline-fallback-slider",
+        onChangeViewMode: () => {},
+        onChangeSeaMix: () => {},
+        onToggleVisibleOnly: () => {},
+        onFocusLandmark: () => {},
+        onSelectLandmark: () => {},
+      }),
+    );
+
+    expect(inlineFallbackHtml).toContain('data-concept-compare-mode="curtain"');
+    expect(inlineFallbackHtml).not.toContain('data-concept-compare-mode="side-by-side"');
   });
 });

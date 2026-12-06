@@ -13,6 +13,10 @@ import {
   type PaleoViewshedLandmark,
 } from "@/domain/paleo-viewshed";
 import { PaleoViewshedCardView, type PaleoViewshedViewMode } from "./paleo-viewshed-card";
+import {
+  DEFAULT_CONCEPT_CURTAIN_PERCENT,
+  type PaleoConceptCompareMode,
+} from "./paleo-viewshed-concept-stage";
 import { PaleoViewshedLightbox } from "./paleo-viewshed-lightbox";
 import styles from "./topic-viewshed-strip.module.css";
 
@@ -45,6 +49,11 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
   const [seaMix, setSeaMix] = useState<number>(0);
   const [visibleOnly, setVisibleOnly] = useState<boolean>(false);
   const [showConceptPins, setShowConceptPins] = useState<boolean>(false);
+  const [conceptCompareMode, setConceptCompareMode] =
+    useState<PaleoConceptCompareMode>("single");
+  const [conceptCurtainPercent, setConceptCurtainPercent] = useState<number>(
+    DEFAULT_CONCEPT_CURTAIN_PERCENT,
+  );
   const [activeLandmarkName, setActiveLandmarkName] = useState<string | null>(null);
 
   if (trackedTopicId !== topicId) {
@@ -53,6 +62,8 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
     setViewMode("diorama");
     setVisibleOnly(false);
     setShowConceptPins(false);
+    setConceptCompareMode("single");
+    setConceptCurtainPercent(DEFAULT_CONCEPT_CURTAIN_PERCENT);
     setActiveLandmarkName(null);
   }
 
@@ -77,6 +88,8 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
       setSeaMix(resolveInitialViewshedSeaMix(entry.spot));
       setVisibleOnly(false);
       setShowConceptPins(false);
+      setConceptCompareMode("single");
+      setConceptCurtainPercent(DEFAULT_CONCEPT_CURTAIN_PERCENT);
       setActiveLandmarkName(entry.spot.dioramaLandmarks[0]?.name ?? null);
     },
     [onHoverSpotIds],
@@ -216,6 +229,8 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
             seaMix={seaMix}
             visibleOnly={visibleOnly}
             showConceptPins={showConceptPins}
+            conceptCompareMode={conceptCompareMode}
+            conceptCurtainPercent={conceptCurtainPercent}
             activeLandmarkName={activeLandmarkName}
             sliderId={sliderId}
             tourNav={tourNav}
@@ -224,6 +239,8 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
             onChangeSeaMix={setSeaMix}
             onToggleVisibleOnly={setVisibleOnly}
             onToggleConceptPins={setShowConceptPins}
+            onChangeConceptCompareMode={setConceptCompareMode}
+            onChangeConceptCurtainPercent={setConceptCurtainPercent}
             onFocusLandmark={handleFocusLandmark}
             onLeaveLandmark={handleLeaveLandmark}
             onSelectLandmark={handleSelectLandmark}

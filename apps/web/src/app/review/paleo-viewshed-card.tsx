@@ -17,13 +17,20 @@ import {
 import { getAssetPath } from "./map-style";
 import { PaleoViewshedConceptBar } from "./paleo-viewshed-concept-bar";
 import {
+  clampCurtainPercent,
+  DEFAULT_CONCEPT_CURTAIN_PERCENT,
+  PaleoViewshedConceptStage,
+  resolveEffectiveConceptCompareMode,
+  type PaleoConceptCompareMode,
+} from "./paleo-viewshed-concept-stage";
+import {
   renderPaleoViewshedControls,
   type PaleoViewshedViewMode,
 } from "./paleo-viewshed-controls";
 import { PaleoViewshedLightbox } from "./paleo-viewshed-lightbox";
 import styles from "./paleo-viewshed-card.module.css";
 
-export type { PaleoViewshedViewMode };
+export type { PaleoConceptCompareMode, PaleoViewshedViewMode };
 
 export type PaleoViewshedCardProps = {
   spotId: string;
@@ -38,6 +45,8 @@ export type PaleoViewshedCardViewProps = {
   seaMix: number;
   visibleOnly: boolean;
   showConceptPins?: boolean;
+  conceptCompareMode?: PaleoConceptCompareMode;
+  conceptCurtainPercent?: number;
   activeLandmarkName: string | null;
   sliderId: string;
   tourNav?: PaleoViewshedTourNav | null;
@@ -47,6 +56,8 @@ export type PaleoViewshedCardViewProps = {
   onChangeSeaMix: (value: number) => void;
   onToggleVisibleOnly: (visibleOnly: boolean) => void;
   onToggleConceptPins?: (show: boolean) => void;
+  onChangeConceptCompareMode?: (mode: PaleoConceptCompareMode) => void;
+  onChangeConceptCurtainPercent?: (percent: number) => void;
   onFocusLandmark: (name: string) => void;
   onLeaveLandmark?: () => void;
   onSelectLandmark: (landmark: PaleoViewshedLandmark) => void;
@@ -63,6 +74,8 @@ export function PaleoViewshedCardView({
   seaMix,
   visibleOnly,
   showConceptPins = false,
+  conceptCompareMode = "single",
+  conceptCurtainPercent = DEFAULT_CONCEPT_CURTAIN_PERCENT,
   activeLandmarkName,
   sliderId,
   tourNav,
@@ -72,6 +85,8 @@ export function PaleoViewshedCardView({
   onChangeSeaMix,
   onToggleVisibleOnly,
   onToggleConceptPins,
+  onChangeConceptCompareMode,
+  onChangeConceptCurtainPercent,
   onFocusLandmark,
   onLeaveLandmark,
   onSelectLandmark,
@@ -83,6 +98,8 @@ export function PaleoViewshedCardView({
   const effectiveViewMode: PaleoViewshedViewMode =
     viewMode === "concept" && !hasConcept ? "diorama" : viewMode;
   const isConceptMode = effectiveViewMode === "concept" && Boolean(spot.paleoConcept);
+  const effectiveCompareMode = resolveEffectiveConceptCompareMode(conceptCompareMode, variant);
+  const clampedCurtainPercent = clampCurtainPercent(conceptCurtainPercent);
 
   const { baseScenario, elevatedScenario } = pair;
   const baseUrl = effectiveViewMode === "eye" ? baseScenario.eyeUrl : baseScenario.dioramaUrl;
@@ -159,21 +176,122 @@ export function PaleoViewshedCardView({
         onToggleVisibleOnly,
       })}
 
-      <div
-        className={styles.viewshedStage}
-        style={{ aspectRatio }}
-        data-testid="paleo-viewshed-stage"
-      >
-        {isConceptMode && spot.paleoConcept ? (
-          <img
-            src={getAssetPath(spot.paleoConcept.dioramaUrl)}
-            alt={`${spot.title}（${spot.paleoConcept.label}・AI古植生補完）`}
-            className={styles.viewshedImgBase}
-            loading="lazy"
-            decoding="async"
-          />
-        ) : (
+      {(() => {
+        const stageOverlay = (
           <>
+            {showOverlayGeometry ? (
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className={styles.viewshedSvg}
+                aria-hidden="true"
+              >
+                {inFrameLandmarks.map(({ landmark }) => {
+                  const isSelected = activeLandmark?.name === landmark.name;
+                  const stroke = isSelected
+                    ? "#f4d998"
+                    : landmark.visible
+                      ? "rgba(104, 199, 189, 0.85)"
+                      : "rgba(148, 163, 184, 0.55)";
+                  return (
+                    <line
+                      key={`ray-${landmark.name}`}
+                      x1={spot.observer.dioramaProj.u * 100}
+                      y1={spot.observer.dioramaProj.v * 100}
+                      x2={landmark.u * 100}
+                      y2={landmark.v * 100}
+                      stroke={stroke}
+                      strokeWidth={isSelected ? 0.8 : 0.45}
+                      strokeDasharray={landmark.visible ? undefined : "1.8 1.5"}
+                    />
+                  );
+                })}
+              </svg>
+            ) : null}
+
+            {showStagePins ? (
+              <div className={styles.viewshedPinLayer}>
+                {showOverlayGeometry && spot.observer.dioramaProj.inFrame ? (
+                  <span
+                    className={styles.viewshedObserverMarker}
+                    style={{
+                      left: `${spot.observer.dioramaProj.u * 100}%`,
+                      top: `${spot.observer.dioramaProj.v * 100}%`,
+                    }}
+                    title={`視点: ${spot.observer.name} (標高 ${spot.observer.eyeZM}m)`}
+                    aria-hidden="true"
+                  />
+                ) : null}
+
+                {inFrameLandmarks.map(({ landmark, displayIndex }) => {
+                  const isActive = activeLandmark?.name === landmark.name;
+                  return (
+                    <button
+                      key={`pin-${landmark.name}`}
+                      type="button"
+                      data-viewshed-pin={landmark.name}
+                      data-viewshed-target-spot={landmark.targetSpotId}
+                      style={{
+                        left: `${landmark.u * 100}%`,
+                        top: `${landmark.v * 100}%`,
+                      }}
+                      className={`${styles.viewshedPin} ${
+                        landmark.visible
+                          ? styles.viewshedPinVisible
+                          : styles.viewshedPinObstructed
+                      } ${isActive ? styles.viewshedPinActive : ""} ${
+                        landmark.targetSpotId ? styles.viewshedPinJumpable : ""
+                      }`}
+                      title={
+                        landmark.targetSpotId
+                          ? `${landmark.name}（クリックでこのスポットへ移動）`
+                          : `${landmark.name}（${landmark.distanceKm.toFixed(1)}km）`
+                      }
+                      onPointerDown={stopPointerDown}
+                      onMouseEnter={() => onFocusLandmark(landmark.name)}
+                      onFocus={() => onFocusLandmark(landmark.name)}
+                      onMouseLeave={() => onLeaveLandmark?.()}
+                      onBlur={() => onLeaveLandmark?.()}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onSelectLandmark(landmark);
+                      }}
+                    >
+                      <span className={styles.viewshedPinIndex}>{displayIndex}</span>
+                      <span className={styles.viewshedPinLabel}>
+                        {landmark.name}
+                        {landmark.targetSpotId ? " ↗" : ""}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+          </>
+        );
+
+        return isConceptMode && spot.paleoConcept ? (
+          <PaleoViewshedConceptStage
+            spot={spot}
+            concept={spot.paleoConcept}
+            demElevatedUrl={elevatedScenario.dioramaUrl}
+            demElevatedLabel={elevatedScenario.label}
+            aspectRatio={aspectRatio}
+            compareMode={effectiveCompareMode}
+            curtainPercent={clampedCurtainPercent}
+            showPins={showConceptPins}
+            inFrameLandmarks={inFrameLandmarks}
+            activeLandmarkName={activeLandmark?.name ?? null}
+            onChangeCurtainPercent={(nextPercent) => onChangeConceptCurtainPercent?.(nextPercent)}
+          >
+            {effectiveCompareMode !== "side-by-side" ? stageOverlay : null}
+          </PaleoViewshedConceptStage>
+        ) : (
+          <div
+            className={styles.viewshedStage}
+            style={{ aspectRatio }}
+            data-testid="paleo-viewshed-stage"
+          >
             <img
               src={getAssetPath(baseUrl)}
               alt={`${spot.title}（${baseScenario.label}・${
@@ -192,103 +310,20 @@ export function PaleoViewshedCardView({
               loading="lazy"
               decoding="async"
             />
-          </>
-        )}
-
-        {showOverlayGeometry ? (
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            className={styles.viewshedSvg}
-            aria-hidden="true"
-          >
-            {inFrameLandmarks.map(({ landmark }) => {
-              const isSelected = activeLandmark?.name === landmark.name;
-              const stroke = isSelected
-                ? "#f4d998"
-                : landmark.visible
-                  ? "rgba(104, 199, 189, 0.85)"
-                  : "rgba(148, 163, 184, 0.55)";
-              return (
-                <line
-                  key={`ray-${landmark.name}`}
-                  x1={spot.observer.dioramaProj.u * 100}
-                  y1={spot.observer.dioramaProj.v * 100}
-                  x2={landmark.u * 100}
-                  y2={landmark.v * 100}
-                  stroke={stroke}
-                  strokeWidth={isSelected ? 0.8 : 0.45}
-                  strokeDasharray={landmark.visible ? undefined : "1.8 1.5"}
-                />
-              );
-            })}
-          </svg>
-        ) : null}
-
-        {showStagePins ? (
-          <div className={styles.viewshedPinLayer}>
-            {showOverlayGeometry && spot.observer.dioramaProj.inFrame ? (
-              <span
-                className={styles.viewshedObserverMarker}
-                style={{
-                  left: `${spot.observer.dioramaProj.u * 100}%`,
-                  top: `${spot.observer.dioramaProj.v * 100}%`,
-                }}
-                title={`視点: ${spot.observer.name} (標高 ${spot.observer.eyeZM}m)`}
-                aria-hidden="true"
-              />
-            ) : null}
-
-            {inFrameLandmarks.map(({ landmark, displayIndex }) => {
-              const isActive = activeLandmark?.name === landmark.name;
-              return (
-                <button
-                  key={`pin-${landmark.name}`}
-                  type="button"
-                  data-viewshed-pin={landmark.name}
-                  data-viewshed-target-spot={landmark.targetSpotId}
-                  style={{
-                    left: `${landmark.u * 100}%`,
-                    top: `${landmark.v * 100}%`,
-                  }}
-                  className={`${styles.viewshedPin} ${
-                    landmark.visible
-                      ? styles.viewshedPinVisible
-                      : styles.viewshedPinObstructed
-                  } ${isActive ? styles.viewshedPinActive : ""} ${
-                    landmark.targetSpotId ? styles.viewshedPinJumpable : ""
-                  }`}
-                  title={
-                    landmark.targetSpotId
-                      ? `${landmark.name}（クリックでこのスポットへ移動）`
-                      : `${landmark.name}（${landmark.distanceKm.toFixed(1)}km）`
-                  }
-                  onPointerDown={stopPointerDown}
-                  onMouseEnter={() => onFocusLandmark(landmark.name)}
-                  onFocus={() => onFocusLandmark(landmark.name)}
-                  onMouseLeave={() => onLeaveLandmark?.()}
-                  onBlur={() => onLeaveLandmark?.()}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onSelectLandmark(landmark);
-                  }}
-                >
-                  <span className={styles.viewshedPinIndex}>{displayIndex}</span>
-                  <span className={styles.viewshedPinLabel}>
-                    {landmark.name}
-                    {landmark.targetSpotId ? " ↗" : ""}
-                  </span>
-                </button>
-              );
-            })}
+            {stageOverlay}
           </div>
-        ) : null}
-      </div>
+        );
+      })()}
 
       {isConceptMode && spot.paleoConcept ? (
         <PaleoViewshedConceptBar
           concept={spot.paleoConcept}
+          variant={variant}
+          compareMode={effectiveCompareMode}
+          curtainPercent={clampedCurtainPercent}
           showPins={showConceptPins}
+          onChangeCompareMode={(nextMode) => onChangeConceptCompareMode?.(nextMode)}
+          onChangeCurtainPercent={(nextPercent) => onChangeConceptCurtainPercent?.(nextPercent)}
           onTogglePins={(show) => onToggleConceptPins?.(show)}
           onSwitchToDem={() => onChangeViewMode("diorama")}
         />
@@ -454,6 +489,11 @@ function PaleoViewshedCardInner({
   const [seaMix, setSeaMix] = useState<number>(() => resolveInitialViewshedSeaMix(spot));
   const [visibleOnly, setVisibleOnly] = useState<boolean>(false);
   const [showConceptPins, setShowConceptPins] = useState<boolean>(false);
+  const [conceptCompareMode, setConceptCompareMode] =
+    useState<PaleoConceptCompareMode>("single");
+  const [conceptCurtainPercent, setConceptCurtainPercent] = useState<number>(
+    DEFAULT_CONCEPT_CURTAIN_PERCENT,
+  );
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
   const [activeLandmarkName, setActiveLandmarkName] = useState<string | null>(
     spot.dioramaLandmarks[0]?.name ?? null,
@@ -523,6 +563,8 @@ function PaleoViewshedCardInner({
     seaMix,
     visibleOnly,
     showConceptPins,
+    conceptCompareMode,
+    conceptCurtainPercent,
     activeLandmarkName,
     tourNav,
     onNavigateSpot: onSelectSpot ? handleNavigateSpot : undefined,
@@ -530,6 +572,8 @@ function PaleoViewshedCardInner({
     onChangeSeaMix: setSeaMix,
     onToggleVisibleOnly: setVisibleOnly,
     onToggleConceptPins: setShowConceptPins,
+    onChangeConceptCompareMode: setConceptCompareMode,
+    onChangeConceptCurtainPercent: setConceptCurtainPercent,
     onFocusLandmark: handleFocusLandmark,
     onLeaveLandmark: handleLeaveLandmark,
     onSelectLandmark: handleSelectLandmark,

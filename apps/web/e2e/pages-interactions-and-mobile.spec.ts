@@ -89,13 +89,33 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     await expect(lightbox).toBeVisible({ timeout: 10_000 });
     await expect(lightbox).toContainText("宝満山・竈門神社上宮からの古代視界");
 
-    // Issue #71: Switch to 🎨 古代景観 (+5m) AI paleo-landscape, toggle pins overlay, then return to DEM comparison
+    // Issue #71 & #73: Switch to 🎨 古代景観 (+5m), verify single -> curtain -> side-by-side -> pins -> DEM return
     const conceptBtn = lightbox.locator('button[data-viewshed-mode="concept"]');
     await expect(conceptBtn).toBeVisible();
     await conceptBtn.click();
     const conceptBar = lightbox.getByTestId("paleo-viewshed-concept-bar");
     await expect(conceptBar).toBeVisible();
+    await expect(lightbox.locator('[data-concept-compare-mode="single"]')).toBeVisible();
     await expect(lightbox.locator('img[src*="concept-5m.webp"]')).toBeVisible();
+
+    await lightbox.locator('button[data-viewshed-compare-mode="curtain"]').click();
+    await expect(lightbox.locator('[data-concept-compare-mode="curtain"]')).toBeVisible();
+    await expect(lightbox.locator('img[src*="diorama-5m.webp"]')).toBeVisible();
+    await expect(lightbox.locator('img[src*="concept-5m.webp"]')).toBeVisible();
+    const curtainHandle = lightbox.locator('button[data-viewshed-curtain-handle="true"]');
+    await expect(curtainHandle).toBeVisible();
+    await expect(curtainHandle).toHaveAttribute("aria-valuenow", "50");
+    await curtainHandle.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(curtainHandle).toHaveAttribute("aria-valuenow", "55");
+    await lightbox.locator('button[data-viewshed-curtain-preset="100"]').click();
+    await expect(curtainHandle).toHaveAttribute("aria-valuenow", "100");
+
+    await lightbox.locator('button[data-viewshed-compare-mode="side-by-side"]').click();
+    await expect(lightbox.locator('[data-concept-compare-mode="side-by-side"]')).toBeVisible();
+    await expect(lightbox.locator('[data-viewshed-pane="dem"]')).toBeVisible();
+    await expect(lightbox.locator('[data-viewshed-pane="concept"]')).toBeVisible();
+
     await lightbox.locator('button[data-viewshed-concept-pins="true"]').click();
     await expect(lightbox.locator("svg line").first()).toBeVisible();
     await lightbox.locator('button[data-viewshed-back-to-dem="true"]').click();
