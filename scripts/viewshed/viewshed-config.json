@@ -567,6 +567,370 @@
           "lon": 130.3750
         }
       ]
+    },
+    {
+      "spotId": "spot-entity-20c6c6a47c1356d70583",
+      "title": "筑紫神社からの古代視界",
+      "subtitle": "基肄城・牛頸山系・原田峠の天然回廊と宝満山・大宰府口",
+      "observer": {
+        "name": "筑紫神社",
+        "lat": 33.4570984,
+        "lon": 130.5428982,
+        "eyeOffsetM": 14.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 345.0,
+        "pitchDeg": 1.5,
+        "fovDeg": 86.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": 7200.0,
+        "offsetNorthM": -7600.0,
+        "altitudeM": 4600.0,
+        "targetEastM": -600.0,
+        "targetNorthM": 2200.0,
+        "targetZM": 220.0,
+        "fovDeg": 56.0,
+        "zExag": 2.3
+      },
+      "landmarks": [
+        {
+          "name": "基肄城跡・基山 (405m)",
+          "lat": 33.4436,
+          "lon": 130.5117,
+          "peakSearchM": 1200
+        },
+        {
+          "name": "宝満宮 竈門神社（上宮・宝満山）",
+          "lat": 33.5398,
+          "lon": 130.5690,
+          "peakSearchM": 1800,
+          "targetSpotId": "spot-kamado-jinja-jogu"
+        },
+        {
+          "name": "太宰府天満宮",
+          "lat": 33.5215,
+          "lon": 130.5348,
+          "targetSpotId": "spot-dazaifu-tenmangu"
+        },
+        {
+          "name": "水城（水城跡・東門官道）",
+          "lat": 33.521972,
+          "lon": 130.49878,
+          "targetSpotId": "spot-mizuki-fortification"
+        },
+        {
+          "name": "大己貴神社（朝倉・夜須盆地）",
+          "lat": 33.4434996,
+          "lon": 130.6540467,
+          "targetSpotId": "spot-import-bf6c7dfe"
+        },
+        {
+          "name": "高良大社（筑後平野遠望）",
+          "lat": 33.301585,
+          "lon": 130.565908,
+          "peakSearchM": 1200,
+          "targetSpotId": "spot-kora-taisha"
+        }
+      ]
+    },
+    {
+      "spotId": "spot-entity-c7a88993fa1035fe5cf1",
+      "title": "高祖神社からの古代視界",
+      "subtitle": "高祖山・怡土城と糸島平野・今津湾古入江（伊都国）の大展望",
+      "observer": {
+        "name": "高祖神社",
+        "lat": 33.5447583,
+        "lon": 130.2603861,
+        "eyeOffsetM": 14.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 282.0,
+        "pitchDeg": -0.4,
+        "fovDeg": 86.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": 6800.0,
+        "offsetNorthM": -6400.0,
+        "altitudeM": 4200.0,
+        "targetEastM": -3800.0,
+        "targetNorthM": 2200.0,
+        "targetZM": 120.0,
+        "fovDeg": 56.0,
+        "zExag": 2.3
+      },
+      "landmarks": [
+        {
+          "name": "高祖山（怡土城跡・416m）",
+          "lat": 33.5481045,
+          "lon": 130.2686054,
+          "peakSearchM": 900,
+          "targetSpotId": "spot-import-ff7ade7e"
+        },
+        {
+          "name": "三雲南小路遺跡（伊都国王墓）",
+          "lat": 33.536668,
+          "lon": 130.24155,
+          "targetSpotId": "spot-entity-8d06af58cd3c1b063460"
+        },
+        {
+          "name": "細石神社",
+          "lat": 33.536993,
+          "lon": 130.242402,
+          "targetSpotId": "spot-entity-0c392070234e783c7103"
+        },
+        {
+          "name": "平原遺跡（平原王墓）",
+          "lat": 33.5423172,
+          "lon": 130.2284282,
+          "targetSpotId": "spot-entity-d38bce00cec0036effc7"
+        },
+        {
+          "name": "可也山（糸島富士・365m）",
+          "lat": 33.5689,
+          "lon": 130.1592,
+          "peakSearchM": 1200
+        },
+        {
+          "name": "今津湾・糸島古水道（古入江）",
+          "lat": 33.5950,
+          "lon": 130.2450
+        },
+        {
+          "name": "志賀海神社（志賀島）",
+          "lat": 33.6692,
+          "lon": 130.3128,
+          "peakSearchM": 600,
+          "targetSpotId": "spot-shikaumi-jinja"
+        }
+      ]
+    },
+    {
+      "spotId": "spot-sumiyoshi-hakata",
+      "title": "筑前国一宮 住吉神社からの古代視界",
+      "subtitle": "那の津・博多古湾岸と志賀島・能古島・比恵那珂の海人回廊",
+      "observer": {
+        "name": "筑前国一宮 住吉神社",
+        "lat": 33.5861,
+        "lon": 130.4142,
+        "eyeOffsetM": 14.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 325.0,
+        "pitchDeg": -0.2,
+        "fovDeg": 86.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": 7400.0,
+        "offsetNorthM": -7400.0,
+        "altitudeM": 4200.0,
+        "targetEastM": -2600.0,
+        "targetNorthM": 2800.0,
+        "targetZM": 80.0,
+        "fovDeg": 56.0,
+        "zExag": 2.4
+      },
+      "landmarks": [
+        {
+          "name": "筥崎宮",
+          "lat": 33.6144,
+          "lon": 130.42349,
+          "targetSpotId": "spot-hakozaki-gu"
+        },
+        {
+          "name": "香椎宮（香椎廟）",
+          "lat": 33.6558,
+          "lon": 130.4533,
+          "targetSpotId": "spot-kashii-gu"
+        },
+        {
+          "name": "志賀海神社（志賀島）",
+          "lat": 33.6692,
+          "lon": 130.3128,
+          "peakSearchM": 600,
+          "targetSpotId": "spot-shikaumi-jinja"
+        },
+        {
+          "name": "能古島 (195m)",
+          "lat": 33.6197,
+          "lon": 130.3017,
+          "peakSearchM": 900
+        },
+        {
+          "name": "比恵遺跡（大型倉庫群）",
+          "lat": 33.578017,
+          "lon": 130.426647,
+          "targetSpotId": "spot-hie-warehouse-site"
+        },
+        {
+          "name": "那珂八幡古墳・那珂八幡宮",
+          "lat": 33.57077,
+          "lon": 130.43541,
+          "targetSpotId": "spot-naka-hachiman-kofun"
+        },
+        {
+          "name": "板付遺跡",
+          "lat": 33.565445,
+          "lon": 130.451004,
+          "targetSpotId": "spot-itatuke-ruins"
+        }
+      ]
+    },
+    {
+      "spotId": "spot-yoshinogari-site",
+      "title": "吉野ヶ里遺跡からの古代視界",
+      "subtitle": "北内郭主祭殿・北墳丘墓から有明海古湾岸・高良山を望む弥生祭祀軸",
+      "observer": {
+        "name": "吉野ヶ里遺跡（北内郭・北墳丘墓）",
+        "lat": 33.3270916,
+        "lon": 130.3842637,
+        "eyeOffsetM": 16.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 4,
+      "eyeCamera": {
+        "azimuthDeg": 130.0,
+        "pitchDeg": -0.4,
+        "fovDeg": 88.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": -6800.0,
+        "offsetNorthM": 7800.0,
+        "altitudeM": 4800.0,
+        "targetEastM": 5200.0,
+        "targetNorthM": -4200.0,
+        "targetZM": 100.0,
+        "fovDeg": 56.0,
+        "zExag": 2.5
+      },
+      "landmarks": [
+        {
+          "name": "高良大社（高良山・312m）",
+          "lat": 33.301585,
+          "lon": 130.565908,
+          "peakSearchM": 1200,
+          "targetSpotId": "spot-kora-taisha"
+        },
+        {
+          "name": "岩戸山古墳",
+          "lat": 33.229848,
+          "lon": 130.552722,
+          "targetSpotId": "spot-iwatoyama-kofun"
+        },
+        {
+          "name": "石人山古墳",
+          "lat": 33.237224,
+          "lon": 130.517441,
+          "targetSpotId": "spot-sekijinsan-kofun"
+        },
+        {
+          "name": "筑紫神社（原田峠方面）",
+          "lat": 33.4570984,
+          "lon": 130.5428982,
+          "targetSpotId": "spot-entity-20c6c6a47c1356d70583"
+        },
+        {
+          "name": "有明海古湾岸（佐賀平野低地）",
+          "lat": 33.2150,
+          "lon": 130.3500
+        },
+        {
+          "name": "背振山 (1055m)",
+          "lat": 33.4367,
+          "lon": 130.3683,
+          "peakSearchM": 1800
+        }
+      ]
+    },
+    {
+      "spotId": "spot-mizuki-fortification",
+      "title": "水城跡からの古代視界",
+      "subtitle": "四王寺山（大野城）・宝満山・牛頸山・大宰府口を扼す古代防衛ライン",
+      "observer": {
+        "name": "水城（水城跡・東門官道）",
+        "lat": 33.521972,
+        "lon": 130.49878,
+        "eyeOffsetM": 14.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 78.0,
+        "pitchDeg": 1.8,
+        "fovDeg": 88.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": -8600.0,
+        "offsetNorthM": 8600.0,
+        "altitudeM": 5200.0,
+        "targetEastM": 2800.0,
+        "targetNorthM": -1800.0,
+        "targetZM": 220.0,
+        "fovDeg": 56.0,
+        "zExag": 2.3
+      },
+      "landmarks": [
+        {
+          "name": "大野城跡（四王寺山・410m）",
+          "lat": 33.5410,
+          "lon": 130.5175,
+          "peakSearchM": 1200
+        },
+        {
+          "name": "宝満宮 竈門神社（上宮・宝満山）",
+          "lat": 33.5398,
+          "lon": 130.5690,
+          "peakSearchM": 1800,
+          "targetSpotId": "spot-kamado-jinja-jogu"
+        },
+        {
+          "name": "太宰府天満宮",
+          "lat": 33.5215,
+          "lon": 130.5348,
+          "targetSpotId": "spot-dazaifu-tenmangu"
+        },
+        {
+          "name": "大宰府客館跡",
+          "lat": 33.505253,
+          "lon": 130.516983,
+          "targetSpotId": "spot-dazaifu-kyakukan"
+        },
+        {
+          "name": "筑紫神社（南の関門・原田峠）",
+          "lat": 33.4570984,
+          "lon": 130.5428982,
+          "targetSpotId": "spot-entity-20c6c6a47c1356d70583"
+        },
+        {
+          "name": "須玖岡本遺跡群",
+          "lat": 33.537733,
+          "lon": 130.449405,
+          "targetSpotId": "spot-entity-4719c69900eeecde2958"
+        },
+        {
+          "name": "筑前国一宮 住吉神社（博多湾口）",
+          "lat": 33.5861,
+          "lon": 130.4142,
+          "targetSpotId": "spot-sumiyoshi-hakata"
+        }
+      ]
     }
   ]
 }
+

@@ -55,15 +55,32 @@ def fetch_gsi_tile(zoom: int, tx: int, ty: int, cache_dir: Path) -> np.ndarray:
         return np.load(npy_path)
 
     url = f"https://cyberjapandata.gsi.go.jp/xyz/dem/{zoom}/{tx}/{ty}.txt"
-    try:
-        with urllib.request.urlopen(url, timeout=15) as resp:
-            text = resp.read().decode("utf-8").strip()
-    except urllib.error.HTTPError as exc:
-        if exc.code == 404:
-            arr = np.full((TILE_PX, TILE_PX), np.nan, dtype=np.float32)
-            np.save(npy_path, arr)
-            return arr
-        raise
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "ResoWorld-PaleoViewshed/1.0 (+https://github.com/takanakafumi/ResoWorld)"},
+    )
+    text = ""
+    for attempt in range(5):
+        if attempt > 0:
+            time.sleep(0.8 * (2 ** (attempt - 1)))
+        else:
+            time.sleep(0.08)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                text = resp.read().decode("utf-8").strip()
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                arr = np.full((TILE_PX, TILE_PX), np.nan, dtype=np.float32)
+                np.save(npy_path, arr)
+                return arr
+            if exc.code in (429, 500, 502, 503, 504) and attempt < 4:
+                continue
+            raise
+        except urllib.error.URLError:
+            if attempt < 4:
+                continue
+            raise
 
     rows = []
     for line in text.splitlines():

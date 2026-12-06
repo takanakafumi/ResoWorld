@@ -15,8 +15,8 @@ describe("TopicViewshedStrip & LensTopicSidebar 3D UI Integration (Issue #64)", 
   it("renders nothing for LENS topics without 3D viewsheds", () => {
     const html = renderToStaticMarkup(
       createElement(TopicViewshedStrip, {
-        topicId: "hyuga-mythology-preset",
-        topicLabel: "天孫降臨と日向三代の神統譜",
+        topicId: "religion-concepts",
+        topicLabel: "宗教・祭祀の基本概念",
       }),
     );
     expect(html).toBe("");
@@ -51,6 +51,14 @@ describe("TopicViewshedStrip & LensTopicSidebar 3D UI Integration (Issue #64)", 
     );
     expect(genpeiHtml).toContain('data-topic-viewshed-spot="spot-import-3048de44"');
     expect(genpeiHtml).toContain('data-topic-viewshed-spot="spot-mekari-jinja"');
+
+    const defenseHtml = renderToStaticMarkup(
+      createElement(TopicViewshedStrip, {
+        topicId: "dazaifu-defense-preset",
+        topicLabel: "白村江敗戦後の大宰府防衛ライン",
+      }),
+    );
+    expect(defenseHtml).toContain('data-topic-viewshed-spot="spot-mizuki-fortification"');
   });
 
   it("renders compact 3D badge inside LensTopicSidebar for topics owning 3D viewsheds", () => {

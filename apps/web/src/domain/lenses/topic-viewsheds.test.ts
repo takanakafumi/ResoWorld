@@ -70,10 +70,26 @@ describe("Topic ⇔ 3D Paleo Viewshed Declarative Resolver (Issue #64)", () => {
     );
 
     const defense = resolveViewshedsForTopic("dazaifu-defense-preset");
-    expect(defense.map((e) => e.spotId)).toContain("spot-kamado-jinja-jogu");
+    expect(defense.map((e) => e.spotId)).toEqual(
+      expect.arrayContaining(["spot-mizuki-fortification", "spot-kamado-jinja-jogu"]),
+    );
 
-    expect(resolveViewshedsForTopic("hyuga-mythology-preset")).toEqual([]);
-    expect(hasViewshedForTopic("hyuga-mythology-preset")).toBe(false);
+    const yayoi = resolveViewshedsForTopic("yayoi-archaeology-preset");
+    expect(yayoi.map((e) => e.spotId)).toContain("spot-yoshinogari-site");
+
+    const nakaHie = resolveViewshedsForTopic("fukuoka-naka-hie-preset");
+    expect(nakaHie.map((e) => e.spotId)).toContain("spot-sumiyoshi-hakata");
+
+    const archaicLocal = resolveViewshedsForTopic("archaic-local-shrines");
+    expect(archaicLocal.map((e) => e.spotId)).toEqual(
+      expect.arrayContaining(["spot-entity-c7a88993fa1035fe5cf1", "spot-entity-20c6c6a47c1356d70583"]),
+    );
+
+    const hyuga = resolveViewshedsForTopic("hyuga-mythology-preset");
+    expect(hyuga.map((e) => e.spotId)).toContain("spot-entity-c7a88993fa1035fe5cf1");
+
+    expect(resolveViewshedsForTopic("religion-concepts")).toEqual([]);
+    expect(hasViewshedForTopic("religion-concepts")).toBe(false);
     expect(resolveViewshedsForTopic("nonexistent-topic-id")).toEqual([]);
     expect(hasViewshedForTopic("nonexistent-topic-id")).toBe(false);
   });
@@ -96,6 +112,22 @@ describe("Topic ⇔ 3D Paleo Viewshed Declarative Resolver (Issue #64)", () => {
     expect(lastNav!.nextSpotId).toBe(firstId);
 
     expect(resolveTopicViewshedTourNav("dazaifu-defense-preset", "spot-import-3048de44")).toBeNull();
-    expect(resolveTopicViewshedTourNav("hyuga-mythology-preset", "usa-jingu")).toBeNull();
+    expect(resolveTopicViewshedTourNav("religion-concepts", "usa-jingu")).toBeNull();
+  });
+
+  it("T5: All Phase-2 3D viewshed spots keep observer diorama projection inside frame (Issue #70)", () => {
+    for (const spotId of [
+      "spot-entity-20c6c6a47c1356d70583",
+      "spot-entity-c7a88993fa1035fe5cf1",
+      "spot-sumiyoshi-hakata",
+      "spot-yoshinogari-site",
+      "spot-mizuki-fortification",
+    ]) {
+      const viewshed = resolveViewshedForSpot(spotId);
+      expect(viewshed, `Expected 3D viewshed for ${spotId}`).not.toBeNull();
+      expect(viewshed!.observer.dioramaProj.inFrame).toBe(true);
+      expect(viewshed!.dioramaLandmarks.some((lm) => lm.inFrame)).toBe(true);
+    }
   });
 });
+
