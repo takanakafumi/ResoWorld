@@ -2667,7 +2667,16 @@
           "v": 0.47,
           "inFrame": false
         }
-      ]
+      ],
+      "paleoConcept": {
+        "seaLevelM": 5,
+        "label": "古代景観イメージ (+5m)",
+        "dioramaUrl": "/maps/viewshed/spot-entity-c7a88993fa1035fe5cf1/concept-5m.webp",
+        "dioramaBytes": 133930,
+        "eraContext": "弥生中期〜古墳前期（紀元前1世紀〜4世紀頃）・伊都国（三雲・平原）と糸島古水道・今津湾古入江",
+        "ecologyNote": "高祖山・可也山の照葉樹林（シイ・カシ・クスノキ）、糸島古水道・今津湾の干潟とヨシ原、砂州のクロマツ、三雲・平原平野の不整形湿田と茅葺き小集落・丸木舟",
+        "disclaimer": "※ 国土地理院DEM（仮想海面+5m）の地形をベースに、当時の古植生と考古学的知見をふまえて生成AIで質感補完した想像イメージです（実測復元写真ではありません）。厳密な標高・海面比較は「鳥瞰ジオラマ」「地上視界」モードをご利用ください。"
+      }
     },
     "spot-sumiyoshi-hakata": {
       "spotId": "spot-sumiyoshi-hakata",
@@ -3485,7 +3494,16 @@
           "v": 2.9075,
           "inFrame": false
         }
-      ]
+      ],
+      "paleoConcept": {
+        "seaLevelM": 5,
+        "label": "古代景観イメージ (+5m)",
+        "dioramaUrl": "/maps/viewshed/spot-mizuki-fortification/concept-5m.webp",
+        "dioramaBytes": 126982,
+        "eraContext": "飛鳥時代後半（7世紀後半・664年築造期）・大宰府防衛ライン（水城大堤・大野城・古代官道）",
+        "ecologyNote": "四王寺山・宝満山・牛頸山の照葉樹林と尾根のアカマツ林、御笠川低地のヨシ原・湿田、狭隘部を塞ぐ版築土塁と外濠・古代官道・小集落",
+        "disclaimer": "※ 国土地理院DEM（仮想海面+5m）の地形をベースに、当時の古植生と考古学的知見をふまえて生成AIで質感補完した想像イメージです（実測復元写真ではありません）。厳密な標高・海面比較は「鳥瞰ジオラマ」「地上視界」モードをご利用ください。"
+      }
     }
   }
 }

@@ -19,13 +19,16 @@ describe("Paleo Viewshed AI Paleo-Landscape Concept Mode (Issue #71 / #74)", () 
       hasPaleoConceptForSpot(resolveViewshedForSpot(spotId)),
     );
 
-    expect(coveredSpots.length).toBeGreaterThanOrEqual(11);
+    expect(coveredSpots.length).toBeGreaterThanOrEqual(13);
+    expect(coveredSpots).toEqual(PALEO_VIEWSHED_MANIFEST.spotOrder);
     for (const expectedId of [
       "spot-sumiyoshi-hakata",
       "spot-kamado-jinja-jogu",
       "spot-yoshinogari-site",
       "spot-mekari-jinja",
       "spot-import-3048de44",
+      "spot-entity-c7a88993fa1035fe5cf1",
+      "spot-mizuki-fortification",
     ]) {
       expect(coveredSpots, `Expected paleoConcept for ${expectedId}`).toContain(expectedId);
     }
@@ -102,14 +105,15 @@ describe("Paleo Viewshed AI Paleo-Landscape Concept Mode (Issue #71 / #74)", () 
     }
   });
 
-  it("omits concept mode button and defaults/falls back to diorama with sea-level slider for spots without paleoConcept", () => {
+  it("omits concept mode button and defaults/falls back to diorama with sea-level slider when paleoConcept is absent", () => {
     const mizuki = resolveViewshedForSpot("spot-mizuki-fortification")!;
-    expect(hasPaleoConceptForSpot(mizuki)).toBe(false);
-    expect(resolveInitialViewshedViewMode(mizuki)).toBe("diorama");
+    const spotWithoutConcept = { ...mizuki, paleoConcept: undefined };
+    expect(hasPaleoConceptForSpot(spotWithoutConcept)).toBe(false);
+    expect(resolveInitialViewshedViewMode(spotWithoutConcept)).toBe("diorama");
 
     const html = renderToStaticMarkup(
       createElement(PaleoViewshedCardView, {
-        spot: mizuki,
+        spot: spotWithoutConcept,
         viewMode: "concept",
         seaMix: 1,
         visibleOnly: false,
