@@ -349,6 +349,17 @@
   color: #f0cf80;
 }
 
+.stratumAnalysisTabs button[data-tab="matrix"] {
+  border-color: rgba(192, 132, 252, 0.35);
+  grid-column: 1 / -1;
+}
+
+.stratumAnalysisTabs button[data-tab="matrix"][data-active="true"] {
+  background: linear-gradient(90deg, rgba(213, 180, 109, 0.2), rgba(192, 132, 252, 0.24));
+  border-color: rgba(216, 180, 254, 0.72);
+  color: #f5e8ff;
+}
+
 @media (max-width: 768px) {
   .stratumOutcrop {
     padding: 12px;

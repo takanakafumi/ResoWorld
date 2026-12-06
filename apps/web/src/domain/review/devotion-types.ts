@@ -29,6 +29,17 @@ export {
 } from "./devotion/matcher";
 
 export {
+  buildDualStratumMatrixProjection,
+  classifyDualMatrixQuadrant,
+  type DualMatrixCell,
+  type DualMatrixQuadrant,
+  type DualMatrixQuadrantId,
+  type DualMatrixRow,
+  type DualMatrixSpotEntry,
+  type DualStratumMatrixProjection,
+} from "./devotion/dual-matrix";
+
+export {
   auditDevotionGovernance,
   type DevotionBorrowedMotifLeakViolation,
   type DevotionConceptionLeakViolation,

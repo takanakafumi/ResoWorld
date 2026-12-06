@@ -488,6 +488,7 @@ export function AtlasWorkspace({
                 fullDevotionMemberships={ws.fullDevotionMemberships}
                 patternProjection={ws.stratumPatternProjection}
                 devotionPatternProjection={ws.devotionPatternProjection}
+                dualMatrixProjection={ws.dualMatrixProjection}
                 surfaceHorizonIndex={ws.surfaceHorizonIndex}
                 stratumContext={ws.stratumContext}
                 onToggleStratum={ws.handleToggleStratum}

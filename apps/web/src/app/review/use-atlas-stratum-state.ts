@@ -21,8 +21,10 @@ import {
 import {
   DEVOTION_LAYERS,
   buildDevotionPatternProjection,
+  buildDualStratumMatrixProjection,
   getSpotDevotionMemberships,
   type DevotionPatternProjection,
+  type DualStratumMatrixProjection,
   type SpotDevotionMembership,
   type StratumAxis,
 } from "@/domain/review/devotion-types";
@@ -96,6 +98,11 @@ export function useAtlasStratumState({
     if (explorationMode !== "stratum") return undefined;
     return buildDevotionPatternProjection(spots, fullDevotionMemberships, fullEraMemberships);
   }, [explorationMode, spots, fullDevotionMemberships, fullEraMemberships]);
+
+  const dualMatrixProjection = useMemo<DualStratumMatrixProjection | undefined>(() => {
+    if (explorationMode !== "stratum") return undefined;
+    return buildDualStratumMatrixProjection(spots, fullEraMemberships, fullDevotionMemberships);
+  }, [explorationMode, spots, fullEraMemberships, fullDevotionMemberships]);
 
   // 4象限「表層動態 (Surface Horizon)」を事前実体化し、インスペクター・対比パネル双方で O(1) 参照する（ADR-0021）
   const surfaceHorizonIndex = useMemo<SurfaceHorizonIndex>(() => {
@@ -202,6 +209,7 @@ export function useAtlasStratumState({
     fullDevotionMemberships,
     spotDevotionMemberships,
     devotionPatternProjection,
+    dualMatrixProjection,
     surfaceHorizonIndex,
     stratumCountBySpotId,
     stratumMatchingSpotIds,

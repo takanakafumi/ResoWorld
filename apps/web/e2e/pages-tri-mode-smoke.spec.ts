@@ -110,6 +110,22 @@ test.describe("Pages Static Export — Tri-Mode Real-Browser Smoke (OVERVIEW / S
     await expect(page.getByRole("button", { name: "全5層の累重" })).toBeVisible();
     await expect(multiStratumBadges.first()).toContainText(/[2-5]層/);
 
+    // 2D Era × Devotion Matrix tab & L5×P5 cell cross-filtering (Issue #66)
+    const matrixTab = page.getByRole("tab", { name: /2軸マトリクス/ });
+    await matrixTab.click();
+    await expect(page.getByRole("grid", { name: "時代層×祈り層 2軸マトリクス" })).toBeVisible();
+    const cell55 = page.locator('button[data-cell-key="5:5"]');
+    await expect(cell55).toBeVisible();
+    await cell55.click();
+    const matrixResults = page.getByRole("region", { name: "選択座標の地点一覧" });
+    await expect(matrixResults).toBeVisible();
+    await matrixResults.getByRole("button", { name: /宗像大社 辺津宮/ }).click();
+    await expect(page.locator('aside[aria-label="選択した地点の時代地層情報"]')).toContainText(
+      "宗像大社 辺津宮",
+    );
+    await page.keyboard.press("Escape");
+    await page.getByRole("tab", { name: /重層・パターン/ }).click();
+
     // -------------------------------------------------------------------------
     // 2. OVERVIEW MODE (LENS tab default / 全体): wide zoom offloads unselected spots to Canvas
     // -------------------------------------------------------------------------

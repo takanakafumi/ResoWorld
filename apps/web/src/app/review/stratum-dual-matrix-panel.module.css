@@ -1,0 +1,393 @@
+.matrixPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px 20px;
+}
+
+.introCard {
+  background: linear-gradient(135deg, rgba(28, 22, 14, 0.86), rgba(24, 16, 34, 0.88));
+  border: 1px solid rgba(192, 132, 252, 0.34);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.introHeader {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.introHeader span {
+  color: #e9d5ff;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.introHeader strong {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.introDesc {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 5px 0 0;
+}
+
+.gridCard {
+  background: rgba(8, 16, 20, 0.88);
+  border: 1px solid rgba(213, 180, 109, 0.28);
+  border-radius: 8px;
+  min-width: 0;
+  padding: 10px;
+}
+
+.gridScroll {
+  min-width: 0;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+.matrixGrid {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: 44px repeat(6, minmax(0, 1fr));
+  min-width: 0;
+  width: 100%;
+}
+
+.gridRow {
+  display: contents;
+}
+
+.gridCorner {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  justify-content: center;
+  padding: 4px 2px;
+  text-align: center;
+}
+
+.colHeader,
+.rowHeader {
+  align-items: center;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1.15;
+  padding: 4px 2px;
+}
+
+.colHeader {
+  background: rgba(192, 132, 252, 0.12);
+  color: #e9d5ff;
+}
+
+.rowHeader {
+  background: rgba(213, 180, 109, 0.12);
+  color: var(--gold);
+}
+
+.colHeader small,
+.rowHeader small {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.emptyCell {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 5px;
+  color: rgba(255, 255, 255, 0.22);
+  display: flex;
+  font-size: 11px;
+  justify-content: center;
+  min-height: 32px;
+}
+
+.cellButton {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 32px;
+  min-width: 0;
+  padding: 0;
+  touch-action: manipulation;
+  transition: transform 80ms ease, border-color 100ms ease, box-shadow 100ms ease;
+}
+
+.cellButton[data-quadrant="bedrock_rich_devotion"] {
+  background: rgba(213, 180, 109, calc(0.18 + var(--cell-heat, 0.5) * 0.42));
+  border-color: rgba(240, 207, 128, 0.55);
+  color: #fef3c7;
+}
+
+.cellButton[data-quadrant="historical_rich_devotion"] {
+  background: rgba(192, 132, 252, calc(0.18 + var(--cell-heat, 0.5) * 0.44));
+  border-color: rgba(216, 180, 254, 0.55);
+  color: #f5e8ff;
+}
+
+.cellButton[data-quadrant="deep_era_quiet_devotion"] {
+  background: rgba(104, 199, 189, calc(0.14 + var(--cell-heat, 0.5) * 0.36));
+  border-color: rgba(104, 199, 189, 0.48);
+  color: #d4faf4;
+}
+
+.cellButton[data-quadrant="surface_or_conception"] {
+  background: rgba(245, 185, 113, calc(0.12 + var(--cell-heat, 0.5) * 0.32));
+  border-color: rgba(245, 185, 113, 0.45);
+  color: #ffedd5;
+}
+
+.cellButton:hover {
+  border-color: #fff;
+  transform: scale(1.04);
+}
+
+.cellButton[data-active="true"] {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 0 12px rgba(216, 180, 254, 0.5);
+}
+
+.quadrantGrid {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quadrantCard {
+  background: rgba(12, 22, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left-width: 4px;
+  border-radius: 7px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 10px;
+  text-align: left;
+  touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.quadrantCard[data-quadrant="bedrock_rich_devotion"] {
+  border-left-color: #f0cf80;
+}
+
+.quadrantCard[data-quadrant="historical_rich_devotion"] {
+  border-left-color: #c084fc;
+}
+
+.quadrantCard[data-quadrant="deep_era_quiet_devotion"] {
+  border-left-color: #68c7bd;
+}
+
+.quadrantCard[data-quadrant="surface_or_conception"] {
+  border-left-color: #f5b971;
+}
+
+.quadrantCard[data-active="true"] {
+  background: rgba(34, 24, 48, 0.92);
+  border-color: rgba(240, 207, 128, 0.8);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.25);
+}
+
+.quadrantTop {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.quadrantTitle {
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.quadrantCount {
+  color: var(--gold);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.quadrantRule,
+.quadrantRuleInline {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9.5px;
+}
+
+.quadrantInsight,
+.quadrantBucketInsight {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 10.5px;
+  line-height: 1.4;
+  margin: 2px 0 0;
+}
+
+.resultSection,
+.quadrantBucket {
+  background: rgba(12, 20, 22, 0.84);
+  border: 1px solid rgba(213, 180, 109, 0.24);
+  border-radius: 8px;
+}
+
+.resultSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.resultHeader {
+  align-items: flex-start;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.resultHeader strong {
+  color: #fff;
+  display: block;
+  font-size: 12px;
+}
+
+.resultHeader small {
+  color: var(--muted);
+  display: block;
+  font-size: 10.5px;
+  margin-top: 2px;
+}
+
+.resetBtn,
+.expandMoreBtn {
+  background: rgba(213, 180, 109, 0.14);
+  border: 1px solid rgba(213, 180, 109, 0.42);
+  border-radius: 5px;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.quadrantBuckets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quadrantBucketSummary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+  list-style: none;
+  padding: 9px 12px;
+}
+
+.quadrantBucketSummary::-webkit-details-marker {
+  display: none;
+}
+
+.quadrantBucketSummary > span:first-child {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quadrantBucketBody {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px 10px;
+}
+
+.expandMoreBtn {
+  align-self: flex-start;
+}
+
+.dualCoordBadge,
+.conceptionBadge,
+.archDevotionBadge {
+  border-radius: 3px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.dualCoordBadge {
+  background: rgba(213, 180, 109, 0.14);
+  border: 1px solid rgba(213, 180, 109, 0.38);
+  color: #f4d68c;
+}
+
+.dualCoordBadge[data-quadrant="historical_rich_devotion"] {
+  background: rgba(192, 132, 252, 0.16);
+  border-color: rgba(192, 132, 252, 0.45);
+  color: #e9d5ff;
+}
+
+.conceptionBadge {
+  background: rgba(232, 168, 124, 0.2);
+  border: 1px solid rgba(232, 168, 124, 0.5);
+  color: #ffd8be;
+}
+
+.archDevotionBadge {
+  background: rgba(104, 199, 189, 0.16);
+  border: 1px solid rgba(104, 199, 189, 0.42);
+  color: #a7f3d0;
+}
+
+@media (max-width: 768px) {
+  .matrixPanel {
+    padding: 10px;
+  }
+
+  .quadrantGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matrixGrid {
+    gap: 3px;
+    grid-template-columns: 38px repeat(6, minmax(0, 1fr));
+  }
+}

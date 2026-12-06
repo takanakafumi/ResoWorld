@@ -28,10 +28,12 @@ import { StratumIndicatorDots } from "./stratigraphic-column-card";
 import { StratumPatternPanel } from "./stratum-pattern-panel";
 import { StratumEraStack } from "./stratum-era-stack";
 import { DevotionPatternPanel } from "./devotion-pattern-panel";
+import { StratumDualMatrixPanel } from "./stratum-dual-matrix-panel";
 import { SurfaceHorizonPanel } from "./surface-horizon-panel";
 import {
   DEVOTION_LAYERS,
   type DevotionPatternProjection,
+  type DualStratumMatrixProjection,
   type SpotDevotionMembership,
   type StratumAxis,
 } from "@/domain/review/devotion-types";
@@ -51,6 +53,7 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
   fullDevotionMemberships,
   patternProjection,
   devotionPatternProjection,
+  dualMatrixProjection,
   surfaceHorizonIndex,
   stratumContext,
   onToggleStratum,
@@ -75,6 +78,7 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
   fullDevotionMemberships?: ReadonlyMap<string, SpotDevotionMembership>;
   patternProjection?: StratumPatternProjection;
   devotionPatternProjection?: DevotionPatternProjection;
+  dualMatrixProjection?: DualStratumMatrixProjection;
   surfaceHorizonIndex?: SurfaceHorizonIndex;
   stratumContext?: StratumResolutionContext;
   onToggleStratum: (stratumId: string) => void;
@@ -92,9 +96,9 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
   const [manualProfileId, setManualProfileId] = useState<string | undefined>(
     undefined,
   );
-  // 最上部固定の分析タブ：重層・パターン("patterns") / 表層対比("surface") / 地域6観点("regional") / 史料A・B・C("tradition")
+  // 最上部固定の分析タブ：重層・パターン("patterns") / 2軸マトリクス("matrix") / 表層対比("surface") / 地域6観点("regional") / 史料A・B・C("tradition")
   const [globalTab, setGlobalTab] = useState<
-    "patterns" | "surface" | "regional" | "tradition"
+    "patterns" | "matrix" | "surface" | "regional" | "tradition"
   >("patterns");
   // 歴史の厚み・重層度フィルター（全層 / 5層 / 4層 / 3層 / 2層 / 1層）
   const [depthFilter, setDepthFilter] = useState<number | "all">("all");
@@ -262,6 +266,16 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
           >
             📜 史料A・B・C ({SOURCE_TRADITION_COMPARISON_ENTRIES.length})
           </button>
+          <button
+            type="button"
+            role="tab"
+            data-tab="matrix"
+            aria-selected={globalTab === "matrix"}
+            data-active={globalTab === "matrix" ? "true" : undefined}
+            onClick={() => setGlobalTab("matrix")}
+          >
+            🧭 2軸マトリクス（時代×祈り 4象限）
+          </button>
         </div>
       </div>
 
@@ -269,6 +283,16 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
       <div
         style={{ flex: 1, minHeight: 0, minWidth: 0, overflowY: "auto", paddingBottom: 24 }}
       >
+        {globalTab === "matrix" && dualMatrixProjection ? (
+          <StratumDualMatrixPanel
+            projection={dualMatrixProjection}
+            selectedSpotId={selectedSpotId}
+            hoveredSpotId={hoveredSpotId}
+            onPickSpot={onSelectSpot}
+            onHoverSpotIds={onHoverSpotIds}
+          />
+        ) : null}
+
         {stratumAxis === "devotion" && globalTab === "patterns" && devotionPatternProjection ? (
           <DevotionPatternPanel
             projection={devotionPatternProjection}
@@ -286,8 +310,8 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
           />
         ) : null}
 
-        {/* 時代地層スタック（時代層モード時に展開表示） */}
-        {stratumAxis === "era" ? (
+        {/* 時代地層スタック（時代層モード時に展開表示、マトリクス表示時は省略） */}
+        {stratumAxis === "era" && globalTab !== "matrix" ? (
           <div
             className={localStyles.stratumAccordionBox}
             aria-label="時代地層スタック折りたたみ"

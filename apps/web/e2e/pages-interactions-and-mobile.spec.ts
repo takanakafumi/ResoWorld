@@ -173,6 +173,18 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     await expect(closeBtn).toBeHidden({ timeout: 10_000 });
     await expect(mobileCard).toContainText("地図上のピンをタップすると");
 
+    // Mobile (390x844): Switch to Stratum tab -> 🧭 2軸マトリクス and verify grid fits cleanly with zero horizontal overflow
+    await bottomNav.getByRole("button", { name: /地層・7項目/ }).click();
+    const mobileMatrixTab = page.getByRole("tab", { name: /2軸マトリクス/ });
+    await expect(mobileMatrixTab).toBeVisible({ timeout: 10_000 });
+    await mobileMatrixTab.click();
+    await expect(page.getByRole("grid", { name: "時代層×祈り層 2軸マトリクス" })).toBeVisible();
+    const matrixOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(matrixOverflow).toBeLessThanOrEqual(2);
+    await bottomNav.getByRole("button", { name: /地図/ }).click();
+
     expect(pageErrors).toEqual([]);
   });
 });
