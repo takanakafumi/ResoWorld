@@ -312,16 +312,16 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
         certaintyTier: "A",
       },
       {
-        era: "中世〜近世（和歌神・神仏習合と福岡藩再建）",
+        era: "中世〜近世・現代（和歌神・神仏習合・住吉造再建と年間神事）",
         description:
-          "中世には軍神から和歌・芸能・農耕の神へと信仰が拡大。博多住吉神社は戦国期の兵火後、1623年に黒田長政により古代様式を伝える住吉造本殿が再建された。",
+          "中世には神仏習合のもと軍神から和歌・芸能・農耕の神へと信仰が拡大。博多住吉神社は1623年に黒田長政により住吉造本殿が再建され、御田祭（3月7日・県指定無形民俗文化財「岩戸神楽」）・潮干祭（4月3日）・名越大祭・例大祭（相撲会大祭・10月12〜14日・流鏑馬・少年相撲）・歩射祭（11月7日）を継承する。",
         certaintyTier: "A",
       },
     ],
     archaeologyAndNaturalTarget: {
       statement:
-        "博多住吉が立地する旧那珂川河口砂州・岬地形（冷泉津）、那珂川上流の灌漑・水源祭祀地（現人神社・山田堰周辺）、および弥生王墓群（須玖岡本遺跡・那珂遺跡群）に近接する立地。",
-      features: ["旧冷泉津・那珂川河口岬地形", "住吉造本殿（重要文化財）", "那珂川水系（現人神社〜博多湾）"],
+        "博多住吉が立地する旧那珂川河口砂州・岬地形（冷泉津）と海砂による「お潮井」禊祓、境内の御神木「一夜松」（永享年間造営伝承）、那珂川上流の現人神社・須玖岡本遺跡群と連なる水系聖域。",
+      features: ["旧冷泉津・那珂川河口岬地形", "御神木「一夜松」・お潮井禊祓", "住吉造本殿（重要文化財）"],
       certaintyTier: "A",
     },
     clanAndRouteContext: {
@@ -332,6 +332,15 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
     },
     historicalNature: "A_BEDROCK_CONTINUITY",
     formationModel: "accumulated",
+    formationAnalysis: {
+      meaningOrigin: "禊祓に発する海神・航海守護と那珂川河口の海浜聖地",
+      elementsIntroduction: "筒男三神の古代国家祭祀、筑前国一宮・住吉造再建、岩戸神楽・相撲会大祭・歩射祭等の民俗儀礼",
+      historicalRelation: "自然地形・海人信仰の基盤に律令一宮・武家崇敬・博多の民俗祭礼が連続的に累重",
+      presentationMethod: "国指定重要文化財の住吉造本殿および境内名所（一夜松・古代力士像・能楽殿）・年間祭典の斎行",
+      ritualPracticeOrigin: "お潮井禊祓・御田祭（岩戸神楽）・潮干祭・名越大祭・例大祭（相撲会大祭）・歩射祭の周年神事",
+      spatialExperience: "博多市街に抱かれながら旧冷泉津の社叢・能楽殿・相撲場を伝える一宮境内",
+      formationVisibility: "住吉造建築と古代文献、海浜から都市へと移り変わる地形記憶が重ねて読解可能",
+    },
   },
   {
     id: "stratigraphy-ino-yamada-saigu",
@@ -933,7 +942,7 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
     ],
     title: "水城・古代官道 防衛と交通管理関門の層構造",
     summary:
-      "白村江の戦い（663年）翌年の天智3年（664年）に築造された長さ1.2km・高さ10mの版築土塁。外濠・内濠・敷粗朶（百済扶余羅城技術）を備えた防衛施設であると同時に、中央を貫通する幅10mの古代官道（側溝・759年勅令による街路樹植栽）を通じ、博多港と大宰府を結ぶ人・物・情報の往来を管理・統御した古代国家インフラ。近世には菅原道真左遷伝承（姿見井・衣掛天満宮）が重層した。",
+      "白村江の戦い（663年）翌年の天智3年（664年）に築造された長さ1.2km・高さ10mの版築土塁。外濠・内濠・敷粗朶（百済扶余羅城技術）を備えた防衛施設であると同時に、中央を貫通する幅10mの古代官道（側溝・759年勅令による街路樹植栽）を通じ、博多港と大宰府を結ぶ人・物・情報の往来を管理・統御した古代国家インフラ（周辺には後代に姿見井・衣掛天満宮が付加）。",
     currentDeities: "（防衛施設・古代官道／衣掛天満宮：菅原道真公）",
     claimedOrigin: {
       statement:
@@ -980,7 +989,7 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
       {
         era: "10世紀〜近世",
         description:
-          "軍事機能喪失後、延喜元年（901年）菅原道真左遷路伝承が重層。宝永年間（1704〜1710年）衣掛天満宮建立、姿見井石積み整備。",
+          "軍事機能喪失後、延喜元年（901年）の道真公通行故事に因み、宝永年間（1704〜1710年）に衣掛天満宮建立、姿見井石積み整備が行われた（防衛土塁本体とは別系統の付帯景観）。",
         certaintyTier: "A",
       },
       {
@@ -1014,13 +1023,13 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
       meaningOrigin:
         "白村江後の古代国家防衛施設・関門および博多〜大宰府間官道管理",
       elementsIntroduction:
-        "664年版築土塁築造、759年官道沿い果樹植栽、901年道真左遷伝承、宝永年間衣掛天満宮建立",
+        "664年版築土塁築造、759年官道沿い果樹植栽、宝永年間の姿見井・衣掛天満宮付帯整備",
       historicalRelation:
-        "軍事遮断土塁から交通検問関門、そして近世村落祭祀・道真追慕空間への機能転換",
+        "軍事遮断土塁から交通検問関門・特別史跡公園への史跡保存展開",
       presentationMethod:
         "国特別史跡水城跡、水城館模型・断面展示、東門礎石・官道側溝遺構の公開",
       ritualPracticeOrigin:
-        "古代関門警備・出入管理および近世の天満宮宮座・年中行事",
+        "古代の関門警備および博多〜大宰府間の官道出入管理（社寺の祭祀遺構ではない防衛施設）",
       spatialExperience:
         "平野を遮断する長大な緑の土塁、直線に伸びる官道跡、水城館からの博多〜大宰府展望",
       formationVisibility:

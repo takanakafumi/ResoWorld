@@ -23,10 +23,12 @@ import {
   StratigraphyProfileCard,
 } from "./stratigraphy-profile-card";
 import { StratigraphicColumnCard } from "./stratigraphic-column-card";
+import { DevotionColumnSection } from "./devotion-column-section";
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
 import { PaleoViewshedCard } from "./paleo-viewshed-card";
 import { AtlasLensDirectory } from "./atlas-lens-directory";
 import type { StratumResolutionContext } from "@/domain/review/stratum-types";
+import type { SpotDevotionMembership } from "@/domain/review/devotion-types";
 import type { SurfaceHorizonResolution } from "@/domain/knowledge/surface-horizon";
 import styles from "./atlas.module.css";
 import suggestionStyles from "./suggestion-shared.module.css";
@@ -73,6 +75,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
   onSelectMode,
   stratumContext,
   surfaceResolution,
+  devotionMembership,
 }: {
   systemLensActive: boolean;
   selectedSuggestion?: ReviewExplorationSuggestion;
@@ -89,6 +92,7 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
   suggestionStatuses: Record<string, ExplorationSuggestionStatus>;
   stratumContext?: StratumResolutionContext;
   surfaceResolution?: SurfaceHorizonResolution;
+  devotionMembership?: SpotDevotionMembership;
   onClearFocus: () => void;
   onSelectSpot: (spotId: string) => void;
   onHoverSpotIds?: (spotIds: readonly string[]) => void;
@@ -462,6 +466,15 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
               compact
             />
           </div>
+          {devotionMembership ? (
+            <div style={{ marginTop: 12 }}>
+              <DevotionColumnSection
+                spot={selectedSpot}
+                membership={devotionMembership}
+                compact
+              />
+            </div>
+          ) : null}
 
           {/* 多面的LENS/TOPIC（この地点が位置づけられる主要トピック / ADR-0022） */}
           {(() => {

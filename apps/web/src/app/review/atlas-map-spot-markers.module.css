@@ -1,27 +1,21 @@
 /* Colocated CSS extracted from atlas.module.css (Issue #62) */
 
 .mapSpotMarker {
-
-  border-radius: 7px;
-  cursor: pointer;
-  line-height: 1.3;
-  text-align: left;
-  white-space: nowrap;
-
-}
-
-.mapSpotMarker {
+  align-items: center;
   background: rgba(7, 24, 24, .94);
   border: 1px solid var(--spot-color, rgba(104, 199, 189, .72));
+  border-radius: 7px;
   color: var(--ink);
-  align-items: center;
+  cursor: pointer;
   display: flex;
   gap: 2px;
+  line-height: 1.3;
   padding: 6px 9px;
+  text-align: left;
+  white-space: nowrap;
 }
 
 .mapSpotMarker::after {
-
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
   border-top: 7px solid rgba(104, 199, 189, .72);
@@ -29,7 +23,6 @@
   content: "";
   left: calc(50% - 6px);
   position: absolute;
-
 }
 
 .mapSpotNumber {
@@ -497,10 +490,7 @@
 
 .mapMarker:not(.mapGhostDot)[data-hovered="true"] {
   border-color: var(--aqua, #68c7bd) !important;
-  box-shadow:
-    0 0 0 3px rgba(104, 199, 189, 0.55),
-    0 0 20px rgba(213, 180, 109, 0.78),
-    0 6px 16px rgba(0, 0, 0, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(104, 199, 189, 0.55), 0 0 20px rgba(213, 180, 109, 0.78), 0 6px 16px rgba(0, 0, 0, 0.65) !important;
 }
 
 .mapMarker[data-hovered="true"]::before {
@@ -520,15 +510,37 @@
   background: var(--gold, #d5b46d) !important;
   border-color: #071818 !important;
   opacity: 1 !important;
-  box-shadow:
-    0 0 0 3px rgba(213, 180, 109, 0.65),
-    0 0 16px rgba(104, 199, 189, 0.9) !important;
+  box-shadow: 0 0 0 3px rgba(213, 180, 109, 0.65), 0 0 16px rgba(104, 199, 189, 0.9) !important;
   z-index: 50 !important;
 }
 
 :global([data-moving="true"]) .mapMarker,
 :global([data-moving="true"]) .mapMarker::before {
-
   animation-play-state: paused !important;
+}
 
+:global([data-stratum-axis="devotion"]) .mapSpotMarker[data-stratum-count="1"][data-connected="false"]:not([data-active="true"]):not(:hover) {
+  border-color: rgba(192, 132, 252, .75);
+  box-shadow: 0 0 0 1.5px rgba(192, 132, 252, .45), 0 2px 6px rgba(0, 0, 0, .5);
+}
+
+:global([data-stratum-axis="devotion"]) .mapMultiStratumMarker[data-connected="false"]:not([data-active="true"]):not(:hover) {
+  background: color-mix(in srgb, #c084fc 35%, #0f1022);
+  border-color: #c084fc !important;
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, .55), 0 0 14px rgba(192, 132, 252, .5), 0 2px 8px rgba(0, 0, 0, .6) !important;
+}
+
+:global([data-stratum-axis="devotion"]) .mapMultiStratumMarker[data-stratum-count="4"][data-connected="false"]:not([data-active="true"]):not(:hover),
+:global([data-stratum-axis="devotion"]) .mapMultiStratumMarker[data-stratum-count="5"][data-connected="false"]:not([data-active="true"]):not(:hover) {
+  box-shadow: 0 0 0 3px rgba(216, 180, 254, .9), 0 0 0 7px rgba(192, 132, 252, .35), 0 0 24px rgba(192, 132, 252, .82), 0 3px 10px rgba(0, 0, 0, .7) !important;
+}
+
+:global([data-stratum-axis="devotion"]) .mapMultiStratumMarker[data-connected="false"]:not([data-active="true"]):not(:hover) > .mapSpotType {
+  background: #c084fc !important;
+}
+
+:global([data-stratum-axis="devotion"]) .mapMultiStratumBadge {
+  background: #c084fc;
+  border-color: #160c24;
+  color: #120820;
 }

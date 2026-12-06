@@ -286,10 +286,15 @@ export function AtlasWorkspace({
     <main
       className={styles.page}
       data-mode={ws.explorationMode}
+      data-stratum-axis={ws.explorationMode === "stratum" ? ws.stratumAxis : undefined}
       data-mobile-tab={activeMobileTab}
       style={{
         "--connection-color":
-          ws.explorationMode === "stratum" ? "var(--gold)" : ws.connectionColor,
+          ws.explorationMode === "stratum"
+            ? ws.stratumAxis === "devotion"
+              ? "#c084fc"
+              : "var(--gold)"
+            : ws.connectionColor,
       } as CSSProperties}
     >
       <AtlasTopbar
@@ -316,6 +321,7 @@ export function AtlasWorkspace({
         onSetPreset={splitState.setPreset}
         onToggleCollapse={splitState.toggleCollapse}
         onSelectMode={ws.handleSelectMode}
+        onSelectStratumAxis={ws.setStratumAxis}
         onToggleStratum={ws.handleToggleStratum}
         onSelectOnlyStratum={ws.handleSelectOnlyStratum}
         onSelectAllStrata={ws.handleSelectAllStrata}
@@ -346,6 +352,7 @@ export function AtlasWorkspace({
             selectedSuggestion={ws.activeSuggestion}
             recognitionLens={ws.selectedRecognitionLens}
             explorationMode={ws.explorationMode}
+            stratumAxis={ws.stratumAxis}
             selectedLensLabel={ws.selectedLensDefinition?.label}
             topicScope={ws.topicScope}
             stratumCountBySpotId={ws.stratumCountBySpotId}
@@ -471,7 +478,6 @@ export function AtlasWorkspace({
             {ws.explorationMode === "stratum" ? (
               <StratumLandscapeLens
                 stratumAxis={ws.stratumAxis}
-                onSelectStratumAxis={ws.setStratumAxis}
                 selectedStratumIds={ws.selectedStratumIds}
                 selectedDevotionIds={ws.selectedDevotionIds}
                 spots={ws.scopedAtlas.spots}
@@ -557,6 +563,11 @@ export function AtlasWorkspace({
               ? ws.surfaceHorizonIndex.bySpotId.get(ws.selectedSpot.id)
               : undefined
           }
+          devotionMembership={
+            ws.selectedSpot
+              ? ws.fullDevotionMemberships.get(ws.selectedSpot.id)
+              : undefined
+          }
           onClearFocus={() => ws.dispatchSelection({ type: "clear-focus", preserveCamera: true })}
           onSelectSpot={handleSelectSpotWithCamera}
           onHoverSpotIds={setHoveredSpotIds}
@@ -611,7 +622,9 @@ export function AtlasWorkspace({
         activeMobileTab={activeMobileTab}
         displaySpotCount={ws.displaySpots.length}
         explorationMode={ws.explorationMode}
+        stratumAxis={ws.stratumAxis}
         selectedStrata={ws.selectedStrata}
+        selectedDevotionIds={ws.selectedDevotionIds}
         selectedLensLabel={ws.selectedLensDefinition?.label}
         activeMobileTargetName={activeMobileTargetName}
         onSelectMobileTab={handleSelectMobileTab}

@@ -125,6 +125,31 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     );
     expect(overflow).toBeLessThanOrEqual(2);
 
+    // Mobile (390x844): 時代層 ⇄ 祈り層 toggle must be immediately visible & tappable on initial Map screen
+    const devotionBtn = page.getByRole("button", { name: /祈り層/ });
+    await expect(devotionBtn).toBeVisible({ timeout: 10_000 });
+    const devotionBtnBox = await devotionBtn.boundingBox();
+    expect(devotionBtnBox).not.toBeNull();
+    expect(devotionBtnBox!.x + devotionBtnBox!.width).toBeLessThanOrEqual(392);
+
+    await devotionBtn.click();
+    await expect(page.locator('main[data-stratum-axis="devotion"]')).toBeVisible();
+    await expect(page.getByRole("button", { name: "全5相の結晶" })).toBeVisible();
+    const bottomNav = page.getByRole("navigation", { name: "スマホ表示切替ナビゲーション" });
+    await expect(bottomNav).toContainText("祈り・7項目");
+    const mobileDevotionBadges = page.locator(
+      'button[data-kind="visited"][data-stratum-count="4"], button[data-kind="visited"][data-stratum-count="5"]',
+    );
+    await expect(mobileDevotionBadges.first()).toContainText(/[45]相/);
+    const devotionOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(devotionOverflow).toBeLessThanOrEqual(2);
+
+    await page.getByRole("button", { name: /時代層/ }).click();
+    await expect(page.locator('main[data-stratum-axis="era"]')).toBeVisible();
+    await expect(page.getByRole("button", { name: "全5層の累重" })).toBeVisible();
+
     // Selecting a spot marker opens the mobile quick-selection card within viewport bounds
     const joguMarker = page.locator('button[data-spot-id="spot-kamado-jinja-jogu"]');
     await expect(joguMarker).toBeAttached({ timeout: 15_000 });

@@ -3,6 +3,7 @@
 import type { Claim } from "@/domain/knowledge/schema";
 import type { MapSceneProjection } from "@/domain/map/scene";
 import type { StratumLayer } from "@/domain/review/stratum-types";
+import { DEVOTION_LAYERS, type StratumAxis } from "@/domain/review/devotion-types";
 import type {
   ReviewAtlasConnection,
   ReviewAtlasSpot,
@@ -327,7 +328,9 @@ export function AtlasMobileBottomNav({
   activeMobileTab,
   displaySpotCount,
   explorationMode,
+  stratumAxis = "era",
   selectedStrata,
+  selectedDevotionIds = [],
   selectedLensLabel,
   activeMobileTargetName,
   onSelectMobileTab,
@@ -335,11 +338,18 @@ export function AtlasMobileBottomNav({
   activeMobileTab: MobileTab;
   displaySpotCount: number;
   explorationMode: "lens" | "stratum";
+  stratumAxis?: StratumAxis;
   selectedStrata: readonly StratumLayer[];
+  selectedDevotionIds?: readonly string[];
   selectedLensLabel?: string;
   activeMobileTargetName: string;
   onSelectMobileTab: (tab: MobileTab) => void;
 }) {
+  const singleDevotion =
+    selectedDevotionIds.length === 1
+      ? DEVOTION_LAYERS.find((layer) => layer.id === selectedDevotionIds[0])
+      : undefined;
+
   return (
     <nav className={mobileStyles.mobileBottomNav} aria-label="スマホ表示切替ナビゲーション">
       <button
@@ -357,16 +367,28 @@ export function AtlasMobileBottomNav({
         onClick={() => onSelectMobileTab("lens")}
       >
         <span className={mobileStyles.mobileNavIcon}>
-          {explorationMode === "stratum" ? "📜" : "🔍"}
+          {explorationMode === "stratum" ? (stratumAxis === "devotion" ? "🕯️" : "📜") : "🔍"}
         </span>
-        <strong>{explorationMode === "stratum" ? "地層・7項目" : "知識レンズ"}</strong>
+        <strong>
+          {explorationMode === "stratum"
+            ? stratumAxis === "devotion"
+              ? "祈り・7項目"
+              : "地層・7項目"
+            : "知識レンズ"}
+        </strong>
         <small>
           {explorationMode === "stratum"
-            ? selectedStrata.length === 5
-              ? "全5層重畳"
-              : selectedStrata.length === 1
-                ? `第${selectedStrata[0]?.order}層`
-                : `${selectedStrata.length}層重畳`
+            ? stratumAxis === "devotion"
+              ? selectedDevotionIds.length === 0 || selectedDevotionIds.length === 5
+                ? "全5相結晶"
+                : singleDevotion
+                  ? `P${singleDevotion.order} ${singleDevotion.shortLabel}`
+                  : `${selectedDevotionIds.length}相選択`
+              : selectedStrata.length === 5
+                ? "全5層重畳"
+                : selectedStrata.length === 1
+                  ? `第${selectedStrata[0]?.order}層`
+                  : `${selectedStrata.length}層重畳`
             : selectedLensLabel ?? "地層/レンズ"}
         </small>
       </button>

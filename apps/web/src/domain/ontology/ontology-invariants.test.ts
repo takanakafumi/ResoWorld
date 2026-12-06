@@ -38,6 +38,7 @@ import {
   SANCTUARY_COMPLEXES,
   SITE_CATEGORY_META,
   SiteCategorySchema,
+  inferSiteCategoryFromKindAndName,
   resolveSanctuaryComplexForSpot,
 } from "./core-ontology";
 import { auditDomainOntology } from "./ontology-audit";
@@ -194,6 +195,9 @@ describe("Domain Core Ontology Invariants (Ontology Lv.1 & Lv.2)", () => {
     expect(saiindani.siteCategory).toBe("temple");
     expect(mapSpotPresentation(saiindani).id).toBe("temple");
     expect(resolveSpotEpistemicNature(saiindani)).not.toBe("modern_infrastructure");
+
+    expect(inferSiteCategoryFromKindAndName("神社・山頂祭祀遺跡", "宝満宮 竈門神社（上宮）")).toBe("shrine");
+    expect(inferSiteCategoryFromKindAndName("記念碑・文学遺跡", "香椎潟 万葉歌碑")).toBe("historic_site");
   });
 
   it("Invariant O8 (Ontology Lv.3): Composite SanctuaryComplex part_of integrity, O(1) lookup, Sumiyoshi primary parity, and zero under_investigation spots", () => {

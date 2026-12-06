@@ -94,19 +94,21 @@ test.describe("Pages Static Export — Tri-Mode Real-Browser Smoke (OVERVIEW / S
 
     // Dual-ruler switch: 時代層 (L1–L5) ⇄ 祈り層 (P1–P5)
     await page.getByRole("button", { name: /祈り層/ }).click();
+    await expect(page.locator('main[data-stratum-axis="devotion"]')).toBeVisible();
     await expect(page.getByRole("button", { name: "全5相の結晶" })).toBeVisible();
     await expect
       .poll(async () => page.locator('button[data-kind="visited"]').count(), { timeout: 10_000 })
       .toBeGreaterThanOrEqual(150);
-    expect(
-      await page
-        .locator(
-          'button[data-kind="visited"][data-stratum-count="2"], button[data-kind="visited"][data-stratum-count="3"], button[data-kind="visited"][data-stratum-count="4"], button[data-kind="visited"][data-stratum-count="5"]',
-        )
-        .count(),
-    ).toBeGreaterThanOrEqual(20);
+    const devotionBadges = page.locator(
+      'button[data-kind="visited"][data-stratum-count="2"], button[data-kind="visited"][data-stratum-count="3"], button[data-kind="visited"][data-stratum-count="4"], button[data-kind="visited"][data-stratum-count="5"]',
+    );
+    expect(await devotionBadges.count()).toBeGreaterThanOrEqual(20);
+    await expect(devotionBadges.first()).toContainText(/[2-5]相/);
+    await expect(devotionBadges.first()).not.toContainText(/層/);
     await page.getByRole("button", { name: /時代層/ }).click();
+    await expect(page.locator('main[data-stratum-axis="era"]')).toBeVisible();
     await expect(page.getByRole("button", { name: "全5層の累重" })).toBeVisible();
+    await expect(multiStratumBadges.first()).toContainText(/[2-5]層/);
 
     // -------------------------------------------------------------------------
     // 2. OVERVIEW MODE (LENS tab default / 全体): wide zoom offloads unselected spots to Canvas

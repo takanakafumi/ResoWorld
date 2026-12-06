@@ -31,6 +31,7 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
   onSetPreset,
   onToggleCollapse,
   onSelectMode,
+  onSelectStratumAxis,
   onToggleStratum,
   onSelectOnlyStratum,
   onSelectAllStrata,
@@ -53,6 +54,7 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
   onSetPreset?: (preset: "map-wide" | "balanced" | "panel-wide") => void;
   onToggleCollapse?: () => void;
   onSelectMode?: (mode: "lens" | "stratum") => void;
+  onSelectStratumAxis?: (axis: StratumAxis) => void;
   onToggleStratum?: (stratumId: string) => void;
   onSelectOnlyStratum?: (stratumId: string) => void;
   onSelectAllStrata?: () => void;
@@ -78,8 +80,37 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
     }
   }, [explorationMode, optimisticMode]);
 
+  const axisToggle = onSelectStratumAxis ? (
+    <div className={styles.stratumAxisTabs} role="group" aria-label="垂直軸の切替">
+      <button
+        type="button"
+        data-axis="era"
+        data-active={stratumAxis === "era"}
+        aria-pressed={stratumAxis === "era"}
+        onClick={() => onSelectStratumAxis("era")}
+        title="考古・史料で遡れる時代の深さ（L1〜L5）で地図と断面を見る"
+      >
+        ⏳ 時代層
+      </button>
+      <button
+        type="button"
+        data-axis="devotion"
+        data-active={stratumAxis === "devotion"}
+        aria-pressed={stratumAxis === "devotion"}
+        onClick={() => onSelectStratumAxis("devotion")}
+        title="土地に根づいた祈りの重なり（P1〜P5）で地図と断面を見る"
+      >
+        🕯️ 祈り層
+      </button>
+    </div>
+  ) : null;
+
   return (
-    <section className={styles.recognitionBar} data-mode={activeMode}>
+    <section
+      className={styles.recognitionBar}
+      data-mode={activeMode}
+      data-axis={activeMode === "stratum" ? stratumAxis : undefined}
+    >
       {/* STEP 1 · 探索の次元（左端） */}
       <div className={styles.recognitionBarStep}>
         <div className={styles.recognitionBarTitle}>
@@ -129,14 +160,15 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
           stratumAxis === "devotion" ? (
             <>
               <div className={styles.recognitionBarTitle}>
-                <span data-mode="stratum">STEP 2 · DEVOTION</span>
-                <strong>表示する祈り層</strong>
+                <span data-mode="stratum" data-axis="devotion">STEP 2 · DEVOTION</span>
+                {axisToggle ?? <strong>表示する祈り層</strong>}
               </div>
               <nav aria-label="表示する祈り層" className={styles.recognitionBarNav}>
                 <button
                   type="button"
                   data-active={!selectedDevotionIds || selectedDevotionIds.length === 5 || selectedDevotionIds.length === 0}
                   data-mode="stratum"
+                  data-axis="devotion"
                   onClick={() => onSelectAllDevotions?.()}
                   title="全5相の結晶を表示"
                 >
@@ -151,6 +183,7 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
                       key={layer.id}
                       data-active={isOnly || isPart}
                       data-mode="stratum"
+                      data-axis="devotion"
                       onClick={() => {
                         if (onSelectOnlyDevotion) {
                           onSelectOnlyDevotion(layer.id);
@@ -169,8 +202,8 @@ export const AtlasRecognitionBar = memo(function AtlasRecognitionBar({
           ) : (
             <>
               <div className={styles.recognitionBarTitle}>
-                <span data-mode="stratum">STEP 2 · STRATUM</span>
-                <strong>表示する地層</strong>
+                <span data-mode="stratum" data-axis="era">STEP 2 · STRATUM</span>
+                {axisToggle ?? <strong>表示する地層</strong>}
               </div>
               <nav aria-label="表示する地層" className={styles.recognitionBarNav}>
                 <button

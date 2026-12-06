@@ -55,7 +55,20 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
       expect(context?.currentDeities).toContain("宗像三女神");
     });
 
-    it("resolves Base Registry dictionary for non-profile shrines (大己貴神社, 美奈宜神社, 高祖神社)", () => {
+    it("resolves Deep Stratigraphy profile for Takasu Shrine (高祖神社) after Issue #65 promotion", () => {
+      const koso = resolveSpotDeityContext({
+        name: "高祖神社",
+        kind: "神社",
+      });
+      expect(koso).toBeDefined();
+      expect(koso?.hasStratigraphyProfile).toBe(true);
+      expect(koso?.stratigraphyProfileId).toBe("stratigraphy-takasu-jinja");
+      expect(koso?.currentDeities).toContain("彦火々出見尊");
+      expect(koso?.ancientBedrockOrLegend).toContain("怡土城");
+      expect(koso?.ancientBedrockOrLegend).toContain("高祖城");
+    });
+
+    it("resolves Base Registry dictionary for non-profile shrines (大己貴神社, 美奈宜神社, 細石神社)", () => {
       const oonamuchi = resolveSpotDeityContext({
         name: "大己貴神社",
         kind: "神社",
@@ -70,17 +83,18 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
         kind: "神社",
       });
       expect(minagi).toBeDefined();
+      expect(minagi?.hasStratigraphyProfile).toBe(false);
       expect(minagi?.currentDeities).toContain("素戔嗚尊");
       expect(minagi?.ancientBedrockOrLegend).toContain("延喜式内名神大社");
 
-      const koso = resolveSpotDeityContext({
-        name: "高祖神社",
+      const sazareishi = resolveSpotDeityContext({
+        name: "細石神社",
         kind: "神社",
       });
-      expect(koso).toBeDefined();
-      expect(koso?.currentDeities).toContain("彦火火出見命");
-      expect(koso?.ancientBedrockOrLegend).toContain("怡土城");
-      expect(koso?.ancientBedrockOrLegend).toContain("高祖城");
+      expect(sazareishi).toBeDefined();
+      expect(sazareishi?.hasStratigraphyProfile).toBe(false);
+      expect(sazareishi?.currentDeities).toContain("磐長姫命");
+      expect(sazareishi?.ancientBedrockOrLegend).toContain("伊都国王墓");
     });
 
 

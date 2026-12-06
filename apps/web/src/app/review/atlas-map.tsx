@@ -26,6 +26,7 @@ import {
   spotMatchesNatureFilter,
   type MapNatureFilter,
 } from "@/domain/map/spot-presentation";
+import type { StratumAxis } from "@/domain/review/devotion-types";
 import type {
   ExplorationSuggestionStatus,
   ReviewAtlasSpot,
@@ -103,6 +104,7 @@ export const AtlasMap = memo(function AtlasMap({
   suggestionsVisible: suggestionsVisibleProp,
   recognitionLens,
   explorationMode = "lens",
+  stratumAxis = "era",
   selectedLensLabel,
   topicScope,
   spatialOverlay,
@@ -112,7 +114,6 @@ export const AtlasMap = memo(function AtlasMap({
   activeArtifactOverlay: activeArtifactOverlayProp,
   onActiveArtifactOverlayChange,
   children,
-
   onSelectLensEntity,
   onSelectRecognitionLens,
   onClearMapConnection,
@@ -136,6 +137,7 @@ export const AtlasMap = memo(function AtlasMap({
   suggestionsVisible?: boolean;
   recognitionLens: string;
   explorationMode?: "lens" | "stratum";
+  stratumAxis?: StratumAxis;
   selectedLensLabel?: string;
   topicScope?: TopicMapScope | null;
   spatialOverlay?: LensSpatialOverlay;
@@ -145,7 +147,6 @@ export const AtlasMap = memo(function AtlasMap({
   activeArtifactOverlay?: ArtifactOverlayId;
   onActiveArtifactOverlayChange?: (overlayId: ArtifactOverlayId) => void;
   children?: React.ReactNode;
-
   onSelectLensEntity: (entityId: string) => void;
   onSelectRecognitionLens: (lensId: string, topicId?: string, nodeId?: string) => void;
   onClearMapConnection: () => void;
@@ -369,6 +370,7 @@ export const AtlasMap = memo(function AtlasMap({
     activeArtifactOverlay,
     recognitionLens,
     explorationMode,
+    stratumAxis,
     settledViewport,
     showViewshedBadges,
   });

@@ -4250,7 +4250,7 @@
       "name": "香椎潟 万葉歌碑",
       "region": "福岡県 · 福岡市東区香椎",
       "kind": "記念碑・文学遺跡",
-      "siteCategory": "archaeological_site",
+      "siteCategory": "historic_site",
       "latitude": 33.6551,
       "longitude": 130.444,
       "claimIds": [
@@ -5195,7 +5195,7 @@
       "name": "宝満宮 竈門神社（上宮・宝満山山頂）",
       "region": "太宰府・宝満山",
       "kind": "神社・山頂祭祀遺跡",
-      "siteCategory": "archaeological_site",
+      "siteCategory": "shrine",
       "latitude": 33.5398,
       "longitude": 130.569,
       "claimIds": [

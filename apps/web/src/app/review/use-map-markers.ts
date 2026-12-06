@@ -19,6 +19,7 @@ import {
   type TopicMapScope,
 } from "@/domain/map/markers";
 import type { MapNatureFilter, SpotEpistemicNature } from "@/domain/map/spot-presentation";
+import type { StratumAxis } from "@/domain/review/devotion-types";
 import type {
   ExplorationSuggestionStatus,
   ReviewAtlasSpot,
@@ -56,6 +57,7 @@ type ManagedMarker = {
   label: string;
   eyebrow?: string;
   stratumCount?: number;
+  stratumAxis?: StratumAxis;
   epistemicNature?: SpotEpistemicNature;
   isCandidate?: boolean;
   isProvenanceOrigin?: boolean;
@@ -98,6 +100,7 @@ type UseMapMarkersOptions = {
   activeArtifactOverlay: ArtifactOverlayId;
   recognitionLens: string;
   explorationMode: "lens" | "stratum";
+  stratumAxis?: StratumAxis;
   settledViewport: { zoom: number; bounds: MapViewportBounds } | null;
   showViewshedBadges: boolean;
 };
@@ -135,6 +138,7 @@ export function useMapMarkers({
   activeArtifactOverlay,
   recognitionLens,
   explorationMode,
+  stratumAxis = "era",
   settledViewport,
   showViewshedBadges,
 }: UseMapMarkersOptions) {
@@ -211,6 +215,7 @@ export function useMapMarkers({
         existing.label === marker.label &&
         existing.eyebrow === marker.eyebrow &&
         existing.stratumCount === marker.stratumCount &&
+        existing.stratumAxis === stratumAxis &&
         existing.epistemicNature === marker.epistemicNature &&
         existing.isCandidate === marker.isCandidate &&
         existing.isProvenanceOrigin === Boolean(marker.isProvenanceOrigin) &&
@@ -369,8 +374,11 @@ export function useMapMarkers({
         if (marker.isMultiStratum && marker.stratumCount) {
           const stratumBadge = document.createElement("span");
           stratumBadge.className = cls.mapMultiStratumBadge;
-          stratumBadge.textContent = `${marker.stratumCount}層`;
-          stratumBadge.title = `累重する${marker.stratumCount}の垂直層（時代層・祈り層）を宿す聖域`;
+          const isDevotion = stratumAxis === "devotion";
+          stratumBadge.textContent = isDevotion ? `${marker.stratumCount}相` : `${marker.stratumCount}層`;
+          stratumBadge.title = isDevotion
+            ? `土地に根づく${marker.stratumCount}相の祈り（P1〜P5）が重なる聖域`
+            : `累重する${marker.stratumCount}の時代地層（L1〜L5）を宿す聖域`;
           element.append(stratumBadge);
         }
 
@@ -428,6 +436,7 @@ export function useMapMarkers({
         label: marker.label,
         eyebrow: marker.eyebrow,
         stratumCount: marker.stratumCount,
+        stratumAxis,
         epistemicNature: marker.epistemicNature,
         isCandidate: marker.isCandidate,
         isProvenanceOrigin: marker.isProvenanceOrigin,
@@ -471,6 +480,7 @@ export function useMapMarkers({
     settledViewport,
     showViewshedBadges,
     spots,
+    stratumAxis,
     stratumCountBySpotId,
     suggestions,
     suggestionsVisible,

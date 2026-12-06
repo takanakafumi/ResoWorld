@@ -41,7 +41,6 @@ import localStyles from "./stratum-landscape-lens.module.css";
 
 export const StratumLandscapeLens = memo(function StratumLandscapeLens({
   stratumAxis = "era",
-  onSelectStratumAxis,
   selectedStratumIds,
   selectedDevotionIds = [],
   spots,
@@ -66,7 +65,6 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
   onHoverSpotIds,
 }: {
   stratumAxis?: StratumAxis;
-  onSelectStratumAxis?: (axis: StratumAxis) => void;
   selectedStratumIds: readonly string[];
   selectedDevotionIds?: readonly string[];
   spots: ReviewAtlasSpot[];
@@ -190,7 +188,7 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
 
   return (
     <aside className={styles.stratumPanel} aria-label="祭祀景観の垂直地層断面">
-      {/* ① TOP固定ヘッダー (Sticky Header: 物差し切替 + 分析タブ) */}
+      {/* ① TOP固定ヘッダー (Sticky Header: 軸表示 + 分析タブ) */}
       <div className={localStyles.stratumStickyHeader}>
         <div className={localStyles.stratumPanelHeaderTitle} style={{ marginBottom: 8 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, flexWrap: "wrap" }}>
@@ -199,34 +197,9 @@ export const StratumLandscapeLens = memo(function StratumLandscapeLens({
                 ? "DEVOTION STRATA · 祈りの結晶断面"
                 : "STRATIGRAPHY · 垂直地層断面"}
             </span>
-            {onSelectStratumAxis ? (
-              <div
-                className={localStyles.stratumAxisSwitch}
-                role="group"
-                aria-label="垂直軸の切替"
-              >
-                <button
-                  type="button"
-                  className={localStyles.stratumAxisSwitchBtn}
-                  data-axis="era"
-                  data-active={stratumAxis === "era" ? "true" : undefined}
-                  aria-pressed={stratumAxis === "era"}
-                  onClick={() => onSelectStratumAxis("era")}
-                >
-                  ⏳ 時代層 (L1–L5)
-                </button>
-                <button
-                  type="button"
-                  className={localStyles.stratumAxisSwitchBtn}
-                  data-axis="devotion"
-                  data-active={stratumAxis === "devotion" ? "true" : undefined}
-                  aria-pressed={stratumAxis === "devotion"}
-                  onClick={() => onSelectStratumAxis("devotion")}
-                >
-                  🕯️ 祈り層 (P1–P5)
-                </button>
-              </div>
-            ) : null}
+            <span className={localStyles.stratumAxisBadge} data-axis={stratumAxis}>
+              {stratumAxis === "devotion" ? "🕯️ 祈り層 P1–P5" : "⏳ 時代層 L1–L5"}
+            </span>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginTop: 4 }}>
             <h2 style={{ margin: 0, fontSize: "15px" }}>

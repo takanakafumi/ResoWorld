@@ -36,7 +36,7 @@ describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)"
     expect(report.borrowedMotifLeakViolations).toEqual([]);
   });
 
-  it("illuminates full 5-phase devotion (P1–P5) on flagship bedrock & historical sanctuaries including enriched Munakata, Usa, and Itsukushima", () => {
+  it("illuminates full 5-phase devotion (P1–P5) on flagship bedrock & historical sanctuaries including enriched Munakata, Usa, Itsukushima, Sumiyoshi, Takasu, Kamado, and Chikushi", () => {
     for (const spotId of [
       "spot-shikaumi-jinja",
       "spot-kora-taisha",
@@ -46,10 +46,31 @@ describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)"
       "munakata-taisha",
       "usa-jingu",
       "spot-import-3048de44",
+      "spot-sumiyoshi-hakata",
+      "spot-entity-c7a88993fa1035fe5cf1",
+      "spot-kamado-jinja-jogu",
+      "spot-entity-20c6c6a47c1356d70583",
     ]) {
       const m = devotionMemberships.get(spotId);
       expect(m, `Expected membership for ${spotId}`).toBeDefined();
       expect(m!.devotionCount, `${spotId} should achieve 5/5 devotion phases`).toBe(5);
+    }
+
+    expect(spots.find((s) => s.id === "spot-kamado-jinja-jogu")?.siteCategory).toBe("shrine");
+    expect(spots.find((s) => s.id === "spot-kashiigata-manyo-monument")?.siteCategory).toBe("historic_site");
+  });
+
+  it("suppresses accidental devotion false positives on archaeological exhibits, ironworking burials, defensive fortresses, and literary monuments (Issue #65)", () => {
+    for (const nonDevotionalId of [
+      "spot-yoshinogari-site",
+      "spot-zenichida-kofun-cluster",
+      "spot-mizuki-fortification",
+      "spot-kashiigata-manyo-monument",
+    ]) {
+      const m = devotionMemberships.get(nonDevotionalId);
+      expect(m, `Expected membership for ${nonDevotionalId}`).toBeDefined();
+      expect(m!.devotionCount, `${nonDevotionalId} should have 0 devotion phases`).toBe(0);
+      expect(m!.isDevotionalArchaeologicalSite).toBe(false);
     }
   });
 

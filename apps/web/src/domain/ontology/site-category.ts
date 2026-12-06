@@ -193,7 +193,11 @@ export function inferSiteCategoryFromKindAndName(
   if (INFRASTRUCTURE_KIND_TOKENS.has(trimmedKind)) {
     return "infrastructure";
   }
+  if (/記念碑|文学遺跡/.test(trimmedKind)) {
+    return "historic_site";
+  }
   if (
+    !(trimmedKind.startsWith("神社") && !/古墳/.test(trimmedKind)) &&
     /遺跡|古墳|墳墓|王墓|貝塚|窯跡|官衙|古代防衛|古代山城|神籠石/.test(trimmedKind)
   ) {
     return "archaeological_site";

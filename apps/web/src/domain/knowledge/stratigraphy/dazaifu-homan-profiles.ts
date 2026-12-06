@@ -60,9 +60,9 @@ export const DAZAIFU_HOMAN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
         certaintyTier: "A",
       },
       {
-        era: "近代〜現代（明治神仏分離〜国史跡指定）",
+        era: "近代〜現代（明治神仏分離〜国史跡指定・年中行事）",
         description:
-          "明治初年の廃仏毀釈で山中の仏教諸堂が破却される一方、官幣小社・別表神社の上宮社殿および平成25年国史跡指定の中核として現代登拝へ継承。",
+          "明治初年の廃仏毀釈で山中の仏教諸堂が破却される一方、官幣小社・別表神社の上宮社殿および平成25年国史跡指定の中核として現代登拝へ継承。年間を通じて宝満山入峰（5月）、採燈大護摩供、夏祭り・茅の輪神事、夏山開き祭（7月25日）、春秋のえんむすび大祭が斎行される。",
         certaintyTier: "A",
       },
     ],
@@ -97,7 +97,7 @@ export const DAZAIFU_HOMAN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
       presentationMethod:
         "山頂上宮社殿・拝礼岩・国史跡指定による保存開示",
       ritualPracticeOrigin:
-        "8世紀後半の山頂岩棚祭祀・渡海祈願から、修験道峯入り・現代登拝へと多層継承",
+        "8世紀後半の山頂岩棚祭祀・渡海祈願から、宝満山入峰・採燈大護摩供・夏山開き祭・夏祭り茅の輪神事・現代登拝へと多層継承",
       spatialExperience:
         "大野城・大宰府・水城・筑紫平野・博多湾を一望する標高829.6mの山頂空間",
       formationVisibility:
