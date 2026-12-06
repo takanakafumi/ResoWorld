@@ -61060,8 +61060,8 @@
       "id": "claim-20261205-morooka-01",
       "statement": "諸岡B遺跡は標高約23mの丘陵上に営まれ、旧石器時代ナイフ形石器に加え、弥生時代の朝鮮系無文土器・貝輪・細形銅剣を副葬した甕棺墓が出土しており複数方向の交流を示す。",
       "subject": {
-        "id": "spot-morooka-b-hachimangu",
-        "name": "諸岡B遺跡・諸岡八幡宮",
+        "id": "spot-morooka-b-site",
+        "name": "諸岡B遺跡",
         "type": "Place"
       },
       "predicate": "exhibits_multi_directional_exchange",
@@ -61091,8 +61091,8 @@
       },
       "places": [
         {
-          "entityId": "spot-morooka-b-hachimangu",
-          "name": "諸岡B遺跡・諸岡八幡宮",
+          "entityId": "spot-morooka-b-site",
+          "name": "諸岡B遺跡",
           "role": "observed_place"
         }
       ],
@@ -61119,8 +61119,8 @@
       "id": "claim-20261205-morooka-02",
       "statement": "丘陵上には古墳時代の円墳5基が築かれ、諸岡八幡宮の裏手に円墳1基が現存する（ただし古墳時代から現在の神社祭祀への連続性までは確認できない）。",
       "subject": {
-        "id": "spot-morooka-b-hachimangu",
-        "name": "諸岡B遺跡・諸岡八幡宮",
+        "id": "spot-morooka-b-site",
+        "name": "諸岡B遺跡",
         "type": "Place"
       },
       "predicate": "preserves_kofun_adjacent_to_shrine",
@@ -61150,8 +61150,8 @@
       },
       "places": [
         {
-          "entityId": "spot-morooka-b-hachimangu",
-          "name": "諸岡B遺跡・諸岡八幡宮",
+          "entityId": "spot-morooka-b-site",
+          "name": "諸岡B遺跡",
           "role": "observed_place"
         }
       ],
@@ -61178,8 +61178,8 @@
       "id": "claim-20261205-morooka-03",
       "statement": "諸岡丘陵では室町時代の地下式横穴墓が確認され、『筑前国続風土記』に建武新政（1333〜1336年）期の合戦伝承（中世戦跡）が記されている。",
       "subject": {
-        "id": "spot-morooka-b-hachimangu",
-        "name": "諸岡B遺跡・諸岡八幡宮",
+        "id": "spot-morooka-b-site",
+        "name": "諸岡B遺跡",
         "type": "Place"
       },
       "predicate": "records_medieval_burial_and_battleground",
@@ -61209,8 +61209,8 @@
       },
       "places": [
         {
-          "entityId": "spot-morooka-b-hachimangu",
-          "name": "諸岡B遺跡・諸岡八幡宮",
+          "entityId": "spot-morooka-b-site",
+          "name": "諸岡B遺跡",
           "role": "observed_place"
         }
       ],
@@ -61237,8 +61237,8 @@
       "id": "claim-20261205-morooka-04",
       "statement": "南側斜面に諸岡八幡宮および末社「正一位稲荷 瀧見天神社」（創建時期・由来未確認）が鎮座し、昭和28年（1953年）には忠魂社が建立された。",
       "subject": {
-        "id": "spot-morooka-b-hachimangu",
-        "name": "諸岡B遺跡・諸岡八幡宮",
+        "id": "spot-morooka-hachimangu",
+        "name": "諸岡八幡宮",
         "type": "Place"
       },
       "predicate": "hosts_modern_shrine_and_chokonsha",
@@ -61268,8 +61268,8 @@
       },
       "places": [
         {
-          "entityId": "spot-morooka-b-hachimangu",
-          "name": "諸岡B遺跡・諸岡八幡宮",
+          "entityId": "spot-morooka-hachimangu",
+          "name": "諸岡八幡宮",
           "role": "observed_place"
         }
       ],

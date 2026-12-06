@@ -151,6 +151,15 @@ export type PaleoViewshedTourNav = {
   items: readonly PaleoViewshedTourItem[];
 };
 
+export type PaleoViewshedDefaultMode = "concept" | "diorama";
+
+/** マニフェストの paleoConcept 有無に基づく初期視点モード（古代景観対応地点は concept、未対応地点は diorama） */
+export function resolveInitialViewshedViewMode(
+  spot: PaleoViewshedSpot | null | undefined,
+): PaleoViewshedDefaultMode {
+  return hasPaleoConceptForSpot(spot) ? "concept" : "diorama";
+}
+
 /** マニフェストの defaultScenarioTag に基づく初期海面ブレンド値 (0..1) */
 export function resolveInitialViewshedSeaMix(spot: PaleoViewshedSpot): number {
   const pair = resolveViewshedScenarioPair(spot);

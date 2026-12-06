@@ -13,25 +13,25 @@ export function renderPaleoViewshedControls({
   currentSpotId,
   viewMode,
   hasConcept,
-  showConceptPins,
+  showPins,
   visibleOnly,
   tourNav,
   onNavigateSpot,
   onChangeViewMode,
+  onTogglePins,
   onToggleVisibleOnly,
 }: {
   currentSpotId: string;
   viewMode: PaleoViewshedViewMode;
   hasConcept: boolean;
-  showConceptPins: boolean;
+  showPins: boolean;
   visibleOnly: boolean;
   tourNav?: PaleoViewshedTourNav | null;
   onNavigateSpot?: (spotId: string) => void;
   onChangeViewMode: (mode: PaleoViewshedViewMode) => void;
+  onTogglePins?: (show: boolean) => void;
   onToggleVisibleOnly: (visibleOnly: boolean) => void;
 }) {
-  const showVisibilityFilter = viewMode !== "concept" || showConceptPins;
-
   return (
     <>
       {tourNav && tourNav.total > 1 && onNavigateSpot ? (
@@ -90,21 +90,6 @@ export function renderPaleoViewshedControls({
 
       <div className={styles.viewshedToolbar}>
         <div className={styles.viewshedSegmented} role="group" aria-label="視点切替">
-          <button
-            type="button"
-            data-viewshed-mode="diorama"
-            aria-pressed={viewMode === "diorama"}
-            className={`${styles.viewshedSegmentBtn} ${
-              viewMode === "diorama" ? styles.viewshedSegmentBtnActive : ""
-            }`}
-            onPointerDown={stopPointerDown}
-            onClick={(event) => {
-              event.stopPropagation();
-              onChangeViewMode("diorama");
-            }}
-          >
-            鳥瞰ジオラマ
-          </button>
           {hasConcept ? (
             <button
               type="button"
@@ -124,6 +109,21 @@ export function renderPaleoViewshedControls({
           ) : null}
           <button
             type="button"
+            data-viewshed-mode="diorama"
+            aria-pressed={viewMode === "diorama"}
+            className={`${styles.viewshedSegmentBtn} ${
+              viewMode === "diorama" ? styles.viewshedSegmentBtnActive : ""
+            }`}
+            onPointerDown={stopPointerDown}
+            onClick={(event) => {
+              event.stopPropagation();
+              onChangeViewMode("diorama");
+            }}
+          >
+            鳥瞰ジオラマ
+          </button>
+          <button
+            type="button"
             data-viewshed-mode="eye"
             aria-pressed={viewMode === "eye"}
             className={`${styles.viewshedSegmentBtn} ${
@@ -139,40 +139,57 @@ export function renderPaleoViewshedControls({
           </button>
         </div>
 
-        {showVisibilityFilter ? (
-          <div className={styles.viewshedSegmented} role="group" aria-label="見通しフィルタ">
-            <button
-              type="button"
-              data-viewshed-filter="all"
-              aria-pressed={!visibleOnly}
-              className={`${styles.viewshedSegmentBtn} ${
-                !visibleOnly ? styles.viewshedSegmentBtnActive : ""
-              }`}
-              onPointerDown={stopPointerDown}
-              onClick={(event) => {
-                event.stopPropagation();
-                onToggleVisibleOnly(false);
-              }}
-            >
-              すべて表示
-            </button>
-            <button
-              type="button"
-              data-viewshed-filter="visible"
-              aria-pressed={visibleOnly}
-              className={`${styles.viewshedSegmentBtn} ${
-                visibleOnly ? styles.viewshedSegmentBtnActive : ""
-              }`}
-              onPointerDown={stopPointerDown}
-              onClick={(event) => {
-                event.stopPropagation();
-                onToggleVisibleOnly(true);
-              }}
-            >
-              見通しOKのみ
-            </button>
-          </div>
-        ) : null}
+        <div className={styles.viewshedSegmented} role="group" aria-label="ピン・見通し表示">
+          <button
+            type="button"
+            data-viewshed-pins-toggle="true"
+            aria-pressed={showPins}
+            className={`${styles.viewshedSegmentBtn} ${
+              showPins ? styles.viewshedSegmentBtnActive : ""
+            }`}
+            onPointerDown={stopPointerDown}
+            onClick={(event) => {
+              event.stopPropagation();
+              onTogglePins?.(!showPins);
+            }}
+          >
+            📍 地形ピン
+          </button>
+          {showPins ? (
+            <>
+              <button
+                type="button"
+                data-viewshed-filter="all"
+                aria-pressed={!visibleOnly}
+                className={`${styles.viewshedSegmentBtn} ${
+                  !visibleOnly ? styles.viewshedSegmentBtnActive : ""
+                }`}
+                onPointerDown={stopPointerDown}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onToggleVisibleOnly(false);
+                }}
+              >
+                すべて
+              </button>
+              <button
+                type="button"
+                data-viewshed-filter="visible"
+                aria-pressed={visibleOnly}
+                className={`${styles.viewshedSegmentBtn} ${
+                  visibleOnly ? styles.viewshedSegmentBtnActive : ""
+                }`}
+                onPointerDown={stopPointerDown}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onToggleVisibleOnly(true);
+                }}
+              >
+                見通しOKのみ
+              </button>
+            </>
+          ) : null}
+        </div>
       </div>
     </>
   );

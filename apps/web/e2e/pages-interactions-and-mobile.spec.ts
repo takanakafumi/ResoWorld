@@ -89,37 +89,25 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     await expect(lightbox).toBeVisible({ timeout: 10_000 });
     await expect(lightbox).toContainText("宝満山・竈門神社上宮からの古代視界");
 
-    // Issue #71 & #73: Switch to 🎨 古代景観 (+5m), verify single -> curtain -> side-by-side -> pins -> DEM return
-    const conceptBtn = lightbox.locator('button[data-viewshed-mode="concept"]');
-    await expect(conceptBtn).toBeVisible();
-    await conceptBtn.click();
+    // Issue #74: Lightbox opens directly in 🎨 古代景観 (+5m) with pins ON by default, supports pin toggle & DEM sea-level switch
     const conceptBar = lightbox.getByTestId("paleo-viewshed-concept-bar");
     await expect(conceptBar).toBeVisible();
-    await expect(lightbox.locator('[data-concept-compare-mode="single"]')).toBeVisible();
     await expect(lightbox.locator('img[src*="concept-5m.webp"]')).toBeVisible();
-
-    await lightbox.locator('button[data-viewshed-compare-mode="curtain"]').click();
-    await expect(lightbox.locator('[data-concept-compare-mode="curtain"]')).toBeVisible();
-    await expect(lightbox.locator('img[src*="diorama-5m.webp"]')).toBeVisible();
-    await expect(lightbox.locator('img[src*="concept-5m.webp"]')).toBeVisible();
-    const curtainHandle = lightbox.locator('button[data-viewshed-curtain-handle="true"]');
-    await expect(curtainHandle).toBeVisible();
-    await expect(curtainHandle).toHaveAttribute("aria-valuenow", "50");
-    await curtainHandle.focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(curtainHandle).toHaveAttribute("aria-valuenow", "55");
-    await lightbox.locator('button[data-viewshed-curtain-preset="100"]').click();
-    await expect(curtainHandle).toHaveAttribute("aria-valuenow", "100");
-
-    await lightbox.locator('button[data-viewshed-compare-mode="side-by-side"]').click();
-    await expect(lightbox.locator('[data-concept-compare-mode="side-by-side"]')).toBeVisible();
-    await expect(lightbox.locator('[data-viewshed-pane="dem"]')).toBeVisible();
-    await expect(lightbox.locator('[data-viewshed-pane="concept"]')).toBeVisible();
-
-    await lightbox.locator('button[data-viewshed-concept-pins="true"]').click();
     await expect(lightbox.locator("svg line").first()).toBeVisible();
+
+    const pinsToggle = lightbox.locator('button[data-viewshed-pins-toggle="true"]');
+    await expect(pinsToggle).toHaveAttribute("aria-pressed", "true");
+    await pinsToggle.click();
+    await expect(pinsToggle).toHaveAttribute("aria-pressed", "false");
+    await expect(lightbox.locator("svg line")).toHaveCount(0);
+    await pinsToggle.click();
+    await expect(pinsToggle).toHaveAttribute("aria-pressed", "true");
+    await expect(lightbox.locator("svg line").first()).toBeVisible();
+
     await lightbox.locator('button[data-viewshed-back-to-dem="true"]').click();
     await expect(conceptBar).toBeHidden();
+    await expect(lightbox.locator('img[src*="diorama-5m.webp"]')).toBeVisible();
+    await expect(lightbox.locator('input[type="range"]')).toBeVisible();
 
     await lightbox.getByRole("button", { name: "拡大ビューを閉じる" }).click();
     await expect(lightbox).toBeHidden({ timeout: 10_000 });

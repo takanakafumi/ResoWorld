@@ -117,25 +117,44 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
     expect(html).toBe("");
   });
 
-  it("5. PaleoViewshedCard defaults to diorama mode with SVG rays, supports eye mode switch, and prefixes basePath images", () => {
+  it("5. PaleoViewshedCard defaults to ancient concept with SVG rays/pins ON when available, supports diorama & eye modes, and prefixes basePath images", () => {
     const kashiiSpot = resolveViewshedForSpot("spot-kashii-gu")!;
     expect(kashiiSpot).not.toBeNull();
 
     const prevBasePath = process.env.NEXT_PUBLIC_BASE_PATH;
     process.env.NEXT_PUBLIC_BASE_PATH = "/ResoWorld";
     try {
-      const defaultDioramaHtml = renderToStaticMarkup(
+      const defaultHtml = renderToStaticMarkup(
         createElement(PaleoViewshedCard, { spotId: "spot-kashii-gu" }),
       );
-      expect(defaultDioramaHtml).toContain("香椎宮からの古代視界");
-      expect(defaultDioramaHtml).toContain("aspect-ratio:1280 / 720");
-      expect(defaultDioramaHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/diorama-0m.webp");
-      expect(defaultDioramaHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/diorama-5m.webp");
-      expect(defaultDioramaHtml).toContain("<svg");
-      expect(defaultDioramaHtml).toContain("<line");
-      expect(defaultDioramaHtml).toContain(PALEO_VIEWSHED_MANIFEST.source);
-      expect(defaultDioramaHtml).toContain(PALEO_VIEWSHED_MANIFEST.sourceUrl);
-      expect(defaultDioramaHtml).toContain(PALEO_VIEWSHED_MANIFEST.warning);
+      expect(defaultHtml).toContain("香椎宮からの古代視界");
+      expect(defaultHtml).toContain("aspect-ratio:1280 / 720");
+      expect(defaultHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/concept-5m.webp");
+      expect(defaultHtml).toContain("<svg");
+      expect(defaultHtml).toContain("<line");
+      expect(defaultHtml).toContain(PALEO_VIEWSHED_MANIFEST.source);
+      expect(defaultHtml).toContain(PALEO_VIEWSHED_MANIFEST.sourceUrl);
+      expect(defaultHtml).toContain(PALEO_VIEWSHED_MANIFEST.warning);
+
+      const dioramaHtml = renderToStaticMarkup(
+        createElement(PaleoViewshedCardView, {
+          spot: kashiiSpot,
+          viewMode: "diorama",
+          seaMix: 1,
+          visibleOnly: false,
+          activeLandmarkName: null,
+          sliderId: "test-diorama-slider",
+          onChangeViewMode: () => {},
+          onChangeSeaMix: () => {},
+          onToggleVisibleOnly: () => {},
+          onFocusLandmark: () => {},
+          onSelectLandmark: () => {},
+        }),
+      );
+      expect(dioramaHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/diorama-0m.webp");
+      expect(dioramaHtml).toContain("/ResoWorld/maps/viewshed/spot-kashii-gu/diorama-5m.webp");
+      expect(dioramaHtml).toContain("<svg");
+      expect(dioramaHtml).toContain("<line");
 
       const eyeHtml = renderToStaticMarkup(
         createElement(PaleoViewshedCardView, {

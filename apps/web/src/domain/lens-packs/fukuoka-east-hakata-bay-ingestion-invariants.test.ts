@@ -25,7 +25,8 @@ const FUKUOKA_EAST_HAKATA_BAY_SPOT_IDS = [
   "spot-kanenokuma-ruins",
   "spot-imazato-fudo-kofun",
   "spot-shinmei-daijingu-kyushu",
-  "spot-morooka-b-hachimangu",
+  "spot-morooka-b-site",
+  "spot-morooka-hachimangu",
   "spot-naka-hachiman-kofun",
   "spot-hie-warehouse-site",
   "spot-hakozaki-gu",
@@ -51,7 +52,7 @@ describe("2026-12-05 Fukuoka Plain East & Hakata Bay Ingestion Semantic Invarian
   const claimsById = buildClaimsByIdMap(claims);
   const spotById = new Map(spots.map((s) => [s.id, s]));
 
-  it("ingests all 13 field spots as visited-place with verified coordinateSource, observed_place SHA-256 claims, and itinerary order", () => {
+  it("ingests all 14 field spots as visited-place with verified coordinateSource, observed_place SHA-256 claims, and itinerary order", () => {
     for (const spotId of FUKUOKA_EAST_HAKATA_BAY_SPOT_IDS) {
       const spot = spotById.get(spotId);
       expect(spot, `Expected spot ${spotId}`).toBeDefined();
@@ -103,7 +104,7 @@ describe("2026-12-05 Fukuoka Plain East & Hakata Bay Ingestion Semantic Invarian
       { packId: "fukuoka-naka-hie-network", entityId: "place-naka-hachiman-kofun", expectedSpotId: "spot-naka-hachiman-kofun" },
       { packId: "fukuoka-naka-hie-network", entityId: "place-hie-warehouse-site", expectedSpotId: "spot-hie-warehouse-site" },
       { packId: "fukuoka-naka-hie-network", entityId: "place-kanenokuma-ruins", expectedSpotId: "spot-kanenokuma-ruins" },
-      { packId: "fukuoka-naka-hie-network", entityId: "place-morooka-b-site", expectedSpotId: "spot-morooka-b-hachimangu" },
+      { packId: "fukuoka-naka-hie-network", entityId: "place-morooka-b-site", expectedSpotId: "spot-morooka-b-site" },
       { packId: "fukuoka-naka-hie-network", entityId: "place-najima-kofun", expectedSpotId: "spot-najima-kofun" },
       { packId: "fukuoka-naka-hie-network", entityId: "place-imazato-fudo-kofun", expectedSpotId: "spot-imazato-fudo-kofun" },
     ];
@@ -201,6 +202,20 @@ describe("2026-12-05 Fukuoka Plain East & Hakata Bay Ingestion Semantic Invarian
     );
     expect(homanL1?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
     expect(homanL1?.referenceBasis?.matchedToken).toBe("鏡石");
+
+    const morookaSite = spotById.get("spot-morooka-b-site")!;
+    expect(morookaSite.siteCategory).toBe("archaeological_site");
+    const morookaSiteCodes = matchedStratumCodes(morookaSite, claimsById);
+    expect(morookaSiteCodes.has("animism")).toBe(true);
+    expect(morookaSiteCodes.has("ancient-state")).toBe(true);
+    expect(morookaSiteCodes.has("ritsuryo")).toBe(false);
+    expect(morookaSiteCodes.has("syncretism")).toBe(true);
+    expect(morookaSiteCodes.has("modern-reconstruction")).toBe(false);
+
+    const morookaShrine = spotById.get("spot-morooka-hachimangu")!;
+    expect(morookaShrine.siteCategory).toBe("shrine");
+    const morookaShrineCodes = matchedStratumCodes(morookaShrine, claimsById);
+    expect([...morookaShrineCodes]).toEqual(["modern-reconstruction"]);
 
     const nakaCodes = matchedStratumCodes(spotById.get("spot-naka-hachiman-kofun")!, claimsById);
     expect(nakaCodes.has("animism")).toBe(true);

@@ -9,14 +9,11 @@ import {
 import {
   hasPaleoConceptForSpot,
   resolveInitialViewshedSeaMix,
+  resolveInitialViewshedViewMode,
   resolveViewshedForSpot,
   type PaleoViewshedLandmark,
 } from "@/domain/paleo-viewshed";
 import { PaleoViewshedCardView, type PaleoViewshedViewMode } from "./paleo-viewshed-card";
-import {
-  DEFAULT_CONCEPT_CURTAIN_PERCENT,
-  type PaleoConceptCompareMode,
-} from "./paleo-viewshed-concept-stage";
 import { PaleoViewshedLightbox } from "./paleo-viewshed-lightbox";
 import styles from "./topic-viewshed-strip.module.css";
 
@@ -29,7 +26,7 @@ export type TopicViewshedStripProps = {
 };
 
 /**
- * LENS トピック文脈から関連地点の 3D 古代地形・視界（鳥瞰ジオラマ中心）へ
+ * LENS トピック文脈から関連地点の 3D 古代地形・視界（古代景観 +5m / 鳥瞰ジオラマ）へ
  * 1 クリックでアクセスできる横断エントリーストリップ。
  * 既存の事前生成済み 3D アセットをそのまま活用する（第 1 段階: Topic ⇔ Spot 3D 連携）。
  */
@@ -45,25 +42,18 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
 
   const [trackedTopicId, setTrackedTopicId] = useState(topicId);
   const [activeSpotId, setActiveSpotId] = useState<string | null>(null);
-  const [viewMode, setViewMode] = useState<PaleoViewshedViewMode>("diorama");
+  const [viewMode, setViewMode] = useState<PaleoViewshedViewMode>("concept");
   const [seaMix, setSeaMix] = useState<number>(0);
   const [visibleOnly, setVisibleOnly] = useState<boolean>(false);
-  const [showConceptPins, setShowConceptPins] = useState<boolean>(false);
-  const [conceptCompareMode, setConceptCompareMode] =
-    useState<PaleoConceptCompareMode>("single");
-  const [conceptCurtainPercent, setConceptCurtainPercent] = useState<number>(
-    DEFAULT_CONCEPT_CURTAIN_PERCENT,
-  );
+  const [showPins, setShowPins] = useState<boolean>(true);
   const [activeLandmarkName, setActiveLandmarkName] = useState<string | null>(null);
 
   if (trackedTopicId !== topicId) {
     setTrackedTopicId(topicId);
     setActiveSpotId(null);
-    setViewMode("diorama");
+    setViewMode("concept");
     setVisibleOnly(false);
-    setShowConceptPins(false);
-    setConceptCompareMode("single");
-    setConceptCurtainPercent(DEFAULT_CONCEPT_CURTAIN_PERCENT);
+    setShowPins(true);
     setActiveLandmarkName(null);
   }
 
@@ -84,12 +74,10 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
     (entry: TopicViewshedEntry) => {
       onHoverSpotIds?.([]);
       setActiveSpotId(entry.spotId);
-      setViewMode("diorama");
+      setViewMode(resolveInitialViewshedViewMode(entry.spot));
       setSeaMix(resolveInitialViewshedSeaMix(entry.spot));
       setVisibleOnly(false);
-      setShowConceptPins(false);
-      setConceptCompareMode("single");
-      setConceptCurtainPercent(DEFAULT_CONCEPT_CURTAIN_PERCENT);
+      setShowPins(true);
       setActiveLandmarkName(entry.spot.dioramaLandmarks[0]?.name ?? null);
     },
     [onHoverSpotIds],
@@ -179,7 +167,7 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
               <span>3D 古代地形・視界</span>
             </span>
             <span className={styles.topicViewshedCaption}>
-              関連する主要地点の鳥瞰ジオラマ・地上視界（+5m 海進比較対応）を開きます
+              関連する主要地点の古代景観・鳥瞰ジオラマ（+5m 海進比較対応）を開きます
             </span>
           </div>
         </div>
@@ -228,19 +216,15 @@ export const TopicViewshedStrip = memo(function TopicViewshedStrip({
             viewMode={viewMode}
             seaMix={seaMix}
             visibleOnly={visibleOnly}
-            showConceptPins={showConceptPins}
-            conceptCompareMode={conceptCompareMode}
-            conceptCurtainPercent={conceptCurtainPercent}
+            showPins={showPins}
             activeLandmarkName={activeLandmarkName}
             sliderId={sliderId}
             tourNav={tourNav}
             onNavigateSpot={handleNavigateSpot}
             onChangeViewMode={handleChangeViewMode}
             onChangeSeaMix={setSeaMix}
+            onTogglePins={setShowPins}
             onToggleVisibleOnly={setVisibleOnly}
-            onToggleConceptPins={setShowConceptPins}
-            onChangeConceptCompareMode={setConceptCompareMode}
-            onChangeConceptCurtainPercent={setConceptCurtainPercent}
             onFocusLandmark={handleFocusLandmark}
             onLeaveLandmark={handleLeaveLandmark}
             onSelectLandmark={handleSelectLandmark}

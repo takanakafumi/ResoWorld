@@ -68,7 +68,7 @@ describe("fukuokaNakaHiePack (Naka-Hie Plateau Hinge & Tokoji Tsurugizuka Kofun)
       { nodeId: "place-naka-hachiman-kofun", expectedSpotId: "spot-naka-hachiman-kofun" },
       { nodeId: "place-hie-warehouse-site", expectedSpotId: "spot-hie-warehouse-site" },
       { nodeId: "place-kanenokuma-ruins", expectedSpotId: "spot-kanenokuma-ruins" },
-      { nodeId: "place-morooka-b-site", expectedSpotId: "spot-morooka-b-hachimangu" },
+      { nodeId: "place-morooka-b-site", expectedSpotId: "spot-morooka-b-site" },
       { nodeId: "place-najima-kofun", expectedSpotId: "spot-najima-kofun" },
       { nodeId: "place-imazato-fudo-kofun", expectedSpotId: "spot-imazato-fudo-kofun" },
     ];

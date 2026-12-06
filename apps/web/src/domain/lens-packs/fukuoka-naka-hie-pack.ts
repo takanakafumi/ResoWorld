@@ -242,8 +242,8 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
     {
       id: "place-morooka-b-site",
       kind: "place",
-      label: "諸岡B遺跡・諸岡八幡宮（細形銅剣・貝輪・朝鮮系無文土器）",
-      aliases: ["諸岡B遺跡", "諸岡B遺跡・諸岡八幡宮", "諸岡八幡宮"],
+      label: "諸岡B遺跡（細形銅剣・貝輪・朝鮮系無文土器）",
+      aliases: ["諸岡B遺跡"],
       description:
         "福岡市博多区諸岡4丁目4-6。御笠川・那珂川間の標高約23m丘陵上の複合遺跡。細形銅剣と貝輪副葬の甕棺墓、朝鮮系無文土器、古墳円墳5基（1基現存）、建武期合戦伝承と室町期地下式横穴墓が重なる。",
       coordinates: { latitude: 33.558655, longitude: 130.449463 },
@@ -252,7 +252,7 @@ export const fukuokaNakaHiePack = LensKnowledgePackSchema.parse({
         reference: "国土地理院ジオコーダ 福岡県福岡市博多区諸岡四丁目４番６号",
         verifiedAt: "2026-12-05",
       },
-      primarySpotId: "spot-morooka-b-hachimangu",
+      primarySpotId: "spot-morooka-b-site",
     },
     {
       id: "place-najima-kofun",

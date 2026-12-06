@@ -639,7 +639,8 @@
         "spot-kanenokuma-ruins",
         "spot-imazato-fudo-kofun",
         "spot-shinmei-daijingu-kyushu",
-        "spot-morooka-b-hachimangu",
+        "spot-morooka-b-site",
+        "spot-morooka-hachimangu",
         "spot-naka-hachiman-kofun",
         "spot-hie-warehouse-site",
         "spot-hakozaki-gu",
@@ -5314,24 +5315,42 @@
       }
     },
     {
-      "id": "spot-morooka-b-hachimangu",
-      "name": "諸岡B遺跡・諸岡八幡宮",
+      "id": "spot-morooka-b-site",
+      "name": "諸岡B遺跡",
       "region": "福岡県・福岡市博多区",
-      "kind": "遺跡・神社",
+      "kind": "遺跡・古墳",
       "siteCategory": "archaeological_site",
       "latitude": 33.558655,
       "longitude": 130.449463,
       "claimIds": [
         "claim-20261205-morooka-01",
         "claim-20261205-morooka-02",
-        "claim-20261205-morooka-03",
+        "claim-20261205-morooka-03"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市博多区諸岡四丁目４番６号（諸岡B遺跡丘陵）",
+        "verifiedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "spot-morooka-hachimangu",
+      "name": "諸岡八幡宮",
+      "region": "福岡県・福岡市博多区",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.558355,
+      "longitude": 130.449463,
+      "claimIds": [
         "claim-20261205-morooka-04"
       ],
       "positionStatus": "confirmed",
       "mapRole": "visited-place",
       "coordinateSource": {
         "provider": "gsi-geocoder",
-        "reference": "国土地理院ジオコーダ 福岡県福岡市博多区諸岡四丁目４番６号",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市博多区諸岡四丁目４番６号（諸岡丘陵南側斜面・諸岡八幡宮）",
         "verifiedAt": "2026-12-05"
       }
     },
@@ -9877,7 +9896,8 @@
         "spot-kanenokuma-ruins",
         "spot-imazato-fudo-kofun",
         "spot-shinmei-daijingu-kyushu",
-        "spot-morooka-b-hachimangu",
+        "spot-morooka-b-site",
+        "spot-morooka-hachimangu",
         "spot-naka-hachiman-kofun",
         "spot-hie-warehouse-site",
         "spot-hakozaki-gu",
@@ -9893,6 +9913,7 @@
         "claim-20261205-imazato-fudo-01",
         "claim-20261205-shinmei-daijingu-01",
         "claim-20261205-morooka-01",
+        "claim-20261205-morooka-04",
         "claim-20261205-naka-hachiman-01",
         "claim-20261205-hie-01",
         "claim-20261205-hakozaki-01",
@@ -9923,14 +9944,15 @@
           "id": "era-fukuoka-east-hakata-bay-2026-12-05",
           "label": "2026-12-05 現地踏査（弥生〜近現代）",
           "range": "2026-12-05",
-          "mapLabel": "2026-12-05 踏査ルート（13地点）",
+          "mapLabel": "2026-12-05 踏査ルート（14地点）",
           "mapLayer": "present",
           "spotIds": [
             "spot-kanenokuma-homan-gu",
             "spot-kanenokuma-ruins",
             "spot-imazato-fudo-kofun",
             "spot-shinmei-daijingu-kyushu",
-            "spot-morooka-b-hachimangu",
+            "spot-morooka-b-site",
+            "spot-morooka-hachimangu",
             "spot-naka-hachiman-kofun",
             "spot-hie-warehouse-site",
             "spot-hakozaki-gu",
@@ -9946,6 +9968,7 @@
             "claim-20261205-imazato-fudo-01",
             "claim-20261205-shinmei-daijingu-01",
             "claim-20261205-morooka-01",
+            "claim-20261205-morooka-04",
             "claim-20261205-naka-hachiman-01",
             "claim-20261205-hie-01",
             "claim-20261205-hakozaki-01",
