@@ -60,9 +60,8 @@ describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)"
     expect(spots.find((s) => s.id === "spot-kashiigata-manyo-monument")?.siteCategory).toBe("historic_site");
   });
 
-  it("suppresses accidental devotion false positives on archaeological exhibits, ironworking burials, defensive fortresses, and literary monuments (Issue #65)", () => {
+  it("suppresses accidental devotion false positives on ironworking burials, defensive fortresses, literary monuments, and Yoshinogari exhibit comparisons while surfacing primary ancient ritual space (Issue #65/#69)", () => {
     for (const nonDevotionalId of [
-      "spot-yoshinogari-site",
       "spot-zenichida-kofun-cluster",
       "spot-mizuki-fortification",
       "spot-kashiigata-manyo-monument",
@@ -72,6 +71,14 @@ describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)"
       expect(m!.devotionCount, `${nonDevotionalId} should have 0 devotion phases`).toBe(0);
       expect(m!.isDevotionalArchaeologicalSite).toBe(false);
     }
+
+    // Yoshinogari must STILL suppress P5 false positive from museum Harima Fudoki exhibit comparison,
+    // while surfacing P1 primary archaeological ritual space (北墳丘墓祀堂・祖霊祭祀) as a devotional archaeological site.
+    const yoshinogari = devotionMemberships.get("spot-yoshinogari-site")!;
+    expect(yoshinogari).toBeDefined();
+    expect(yoshinogari.layers.map((l) => l.code)).toEqual(["nature_vessel"]);
+    expect(yoshinogari.devotionCount).toBe(1);
+    expect(yoshinogari.isDevotionalArchaeologicalSite).toBe(true);
   });
 
   it("surfaces historical-origin high-devotion sanctuaries orthogonally from chronological depth", () => {

@@ -162,4 +162,33 @@ describe("Issue #66/#67/#68 Dual-Axis Era × Devotion 2D Matrix, Live Filter Met
       inoEntry?.devotionMembership.layers.some((layer) => layer.id === "state_public"),
     ).toBe(false);
   });
+
+  it("aligns L4-P3 Buddhist/esoteric evidence (Ekoin, Homan Akanoi) and surfaces Yoshinogari ancient ritual space in Q3 (Issue #69)", () => {
+    const ekoin = matrix.quadrantById.deep_era_quiet_devotion.members.find(
+      (entry) => entry.spot.id === "spot-ekoin-torodo",
+    );
+    expect(ekoin).toBeDefined();
+    expect(ekoin?.eraCount).toBe(2);
+    expect(ekoin?.devotionCount).toBe(1);
+    expect(ekoin?.devotionMembership.layers.map((l) => l.code)).toContain("lord_sect");
+
+    const akanoi = matrix.quadrantById.surface_or_conception.members.find(
+      (entry) => entry.spot.id === "spot-homan-akanoi",
+    );
+    expect(akanoi).toBeDefined();
+    expect(akanoi?.devotionCount).toBe(2);
+    expect(akanoi?.devotionMembership.layers.map((l) => l.code)).toEqual(
+      expect.arrayContaining(["nature_vessel", "lord_sect"]),
+    );
+
+    const yoshinogari = matrix.quadrantById.deep_era_quiet_devotion.members.find(
+      (entry) => entry.spot.id === "spot-yoshinogari-site",
+    );
+    expect(yoshinogari).toBeDefined();
+    expect(yoshinogari?.eraCount).toBe(4);
+    expect(yoshinogari?.devotionCount).toBe(1);
+    expect(yoshinogari?.devotionMembership.isDevotionalArchaeologicalSite).toBe(true);
+    expect(yoshinogari?.devotionMembership.layers.map((l) => l.code)).toEqual(["nature_vessel"]);
+  });
 });
+
