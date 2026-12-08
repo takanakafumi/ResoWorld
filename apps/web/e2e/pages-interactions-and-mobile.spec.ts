@@ -138,6 +138,17 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     await visualLightbox.getByRole("button", { name: "象徴イメージを閉じる" }).click();
     await expect(visualLightbox).toBeHidden({ timeout: 10_000 });
 
+    // Issue #76: Remaining 2 pilot perspectives (people & route) surface topic visual thumbnails cleanly
+    await lensNav.getByRole("button", { name: "人物", exact: true }).click();
+    const chieftainsTab = page.getByRole("tab", { name: /筑紫君磐井/ }).first();
+    await expect(chieftainsTab).toBeVisible({ timeout: 10_000 });
+    await expect(chieftainsTab.locator('img[data-topic-visual-thumb="true"]')).toBeVisible();
+
+    await lensNav.getByRole("button", { name: "ルート", exact: true }).click();
+    const mineralTab = page.getByRole("tab", { name: /古代列島鉱物交易/ }).first();
+    await expect(mineralTab).toBeVisible({ timeout: 10_000 });
+    await expect(mineralTab.locator('img[data-topic-visual-thumb="true"]')).toBeVisible();
+
     expect(pageErrors).toEqual([]);
   });
 

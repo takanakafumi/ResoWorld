@@ -22,21 +22,33 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
   const topicIds = new Set(registeredLensTopics.map((topic) => topic.id));
   const dataset = publishedDataset as unknown as ReviewDataset;
 
-  it("validates every registered topic visual binds to a visible non-STRATUM LENS topic, WebP asset (<=250KB), exact bytes, and optional DEM ref", () => {
+  it("validates every registered topic visual binds to a visible non-STRATUM LENS topic, WebP asset (<=250KB), exact bytes, optional DEM ref, and covers all 5 perspectives", () => {
     const visuals = listRegisteredTopicVisuals();
-    expect(visuals.length).toBeGreaterThanOrEqual(3);
+    expect(visuals.length).toBeGreaterThanOrEqual(5);
 
     const topicById = new Map(registeredLensTopics.map((topic) => [topic.id, topic]));
     const allSpots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];
     const visibleLensTopicIds = new Set<string>();
-    for (const perspectiveId of ["mythology", "religion", "politics", "people", "route"] as const) {
+    const coveredPerspectives = new Set<string>();
+    const allPerspectives = ["mythology", "religion", "politics", "people", "route"] as const;
+    for (const perspectiveId of allPerspectives) {
       for (const resolved of resolveLensTopics({
         perspectiveId,
         claims: dataset.claims,
         spots: allSpots,
       })) {
         visibleLensTopicIds.add(resolved.id);
+        if (hasTopicVisual(resolved.id)) {
+          coveredPerspectives.add(perspectiveId);
+        }
       }
+    }
+
+    for (const perspectiveId of allPerspectives) {
+      expect(
+        coveredPerspectives.has(perspectiveId),
+        `Perspective "${perspectiveId}" should have at least 1 visible LENS topic visual`,
+      ).toBe(true);
     }
 
     for (const visual of visuals) {
@@ -131,6 +143,34 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
       );
       expect(usaHtml).not.toContain("3D地形補助");
 
+      const chieftainsHtml = renderToStaticMarkup(
+        createElement(StructuralThesisBanner, {
+          topic: {
+            id: "ancient-chieftains-network",
+            label: "筑紫君磐井・古代海人首長の人物相関網",
+          },
+        }),
+      );
+      expect(chieftainsHtml).toContain('data-topic-visual-trigger="true"');
+      expect(chieftainsHtml).toContain(
+        "/ResoWorld/maps/topic-visuals/ancient-chieftains-network.webp",
+      );
+      expect(chieftainsHtml).not.toContain("3D地形補助");
+
+      const mineralHtml = renderToStaticMarkup(
+        createElement(StructuralThesisBanner, {
+          topic: {
+            id: "prehistoric-supply-chain-preset",
+            label: "古代列島鉱物交易：ヒスイ・朱・鉄・碧玉サプライチェーン",
+          },
+        }),
+      );
+      expect(mineralHtml).toContain('data-topic-visual-trigger="true"');
+      expect(mineralHtml).toContain(
+        "/ResoWorld/maps/topic-visuals/prehistoric-supply-chain-preset.webp",
+      );
+      expect(mineralHtml).not.toContain("3D地形補助");
+
       const uncoveredHtml = renderToStaticMarkup(
         createElement(StructuralThesisBanner, {
           topic: {
@@ -150,47 +190,51 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
     }
   });
 
-  it("renders miniature thumbnails in LensTopicSidebar for covered topics (politics & religion) with basePath prefix", () => {
+  it("renders miniature thumbnails in LensTopicSidebar for covered topics across perspectives with basePath prefix", () => {
     const allSpots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];
-    const politicsTopics = resolveLensTopics({
-      perspectiveId: "politics",
-      claims: dataset.claims,
-      spots: allSpots,
-    });
-    const religionTopics = resolveLensTopics({
-      perspectiveId: "religion",
-      claims: dataset.claims,
-      spots: allSpots,
-    });
+    const cases = [
+      {
+        perspectiveId: "politics" as const,
+        topicId: "dazaifu-defense-preset",
+        lensLabel: "政治・社会",
+      },
+      {
+        perspectiveId: "religion" as const,
+        topicId: "usa-rokugo-syncretism-preset",
+        lensLabel: "宗教",
+      },
+      {
+        perspectiveId: "people" as const,
+        topicId: "ancient-chieftains-network",
+        lensLabel: "人物",
+      },
+      {
+        perspectiveId: "route" as const,
+        topicId: "prehistoric-supply-chain-preset",
+        lensLabel: "ルート・交易",
+      },
+    ];
 
     const prevBasePath = process.env.NEXT_PUBLIC_BASE_PATH;
     process.env.NEXT_PUBLIC_BASE_PATH = "/ResoWorld";
     try {
-      const politicsSidebarHtml = renderToStaticMarkup(
-        createElement(LensTopicSidebar, {
-          topics: politicsTopics,
-          selectedTopicId: "dazaifu-defense-preset",
-          onSelectTopic: () => {},
-          lensLabel: "政治・社会",
-        }),
-      );
-      expect(politicsSidebarHtml).toContain('data-topic-visual-thumb="true"');
-      expect(politicsSidebarHtml).toContain(
-        "/ResoWorld/maps/topic-visuals/dazaifu-defense-preset.webp",
-      );
-
-      const religionSidebarHtml = renderToStaticMarkup(
-        createElement(LensTopicSidebar, {
-          topics: religionTopics,
-          selectedTopicId: "usa-rokugo-syncretism-preset",
-          onSelectTopic: () => {},
-          lensLabel: "宗教",
-        }),
-      );
-      expect(religionSidebarHtml).toContain('data-topic-visual-thumb="true"');
-      expect(religionSidebarHtml).toContain(
-        "/ResoWorld/maps/topic-visuals/usa-rokugo-syncretism-preset.webp",
-      );
+      for (const c of cases) {
+        const topics = resolveLensTopics({
+          perspectiveId: c.perspectiveId,
+          claims: dataset.claims,
+          spots: allSpots,
+        });
+        const sidebarHtml = renderToStaticMarkup(
+          createElement(LensTopicSidebar, {
+            topics,
+            selectedTopicId: c.topicId,
+            onSelectTopic: () => {},
+            lensLabel: c.lensLabel,
+          }),
+        );
+        expect(sidebarHtml).toContain('data-topic-visual-thumb="true"');
+        expect(sidebarHtml).toContain(`/ResoWorld/maps/topic-visuals/${c.topicId}.webp`);
+      }
     } finally {
       if (prevBasePath === undefined) {
         delete process.env.NEXT_PUBLIC_BASE_PATH;

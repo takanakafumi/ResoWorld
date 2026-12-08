@@ -50,6 +50,28 @@ const TOPIC_VISUALS_BY_ID: Readonly<Record<string, LensTopicVisual>> = {
     sourceKind: "symbolic-ai",
     disclaimer: TOPIC_VISUAL_DISCLAIMER,
   },
+  "ancient-chieftains-network": {
+    topicId: "ancient-chieftains-network",
+    imageUrl: "/maps/topic-visuals/ancient-chieftains-network.webp",
+    bytes: 135264,
+    alt: "筑後・八女岩戸山古墳の別区儀礼空間に並ぶ武装石人・石馬と円筒埴輪列、背後に前方後円墳と朝霧の丘陵を望む象徴イメージ",
+    caption:
+      "八女・岩戸山古墳の別区（政庁・裁判儀礼空間）に林立する武装石人・石馬と円筒埴輪列――筑紫君磐井ら北部九州の在地・海人首長層とヤマト王権の対峙と同盟。",
+    eraTag: "古墳後期（5〜7世紀）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "prehistoric-supply-chain-preset": {
+    topicId: "prehistoric-supply-chain-preset",
+    imageUrl: "/maps/topic-visuals/prehistoric-supply-chain-preset.webp",
+    bytes: 76718,
+    alt: "朝霧の海辺を望む古代木造工房の作業台に並ぶ糸魚川ヒスイ勾玉・水銀朱・伽耶鉄鋌束・出雲碧玉管玉と車輪石の象徴イメージ",
+    caption:
+      "糸魚川のヒスイ勾玉、阿波若杉山・紀伊丹生の水銀朱、朝鮮半島伽耶の鉄鋌、出雲花仙山の碧玉管玉・車輪石――4大戦略資源を結んだ古代列島の長距離サプライチェーン。",
+    eraTag: "弥生〜古墳時代（列島広域交易）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
 };
 
 export function resolveTopicVisual(topicId: string): LensTopicVisual | null {
