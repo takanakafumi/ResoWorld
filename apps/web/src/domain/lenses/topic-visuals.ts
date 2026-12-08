@@ -39,14 +39,14 @@ const TOPIC_VISUALS_BY_ID: Readonly<Record<string, LensTopicVisual>> = {
     sourceKind: "symbolic-ai",
     disclaimer: TOPIC_VISUAL_DISCLAIMER,
   },
-  "religion-syncretism": {
-    topicId: "religion-syncretism",
-    imageUrl: "/maps/topic-visuals/religion-syncretism.webp",
+  "usa-rokugo-syncretism-preset": {
+    topicId: "usa-rokugo-syncretism-preset",
+    imageUrl: "/maps/topic-visuals/usa-rokugo-syncretism-preset.webp",
     bytes: 139474,
-    alt: "霧深い九州の霊山で岩壁の磨崖仏と注連縄を張った自然磐座、石段上の山岳堂宇が並存する象徴イメージ",
+    alt: "国東・六郷満山の霧深い谷間で、岩壁の磨崖仏と注連縄を張った自然磐座、乱積石段上の山岳堂宇が重層する象徴イメージ",
     caption:
-      "深い霊山の霧の中で自然の磐座（神祇）と岩壁の磨崖仏・修験山岳堂宇（仏教）がひとつの聖域に重層する、神仏習合と本地垂迹の信仰景観。",
-    eraTag: "奈良〜中世",
+      "宇佐八幡・八幡大菩薩を求心核に、国東半島の岩壁磨崖仏（熊野磨崖仏）・自然磐座・乱積石段と山岳寺院（両子寺・富貴寺）がひとつの宇宙観に溶け合う神仏習合景観。",
+    eraTag: "奈良〜中世（宇佐・国東六郷満山）",
     sourceKind: "symbolic-ai",
     disclaimer: TOPIC_VISUAL_DISCLAIMER,
   },

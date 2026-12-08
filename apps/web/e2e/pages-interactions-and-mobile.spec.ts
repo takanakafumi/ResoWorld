@@ -73,6 +73,10 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     const lensNav = page.getByRole("navigation", { name: "探索を見直すレンズ" });
     await lensNav.getByRole("button", { name: "宗教", exact: true }).click();
 
+    const usaTopicTab = page.getByRole("tab", { name: /宇佐八幡と六郷満山/ }).first();
+    await expect(usaTopicTab).toBeVisible({ timeout: 10_000 });
+    await expect(usaTopicTab.locator('img[data-topic-visual-thumb="true"]')).toBeVisible();
+
     const shugendoTopicTab = page.getByRole("tab", { name: /宝満山・英彦山・若杉山/ }).first();
     await expect(shugendoTopicTab).toBeVisible({ timeout: 10_000 });
     await shugendoTopicTab.click();

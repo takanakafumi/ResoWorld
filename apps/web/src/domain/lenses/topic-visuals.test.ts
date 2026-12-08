@@ -22,12 +22,35 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
   const topicIds = new Set(registeredLensTopics.map((topic) => topic.id));
   const dataset = publishedDataset as unknown as ReviewDataset;
 
-  it("validates every registered topic visual binds to a real topic, WebP asset (<=250KB), exact bytes, and optional DEM ref", () => {
+  it("validates every registered topic visual binds to a visible non-STRATUM LENS topic, WebP asset (<=250KB), exact bytes, and optional DEM ref", () => {
     const visuals = listRegisteredTopicVisuals();
     expect(visuals.length).toBeGreaterThanOrEqual(3);
 
+    const topicById = new Map(registeredLensTopics.map((topic) => [topic.id, topic]));
+    const allSpots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];
+    const visibleLensTopicIds = new Set<string>();
+    for (const perspectiveId of ["mythology", "religion", "politics", "people", "route"] as const) {
+      for (const resolved of resolveLensTopics({
+        perspectiveId,
+        claims: dataset.claims,
+        spots: allSpots,
+      })) {
+        visibleLensTopicIds.add(resolved.id);
+      }
+    }
+
     for (const visual of visuals) {
       expect(topicIds.has(visual.topicId), `Unknown topicId: ${visual.topicId}`).toBe(true);
+      const registeredTopic = topicById.get(visual.topicId);
+      expect(
+        Boolean(registeredTopic?.isStratum),
+        `Topic visual "${visual.topicId}" must not target a STRATUM-only hidden topic`,
+      ).toBe(false);
+      expect(
+        visibleLensTopicIds.has(visual.topicId),
+        `Topic visual "${visual.topicId}" must be reachable in resolveLensTopics() across the 5 LENS perspectives`,
+      ).toBe(true);
+
       expect(hasTopicVisual(visual.topicId)).toBe(true);
       expect(resolveTopicVisual(visual.topicId)).toBe(visual);
       expect(visual.imageUrl).toMatch(
@@ -94,6 +117,20 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
       );
       expect(marineHtml).not.toContain("3D地形補助");
 
+      const usaHtml = renderToStaticMarkup(
+        createElement(StructuralThesisBanner, {
+          topic: {
+            id: "usa-rokugo-syncretism-preset",
+            label: "宇佐八幡と六郷満山の神仏習合・山岳修行網",
+          },
+        }),
+      );
+      expect(usaHtml).toContain('data-topic-visual-trigger="true"');
+      expect(usaHtml).toContain(
+        "/ResoWorld/maps/topic-visuals/usa-rokugo-syncretism-preset.webp",
+      );
+      expect(usaHtml).not.toContain("3D地形補助");
+
       const uncoveredHtml = renderToStaticMarkup(
         createElement(StructuralThesisBanner, {
           topic: {
@@ -113,17 +150,23 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
     }
   });
 
-  it("renders miniature thumbnails in LensTopicSidebar for covered topics with basePath prefix", () => {
+  it("renders miniature thumbnails in LensTopicSidebar for covered topics (politics & religion) with basePath prefix", () => {
+    const allSpots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];
     const politicsTopics = resolveLensTopics({
       perspectiveId: "politics",
       claims: dataset.claims,
-      spots: (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[],
+      spots: allSpots,
+    });
+    const religionTopics = resolveLensTopics({
+      perspectiveId: "religion",
+      claims: dataset.claims,
+      spots: allSpots,
     });
 
     const prevBasePath = process.env.NEXT_PUBLIC_BASE_PATH;
     process.env.NEXT_PUBLIC_BASE_PATH = "/ResoWorld";
     try {
-      const sidebarHtml = renderToStaticMarkup(
+      const politicsSidebarHtml = renderToStaticMarkup(
         createElement(LensTopicSidebar, {
           topics: politicsTopics,
           selectedTopicId: "dazaifu-defense-preset",
@@ -131,9 +174,22 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
           lensLabel: "政治・社会",
         }),
       );
-      expect(sidebarHtml).toContain('data-topic-visual-thumb="true"');
-      expect(sidebarHtml).toContain(
+      expect(politicsSidebarHtml).toContain('data-topic-visual-thumb="true"');
+      expect(politicsSidebarHtml).toContain(
         "/ResoWorld/maps/topic-visuals/dazaifu-defense-preset.webp",
+      );
+
+      const religionSidebarHtml = renderToStaticMarkup(
+        createElement(LensTopicSidebar, {
+          topics: religionTopics,
+          selectedTopicId: "usa-rokugo-syncretism-preset",
+          onSelectTopic: () => {},
+          lensLabel: "宗教",
+        }),
+      );
+      expect(religionSidebarHtml).toContain('data-topic-visual-thumb="true"');
+      expect(religionSidebarHtml).toContain(
+        "/ResoWorld/maps/topic-visuals/usa-rokugo-syncretism-preset.webp",
       );
     } finally {
       if (prevBasePath === undefined) {
