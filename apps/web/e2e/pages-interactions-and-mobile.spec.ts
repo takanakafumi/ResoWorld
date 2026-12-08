@@ -117,6 +117,23 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
       .poll(async () => page.locator('button[data-kind="visited"]').count(), { timeout: 10_000 })
       .toBeGreaterThan(0);
 
+    // Issue #75: LENS topic symbolic visual thumbnail & lightbox flow
+    const dazaifuTopicTab = page.getByRole("tab", { name: /白村江後の古代国防・山城/ }).first();
+    await expect(dazaifuTopicTab).toBeVisible({ timeout: 10_000 });
+    await expect(dazaifuTopicTab.locator('img[data-topic-visual-thumb="true"]')).toBeVisible();
+    await dazaifuTopicTab.click();
+    await expect(dazaifuTopicTab).toHaveAttribute("aria-selected", "true");
+
+    const visualTrigger = page.locator('button[data-topic-visual-trigger="true"]');
+    await expect(visualTrigger).toBeVisible({ timeout: 10_000 });
+    await visualTrigger.click();
+    const visualLightbox = page.getByTestId("topic-visual-lightbox");
+    await expect(visualLightbox).toBeVisible({ timeout: 10_000 });
+    await expect(visualLightbox.locator('img[src*="dazaifu-defense-preset.webp"]')).toBeVisible();
+    await expect(visualLightbox).toContainText("生成AI");
+    await visualLightbox.getByRole("button", { name: "象徴イメージを閉じる" }).click();
+    await expect(visualLightbox).toBeHidden({ timeout: 10_000 });
+
     expect(pageErrors).toEqual([]);
   });
 

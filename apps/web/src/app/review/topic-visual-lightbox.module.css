@@ -1,0 +1,160 @@
+.visualDialog {
+  width: min(920px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(213, 180, 109, 0.45);
+  background: linear-gradient(
+    180deg,
+    rgba(13, 22, 36, 0.98) 0%,
+    rgba(9, 14, 24, 0.99) 100%
+  );
+  color: #f8fafc;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+.visualDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.visualDialog:modal {
+  overscroll-behavior: contain;
+}
+
+.visualDialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(6, 11, 20, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.visualHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(213, 180, 109, 0.26);
+  flex-shrink: 0;
+}
+
+.visualHeaderLeft {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.visualBadges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.visualAiBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(244, 217, 152, 0.16);
+  border: 1px solid rgba(244, 217, 152, 0.45);
+  color: #f4d998;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.visualDemBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  color: #a5f3fc;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.visualEraTag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(203, 213, 225, 0.9);
+}
+
+.visualTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f8fafc;
+}
+
+.visualCloseBtn {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  background: rgba(15, 23, 42, 0.84);
+  color: #e2e8f0;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.visualCloseBtn:hover,
+.visualCloseBtn:focus-visible {
+  border-color: #f4d998;
+  color: #fff8e6;
+  outline: 2px solid #f4d998;
+  outline-offset: 1px;
+}
+
+.visualBody {
+  overflow-y: auto;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.visualFrame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #0b1220;
+}
+
+.visualImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.visualCaption {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: rgba(241, 245, 249, 0.95);
+}
+
+.visualDisclaimer {
+  margin: 0;
+  font-size: 0.71rem;
+  line-height: 1.45;
+  color: rgba(244, 217, 152, 0.88);
+}

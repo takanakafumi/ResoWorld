@@ -2,7 +2,9 @@
 
 import { memo, useMemo, useState } from "react";
 import { resolveViewshedsForTopic } from "@/domain/lenses/topic-viewsheds";
+import { resolveTopicVisual } from "@/domain/lenses/topic-visuals";
 import type { ResolvedLensTopic } from "@/domain/lenses/topic-resolver";
+import { getAssetPath } from "./map-style";
 import styles from "./lens-topic-sidebar.module.css";
 
 export type LensTopicSidebarProps = {
@@ -126,6 +128,7 @@ export const LensTopicSidebar = memo(function LensTopicSidebar({
         {filteredTopics.map((topic) => {
           const isActive = topic.id === activeTopicId;
           const icon = getTopicIcon(topic);
+          const visual = resolveTopicVisual(topic.id);
           const badgeText = topic.directlyConnectedToSelection
             ? "選択地点"
             : topic.spotIds.length > 0
@@ -145,16 +148,30 @@ export const LensTopicSidebar = memo(function LensTopicSidebar({
               onClick={() => onSelectTopic(topic.id)}
               title={`${topic.label} (${topic.focusLabel} / ${topic.archetypeLabel} / ${topic.spotIds.length}地点${viewshedCount > 0 ? ` / 3D×${viewshedCount}` : ""})`}
             >
-              <div className={styles.lensTopicSidebarItemIconCol}>
-                <span className={styles.lensTopicSidebarItemIcon} aria-hidden="true">
-                  {icon}
-                </span>
-                {isCollapsed && (
-                  <span className={styles.lensTopicSidebarItemMiniCount}>
-                    {topic.spotIds.length}
+              {!isCollapsed && visual ? (
+                <div className={styles.lensTopicSidebarThumbCol}>
+                  <img
+                    src={getAssetPath(visual.imageUrl)}
+                    alt=""
+                    aria-hidden="true"
+                    data-topic-visual-thumb="true"
+                    className={styles.lensTopicSidebarThumb}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              ) : (
+                <div className={styles.lensTopicSidebarItemIconCol}>
+                  <span className={styles.lensTopicSidebarItemIcon} aria-hidden="true">
+                    {icon}
                   </span>
-                )}
-              </div>
+                  {isCollapsed && (
+                    <span className={styles.lensTopicSidebarItemMiniCount}>
+                      {topic.spotIds.length}
+                    </span>
+                  )}
+                </div>
+              )}
 
               {!isCollapsed && (
                 <div className={styles.lensTopicSidebarItemBody}>
