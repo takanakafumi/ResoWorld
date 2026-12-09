@@ -24,7 +24,7 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
 
   it("validates every registered topic visual binds to a visible non-STRATUM LENS topic, WebP asset (<=250KB), exact bytes, optional DEM ref, covers all 5 perspectives, and fully covers mythology/people/route", () => {
     const visuals = listRegisteredTopicVisuals();
-    expect(visuals.length).toBeGreaterThanOrEqual(13);
+    expect(visuals.length).toBeGreaterThanOrEqual(17);
 
     const topicById = new Map(registeredLensTopics.map((topic) => [topic.id, topic]));
     const allSpots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];

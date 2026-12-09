@@ -160,6 +160,50 @@ const TOPIC_VISUALS_BY_ID: Readonly<Record<string, LensTopicVisual>> = {
     sourceKind: "symbolic-ai",
     disclaimer: TOPIC_VISUAL_DISCLAIMER,
   },
+  "korasan-sacred-landscape-preset": {
+    topicId: "korasan-sacred-landscape-preset",
+    imageUrl: "/maps/topic-visuals/korasan-sacred-landscape-preset.webp",
+    bytes: 139402,
+    alt: "高良山中腹の苔むす7世紀神籠石列石と杉並木の石段、霧の奥の社殿、左眼下に広がる筑後川平野の象徴イメージ",
+    caption:
+      "7世紀古代山城「神籠石」の切石列石と杉林の石段が山腹の社殿へ連なり、眼下に筑後平野を一望する高良山の重層聖域（古墳・神籠石・高良大社・二十六ヶ寺）。",
+    eraTag: "古墳〜近代（高良山・筑後一宮）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "miyajima-sacred-relations": {
+    topicId: "miyajima-sacred-relations",
+    imageUrl: "/maps/topic-visuals/miyajima-sacred-relations.webp",
+    bytes: 63754,
+    alt: "朝凪の満潮海面に佇む厳島大鳥居と海上回廊、背後に霧をまとって聳える弥山原生林の象徴イメージ",
+    caption:
+      "満潮の瀬戸内海面に浮かぶ大鳥居・海上社殿群と、背後に直接立ち上がる弥山の自然神域――海壇と霊峰が一体の軸を成す厳島の聖域景観。",
+    eraTag: "平安〜現代（厳島・弥山神域）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "shikinaisha-network-preset": {
+    topicId: "shikinaisha-network-preset",
+    imageUrl: "/maps/topic-visuals/shikinaisha-network-preset.webp",
+    bytes: 159394,
+    alt: "古檜の森に鎮座する檜皮葺・千木鰹木付きの素木社殿と苔むす石鳥居、白砂の案上に置かれた幣帛（へいはく）の象徴イメージ",
+    caption:
+      "『延喜式神名帳』に登載された式内名神大社の威容と朝廷奉幣（幣帛）――古代交通回廊と連動して配置された律令国家の公式祭祀ネットワーク。",
+    eraTag: "平安前期（927年・延喜式神名帳）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "archaic-local-shrines": {
+    topicId: "archaic-local-shrines",
+    imageUrl: "/maps/topic-visuals/archaic-local-shrines.webp",
+    bytes: 157130,
+    alt: "朝霧の棚田を見下ろす古墳丘上の大楠と注連縄・石積みに守られた素木の小祠、藁筵に置かれた土器群（粥占い）の象徴イメージ",
+    caption:
+      "記紀神話の主筋外で弥生墳丘墓や集落の鎮守の森に根ざし、素木の祠と土器の粥占い・地域祭礼を今へ繋ぐ共同体固有の古層地祇。",
+    eraTag: "弥生〜中世（地域共同体・古層地祇）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
 };
 
 export function resolveTopicVisual(topicId: string): LensTopicVisual | null {
