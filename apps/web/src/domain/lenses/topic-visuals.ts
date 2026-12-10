@@ -204,6 +204,127 @@ const TOPIC_VISUALS_BY_ID: Readonly<Record<string, LensTopicVisual>> = {
     sourceKind: "symbolic-ai",
     disclaimer: TOPIC_VISUAL_DISCLAIMER,
   },
+  "chikuzen-homan-shugendo-preset": {
+    topicId: "chikuzen-homan-shugendo-preset",
+    imageUrl: "/maps/topic-visuals/chikuzen-homan-shugendo-preset.webp",
+    bytes: 84654,
+    alt: "宝満山山頂の巨大な花崗岩磐座の岩頭に佇む素木の上宮社殿と手彫り石段、眼下に雲海と九州修験の連峰を望む象徴イメージ",
+    caption:
+      "宝満山山頂の巨岩磐座（竈門神社上宮）と急峻な修験石段――中宮跡・下宮大山寺跡から英彦山・求菩提山・若杉山へと連なる九州修験霊山網。",
+    eraTag: "飛鳥〜中世（宝満山・九州修験）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "izumo-kunitsukami-corridor": {
+    topicId: "izumo-kunitsukami-corridor",
+    imageUrl: "/maps/topic-visuals/izumo-kunitsukami-corridor.webp",
+    bytes: 128584,
+    alt: "朝霧をまとった円錐形の神奈備山の麓に聳える古式大社造の素木社殿と千木・鰹木、古杉の白砂境内の象徴イメージ",
+    caption:
+      "神奈備の霊峰を背に聳える大社造の威容――出雲大社を中枢に、朝倉の大己貴神社・安芸厳島・大和三輪（大神神社）を結ぶ国津神信仰の西日本回廊。",
+    eraTag: "古代（出雲〜筑前朝倉〜大和三輪）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "ichinomiya-western-preset": {
+    topicId: "ichinomiya-western-preset",
+    imageUrl: "/maps/topic-visuals/ichinomiya-western-preset.webp",
+    bytes: 154540,
+    alt: "古杉並木の直進参道から苔むす石造太鼓橋と石鳥居を越え、端正な楼門と社殿へ至る西国一宮の象徴イメージ",
+    caption:
+      "古杉並木の一直線の参道・石橋・楼門が示す公的格式――国司の着任参拝と令制国の地域統合を体現した諸国一宮の広域祭祀ネットワーク。",
+    eraTag: "平安後期〜中世（令制国・諸国一宮）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "munakata-three-shrines": {
+    topicId: "munakata-three-shrines",
+    imageUrl: "/maps/topic-visuals/munakata-three-shrines.webp",
+    bytes: 170534,
+    alt: "玄界灘を見下ろす絶海孤島の巨大な苔むす岩陰磐座の下に、銅鏡・金銅製指環と馬具金具・瑠璃玉・勾玉が捧げられた象徴イメージ",
+    caption:
+      "絶海の孤島・沖ノ島の岩上・岩陰磐座に捧げられた銅鏡・金銅馬具・玉類――沖津宮・中津宮・辺津宮の三宮軸で海路を守った古代国家祭祀。",
+    eraTag: "古墳〜奈良時代（4〜9世紀・沖ノ島）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "fukuoka-naka-hie-preset": {
+    topicId: "fukuoka-naka-hie-preset",
+    imageUrl: "/maps/topic-visuals/fukuoka-naka-hie-preset.webp",
+    bytes: 88642,
+    alt: "博多湾へ蛇行する那珂川沿いの低台地に建つ柵列に囲まれた6世紀高床倉庫群（那津官家）と、左手に鎮座する前方後円墳の象徴イメージ",
+    caption:
+      "博多湾岸と内陸平野を繋ぐ那珂・比恵台地の結節構造――弥生拠点・那珂八幡古墳・東光寺剣塚古墳から柵列を巡らせた比恵高床倉庫群（那津官家仮説）への再編。",
+    eraTag: "弥生〜6世紀（那珂・比恵・那津官家）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "early-modern-port-network-preset": {
+    topicId: "early-modern-port-network-preset",
+    imageUrl: "/maps/topic-visuals/early-modern-port-network-preset.webp",
+    bytes: 116348,
+    alt: "高台の都市神社の石鳥居と石灯籠越しに見下ろす、瓦屋根の町家・なまこ壁蔵・石積雁木波止場と和船が並ぶ近世海港の象徴イメージ",
+    caption:
+      "高台の都市神社（諏訪神社・松森天満宮等）から町家・土蔵・石積波止場の港湾を見下ろす構図――平戸・長崎・鞆の浦を結んだ近世対外管理と都市公共記憶。",
+    eraTag: "近世〜近代初頭（平戸・長崎・鞆の浦）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "yamatai-politics": {
+    topicId: "yamatai-politics",
+    imageUrl: "/maps/topic-visuals/yamatai-politics.webp",
+    bytes: 68606,
+    alt: "木柵と濠に囲まれた基壇上に建つ弥生大型高床議事殿と望楼、背後に朝霧の平野と海を望む伊都国一大率拠点の象徴イメージ",
+    caption:
+      "木柵と濠に守られた大型高床庁舎と望楼――『魏志倭人伝』に記された伊都国一大率の外交・監察拠点と、卑弥呼共立・奴国・狗奴国をめぐる3世紀倭国の政治力学。",
+    eraTag: "弥生後期（3世紀・伊都国・邪馬台国）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "yayoi-archaeology-preset": {
+    topicId: "yayoi-archaeology-preset",
+    imageUrl: "/maps/topic-visuals/yayoi-archaeology-preset.webp",
+    bytes: 105876,
+    alt: "朝霧の平野に広がる二重の環濠と木柵、竪穴住居群・高床倉庫群、隣接地に築かれた方形墳丘墓を一望する弥生拠点集落の象徴イメージ",
+    caption:
+      "環濠・木柵・竪穴住居・高床倉庫群と首長の方形墳丘墓が一体となった弥生中核都市――吉野ヶ里・平塚川添・伊都・奴国と近畿拠点（唐古・鍵、纒向）の空間構造比較。",
+    eraTag: "弥生中期〜後期（紀元前2〜後3世紀）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "sankakubuchi-alliance-preset": {
+    topicId: "sankakubuchi-alliance-preset",
+    imageUrl: "/maps/topic-visuals/sankakubuchi-alliance-preset.webp",
+    bytes: 113462,
+    alt: "前期古墳の竪穴式石室の板石上に、水銀朱の痕跡を帯びて並んだ同一鋳型による3面の青緑錆三角縁神獣鏡（同笵鏡）の象徴イメージ",
+    caption:
+      "同一鋳型から鋳造された3面の三角縁神獣鏡（同笵鏡）と石室の水銀朱――黒塚・椿井大塚山・備前車塚・石塚山を結んだ初期ヤマト王権の威信財分有同盟。",
+    eraTag: "古墳前期（3世紀後半〜4世紀）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "miyajima-patronage-and-space": {
+    topicId: "miyajima-patronage-and-space",
+    imageUrl: "/maps/topic-visuals/miyajima-patronage-and-space.webp",
+    bytes: 78872,
+    alt: "満潮の海面上に建つ平安寝殿造の朱塗り廻廊・蔀戸と平舞台、水面へ映り込む社殿建築の象徴イメージ",
+    caption:
+      "平清盛が瀬戸内海上に移植した平安貴族の寝殿造（朱塗り廻廊・蔀戸・平舞台）――日宋貿易と平氏政権の権力基盤としての厳島庇護・造営空間。",
+    eraTag: "平安末期（12世紀・平氏政権）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "hagi-domain-politics": {
+    topicId: "hagi-domain-politics",
+    imageUrl: "/maps/topic-visuals/hagi-domain-politics.webp",
+    bytes: 110074,
+    alt: "日本海を望む萩の海岸丘陵に立つ玄武岩積みの萩反射炉と、背後の黒松林・瓦屋根の藩営工房の象徴イメージ",
+    caption:
+      "日本海を望む丘に築かれた安政期の萩反射炉と藩営工房――明倫館の人材育成から海防危機・西洋製鉄・造船技術導入へ踏み出した幕末長州藩の近代化政策。",
+    eraTag: "幕末（1856年・長州藩政改革）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
 };
 
 export function resolveTopicVisual(topicId: string): LensTopicVisual | null {

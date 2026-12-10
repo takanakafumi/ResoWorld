@@ -22,16 +22,16 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
   const topicIds = new Set(registeredLensTopics.map((topic) => topic.id));
   const dataset = publishedDataset as unknown as ReviewDataset;
 
-  it("validates every registered topic visual binds to a visible non-STRATUM LENS topic, WebP asset (<=250KB), exact bytes, optional DEM ref, covers all 5 perspectives, and fully covers mythology/people/route", () => {
+  it("validates every registered topic visual binds to a visible non-STRATUM LENS topic, WebP asset (<=250KB), exact bytes, optional DEM ref, covers all 5 perspectives, and fully covers mythology/religion/people/route", () => {
     const visuals = listRegisteredTopicVisuals();
-    expect(visuals.length).toBeGreaterThanOrEqual(17);
+    expect(visuals.length).toBeGreaterThanOrEqual(28);
 
     const topicById = new Map(registeredLensTopics.map((topic) => [topic.id, topic]));
     const allSpots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];
     const visibleLensTopicIds = new Set<string>();
     const coveredPerspectives = new Set<string>();
     const allPerspectives = ["mythology", "religion", "politics", "people", "route"] as const;
-    const fullyCoveredPerspectives = new Set<string>(["mythology", "people", "route"]);
+    const fullyCoveredPerspectives = new Set<string>(["mythology", "religion", "people", "route"]);
 
     for (const perspectiveId of allPerspectives) {
       for (const resolved of resolveLensTopics({
@@ -181,8 +181,8 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
       const uncoveredHtml = renderToStaticMarkup(
         createElement(StructuralThesisBanner, {
           topic: {
-            id: "yamatai-politics",
-            label: "伊都国一大率と古代倭国の政治構造",
+            id: "synthetic-uncovered-topic-id",
+            label: "未登録トピックのフォールバック検証",
           },
         }),
       );
