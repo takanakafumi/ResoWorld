@@ -22,16 +22,15 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
   const topicIds = new Set(registeredLensTopics.map((topic) => topic.id));
   const dataset = publishedDataset as unknown as ReviewDataset;
 
-  it("validates every registered topic visual binds to a visible non-STRATUM LENS topic, WebP asset (<=250KB), exact bytes, optional DEM ref, covers all 5 perspectives, and fully covers mythology/religion/people/route", () => {
+  it("validates every registered topic visual binds to a visible non-STRATUM LENS topic, WebP asset (<=250KB), exact bytes, optional DEM ref, and enforces 100% coverage across all 5 LENS perspectives", () => {
     const visuals = listRegisteredTopicVisuals();
-    expect(visuals.length).toBeGreaterThanOrEqual(28);
+    expect(visuals.length).toBeGreaterThanOrEqual(29);
 
     const topicById = new Map(registeredLensTopics.map((topic) => [topic.id, topic]));
     const allSpots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];
     const visibleLensTopicIds = new Set<string>();
     const coveredPerspectives = new Set<string>();
     const allPerspectives = ["mythology", "religion", "politics", "people", "route"] as const;
-    const fullyCoveredPerspectives = new Set<string>(["mythology", "religion", "people", "route"]);
 
     for (const perspectiveId of allPerspectives) {
       for (const resolved of resolveLensTopics({
@@ -40,14 +39,11 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
         spots: allSpots,
       })) {
         visibleLensTopicIds.add(resolved.id);
-        if (hasTopicVisual(resolved.id)) {
-          coveredPerspectives.add(perspectiveId);
-        } else if (fullyCoveredPerspectives.has(perspectiveId)) {
-          expect(
-            hasTopicVisual(resolved.id),
-            `Topic "${resolved.id}" in completed perspective "${perspectiveId}" must have a registered topic visual`,
-          ).toBe(true);
-        }
+        expect(
+          hasTopicVisual(resolved.id),
+          `Topic "${resolved.id}" in perspective "${perspectiveId}" must have a registered topic visual`,
+        ).toBe(true);
+        coveredPerspectives.add(perspectiveId);
       }
     }
 

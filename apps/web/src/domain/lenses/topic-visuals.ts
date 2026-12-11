@@ -325,6 +325,17 @@ const TOPIC_VISUALS_BY_ID: Readonly<Record<string, LensTopicVisual>> = {
     sourceKind: "symbolic-ai",
     disclaimer: TOPIC_VISUAL_DISCLAIMER,
   },
+  "setouchi-polity-integration-preset": {
+    topicId: "setouchi-polity-integration-preset",
+    imageUrl: "/maps/topic-visuals/setouchi-polity-integration-preset.webp",
+    bytes: 92032,
+    alt: "広大な周濠を巡らせた5世紀の巨大前方後円墳が沿岸平野を制し、その先の朝霧の瀬戸内海・島嶼水道を古代準構造船が往来する象徴イメージ",
+    caption:
+      "沿岸平野を制する巨大前方後円墳と瀬戸内海上の島嶼航路――玄界灘海人祭祀提携・筑紫君磐井の対立・豊前の時代区分・吉備巨大勢力再編・難波大和中枢を対比する列島統合構造。",
+    eraTag: "古墳時代〜7世紀（北部九州〜吉備〜難波・大和）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
 };
 
 export function resolveTopicVisual(topicId: string): LensTopicVisual | null {
