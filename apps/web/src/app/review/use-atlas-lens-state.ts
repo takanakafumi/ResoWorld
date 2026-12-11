@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import type { Dispatch } from "react";
 
 import type { LensPerspectiveId } from "@/domain/lens-packs/knowledge-registry";
-import { resolveLensTopics, type ResolvedLensTopic } from "@/domain/lenses/topic-resolver";
+import { resolveUiVisibleLensTopics, type ResolvedLensTopic } from "@/domain/lenses/topic-resolver";
 import type { AtlasSelectionEvent } from "@/domain/map/selection";
 import type { ReviewAtlasSpot, ReviewDataset } from "@/domain/review/types";
 
@@ -58,12 +58,11 @@ export function useAtlasLensState({
 
   const currentLensTopics = useMemo<ResolvedLensTopic[]>(() => {
     if (isOverview) return [];
-    return resolveLensTopics({
+    return resolveUiVisibleLensTopics({
       perspectiveId: selectedRecognitionLens as LensPerspectiveId,
       claims: scopedClaims,
       spots: scopedAtlasSpots,
       selectedSpotId,
-      includeUnvisited: true,
     });
   }, [isOverview, selectedRecognitionLens, scopedClaims, scopedAtlasSpots, selectedSpotId]);
 
@@ -81,11 +80,10 @@ export function useAtlasLensState({
     return recognitionLensDefinitions.filter((lens) =>
       lens.id === "overview"
         ? true
-        : resolveLensTopics({
+        : resolveUiVisibleLensTopics({
             perspectiveId: lens.id,
             claims: scopedClaims,
             spots: scopedAtlasSpots,
-            includeUnvisited: true,
           }).length > 0,
     );
   }, [scopedClaims, scopedAtlasSpots]);
@@ -102,12 +100,11 @@ export function useAtlasLensState({
       setSelectedLensTopicId("");
       return;
     }
-    const topicsForLens = resolveLensTopics({
+    const topicsForLens = resolveUiVisibleLensTopics({
       perspectiveId: lens.id,
       claims: scopedClaims,
       spots: scopedAtlasSpots,
       selectedSpotId,
-      includeUnvisited: true,
     });
     setSelectedRecognitionLens(lens.id);
     setSelectedLensTopicId(topicId || topicsForLens[0]?.id || "");

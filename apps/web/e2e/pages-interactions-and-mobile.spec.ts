@@ -138,14 +138,43 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     await visualLightbox.getByRole("button", { name: "象徴イメージを閉じる" }).click();
     await expect(visualLightbox).toBeHidden({ timeout: 10_000 });
 
-    // Issue #76: Remaining 2 pilot perspectives (people & route) surface topic visual thumbnails cleanly
+    // Verify full 5-perspective UI parity (Issue #76/#77: zero emoji fallback thumbnails)
+    const perspectiveChecks = [
+      { buttonLabel: "神・系譜", minTopics: 7 },
+      { buttonLabel: "宗教", minTopics: 9 },
+      { buttonLabel: "政治・社会", minTopics: 10 },
+      { buttonLabel: "人物", minTopics: 3 },
+      { buttonLabel: "ルート", minTopics: 5 },
+    ] as const;
+
+    const topicList = page.getByRole("tablist", { name: "トピック一覧" });
+    for (const check of perspectiveChecks) {
+      await lensNav.getByRole("button", { name: check.buttonLabel, exact: true }).click();
+      await expect(topicList).toBeVisible({ timeout: 10_000 });
+      const tabs = topicList.getByRole("tab");
+      const tabCount = await tabs.count();
+      expect(tabCount).toBeGreaterThanOrEqual(check.minTopics);
+      await expect(topicList.locator('img[data-topic-visual-thumb="true"]')).toHaveCount(tabCount);
+    }
+
     await lensNav.getByRole("button", { name: "人物", exact: true }).click();
-    const chieftainsTab = page.getByRole("tab", { name: /筑紫君磐井/ }).first();
+    const chieftainsTab = topicList.getByRole("tab", { name: /筑紫君磐井/ }).first();
     await expect(chieftainsTab).toBeVisible({ timeout: 10_000 });
     await expect(chieftainsTab.locator('img[data-topic-visual-thumb="true"]')).toBeVisible();
+    const genpeiTab = topicList.getByRole("tab", { name: /源平合戦/ }).first();
+    await expect(genpeiTab).toBeVisible({ timeout: 10_000 });
+    await expect(genpeiTab.locator('img[data-topic-visual-thumb="true"]')).toBeVisible();
+
+    await lensNav.getByRole("button", { name: "神・系譜", exact: true }).click();
+    await expect(
+      topicList.getByRole("tab", { name: /神武東征/ }).first().locator('img[data-topic-visual-thumb="true"]'),
+    ).toBeVisible();
+    await expect(
+      topicList.getByRole("tab", { name: /出雲国譲り/ }).first().locator('img[data-topic-visual-thumb="true"]'),
+    ).toBeVisible();
 
     await lensNav.getByRole("button", { name: "ルート", exact: true }).click();
-    const mineralTab = page.getByRole("tab", { name: /古代列島鉱物交易/ }).first();
+    const mineralTab = topicList.getByRole("tab", { name: /古代列島鉱物交易/ }).first();
     await expect(mineralTab).toBeVisible({ timeout: 10_000 });
     await expect(mineralTab.locator('img[data-topic-visual-thumb="true"]')).toBeVisible();
 

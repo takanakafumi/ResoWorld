@@ -4,8 +4,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import publishedDataset from "@/data/published-review-dataset.json";
-import { registeredLensTopics } from "@/domain/lens-packs/knowledge-registry";
-import { resolveLensTopics } from "@/domain/lenses/topic-resolver";
+import { recognitionLensDefinitions } from "@/app/review/use-atlas-lens-state";
+import { registeredLensTopics, type LensPerspectiveId } from "@/domain/lens-packs/knowledge-registry";
+import { resolveUiVisibleLensTopics } from "@/domain/lenses/topic-resolver";
 import { PALEO_VIEWSHED_MANIFEST } from "@/domain/paleo-viewshed";
 import type { ReviewAtlasSpot, ReviewDataset } from "@/domain/review/types";
 import {
@@ -17,42 +18,47 @@ import {
 import { StructuralThesisBanner } from "@/app/review/structural-thesis-banner";
 import { LensTopicSidebar } from "@/app/review/lens-topic-sidebar";
 
-describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", () => {
+describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77)", () => {
   const publicRoot = path.resolve(__dirname, "../../../public");
   const topicIds = new Set(registeredLensTopics.map((topic) => topic.id));
   const dataset = publishedDataset as unknown as ReviewDataset;
 
-  it("validates every registered topic visual binds to a visible non-STRATUM LENS topic, WebP asset (<=250KB), exact bytes, optional DEM ref, and enforces 100% coverage across all 5 LENS perspectives", () => {
+  it("validates exact 100% bijection across all 34 UI-visible LENS topics (via resolveUiVisibleLensTopics SSOT), non-STRATUM topics, WebP assets (<=250KB), and exact bytes", () => {
     const visuals = listRegisteredTopicVisuals();
-    expect(visuals.length).toBeGreaterThanOrEqual(29);
+    expect(visuals.length).toBeGreaterThanOrEqual(34);
 
     const topicById = new Map(registeredLensTopics.map((topic) => [topic.id, topic]));
+    const nonStratumRegisteredIds = new Set(
+      registeredLensTopics.filter((topic) => !topic.isStratum).map((topic) => topic.id),
+    );
     const allSpots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];
     const visibleLensTopicIds = new Set<string>();
-    const coveredPerspectives = new Set<string>();
-    const allPerspectives = ["mythology", "religion", "politics", "people", "route"] as const;
+    const allPerspectives = recognitionLensDefinitions
+      .filter((lens): lens is typeof lens & { id: LensPerspectiveId } => lens.id !== "overview")
+      .map((lens) => lens.id);
 
     for (const perspectiveId of allPerspectives) {
-      for (const resolved of resolveLensTopics({
+      const uiTopics = resolveUiVisibleLensTopics({
         perspectiveId,
         claims: dataset.claims,
         spots: allSpots,
-      })) {
+      });
+      expect(
+        uiTopics.length,
+        `Perspective "${perspectiveId}" should expose UI topics`,
+      ).toBeGreaterThan(0);
+
+      for (const resolved of uiTopics) {
         visibleLensTopicIds.add(resolved.id);
         expect(
           hasTopicVisual(resolved.id),
-          `Topic "${resolved.id}" in perspective "${perspectiveId}" must have a registered topic visual`,
+          `UI-visible topic "${resolved.id}" in perspective "${perspectiveId}" must have a registered topic visual`,
         ).toBe(true);
-        coveredPerspectives.add(perspectiveId);
       }
     }
 
-    for (const perspectiveId of allPerspectives) {
-      expect(
-        coveredPerspectives.has(perspectiveId),
-        `Perspective "${perspectiveId}" should have at least 1 visible LENS topic visual`,
-      ).toBe(true);
-    }
+    expect(visibleLensTopicIds).toEqual(nonStratumRegisteredIds);
+    expect(visuals.length).toBe(visibleLensTopicIds.size);
 
     for (const visual of visuals) {
       expect(topicIds.has(visual.topicId), `Unknown topicId: ${visual.topicId}`).toBe(true);
@@ -63,7 +69,7 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
       ).toBe(false);
       expect(
         visibleLensTopicIds.has(visual.topicId),
-        `Topic visual "${visual.topicId}" must be reachable in resolveLensTopics() across the 5 LENS perspectives`,
+        `Topic visual "${visual.topicId}" must be reachable in resolveUiVisibleLensTopics() across the 5 LENS perspectives`,
       ).toBe(true);
 
       expect(hasTopicVisual(visual.topicId)).toBe(true);
@@ -193,33 +199,47 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
     }
   });
 
-  it("renders miniature thumbnails in LensTopicSidebar for covered topics across all 5 perspectives with basePath prefix", () => {
+  it("renders miniature thumbnails in LensTopicSidebar for all UI-visible topics across all 5 perspectives (including unvisited topics) with basePath prefix", () => {
     const allSpots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];
     const cases = [
       {
         perspectiveId: "mythology" as const,
-        topicId: "jingu-kogo-legend-preset",
-        lensLabel: "神話",
+        topicId: "jinmu-yamato-conquest-preset",
+        lensLabel: "神・系譜",
+        expectedCount: 7,
+        expectedIds: [
+          "jinmu-yamato-conquest-preset",
+          "hyuga-umiyamasachi-route",
+          "izumo-kunitsukami-preset",
+        ],
       },
       {
         perspectiveId: "politics" as const,
-        topicId: "dazaifu-defense-preset",
+        topicId: "matsuroi-kyushu-comparison-preset",
         lensLabel: "政治・社会",
+        expectedCount: 10,
+        expectedIds: ["dazaifu-defense-preset", "matsuroi-kyushu-comparison-preset"],
       },
       {
         perspectiveId: "religion" as const,
         topicId: "usa-rokugo-syncretism-preset",
         lensLabel: "宗教",
+        expectedCount: 9,
+        expectedIds: ["usa-rokugo-syncretism-preset"],
       },
       {
         perspectiveId: "people" as const,
-        topicId: "ishin-figures-network",
+        topicId: "genpei-dannoura-network",
         lensLabel: "人物",
+        expectedCount: 3,
+        expectedIds: ["ancient-chieftains-network", "ishin-figures-network", "genpei-dannoura-network"],
       },
       {
         perspectiveId: "route" as const,
         topicId: "ancient-highways-preset",
-        lensLabel: "ルート・交易",
+        lensLabel: "ルート",
+        expectedCount: 5,
+        expectedIds: ["ancient-highways-preset"],
       },
     ];
 
@@ -227,11 +247,12 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
     process.env.NEXT_PUBLIC_BASE_PATH = "/ResoWorld";
     try {
       for (const c of cases) {
-        const topics = resolveLensTopics({
+        const topics = resolveUiVisibleLensTopics({
           perspectiveId: c.perspectiveId,
           claims: dataset.claims,
           spots: allSpots,
         });
+        expect(topics).toHaveLength(c.expectedCount);
         const sidebarHtml = renderToStaticMarkup(
           createElement(LensTopicSidebar, {
             topics,
@@ -240,8 +261,11 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75)", 
             lensLabel: c.lensLabel,
           }),
         );
-        expect(sidebarHtml).toContain('data-topic-visual-thumb="true"');
-        expect(sidebarHtml).toContain(`/ResoWorld/maps/topic-visuals/${c.topicId}.webp`);
+        const thumbMatches = sidebarHtml.match(/data-topic-visual-thumb="true"/g) ?? [];
+        expect(thumbMatches).toHaveLength(topics.length);
+        for (const expectedId of c.expectedIds) {
+          expect(sidebarHtml).toContain(`/ResoWorld/maps/topic-visuals/${expectedId}.webp`);
+        }
       }
     } finally {
       if (prevBasePath === undefined) {

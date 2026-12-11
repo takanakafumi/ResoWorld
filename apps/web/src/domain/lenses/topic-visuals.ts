@@ -336,6 +336,61 @@ const TOPIC_VISUALS_BY_ID: Readonly<Record<string, LensTopicVisual>> = {
     sourceKind: "symbolic-ai",
     disclaimer: TOPIC_VISUAL_DISCLAIMER,
   },
+  "genpei-dannoura-network": {
+    topicId: "genpei-dannoura-network",
+    imageUrl: "/maps/topic-visuals/genpei-dannoura-network.webp",
+    bytes: 124658,
+    alt: "急潮が渦巻く関門海峡・壇ノ浦の朝霧の海上に、楯を並べた12世紀の木造軍船と紅白の旗指物が浮かぶ源平合戦の象徴イメージ",
+    caption:
+      "急潮の関門海峡・壇ノ浦と瀬戸内海壇――平清盛の厳島造営から安徳天皇・平知盛ら平家一門と源義経・緒方惟義ら追討軍が激突した源平合戦の人物相関網。",
+    eraTag: "平安末期（1185年・源平合戦・壇ノ浦）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "jinmu-yamato-conquest-preset": {
+    topicId: "jinmu-yamato-conquest-preset",
+    imageUrl: "/maps/topic-visuals/jinmu-yamato-conquest-preset.webp",
+    bytes: 109024,
+    alt: "朝霧の美々津・瀬戸内海路へ東進する古代木造船団と、松林の岬から望む幾重もの島嶼海峡の象徴イメージ",
+    caption:
+      "日向美々津から豊後・筑紫・安芸・吉備の瀬戸内航路を経て、熊野迂回・八咫烏先導・大和橿原即位へ至る王権創始サーガ（神武東征）。",
+    eraTag: "神話・伝承（日向美々津〜瀬戸内〜大和橿原）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "hyuga-umiyamasachi-route": {
+    topicId: "hyuga-umiyamasachi-route",
+    imageUrl: "/maps/topic-visuals/hyuga-umiyamasachi-route.webp",
+    bytes: 107574,
+    alt: "朝凪の日南海岸に広がる波状岩（鬼の洗濯板）と海食洞の断崖、潮だまり脇の岩棚に置かれた古式釣針の象徴イメージ",
+    caption:
+      "青島の鬼の洗濯板（綿津見宮帰還）から鵜戸の海食洞産殿、宮崎神宮へ連なる日南海岸――海幸彦・山幸彦神話が地形と結びつく南九州の海辺回廊。",
+    eraTag: "神代伝承（日南海岸・青島〜鵜戸〜宮崎）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "izumo-kunitsukami-preset": {
+    topicId: "izumo-kunitsukami-preset",
+    imageUrl: "/maps/topic-visuals/izumo-kunitsukami-preset.webp",
+    bytes: 42570,
+    alt: "朝霧の日本海を望む出雲・稲佐の浜の砂浜に屹立する黒松の巨岩島（弁天島）と静かな波打ち際の象徴イメージ",
+    caption:
+      "稲佐の浜の岩礁と波打ち際を舞台に、建御雷神との国譲り談判とオオクニヌシ・コトシロヌシの幽政が交錯する出雲大社・美保神社・神魂神社の神話空間。",
+    eraTag: "記紀・出雲国風土記神話（稲佐の浜・出雲）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
+  "matsuroi-kyushu-comparison-preset": {
+    topicId: "matsuroi-kyushu-comparison-preset",
+    imageUrl: "/maps/topic-visuals/matsuroi-kyushu-comparison-preset.webp",
+    bytes: 159096,
+    alt: "朝霧の渓谷と平野を見下ろす九州中北部の火山性岩壁・古樹の森と、苔むす在地首長の岩場拠点の象徴イメージ",
+    caption:
+      "中央の『日本書紀』と在地記憶を留める『風土記』のあいだで多層的に描かれる九州の在地首長・土蜘蛛伝承（田油津媛・羽白熊鷲・神夏磯媛・筑紫君磐井ら）の比較構造。",
+    eraTag: "古代伝承〜6世紀（北部・中部九州『記紀』×『風土記』）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
 };
 
 export function resolveTopicVisual(topicId: string): LensTopicVisual | null {

@@ -140,3 +140,12 @@ export function resolveLensTopics({
     })
     .sort((left, right) => right.score - left.score || left.originalIndex - right.originalIndex);
 }
+
+export function resolveUiVisibleLensTopics(params: {
+  perspectiveId: LensPerspectiveId;
+  claims: ReviewDataset["claims"];
+  spots: ReviewAtlasSpot[];
+  selectedSpotId?: string;
+}): ResolvedLensTopic[] {
+  return resolveLensTopics({ ...params, includeUnvisited: true });
+}

@@ -6,7 +6,7 @@ import { buildLensExplorationLinksByIdentity } from "@/domain/lens-packs/explora
 import { projectLensPreset } from "@/domain/lens-packs/projection";
 import type { LensPerspectiveId } from "@/domain/lens-packs/knowledge-registry";
 import { buildTopicHoverIndex } from "@/domain/lenses/topic-hover-index";
-import { resolveLensTopics, selectLensTopic } from "@/domain/lenses/topic-resolver";
+import { resolveUiVisibleLensTopics, selectLensTopic } from "@/domain/lenses/topic-resolver";
 import type {
   ReviewAtlasConnection,
   ReviewAtlasSpot,
@@ -117,12 +117,11 @@ export const ContextualPerspectiveLens = memo(function ContextualPerspectiveLens
 
   const topics = useMemo(
     () =>
-      resolveLensTopics({
+      resolveUiVisibleLensTopics({
         perspectiveId,
         claims,
         spots,
         selectedSpotId,
-        includeUnvisited: true,
       }),
     [perspectiveId, claims, spots, selectedSpotId],
   );
