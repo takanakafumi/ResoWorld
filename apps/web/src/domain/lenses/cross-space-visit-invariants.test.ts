@@ -541,6 +541,7 @@ describe("Cross-Space Visit Invariants (Principle 14: Deterministic Binding & Pr
       "northern-kyushu",
       "kunisaki-peninsula",
       "itoshima",
+      "karatsu",
       "kasuga-sugu-core",
       "umi",
       "iizuka",
@@ -565,7 +566,6 @@ describe("Cross-Space Visit Invariants (Principle 14: Deterministic Binding & Pr
       "toma-hyuga",
       "tsushima",
       "iki",
-      "karatsu",
       "gimhae",
       "place-gaya-iron",
     ];

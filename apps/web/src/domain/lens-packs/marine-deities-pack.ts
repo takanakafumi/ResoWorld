@@ -156,6 +156,13 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       note: "那津官家と比恵・有田遺跡、志賀海神社の歩射祭（勝馬詣り・阿曇百足）、志式神社の奈多の早魚行事（漁場権・青年組織）の比較",
       reviewStatus: "reviewed",
     },
+    {
+      id: "tajima-jinja-karatsu-field-note",
+      kind: "user-input",
+      title: "唐津・呼子・名護屋探索記録（加部島・田島神社と和布刈神社比較）",
+      note: "『新抄格勅符抄』（806年）神封16戸・『日本三代実録』（859〜884年）正四位上・『延喜式神名帳』肥前国唯一の名神大社、宗像三女神の個別神名表記、1593年秀吉朱印状、および関門海峡・和布刈神社との海側祭祀空間対比",
+      reviewStatus: "reviewed",
+    },
   ],
   viewpoints: [
     {
@@ -494,6 +501,21 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
         "福岡県福岡市早良区百道浜。志賀島出土の国宝『漢委奴国王』金印を常設展示し、那津官家と比恵・有田遺跡、早良平野や老司・鋤崎古墳の初期横穴式石室、志賀海神社の歩射祭と志式神社の早魚行事など北部九州の海洋・考古・民俗史料を総合展示。",
       coordinates: { latitude: 33.5897, longitude: 130.3531 },
       primarySpotId: "spot-fukuoka-city-museum",
+    },
+    {
+      id: "tajima-shrine",
+      kind: "place",
+      label: "田島神社",
+      aliases: ["田島神社", "加部島 田島神社", "田嶋坐神社"],
+      description:
+        "佐賀県唐津市呼子町加部島。806年『新抄格勅符抄』神封16戸・859〜884年『日本三代実録』正四位上・927年『延喜式神名帳』肥前国唯一の名神大社。多紀理毘賣尊・市杵島比賣尊・市杵津姫尊を個別神名で祀り、海へ向かう鳥居・石段の祭祀空間が和布刈神社と対比される。",
+      coordinates: { latitude: 33.555833, longitude: 129.890556 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "Wikipedia田島神社・GSI逆ジオコード確認 41202 佐賀県唐津市呼子町加部島",
+        verifiedAt: "2026-12-12",
+      },
+      primarySpotId: "spot-tajima-jinja-kabeshima",
     },
   ],
   assertions: [
@@ -1074,6 +1096,32 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "536年那津官家設置記事と比恵・有田遺跡の6〜7世紀大型建物群、および白村江後の水城・大宰府との海陸機能分担の展示検証。",
     },
+    {
+      id: "marine-046",
+      subjectId: "tajima-shrine",
+      predicate: "enshrines",
+      objectId: "munakata-triad",
+      relationFamily: "enshrinement",
+      nature: "reviewed-reference",
+      viewpointIds: ["marine-lineages-view", "sea-clans-spatial-view"],
+      sourceIds: ["tajima-jinja-karatsu-field-note"],
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "806年『新抄格勅符抄』神封16戸・859〜884年『日本三代実録』正四位上・927年『延喜式神名帳』肥前国唯一の名神大社。宗像三女神を一括表記せず多紀理毘賣尊・市杵島比賣尊・市杵津姫尊と個別表記する。",
+    },
+    {
+      id: "marine-047",
+      subjectId: "tajima-shrine",
+      predicate: "compares_with",
+      objectId: "mekari-shrine",
+      relationFamily: "conceptual-comparison",
+      nature: "reviewed-reference",
+      viewpointIds: ["sea-clans-spatial-view"],
+      sourceIds: ["tajima-jinja-karatsu-field-note", "mekari-shrine-marine-note"],
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "海峡・海上交通の要衝に直面する立地、海へ向かう鳥居・石段、背後の自然地形、渡海伝承の重なりにおける田島神社（加部島）と和布刈神社（関門海峡）の比較視点。",
+    },
   ],
   presets: [
     {
@@ -1091,6 +1139,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
         "mishima-shrine",
         "hamao-shrine",
         "kashii-gu",
+        "tajima-shrine",
         "itsukushima-shrine",
         "omoto-shrine-miyajima",
         "mekari-shrine",
@@ -1125,7 +1174,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
           id: "marine-three-lineages-axis",
           label: "玄界灘・博多湾海人族祭祀ライン",
           description:
-            "宗像大社（宗像三女神）・志賀海神社（阿曇氏・綿津見三神）・住吉神社（住吉三神）・宮地嶽神社・和布刈神社（関門海峡・阿曇潮流掌握）を結ぶ、古代玄界灘・関門の海洋神祭祀ネットワーク。",
+            "宗像大社（宗像三女神）・志賀海神社（阿曇氏・綿津見三神）・住吉神社（住吉三神）・宮地嶽神社・田島神社（肥前加部島・名神大社）・和布刈神社（関門海峡・阿曇潮流掌握）を結ぶ、古代玄界灘・関門の海洋神祭祀ネットワーク。",
           displayMode: "focus-only",
           contextEntityIds: ["watatsumi-three-kami", "sumiyoshi-three-kami", "munakata-triad", "azumi-clan", "jingu-kogo"],
           placeEntityIds: [
@@ -1134,6 +1183,7 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
             "sumiyoshi-shrine-chikuzen",
             "miyajidake-shrine",
             "mekari-shrine",
+            "tajima-shrine",
           ],
           pointFocusEntityIds: {
             "munakata-hetsumiya": "munakata-hetsumiya",
@@ -1141,8 +1191,9 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
             "sumiyoshi-shrine-chikuzen": "sumiyoshi-shrine-chikuzen",
             "miyajidake-shrine": "miyajidake-shrine",
             "mekari-shrine": "mekari-shrine",
+            "tajima-shrine": "tajima-shrine",
           },
-          assertionIds: ["marine-003", "marine-004", "marine-005", "marine-006", "marine-009", "marine-013"],
+          assertionIds: ["marine-003", "marine-004", "marine-005", "marine-006", "marine-009", "marine-013", "marine-046", "marine-047"],
           appearance: { color: "#5bb2d6", legendLabel: "海人族三系統" },
           explorationQuestions: {
             "shikaumi-shrine": {
@@ -1160,6 +1211,10 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
             "mekari-shrine": {
               question: "関門海峡最狭部の早鞆の瀬戸に直面する和布刈神社において、安曇磯良の潮珠伝説と和布刈神事は玄界灘から瀬戸内海へと抜ける航路掌握とどう結びついているか？",
               reason: "早鞆の瀬戸の激流に直面し、旧暦元旦未明に海中へ降りてワカメを刈り取る和布刈神事や阿曇磯良の干満潮珠伝説を現在に伝える海人族の潮流祭祀拠点。",
+            },
+            "tajima-shrine": {
+              question: "多紀理毘賣尊・市杵島比賣尊・市杵津姫尊を個別表記する加部島・田島神社（肥前国唯一の名神大社）は、和布刈神社と通じる海辺の祭祀空間と遣唐使航路上の国家祭祀をどう重ね合わせているか？",
+              reason: "806年神封16戸・859〜884年『三代実録』正四位上・927年『延喜式』名神大社に列した玄界灘西部の海上聖地であり、宗像・和布刈・松浦海域の比較軸になるため。",
             },
           },
         },

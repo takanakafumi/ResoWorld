@@ -197,6 +197,27 @@
       }
     },
     {
+      "id": "place-nabatake",
+      "kind": "place",
+      "label": "菜畑遺跡・末盧館",
+      "aliases": [
+        "菜畑遺跡",
+        "末盧館",
+        "菜畑遺跡・末盧館"
+      ],
+      "description": "唐津（佐賀県唐津市菜畑）。国史跡。縄文時代晩期後半（山ノ寺式期・弥生早期）から弥生中期にかけての日本最古級の水田稲作遺構。3世紀の『魏志倭人伝』末盧国とは年代差があるものの、玄界灘沿岸における初期農耕定着と地域社会転換の基礎拠点。",
+      "coordinates": {
+        "latitude": 33.448556,
+        "longitude": 129.957931
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "Wikipedia末盧館・GSI逆ジオコード確認 41202 佐賀県唐津市菜畑",
+        "verifiedAt": "2026-12-12"
+      },
+      "primarySpotId": "spot-nabatake-matsurokan"
+    },
+    {
       "id": "area-chikushi-saga-plain",
       "kind": "place",
       "label": "佐賀平野・筑後川流域弥生圏",
@@ -539,6 +560,47 @@
       "confidence": "high",
       "reviewStatus": "reviewed",
       "note": "北部九州の弥生環濠集落圏と、唐古・鍵／池上曽根／纒向を擁する畿内弥生中枢圏の広域比較。"
+    },
+    {
+      "id": "arch-nabatake-mikumo",
+      "subjectId": "place-nabatake",
+      "predicate": "connects_to",
+      "objectId": "place-mikumo-ihara",
+      "relationFamily": "route",
+      "nature": "reviewed-reference",
+      "viewpointIds": [
+        "yayoi-spatial-structure"
+      ],
+      "sourceIds": [
+        "bunkacho-iseki-db",
+        "gishi-wajinden-archaeology"
+      ],
+      "historicalTime": null,
+      "sourceTime": null,
+      "evidenceBasis": "unspecified",
+      "confidence": "high",
+      "reviewStatus": "reviewed",
+      "note": "唐津（松浦）沿岸の菜畑遺跡から糸島半島の伊都国中枢（三雲・井原遺跡群）へ東進する玄界灘沿岸ルート。"
+    },
+    {
+      "id": "arch-nabatake-itatuke",
+      "subjectId": "place-nabatake",
+      "predicate": "compares_with",
+      "objectId": "place-itatuke",
+      "relationFamily": "conceptual-comparison",
+      "nature": "reviewed-reference",
+      "viewpointIds": [
+        "yayoi-spatial-structure"
+      ],
+      "sourceIds": [
+        "bunkacho-iseki-db"
+      ],
+      "historicalTime": null,
+      "sourceTime": null,
+      "evidenceBasis": "unspecified",
+      "confidence": "high",
+      "reviewStatus": "reviewed",
+      "note": "山ノ寺式〜夜臼式の初期水田稲作遺跡（菜畑遺跡と板付遺跡）の比較。なお3世紀の『魏志倭人伝』末盧国とは年代差がある点を区別する。"
     }
   ],
   "presets": [
@@ -550,7 +612,8 @@
       "rootEntityIds": [
         "place-yoshinogari",
         "place-hiratsuka-kawazoe",
-        "place-sugu-okamoto"
+        "place-sugu-okamoto",
+        "place-nabatake"
       ],
       "relationFamilies": [
         "conceptual-comparison",
@@ -651,16 +714,18 @@
         {
           "id": "genkai-island-trade-route",
           "label": "玄界灘海運・一支国伊都国回廊",
-          "description": "魏志倭人伝に記された一支国（壱岐原の辻）から伊都国（糸島三雲）への対馬海峡・玄界灘渡海中継ルート。",
+          "description": "魏志倭人伝に記された一支国（壱岐原の辻）から松浦（唐津・菜畑）を経て伊都国（糸島三雲）へ至る対馬海峡・玄界灘渡海沿岸ルート。",
           "displayMode": "line",
           "contextEntityIds": [],
           "placeEntityIds": [
             "place-harunotsuji",
+            "place-nabatake",
             "place-mikumo-ihara"
           ],
           "pointFocusEntityIds": {},
           "assertionIds": [
-            "arch-mikumo-harunotsuji"
+            "arch-mikumo-harunotsuji",
+            "arch-nabatake-mikumo"
           ],
           "appearance": {
             "color": "#2563eb",
@@ -674,6 +739,10 @@
             "place-harunotsuji": {
               "question": "原の辻遺跡の現地において、玄界灘海運・一支国伊都国回廊に関連する地形的特徴や防衛・交通要衝としての痕跡をどのように確認できるか？",
               "reason": "壱岐（長崎県壱岐市芦辺町・石田町）。国特別史跡。『魏志倭人伝』に記された「一支国」の王都。日本最古の船着場跡や多重環濠、中国系土器・交易品が多数出土した海運拠点。であり、玄界灘海運・一支国伊都国回廊の空間配置を検証する上で欠かせない結節点であるため。"
+            },
+            "place-nabatake": {
+              "question": "菜畑遺跡・末盧館で確認される縄文晩期〜弥生前期の初期水田稲作定着は、3世紀末以降の久里双水古墳（末盧国期）や伊都国沿岸航路とどう時間的・空間的に接続するか？",
+              "reason": "唐津沿岸における日本最古級の初期水田稲作拠点であり、3世紀末盧国とは年代差を踏まえたうえで玄界灘沿岸の長期的な農耕・海運基盤を示すため。"
             },
             "place-mikumo-ihara": {
               "question": "豪華な副葬品や王邑の痕跡はどこに確認できるか？",

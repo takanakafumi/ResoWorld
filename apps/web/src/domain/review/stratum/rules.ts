@@ -338,7 +338,7 @@ export const STRATUM_EVIDENCE_RULES: Record<
       "山・地形",
       "海岸・景勝地",
     ],
-    archetypePatterns: [/磐座/, /神体山/, /孤島/, /環濠/, /弥生遺跡/, /海中/, /島嶼/, /王墓/, /墳墓/, /峠祭祀|境界祭祀|坂の神/],
+    archetypePatterns: [/磐座/, /神体山/, /孤島/, /環濠/, /弥生遺跡/, /海中(?:聖域|島嶼|鳥居|磐座)/, /島嶼/, /王墓/, /墳墓/, /峠祭祀|境界祭祀|坂の神/],
     claimEvidencePatterns: [
       ...L1_ARCHAEOLOGICAL_PATTERNS,
       ...L1_ANCIENT_TEXTUAL_PATTERNS,

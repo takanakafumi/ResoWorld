@@ -131,6 +131,14 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       locator: "宗像三柱姫大神・神功皇后三韓遠征祈願伝承・名島帆柱石（約3,500万年前珪化木・国天然記念物）・天正16年名島城築城移転",
       reviewStatus: "reviewed",
     },
+    {
+      id: "kakarashima-obiyaura-research-note",
+      kind: "research-publication",
+      title: "佐賀県立名護屋城博物館・唐津探索研究ノート（加唐島・オビヤ浦・武寧王461年出生伝承と神功皇后着帯伝承）",
+      publisher: "ResoWorld 探索記録（2026-12-12）・坪井洋文民俗調査（1952年）参照",
+      note: "『日本書紀』雄略天皇5年（461年）条の各羅嶋（加唐島）百済・武寧王出生記事、韓国公州市武寧王陵墓誌銘（523年没）、および1952年坪井洋文現地調査によるオビヤ浦・神功皇后着帯伝承の重層と史料批判的留意。",
+      reviewStatus: "reviewed",
+    },
   ],
   viewpoints: [
     {
@@ -453,6 +461,20 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
         "福岡県福岡市東区香椎。仲哀天皇の訶志比宮旧址と伝わり、神功皇后が神命を受けた沙庭斎場・棺掛椎の伝承を留める724年香椎廟造営以前の古宮地。",
       coordinates: { latitude: 33.6563, longitude: 130.4565 },
       primarySpotId: "spot-kashii-furumiya-shrine",
+    },
+    {
+      id: "kakarashima-obiyaura",
+      kind: "place",
+      label: "加唐島・オビヤ浦",
+      aliases: ["加唐島", "オビヤ浦", "各羅嶋", "オビヤガ浦"],
+      description:
+        "佐賀県唐津市鎮西町加唐島。『日本書紀』雄略天皇5年（461年）条で百済・武寧王（嶋君）が生誕した「各羅嶋」に比定されるとともに、1952年坪井洋文の民俗調査で神功皇后が懐妊中の腹帯を締めた「オビヤ浦」伝承が記録された玄界灘の離島。",
+      coordinates: { latitude: 33.600833, longitude: 129.856111 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "Wikipedia加唐島・GSI逆ジオコード確認 41202 佐賀県唐津市鎮西町加唐島",
+        verifiedAt: "2026-12-12",
+      },
     },
   ],
   assertions: [
@@ -915,6 +937,19 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "名島神社由緒・『名島神社之圖』における神功皇后の三韓遠征祈願・宗像三女神勧請、および海岸の帆柱石（約3,500万年前珪化木・国天然記念物）・繫岩・艫ノ石・妙見嶋伝承群。",
     },
+    {
+      id: "jingu-038",
+      subjectId: "jingu-kogo",
+      predicate: "associated_with",
+      objectId: "kakarashima-obiyaura",
+      relationFamily: "association",
+      nature: "reviewed-reference",
+      viewpointIds: ["jingu-chikushi-spatial-view"],
+      sourceIds: ["nihon-shoki-jingu", "kakarashima-obiyaura-research-note"],
+      confidence: "medium",
+      reviewStatus: "reviewed",
+      note: "1952年坪井洋文民俗調査で記録された加唐島オビヤ浦の神功皇后着帯伝承と、『日本書紀』雄略5年（461年）条の百済・武寧王出生伝承の同一島重層（口承の古代連続性・相互モデル関係は未確定として留保）。",
+    },
   ],
   presets: [
     {
@@ -946,6 +981,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
         "najima-jinja",
         "miyajidake-shrine",
         "onamuchi-shrine",
+        "kakarashima-obiyaura",
         "sumiyoshi-shrine-nagato",
         "mekari-shrine",
         "koso-hachimangu",
@@ -960,7 +996,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
           id: "jingu-chikushi-birth-corridor",
           label: "神功皇后・筑紫八幡誕生回廊",
           description:
-            "橿日宮（香椎宮・古宮大明神社）・香椎潟（御島神社・濱男神社）・名島神社での沙庭神託と三女神奉斎から、久山・山田邑斎宮と審神者神社・伊野天照皇大神宮、古賀・小山田斎宮と皇石宮、応神天皇御降誕地・宇美八幡宮、御胞衣を洗った奥宮・御胞衣ヶ浦、筥崎宮元宮の大分八幡宮、胞衣を納めた筥崎宮、渡海祈願の宮地嶽神社、戦勝祈願の大己貴神社を結ぶ筑紫の聖地回廊。",
+            "橿日宮（香椎宮・古宮大明神社）・香椎潟（御島神社・濱男神社）・名島神社での沙庭神託と三女神奉斎から、久山・山田邑斎宮と審神者神社・伊野天照皇大神宮、古賀・小山田斎宮と皇石宮、応神天皇御降誕地・宇美八幡宮、御胞衣を洗った奥宮・御胞衣ヶ浦、筥崎宮元宮の大分八幡宮、胞衣を納めた筥崎宮、渡海祈願の宮地嶽神社、戦勝祈願の大己貴神社、さらに松浦沖の加唐島オビヤ浦伝承を結ぶ筑紫・玄界灘の聖地回廊。",
           displayMode: "focus-only",
           epistemicRole: "canonical_itinerary",
           contextEntityIds: ["chuai-tenno", "jingu-kogo", "ojin-tenno", "takenouchi-no-sukune", "nakatomi-ikatsuomi"],
@@ -981,6 +1017,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "najima-jinja",
             "miyajidake-shrine",
             "onamuchi-shrine",
+            "kakarashima-obiyaura",
           ],
           pointFocusEntityIds: {
             "kashii-gu": "kashii-gu",
@@ -999,6 +1036,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "najima-jinja": "najima-jinja",
             "miyajidake-shrine": "miyajidake-shrine",
             "onamuchi-shrine": "onamuchi-shrine",
+            "kakarashima-obiyaura": "kakarashima-obiyaura",
           },
           assertionIds: [
             "jingu-007",
@@ -1018,6 +1056,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "jingu-035",
             "jingu-036",
             "jingu-037",
+            "jingu-038",
             "jingu-009",
             "jingu-010",
             "jingu-011",
@@ -1071,6 +1110,10 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "miyajidake-shrine": {
               question: "玄界灘の夕陽に向かって真っ直ぐ伸びる『光の道』と国宝巨石古墳を持つ宮地嶽神社は、神功皇后の渡海祈願とどう結びついているか？",
               reason: "息長帯比売命（神功皇后）を主祭神とし、渡海に先立ち宮地岳山頂より祈願した伝承を持つ。日本最大級の横穴式石室古墳を有する古代聖地。",
+            },
+            "kakarashima-obiyaura": {
+              question: "『日本書紀』461年各羅嶋（武寧王出生伝承）と1952年坪井洋文民俗調査（神功皇后オビヤ浦着帯伝承）が加唐島の同一海岸に重なる背景には、どのような渡海・産育地形と後世口承形成があるか？",
+              reason: "王族女性の懐妊・渡海・出産という2つの伝承が加唐島に並存しており、口承形成と松浦海上ルートの実態を現地で比較検証するため。",
             },
           },
         },

@@ -442,6 +442,28 @@
       "observedAt": "2026-12-05",
       "documentedAt": "2026-12-05",
       "dateStatus": "known"
+    },
+    {
+      "id": "document-67c3a6a53d80335b",
+      "title": "2026年12月12日 唐津・呼子・名護屋探索記録 ― 海上交通、古代の王族伝承、戦国の軍事拠点をたどる ―",
+      "path": "旅行記/唐津・呼子・名護屋探索記録_2026-12-12.md",
+      "sha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+      "authorType": "user-authored",
+      "privacy": "private",
+      "observedAt": "2026-12-12",
+      "documentedAt": "2026-12-12",
+      "dateStatus": "known"
+    },
+    {
+      "id": "document-57fb407216e04fde",
+      "title": "2026年12月12日 唐津・呼子・名護屋探索記録（ファクト整理・史料検証補遺）",
+      "path": "旅行記/唐津・呼子・名護屋探索記録_ファクト補遺_2026-12-12.md",
+      "sha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+      "authorType": "user-authored",
+      "privacy": "private",
+      "observedAt": "2026-12-12",
+      "documentedAt": "2026-12-12",
+      "dateStatus": "known"
     }
   ],
   "sources": [],
@@ -62642,6 +62664,1630 @@
         }
       ],
       "createdAt": "2026-12-05T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-nabatake-01",
+      "statement": "菜畑遺跡は日本列島における初期の水田稲作を考える上で重要な遺跡であり、末盧館の展示は稲作の伝来・農耕技術・生活の変化に重点が置かれていた。",
+      "subject": {
+        "id": "spot-nabatake-matsurokan",
+        "name": "菜畑遺跡・末盧館",
+        "type": "Place"
+      },
+      "predicate": "preserves_evidence_of",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "初期水田稲作遺構",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "縄文晩期〜弥生時代",
+        "startYear": -500,
+        "endYear": 100,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nabatake-matsurokan",
+          "name": "菜畑遺跡・末盧館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 37,
+            "endLine": 39,
+            "quote": "菜畑遺跡は、日本列島における初期の水田稲作を考えるうえで重要な遺跡。\n\n展示は稲作の伝来・農耕技術・生活の変化に重点が置かれていた。",
+            "passageSha256": "9b279bfada150f1cd648a433c98f6c0715d930cb4904f739055d2485094c620d"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-nabatake-02",
+      "statement": "『魏志倭人伝』の「末盧国」の政治構造そのものへの展示の踏み込みは限定的だった一方、稲作の伝来と定着が北部九州の社会構造を変えていく重要な基盤であったことを確認した。",
+      "subject": {
+        "id": "spot-nabatake-matsurokan",
+        "name": "菜畑遺跡・末盧館",
+        "type": "Place"
+      },
+      "predicate": "illuminates_historical_context",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "末盧国前史と弥生稲作基盤",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "縄文晩期〜弥生時代（初期農耕定着期）",
+        "startYear": -500,
+        "endYear": 100,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nabatake-matsurokan",
+          "name": "菜畑遺跡・末盧館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 43,
+            "endLine": 49,
+            "quote": "今回期待していたのは、魏志倭人伝に登場する「末盧国」の政治的な姿や、邪馬台国との関係を考える手掛かりだった。\n\nしかし、展示の中心は稲作文化であり、末盧国の政治構造や当時の地域勢力については、期待したほど踏み込めなかった。\n\nこれは展示施設の性格によるものだろう。\n\n一方で、稲作の伝来と定着が、北部九州の社会構造を変えていく重要な基盤だったことは確認できた。",
+            "passageSha256": "4e6bd254cac0b30b71569dba9d753c0a8b5fa3e625542915504984912aff4b61"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-tajima-01",
+      "statement": "田島神社は海に向かう鳥居・石段・境内の森・自然石を備え、主祭神を「宗像三女神」の一括表記ではなく多紀理毘賣尊・市杵島比賣尊・市杵津姫尊と個別表記し、相殿に大山祇命・稚武王命を祀る（表記のみから起源・成立順序は断定せず）。",
+      "subject": {
+        "id": "spot-tajima-jinja-kabeshima",
+        "name": "田島神社",
+        "type": "Place"
+      },
+      "predicate": "enshrines_with_individual_naming",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "多紀理毘賣尊・市杵島比賣尊・市杵津姫尊",
+          "type": "Deity"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古代（平安前期・式内社確立期）",
+        "startYear": 806,
+        "endYear": 927,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-tajima-jinja-kabeshima",
+          "name": "田島神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 76,
+            "endLine": 94,
+            "quote": "海に向かう鳥居や石段、境内の森、巨岩・自然石など、神社の空間そのものに強い歴史性を感じた。\n\n### 祭神と古い社格\n\n主祭神として案内されていたのは、\n\n* 多紀理毘賣尊（田心姫尊）\n\n* 市杵島比賣尊\n\n* 市杵津姫尊（湍津姫尊）\n\n相殿には大山祇命・稚武王命などが祀られている。\n\n興味深かったのは、一般的な「宗像三女神」というまとめ方ではなく、個々の神名で表記されていたこと。\n\nこれは、単純に宗像信仰の地方展開と見るだけでなく、松浦地域の海上祭祀と、後に整理された神格体系との関係を考える余地がある。\n\nただし、祭神の表記だけから祭祀の起源や成立順序を確定することはできない。",
+            "passageSha256": "dbe2841891cef07a35691cc021c648ad9c76c1234923af72a88c1f261002c533"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-tajima-02",
+      "statement": "『新抄格勅符抄』大同元年（806年）牒「田嶋神十六戸 肥前国」、『日本三代実録』天安3年（859年）神階昇叙、『延喜式神名帳』肥前国唯一の名神大社として、古代国家祭祀制度の要衝に位置づけられていた。",
+      "subject": {
+        "id": "spot-tajima-jinja-kabeshima",
+        "name": "田島神社",
+        "type": "Place"
+      },
+      "predicate": "attested_in_classical_record",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "肥前国唯一の名神大社",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "平安時代前期（806年〜927年）",
+        "startYear": 806,
+        "endYear": 927,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-tajima-jinja-kabeshima",
+          "name": "田島神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 98,
+            "endLine": 104,
+            "quote": "* 『新抄格勅符抄』大同元年（806年）牒に「田嶋神十六戸 肥前国」。\n\n* 『日本三代実録』天安3年（859年）に神階昇叙の記事。\n\n* 『延喜式神名帳』では肥前国唯一の名神大社。\n\n田島神社が古代の国家祭祀制度の中でも重要な位置を占めていたことが分かる。",
+            "passageSha256": "bd60f1d12581163e1aa00df8211d1eec09361cc00aafffee80abc44a1126e615"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-tajima-03",
+      "statement": "境内の大型船碇石（蒙古軍船とは限定不可）、頼光鳥居（980年寄進説は年代疑問）、佐與姫神社（後世の望夫石伝承）、太閤祈念石とともに、文禄2年（1593年）豊臣秀吉による佐與姫社への加部島内百石寄進朱印状（武家・豊臣政権からの社領寄進）が現存し、名護屋城在陣と直結する。",
+      "subject": {
+        "id": "spot-tajima-jinja-kabeshima",
+        "name": "田島神社",
+        "type": "Place"
+      },
+      "predicate": "receives_patronage_seal",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "豊臣秀吉百石寄進朱印状（1593年）",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "安土桃山時代（1593年・豊臣秀吉朱印状）",
+        "startYear": 1593,
+        "endYear": 1593,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-tajima-jinja-kabeshima",
+          "name": "田島神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 108,
+            "endLine": 118,
+            "quote": "| 対象      | 見えてきたこと      | 注意点               |\n| ------- | ------------ | ----------------- |\n| 碇石      | 海上交通・大型船との関係 | 元寇船のものと限定できない     |\n| 頼光鳥居    | 古い鳥居の伝承      | 980年寄進説は年代的に疑問がある |\n| 佐與姫神社   | 望夫石・佐用姫伝承    | 風土記の原話とは異なる後世の展開  |\n| 太閤祈念石   | 秀吉在陣期の伝承     | 槍で割ったという話は伝承      |\n| 豊臣秀吉朱印状 | 1593年の社領寄進   | 現存する歴史資料          |\n\n特に、秀吉が1593年に佐與姫社へ加部島内の百石を寄進した朱印状が現存する点は重要。\n\n秀吉の名護屋城滞在と、田島神社の歴史が直接つながる。",
+            "passageSha256": "4db85914c7a461f2813c7a59c27c729f46df6817b02bf67bdeef59caab8ded53"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-tajima-04",
+      "statement": "海峡・海上交通の要衝に面する立地、海へ向かう鳥居・石段、背後の山や岩の自然地形、渡海伝承との結びつきという祭祀空間構成が関門海峡の和布刈神社と共鳴する（同一起源の断定ではなく北部九州海上祭祀の比較視点）。",
+      "subject": {
+        "id": "spot-tajima-jinja-kabeshima",
+        "name": "田島神社",
+        "type": "Place"
+      },
+      "predicate": "compares_spatial_layout_with",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "和布刈神社との海上祭祀構造比較",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古代〜中近世（海上祭祀空間比較）",
+        "startYear": 806,
+        "endYear": 1600,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-tajima-jinja-kabeshima",
+          "name": "田島神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 122,
+            "endLine": 132,
+            "quote": "以前訪れた和布刈神社との共通点も印象的だった。\n\n* 海峡・海上交通の要衝に面する。\n\n* 海へ向かう鳥居や石段がある。\n\n* 背後に山や岩などの自然地形がある。\n\n* 神功皇后などの渡海伝承と結びつく。\n\n同じ起源を持つとは言えないが、北部九州の海上祭祀を比較する視点として面白い。",
+            "passageSha256": "5f9e81f2e6791ce490cc0e24b390e2c51537f3fe6c833b6ca36088ce7611a8c1"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-yobuko-01",
+      "statement": "無人の呼子町観光物産館の展示資料により、8世紀前半『肥前国風土記』の大伴狭手彦と弟日姫子（鏡山での領巾振り・鏡山の神との異類婚姻譚）の原話が後世の悲恋物語と異なる第一層であることが整理されていた。",
+      "subject": {
+        "id": "spot-yobuko-tourism-hall",
+        "name": "呼子町観光物産館",
+        "type": "Place"
+      },
+      "predicate": "exhibits_textual_stratigraphy",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "『肥前国風土記』弟日姫子原話",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "奈良時代（8世紀前半・肥前国風土記）",
+        "startYear": 713,
+        "endYear": 740,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-yobuko-tourism-hall",
+          "name": "呼子町観光物産館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 146,
+            "endLine": 160,
+            "quote": "外観は非常に地味で、無人の施設だったが、内部の展示資料は充実していた。\n\n今回の探索を大きく広げた場所。\n\n### 佐用姫伝説の複数の層\n\n展示資料から、佐用姫伝説には複数の時代の物語が重なっていることが見えてきた。\n\n第一層：『肥前国風土記』の伝承\n\n8世紀前半に成立した『肥前国風土記』には、大伴狭手彦と弟日姫子（おとひひめこ）に関する話がある。\n\n展示では、狭手彦との別れ、鏡山での領巾振り、鏡山の神との異類婚姻譚などが紹介されていた。\n\nここで重要なのは、風土記の原話と、現在よく知られる佐用姫の悲恋物語が完全に同じではないこと。",
+            "passageSha256": "1cffdacc34852eeac56446724e721d4b4b40c3ce8c1a068695221eb681836e62"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-yobuko-02",
+      "statement": "佐用姫伝承は地域伝承（鏡山・松浦川佐用姫岩・衣干山・加部島石化伝承）を経て、中近世の『松浦佐用姫石魂録』『佐用姫岩由来記』・佐與姫神社望夫石信仰・秀吉社領寄進へと三層展開した（「さよ」語源説は確立しておらず要検証）。",
+      "subject": {
+        "id": "spot-yobuko-tourism-hall",
+        "name": "呼子町観光物産館",
+        "type": "Place"
+      },
+      "predicate": "exhibits_legend_evolution",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "佐用姫伝承の三層展開",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "中世〜近世（佐用姫伝承・文学展開）",
+        "startYear": 1593,
+        "endYear": 1850,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-yobuko-tourism-hall",
+          "name": "呼子町観光物産館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 162,
+            "endLine": 186,
+            "quote": "第二層：地域に広がった佐用姫伝説\n\n* 鏡山から飛び降りたという話。\n\n* 松浦川沿いの佐用姫岩に足跡を残したという話。\n\n* 衣干山で衣を乾かしたという話。\n\n* 加部島まで追いかけ、七日七晩泣いて石になったという話。\n\nこうした伝承は、風土記の原話に後世の望夫石説話などが重なって発展したものと考えられる。\n\n第三層：中世・近世の文学と信仰\n\n* 『松浦佐用姫石魂録』\n\n* 『佐用姫岩由来記』\n\n* 田島神社の佐與姫神社と望夫石信仰\n\n* 豊臣秀吉の社領寄進\n\n伝承が文学作品や地域信仰として展開していった。\n\nなお、展示にあった「さよ」の語源を神に献上された人とする説明は、確立した語源説ではない。今後の検証対象として扱う。",
+            "passageSha256": "b2b7ca1585c54e5a155c2f6068a94db30944ff17d2bae34b35fa553cda8da449"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-yobuko-03",
+      "statement": "展示解説では加部島の瓢塚古墳（全長約18.5m・6世紀前半頃・須恵器・鉄器・玉類出土）が玄界灘を航行する船から見える高台に立地する首長墓と紹介されていた（航海権掌握や大伴狭手彦の渡海調整は仮説として分離）。",
+      "subject": {
+        "id": "spot-yobuko-tourism-hall",
+        "name": "呼子町観光物産館",
+        "type": "Place"
+      },
+      "predicate": "exhibits_archaeological_interpretation",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "瓢塚古墳の航海視認性仮説",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代後期（6世紀前半頃）",
+        "startYear": 500,
+        "endYear": 550,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-yobuko-tourism-hall",
+          "name": "呼子町観光物産館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 190,
+            "endLine": 208,
+            "quote": "今回、特に重要だったのが瓢塚古墳の解説。\n\n* 所在地：唐津市呼子町加部島\n\n* 全長：約18.5m\n\n* 前方後円墳\n\n* 築造時期：6世紀前半頃\n\n* 須恵器・鉄器・玉類などが出土\n\n* 玄界灘を航行する船から見える高台に立地\n\n展示では、加部島の首長墓であり、朝鮮半島との往来や航海権に関係した人物の墓だった可能性が提示されていた。\n\nただし、航海権の掌握や大伴狭手彦の渡海調整という具体的な役割は、現時点では仮説。\n\n古墳の規模・形状・年代・立地と、被葬者の具体的な政治的役割は分けて考える必要がある。",
+            "passageSha256": "841471c71b66b74d7ee90aa7b563d9e44bb399d951dac8661ca15d51ab8cccb4"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-hyotanzuka-01",
+      "statement": "牧場内のため墳丘へは近づけなかったが、海から見える見晴らしのよい高台に6世紀前半頃の古墳が築かれている立地を現地確認し、加部島首長層と海上交通・対外交流の関係を考察した（航海権の独占までは断定せず）。",
+      "subject": {
+        "id": "spot-hyotanzuka-kofun-kabeshima",
+        "name": "瓢塚古墳",
+        "type": "Place"
+      },
+      "predicate": "commands_maritime_visibility",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "玄界灘航路を望む6世紀首長墓立地",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代後期（6世紀前半頃）",
+        "startYear": 500,
+        "endYear": 550,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-hyotanzuka-kofun-kabeshima",
+          "name": "瓢塚古墳",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 214,
+            "endLine": 228,
+            "quote": "実際に現地を訪問。\n\n墳丘には近づけなかったが、海沿いの見晴らしのよい高台にあることはよく分かった。\n\n今回の現地観察で押さえておきたいのは、\n\n海から見える場所に、6世紀前半頃の前方後円墳が築かれている。\n\nという点。\n\n単に集落を見下ろす墓ではなく、海に向かって開かれた場所に築かれている。\n\nここから、加部島周辺の首長層が海上交通や対外交流と何らかの関係を持っていた可能性を考えることができる。\n\nただし、被葬者が航海権を独占していたとまでは言えない。",
+            "passageSha256": "6759efef81e0f1437b8abd69d234855dc8d212b4215cd4e2b8610b2de3050236"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-hyotanzuka-02",
+      "statement": "海に向かう祭祀空間（田島神社）と海を望む首長墓（瓢塚古墳）が同じ加部島に並存することから、海上交通と祭祀・首長層の関係から島を捉える視点を得た（同一勢力による運営とは断定せず）。",
+      "subject": {
+        "id": "spot-hyotanzuka-kofun-kabeshima",
+        "name": "瓢塚古墳",
+        "type": "Place"
+      },
+      "predicate": "forms_insular_maritime_pair_with",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "田島神社との島内祭祀・墳墓対置",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代後期（6世紀）",
+        "startYear": 500,
+        "endYear": 560,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-hyotanzuka-kofun-kabeshima",
+          "name": "瓢塚古墳",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 232,
+            "endLine": 238,
+            "quote": "ここで、田島神社と瓢塚古墳がつながる。\n\n* 田島神社：海に向かう祭祀空間。\n\n* 瓢塚古墳：海を望む首長墓。\n\n両者が同じ勢力によって運営されていたかは不明だが、加部島を海上交通と祭祀・首長層の関係から捉える視点が生まれた。",
+            "passageSha256": "aa319e556817c13d5a46f0404835373d723f8033a708ccd2593100886c0778d1"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-nagoya-museum-01",
+      "statement": "1993年開館・2025年3月常設展示室リニューアルの佐賀県立名護屋城博物館の東アジア交流史展示等を通じ、『日本書紀』雄略5年（461年）条の各羅嶋（加唐島）武寧王（嶋君／斯麻）出生伝承と、1971年韓国公州市武寧王陵墓誌銘（523年62歳没→461〜462年頃生）との年代整合（出生地記載なし）を整理した。",
+      "subject": {
+        "id": "spot-nagoya-castle-museum",
+        "name": "佐賀県立名護屋城博物館",
+        "type": "Place"
+      },
+      "predicate": "cross_checks_transmaritime_record",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "武寧王461年各羅嶋出生伝承",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代中期〜後期（461年〜523年）",
+        "startYear": 461,
+        "endYear": 523,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nagoya-castle-museum",
+          "name": "佐賀県立名護屋城博物館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 268,
+            "endLine": 282,
+            "quote": "『日本書紀』雄略天皇5年（461年）条には、百済王族の女性が妊娠中に倭へ向かう途中、筑紫の各羅嶋（かからのしま）で男児を出産したという話が記されている。\n\nこの各羅嶋が現在の加唐島とされる。\n\n生まれた子は「嶋君（斯麻）」と呼ばれ、百済へ送り返され、後の武寧王になったとされる。\n\n### 武寧王陵の墓誌銘との照合\n\n1971年に韓国・公州市で発見された武寧王陵の墓誌銘には、523年に62歳で亡くなったことが記されている。\n\nそこから推算される生年は461年または462年。\n\n『日本書紀』の461年出生記事と大きく矛盾しない。\n\nただし、墓誌銘には出生地が加唐島であるという記述はない。",
+            "passageSha256": "52ca816afc9f5b512e62942a3ec2a8c37bc1e9d232c7177d31f02748b4ee8741"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-nagoya-museum-02",
+      "statement": "加唐島「オビヤ浦」には1952年坪井洋文民俗調査で神功皇后が懐妊中の腹帯を締めた着帯伝承も記録されており、同じ島に王族女性の渡海・懐妊・出産伝承が重なる点に着目した（口承の古代連続性や相互モデル関係・地名由来は未確定）。",
+      "subject": {
+        "id": "spot-nagoya-castle-museum",
+        "name": "佐賀県立名護屋城博物館",
+        "type": "Place"
+      },
+      "predicate": "highlights_overlapping_royal_birth_legends",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "加唐島オビヤ浦の着帯伝承と武寧王伝承",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "近代民俗調査（1952年・坪井洋文調査）",
+        "startYear": 1952,
+        "endYear": 1952,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nagoya-castle-museum",
+          "name": "佐賀県立名護屋城博物館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 286,
+            "endLine": 315,
+            "quote": "今回、特に興味深かったのは、加唐島そのものに神功皇后の懐妊に関する伝承が残されていたこと。\n\n民俗学者・坪井洋文の1952年の現地調査記録によれば、加唐島には「オビヤ浦（オビヤガ浦）」という浜があり、\n\n神功皇后が新羅遠征の途中に立ち寄り、懐妊中の腹帯を締めた、あるいは着帯式を行ったという伝承が記録されている。\n\n二つの伝承を並べると、次のようになる。\n\n| 観点        | 武寧王       | 神功皇后・応神天皇     |\n| --------- | --------- | ------------- |\n| 母親        | 百済王族の女性   | 神功皇后          |\n| 渡海時の状況    | 妊娠中に倭へ向かう | 妊娠中に朝鮮半島へ出征   |\n| 出産・懐妊との関係 | 加唐島で出産    | 加唐島で着帯したという伝承 |\n| 関係する場所    | 加唐島       | 加唐島・オビヤ浦      |\n\nこれは単なる物語の類似ではない。\n\n同じ島に、王族女性の渡海・懐妊・出産に関する二つの伝承が集まっている。\n\nただし、神功皇后の着帯伝承は1952年の民俗調査で記録された口承であり、古代から連続していたことを証明するものではない。\n\nまた、武寧王の出生伝承と神功皇后伝承のどちらかが他方をモデルにした、あるいは同一の史実から分岐したと断定できる証拠もない。\n\n### オビヤ浦の地名\n\n「オビヤ」という名称が、産屋に由来するのか、帯のような地形に由来するのかという問題もある。\n\n地名そのものが伝承を生み出した可能性も考えられる。\n\n今回の発見は、北部九州の渡海伝承、出産儀礼、王族の移動、神功皇后伝承の関係を考えるうえで重要な研究テーマになった。",
+            "passageSha256": "87af234f49e0a18aa5aa80dfbce0dc789ef2211ae95ca4e888bcd2cf65f4dc70"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-nagoya-museum-03",
+      "statement": "佐賀県立名護屋城博物館は日本列島と朝鮮半島の通史的交流を扱う施設であり、復元「黄金の茶室」は豊臣秀吉が全国大名や海外使節に自らの権威を示す政治的演出装置としての名護屋城の性格を体現していた。",
+      "subject": {
+        "id": "spot-nagoya-castle-museum",
+        "name": "佐賀県立名護屋城博物館",
+        "type": "Place"
+      },
+      "predicate": "exhibits_political_staging",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "日朝交流史と黄金の茶室",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "安土桃山時代（1592年〜1598年）",
+        "startYear": 1592,
+        "endYear": 1598,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nagoya-castle-museum",
+          "name": "佐賀県立名護屋城博物館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 340,
+            "endLine": 372,
+            "quote": "当初は予定に入れていなかったが、立ち寄って正解だった施設。\n\n建物が立派で、展示内容も充実していた。\n\n1993年開館の施設だが、2025年3月に常設展示室の一部がリニューアルされている。\n\n### 博物館で考えたこと\n\nここは単なる名護屋城の資料館ではない。\n\n日本列島と朝鮮半島の交流史を扱う博物館であり、古代から近世までの関係を広い視野で捉えられる。\n\n今回の探索との接続は大きい。\n\n* 武寧王の出生伝承\n\n* 加唐島と朝鮮半島の関係\n\n* 大伴狭手彦の渡海\n\n* 田島神社の海上祭祀\n\n* 豊臣秀吉の朝鮮侵略\n\nこれらを東アジアの歴史の中に位置づけることができる。\n\n### 黄金の茶室\n\n特に印象に残ったのが黄金の茶室。\n\n秀吉の権力表現を、単なる豪華な道具ではなく、政治的な演出として考えることができた。\n\n名護屋城は軍事拠点であると同時に、秀吉が全国の大名や海外の使節に対して、自らの権威を示す政治空間でもあった。",
+            "passageSha256": "4b868364a6bb17da30ca80a58ede267502b7d7db0d17410aae2ad4998e426343"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-nagoya-ruins-01",
+      "statement": "名護屋城跡・天守台からの見晴らしにより築城立地の戦略性を実感した。1591年頃から築城され1592年文禄の役開戦に伴い戦国時代の代表的大名・武将と130以上の陣屋が集結し、秀吉自身が滞在指揮した全国規模の軍事・政治拠点となった。",
+      "subject": {
+        "id": "spot-nagoya-castle-ruins",
+        "name": "名護屋城跡・天守台",
+        "type": "Place"
+      },
+      "predicate": "served_as_expedition_headquarters",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "文禄・慶長の役総本営（130余陣屋集結）",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "安土桃山時代（1591年〜1598年・文禄・慶長の役）",
+        "startYear": 1591,
+        "endYear": 1598,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nagoya-castle-ruins",
+          "name": "名護屋城跡・天守台",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 401,
+            "endLine": 421,
+            "quote": "天守台跡に立つと、非常に見晴らしがよかった。\n\nここで、名護屋城がなぜこの場所に築かれたのかを実感できる。\n\n### 名護屋城の歴史的役割\n\n* 1591年頃から築城。\n\n* 1592年、文禄の役が始まる。\n\n* 全国から有力大名が集結。\n\n* 城の周辺には130以上の大名陣屋が築かれた。\n\n* 秀吉自身が滞在し、朝鮮半島への侵攻を指揮した。\n\n徳川家康、伊達政宗、前田利家、加藤清正、石田三成、毛利輝元、島津義弘など、戦国時代を代表する武将たちがこの地に集まった。\n\n唐津が昔から全国の中心地だったということではない。\n\n秀吉が朝鮮半島への侵攻を計画したことで、この地域が全国規模の軍事・政治拠点に変わったのである。",
+            "passageSha256": "da6d8e6a167f854f8cb4e3195be52dfc2151bf788d18cca7bc6afc65c41c2512"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-nagoya-ruins-02",
+      "statement": "豊臣政権軍は実戦経験・大名動員・鉄砲運用により初期に急速進軍したが、朝鮮水軍・各地の義兵・明軍の参戦により海上輸送・補給・占領地維持の限界に直面した。名護屋城は軍事力の頂点と限界および朝鮮側への甚大な侵略被害の両面を象徴する。",
+      "subject": {
+        "id": "spot-nagoya-castle-ruins",
+        "name": "名護屋城跡・天守台",
+        "type": "Place"
+      },
+      "predicate": "symbolizes_logistics_limit_and_invasion",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "海上補給の限界と朝鮮侵略戦争の視点",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "安土桃山時代（1592年〜1598年・文禄・慶長の役）",
+        "startYear": 1592,
+        "endYear": 1598,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nagoya-castle-ruins",
+          "name": "名護屋城跡・天守台",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 425,
+            "endLine": 449,
+            "quote": "展示を見て、日本軍が朝鮮半島の広い範囲に進出していたことに驚いた。\n\n開戦初期には、釜山から漢城（現在のソウル）、さらに北方へと急速に進軍した。\n\n背景には、\n\n* 戦国時代を通じて実戦経験を積んだ軍隊。\n\n* 全国の大名を動員できる豊臣政権の軍事力。\n\n* 鉄砲の普及と部隊運用。\n\n* 開戦初期の朝鮮側の防衛体制の混乱。\n\nなどがあった。\n\nしかし、その後は朝鮮水軍、各地の義兵、明軍の参戦によって戦況が変化する。\n\n日本軍は陸上で大きな戦闘能力を示した一方、海上輸送・補給・占領地の維持に苦しんだ。\n\n国内の戦争を勝ち抜く能力と、海を越えて他国を占領し続ける能力は別物だった。\n\n名護屋城は、日本の軍事力の頂点と、その限界の両方を象徴する場所でもある。\n\nなお、文禄・慶長の役は朝鮮半島への侵略戦争であり、朝鮮側の社会にも甚大な被害をもたらした。この視点を忘れずに見る必要がある。",
+            "passageSha256": "7c6baad896dfeb1fb7c4e866ed867485f64d0bc9abd1af33e7e2edca47247af8"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-hadomisaki-01",
+      "statement": "波戸岬の玄海海中展望塔へ海上桟橋を渡り、水深約7mの展望室から玄界灘の海中を観察。大量のチヌ（クロダイ）と少数のメジナ・ベラを確認した（構造物・給餌等の複合要因があり自然生息密度は断定せず）。",
+      "subject": {
+        "id": "spot-hadomisaki-undersea-tower",
+        "name": "波戸岬・玄海海中展望塔",
+        "type": "Place"
+      },
+      "predicate": "observes_marine_fauna",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "水深7m展望室でのチヌ・メジナ・ベラ観察",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-hadomisaki-undersea-tower",
+          "name": "波戸岬・玄海海中展望塔",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 475,
+            "endLine": 493,
+            "quote": "波戸岬にある海中展望塔へ。\n\n海上の桟橋を渡り、水深約7mの展望室から自然の海を観察した。\n\n### 実際に見た魚\n\n* チヌ（クロダイ）：大量\n\n* メジナ：少々\n\n* ベラ：少々\n\nチヌがかなり多く、餌付けされているような雰囲気があった。\n\n魚が人や展望塔の存在に慣れているようにも見えた。\n\nただし、魚の集まり方には、施設の構造物による影響、餌の供給、人の存在など複数の要因が考えられる。今回の観察だけで餌付けの有無や自然の生息密度は判断できない。\n\n今日一日、海を眺め、海上交通や渡海の歴史を考えてきたが、最後にその海の中を実際に見ることができた。",
+            "passageSha256": "006bd8cfe641345648512903321624b9e2d1e3a3f55fe74eb5e17df8b84387be"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-hadomisaki-02",
+      "statement": "波戸岬のサザエのつぼ焼き売店でサザエとイカを味わい、古代の海上交通・祭祀の思索から玄界灘の海中の生態・海の幸まで一日の探索を締めくくった（その後、鏡山温泉へ立ち寄り帰途）。",
+      "subject": {
+        "id": "spot-hadomisaki-undersea-tower",
+        "name": "波戸岬・玄海海中展望塔",
+        "type": "Place"
+      },
+      "predicate": "concludes_maritime_fieldwork_at",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "波戸岬サザエつぼ焼き売店・海域観察",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-hadomisaki-undersea-tower",
+          "name": "波戸岬・玄海海中展望塔",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-67c3a6a53d80335b",
+            "documentSha256": "67c3a6a53d80335b275fd3bf7c5ff5905d413d5980be5a47cde57c4e43e84ed1",
+            "startLine": 499,
+            "endLine": 507,
+            "quote": "最後は波戸岬のサザエのつぼ焼き売店へ。\n\nサザエとイカを注文。\n\n観光地のレストランとは違う、海辺の売店らしい雰囲気もよかった。\n\n今日の探索は、古代の海上交通や祭祀を考えるところから始まり、最後は玄界灘の魚を見て、海の幸を食べるところまでつながった。\n\nその後、鏡山温泉へ向かい、本日の探索を終了。",
+            "passageSha256": "6e8209d12e36955ec0975b5334da17b7c0464e7a161f24bd4de64b6c1a93d4d2"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-supp-nabatake-01",
+      "statement": "末盧館は縄文晩期後半（弥生早期）〜弥生中期の山ノ寺式水田遺構・農具・炭化米を展示し、3世紀の末盧国とは年代差がある。館内には桜馬場遺跡（平成19年度調査分）および久里双水古墳主体部の出土品が収蔵される。",
+      "subject": {
+        "id": "spot-nabatake-matsurokan",
+        "name": "菜畑遺跡・末盧館",
+        "type": "Place"
+      },
+      "predicate": "houses_regional_excavation_collections",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "菜畑水田展示と桜馬場・久里双水収蔵",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年現地確認（収蔵展示・年代差整理）",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nabatake-matsurokan",
+          "name": "菜畑遺跡・末盧館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-57fb407216e04fde",
+            "documentSha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+            "startLine": 4,
+            "endLine": 5,
+            "quote": "* 縄文時代晩期後半（弥生時代早期）〜弥生時代中期の水田遺構・稲作関連資料が展示の中心であり、『魏志倭人伝』の末盧国（3世紀）とは年代差があることを確認しました。\n * 館内には桜馬場遺跡（平成19年度調査分）および久里双水古墳主体部の出土品が収蔵されています。",
+            "passageSha256": "5bef3eddf1a79f33ff41f9c36635c43db4cc4e4cf97ca49561b99fffb9ad86df"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:30Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-supp-nabatake-02",
+      "statement": "菜畑遺跡では山ノ寺式〜弥生中期の水田遺構・農具・炭化米が確認される一方、弥生中期〜後期の王墓級資料（桜馬場遺跡1944年出土品・宇木汲田遺跡など）は佐賀県立博物館へ分散所蔵されている。",
+      "subject": {
+        "id": "spot-nabatake-matsurokan",
+        "name": "菜畑遺跡・末盧館",
+        "type": "Place"
+      },
+      "predicate": "records_dispersed_archive_status",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "桜馬場1944・宇木汲田の佐賀県立博物館所蔵",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年現地確認（所蔵分散整理）",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nabatake-matsurokan",
+          "name": "菜畑遺跡・末盧館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-57fb407216e04fde",
+            "documentSha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+            "startLine": 25,
+            "endLine": 27,
+            "quote": "* 縄文晩期〜弥生前期（菜畑遺跡）\n   * 確認された事実：山ノ寺式〜弥生中期の水田遺構・農具・炭化米。\n   * 留意点：3世紀の末盧国とは時代が異なり、弥生中期〜後期の王墓級資料（桜馬場遺跡1944年出土品、宇木汲田遺跡など）は佐賀県立博物館へ分散所蔵されています。",
+            "passageSha256": "8aeb606eaaa06360b3d046a6358a4555a8c225fd651a313d583c42cfe5f5db37"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:30Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-supp-tajima-01",
+      "statement": "加部島の田島神社は呼子港・名護屋港の防波堤となる海辺に鎮座し、海側から鳥居と石段が直接境内へ立ち上がる構造を持ち、佐與姫神社（床下の望夫石）・御崎神社（小鷹丸伝承）・力石・大閤祈念石等を現地で確認した。",
+      "subject": {
+        "id": "spot-tajima-jinja-kabeshima",
+        "name": "田島神社",
+        "type": "Place"
+      },
+      "predicate": "documents_precinct_shrines_and_layout",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "佐與姫神社・御崎神社・海側参道構造",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "安土桃山〜江戸時代（境内社殿・諸施設）",
+        "startYear": 1592,
+        "endYear": 1868,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-tajima-jinja-kabeshima",
+          "name": "田島神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-57fb407216e04fde",
+            "documentSha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+            "startLine": 6,
+            "endLine": 8,
+            "quote": "北上して最初に訪れた加部島の田島神社は、呼子港・名護屋港の防波堤となる海辺に鎮座し、海側から鳥居と石段が直接境内へ立ち上がる構造を持ちます。\n * 立地や海側の構造、背後の巨岩・社殿の雰囲気は、関門海峡に面する和布刈神社と共通する構成でした。\n * 境内の案内板およびパンフレットから、主祭神（宗像三女神）・相殿（大山祇命・稚武王命）の由緒、元寇の碇石、頼光鳥居、力石、大閤祈念石、佐與姫神社（床下の望夫石）、御崎神社（小鷹丸の伝承）を確認しました。",
+            "passageSha256": "118cf3a8409444510e8c210251a04e65050b609b9772684d2b4ed2908590120f"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:30Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-supp-tajima-02",
+      "statement": "田島神社は806年『新抄格勅符抄』神封16戸・859年『日本三代実録』神階昇叙・『延喜式神名帳』肥前国唯一の名神大社として一次史料で裏付けられる一方、738年大伴古麻呂神号授与・吉備真備の嵐逸話・古代伊勢神宮直接関係は直接データのない社伝・現代解説として峻別した。",
+      "subject": {
+        "id": "spot-tajima-jinja-kabeshima",
+        "name": "田島神社",
+        "type": "Place"
+      },
+      "predicate": "distinguishes_primary_records_from_later_tradition",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "一次史料層（806〜927年）と後世社伝の分離",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "平安時代前期（806年〜927年・一次史料検証）",
+        "startYear": 806,
+        "endYear": 927,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-tajima-jinja-kabeshima",
+          "name": "田島神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-57fb407216e04fde",
+            "documentSha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+            "startLine": 31,
+            "endLine": 33,
+            "quote": "* 古代律令期（海上祭祀の制度化）\n   * 確認された事実：田島神社の神封十六戸（『新抄格勅符抄』大同元年・806年）、神階昇叙（『日本三代実録』859年）、肥前国唯一の名神大社（『延喜式神名帳』）。\n   * 直接データがない点：天平10年（738年）の大伴古麻呂による神号授与、吉備真備の嵐の逸話、古代における伊勢神宮との直接関係（いずれも社伝・現代解説）。",
+            "passageSha256": "7f1e1f4eba6e259c8a0f34f048b690660c36c7b86f3e149a9ca4ee6126a75b5b"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:30Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-supp-tajima-03",
+      "statement": "加部島沖出土の中国系大型木造船碇石（3.2m・2.2m）は宋・元代貿易船を含み蒙古軍船とは断定不可。肥前鳥居（頼光鳥居）の建築史上の成立は16世紀後半〜17世紀初頭、佐用姫の望夫石石化伝説も中世以降成立であり、1593年秀吉朱印状および床下に自然石を覆う社殿構造を一次確認事実として切り分けた。",
+      "subject": {
+        "id": "spot-tajima-jinja-kabeshima",
+        "name": "田島神社",
+        "type": "Place"
+      },
+      "predicate": "dates_architectural_and_documentary_evidence",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "碇石・肥前鳥居（16〜17世紀）・1593年秀吉朱印状",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "戦国〜江戸初期（16世紀後半〜17世紀初頭）",
+        "startYear": 1550,
+        "endYear": 1620,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-tajima-jinja-kabeshima",
+          "name": "田島神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-57fb407216e04fde",
+            "documentSha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+            "startLine": 34,
+            "endLine": 36,
+            "quote": "* 中世〜戦国末期（対外航路と文禄の役）\n   * 確認された事実：加部島沖出土の中国系大型木造船の碇石（3.2m・2.2m）、名護屋城築城（1592年）、文禄2年（1593年）の豊臣秀吉による佐與姫社への百石寄進朱印状（田島神社蔵）、床下に自然石を覆う社殿構造。\n   * 留意点・伝承との区別：加部島沖の碇石を「元寇の蒙古軍船」と断定する直接データはありません（宋・元代の貿易船を含む）。また、肥前鳥居（頼光鳥居）の建築史上の成立は16世紀後半〜17世紀初頭であり、佐用姫の「望夫石」石化伝説も中世以降の成立とされます。",
+            "passageSha256": "01b50ece847cafe9307a05bfab35b59a16cc659bc452726cbea4156c0e8b772b"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:30Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-supp-yobuko-01",
+      "statement": "呼子町観光物産館では田島神社蔵の滝沢馬琴『松浦佐用姫石魂録』『佐用姫岩由来記』・文禄2年（1593年）秀吉朱印状の写真・解説とともに、『肥前国風土記』原話（鏡山山頂の池と蛇神・日下部氏の祖）と後世の石化伝説・御霊信仰が切り分けて整理されていた。",
+      "subject": {
+        "id": "spot-yobuko-tourism-hall",
+        "name": "呼子町観光物産館",
+        "type": "Place"
+      },
+      "predicate": "compares_fudoki_and_early_modern_texts",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "風土記原話と『石魂録』の層位整理",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古代〜近世（史料層比較展示）",
+        "startYear": 713,
+        "endYear": 1850,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-yobuko-tourism-hall",
+          "name": "呼子町観光物産館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-57fb407216e04fde",
+            "documentSha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+            "startLine": 9,
+            "endLine": 11,
+            "quote": "田島神社に隣接する呼子町観光物産館は、無人施設ながら田島神社所蔵の古文書や松浦佐用姫関連の解説パネルが充実していました。\n * 田島神社所蔵の『松浦佐用姫石魂録』（滝沢馬琴作）や『佐用姫岩由来記』、文禄2年（1593年）の豊臣秀吉朱印状の写真・解説が展示されていました。\n * 『肥前国風土記』の原話（鏡山山頂の池と蛇神の記述）と、後世の唐津地方における石化伝説・御霊信仰が切り分けて整理されていました。",
+            "passageSha256": "3bfad9a92099268eb68c131c2fcb67c980e05cfb730044b276b4a2f18452119d"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:30Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-supp-hyotanzuka-01",
+      "statement": "加部島東北部の標高24m台地東端・東側急崖で玄界灘に面する瓢塚古墳は、横穴式石室から須恵器・鉄器（鉄製の銛を含む）・玉類が出土した6世紀前半〜中頃の海洋性の高い古墳であり、県指定史跡解説（全長18.5m前方後円墳）と九州大学考古学研究室の再検討（円墳説）の両論がある。",
+      "subject": {
+        "id": "spot-hyotanzuka-kofun-kabeshima",
+        "name": "瓢塚古墳",
+        "type": "Place"
+      },
+      "predicate": "documents_tomb_typology_debate",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "横穴式石室・鉄製銛・前方後円墳説/円墳説",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代後期（6世紀前半〜中頃）",
+        "startYear": 500,
+        "endYear": 560,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-hyotanzuka-kofun-kabeshima",
+          "name": "瓢塚古墳",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-57fb407216e04fde",
+            "documentSha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+            "startLine": 12,
+            "endLine": 14,
+            "quote": "加部島東北部の標高24mの台地東端に位置する瓢塚古墳は、牧場敷地内のため墳丘への接近はできませんでしたが、東側が急崖で玄界灘に面する見晴らしのよい立地を確認しました。\n * 発掘調査では横穴式石室から須恵器・鉄器（鉄製の銛を含む）・玉類が出土しており、6世紀前半〜中頃の海洋性の高い古墳とされています。\n * 佐賀県指定史跡の解説では全長18.5mの前方後円墳とされていますが、九州大学考古学研究室の再検討では円墳とする見解も示されています。",
+            "passageSha256": "4e750895cde983b1a730c3a2cf4bb329e26abb36f315dba53a4d3022ff19f6ab"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:30Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-supp-nagoya-museum-01",
+      "statement": "1993年開館・2025年3月常設展示室全面リニューアルの佐賀県立名護屋城博物館の展示を通じ、加唐島・武寧王生誕伝承（461年）と神功皇后オビヤ浦着帯伝承の構造的重なりおよび5〜6世紀の日朝渡海史を整理した。",
+      "subject": {
+        "id": "spot-nagoya-castle-museum",
+        "name": "佐賀県立名護屋城博物館",
+        "type": "Place"
+      },
+      "predicate": "synthesizes_baekje_yamato_maritime_exhibit",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "5〜6世紀日朝渡海展示・武寧王生誕伝承",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代中期〜後期（5〜6世紀日朝往来展示）",
+        "startYear": 461,
+        "endYear": 537,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nagoya-castle-museum",
+          "name": "佐賀県立名護屋城博物館",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-57fb407216e04fde",
+            "documentSha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+            "startLine": 15,
+            "endLine": 16,
+            "quote": "1993年開館、2025年3月に常設展示室が全面リニューアルされた佐賀県立名護屋城博物館で、日本列島と朝鮮半島の交流史を確認しました。\n * 展示を通じて、加唐島における百済・武寧王の生誕伝承（『日本書紀』雄略天皇5年・461年条）を確認し、懐妊中の渡海と筑紫での出産という構造が神功皇后伝承（加唐島の「オビヤ浦」着帯伝承を含む）と重なる点を整理しました。",
+            "passageSha256": "f9cdecfb84b859ae9c2f17d95db3e6d7bfe9d1d5b365685681cfcdde1591c870"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:30Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-supp-nagoya-ruins-01",
+      "statement": "標高約89〜90mの本丸山頂にある名護屋城天守跡からは名護屋浦および加部島・加唐島方面を一望でき、発掘調査で16箇所の礎石と穴蔵石垣が確認され、現在は遺構保護盛土上に模擬石で基礎が復元表示されている。",
+      "subject": {
+        "id": "spot-nagoya-castle-ruins",
+        "name": "名護屋城跡・天守台",
+        "type": "Place"
+      },
+      "predicate": "documents_excavated_donjon_foundations",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "天守台16箇所礎石・穴蔵石垣遺構",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "安土桃山時代（1591年〜1598年・天守基礎遺構）",
+        "startYear": 1591,
+        "endYear": 1598,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-nagoya-castle-ruins",
+          "name": "名護屋城跡・天守台",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-57fb407216e04fde",
+            "documentSha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+            "startLine": 17,
+            "endLine": 18,
+            "quote": "標高約89〜90mの本丸山頂にある名護屋城 天守跡へ上がり、名護屋浦および加部島・加唐島方面への見晴らしを確認しました。\n * 発掘調査で16箇所の礎石や穴蔵の石垣が確認されており、現在は遺構保護の盛土上に模擬石で基礎が復元表示されています。",
+            "passageSha256": "d8008eaad1bb3ea9e6c943face65bdd6dfa6fd88a504ae8cd2ca3e9dd822b07a"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:30Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu-supp-hadomisaki-01",
+      "statement": "名護屋城跡から車で約6分の玄海海中展望塔（水深7m・海中窓24個・来館者向け給餌販売あり・周辺釣り禁止）でチヌ大量・メジナとベラ少数を観察後、波戸岬サザエのつぼ焼き売店新店でサザエとイカを味わい、鏡山温泉茶屋美人の湯で入浴して一日を終えた。",
+      "subject": {
+        "id": "spot-hadomisaki-undersea-tower",
+        "name": "波戸岬・玄海海中展望塔",
+        "type": "Place"
+      },
+      "predicate": "records_coastal_ecology_and_departure",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "水深7m海中窓24個・波戸岬売店・帰途",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-hadomisaki-undersea-tower",
+          "name": "波戸岬・玄海海中展望塔",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-57fb407216e04fde",
+            "documentSha256": "57fb407216e04fde1b0457381de010a8b5a093c1adcf7da1b7e26935e5674c52",
+            "startLine": 19,
+            "endLine": 22,
+            "quote": "名護屋城跡から車で約6分の玄海海中展望塔（水深7m・海中窓24個）に立ち寄り、自然の海中の魚を観察しました。\n * 現地ではチヌ（クロダイ）が大量に見られ、メジナとベラが少数確認できました（来館者向けのエサ販売があり、エリア内は釣り禁止）。\n展望塔のあと、波戸岬入口の波戸岬 サザエのつぼ焼き売店 新店でサザエとイカを注文して休憩しました。\n最後に鏡山温泉茶屋 美人の湯で入浴し、本日の探索を終了しました。",
+            "passageSha256": "6d2197280f6af9293cbd6cdfa1ea2e0eb269efa2a47500ed2f89d50a62389837"
+          }
+        }
+      ],
+      "createdAt": "2026-12-12T12:35:30Z"
     }
   ]
 }

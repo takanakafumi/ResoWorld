@@ -344,6 +344,16 @@ export function auditStratumGovernance(
         });
       }
     }
+    for (const pattern of animismRule.archetypePatterns) {
+      if (pattern.test("玄海海中展望塔") || pattern.test("海中公園")) {
+        unsafeRegexRuleViolations.push({
+          stratumCode: "animism",
+          field: "archetypePatterns",
+          patternSource: pattern.source,
+          reason: "現代の沿岸・観光施設名（「玄海海中展望塔」「海中公園」等）に誤一致する無境界の海中アーキタイプが含まれています",
+        });
+      }
+    }
   }
 
   const ancientStateRule = rules["ancient-state"];

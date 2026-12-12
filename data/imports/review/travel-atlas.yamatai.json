@@ -653,6 +653,26 @@
       "connectionIds": [
         "itinerary-fukuoka-east-hakata-bay-2026-12-05"
       ]
+    },
+    {
+      "id": "journey-karatsu-yobuko-nagoya-2026-12-12",
+      "label": "2026年12月12日 唐津・呼子・名護屋探索（菜畑遺跡・田島神社・呼子・瓢塚古墳・名護屋城・波戸岬）",
+      "documentIds": [
+        "document-67c3a6a53d80335b",
+        "document-57fb407216e04fde"
+      ],
+      "spotIds": [
+        "spot-nabatake-matsurokan",
+        "spot-tajima-jinja-kabeshima",
+        "spot-yobuko-tourism-hall",
+        "spot-hyotanzuka-kofun-kabeshima",
+        "spot-nagoya-castle-museum",
+        "spot-nagoya-castle-ruins",
+        "spot-hadomisaki-undersea-tower"
+      ],
+      "connectionIds": [
+        "itinerary-karatsu-yobuko-nagoya-2026-12-12"
+      ]
     }
   ],
   "spots": [
@@ -5520,6 +5540,160 @@
         "reference": "国土地理院ジオコーダ 福岡県福岡市東区名島一丁目２５番",
         "verifiedAt": "2026-12-05"
       }
+    },
+    {
+      "id": "spot-nabatake-matsurokan",
+      "name": "菜畑遺跡・末盧館",
+      "region": "唐津",
+      "kind": "遺跡・展示施設",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.448556,
+      "longitude": 129.957931,
+      "claimIds": [
+        "claim-karatsu-nabatake-01",
+        "claim-karatsu-nabatake-02",
+        "claim-karatsu-supp-nabatake-01",
+        "claim-karatsu-supp-nabatake-02"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "Wikipedia末盧館・GSI逆ジオコード確認 41202 佐賀県唐津市菜畑",
+        "verifiedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "spot-tajima-jinja-kabeshima",
+      "name": "田島神社",
+      "region": "唐津・呼子",
+      "kind": "大社",
+      "siteCategory": "shrine",
+      "latitude": 33.555833,
+      "longitude": 129.890556,
+      "claimIds": [
+        "claim-karatsu-tajima-01",
+        "claim-karatsu-tajima-02",
+        "claim-karatsu-tajima-03",
+        "claim-karatsu-tajima-04",
+        "claim-karatsu-supp-tajima-01",
+        "claim-karatsu-supp-tajima-02",
+        "claim-karatsu-supp-tajima-03"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "Wikipedia田島神社・GSI逆ジオコード確認 41202 佐賀県唐津市呼子町加部島",
+        "verifiedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "spot-yobuko-tourism-hall",
+      "name": "呼子町観光物産館",
+      "region": "唐津・呼子",
+      "kind": "資料館・観光物産館",
+      "siteCategory": "museum",
+      "latitude": 33.555026,
+      "longitude": 129.889616,
+      "claimIds": [
+        "claim-karatsu-yobuko-01",
+        "claim-karatsu-yobuko-02",
+        "claim-karatsu-yobuko-03",
+        "claim-karatsu-supp-yobuko-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "NAVITIME呼子観光物産館・GSI逆ジオコード確認 41202 佐賀県唐津市呼子町加部島",
+        "verifiedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "spot-hyotanzuka-kofun-kabeshima",
+      "name": "瓢塚古墳",
+      "region": "唐津・呼子",
+      "kind": "海人首長墓・古墳",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.565893,
+      "longitude": 129.879992,
+      "claimIds": [
+        "claim-karatsu-hyotanzuka-01",
+        "claim-karatsu-hyotanzuka-02",
+        "claim-karatsu-supp-hyotanzuka-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "NAVITIME杉ノ原放牧場・GSI逆ジオコード確認 41202 佐賀県唐津市呼子町加部島",
+        "verifiedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "spot-nagoya-castle-museum",
+      "name": "佐賀県立名護屋城博物館",
+      "region": "唐津・鎮西",
+      "kind": "博物館",
+      "siteCategory": "museum",
+      "latitude": 33.527694,
+      "longitude": 129.870392,
+      "claimIds": [
+        "claim-karatsu-nagoya-museum-01",
+        "claim-karatsu-nagoya-museum-02",
+        "claim-karatsu-nagoya-museum-03",
+        "claim-karatsu-supp-nagoya-museum-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "GSIジオコーダ・逆ジオコード確認 41202 佐賀県唐津市鎮西町名護屋（佐賀県立名護屋城博物館）",
+        "verifiedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "spot-nagoya-castle-ruins",
+      "name": "名護屋城跡・天守台",
+      "region": "唐津・鎮西",
+      "kind": "城跡・史跡",
+      "siteCategory": "historic_site",
+      "latitude": 33.530033,
+      "longitude": 129.869375,
+      "claimIds": [
+        "claim-karatsu-nagoya-ruins-01",
+        "claim-karatsu-nagoya-ruins-02",
+        "claim-karatsu-supp-nagoya-ruins-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "Wikipedia名護屋城・GSI逆ジオコード確認 41202 佐賀県唐津市鎮西町名護屋",
+        "verifiedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "spot-hadomisaki-undersea-tower",
+      "name": "波戸岬・玄海海中展望塔",
+      "region": "唐津・鎮西",
+      "kind": "海中展望施設・岬",
+      "siteCategory": "natural_landmark",
+      "latitude": 33.555974,
+      "longitude": 129.852225,
+      "claimIds": [
+        "claim-karatsu-hadomisaki-01",
+        "claim-karatsu-hadomisaki-02",
+        "claim-karatsu-supp-hadomisaki-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME・Wikipedia確認 唐津市鎮西町波戸1628-1 玄海海中展望塔（陸岸から86m桟橋沖合・波戸岬）",
+        "verifiedAt": "2026-12-12"
+      }
     }
   ],
   "connections": [
@@ -9980,6 +10154,76 @@
           ]
         }
       ]
+    },
+    {
+      "id": "itinerary-karatsu-yobuko-nagoya-2026-12-12",
+      "connectionKind": "itinerary",
+      "initialStatus": "confirmed",
+      "eyebrow": "2026-12-12 現地踏査",
+      "title": "唐津・呼子・名護屋 現地探索ルート（菜畑遺跡→田島神社→呼子→瓢塚古墳→名護屋城→波戸岬）",
+      "summary": "2026年12月12日に実施した唐津・東松浦半島・加部島フィールドワークの実際の訪問行程。菜畑遺跡・末盧館から加部島の田島神社・呼子町観光物産館・瓢塚古墳、鎮西町の佐賀県立名護屋城博物館・名護屋城跡・天守台、波戸岬・玄海海中展望塔へと玄界灘の海上交通と時代重層をたどった。",
+      "spotIds": [
+        "spot-nabatake-matsurokan",
+        "spot-tajima-jinja-kabeshima",
+        "spot-yobuko-tourism-hall",
+        "spot-hyotanzuka-kofun-kabeshima",
+        "spot-nagoya-castle-museum",
+        "spot-nagoya-castle-ruins",
+        "spot-hadomisaki-undersea-tower"
+      ],
+      "claimIds": [
+        "claim-karatsu-nabatake-01",
+        "claim-karatsu-tajima-01",
+        "claim-karatsu-yobuko-01",
+        "claim-karatsu-hyotanzuka-01",
+        "claim-karatsu-nagoya-museum-01",
+        "claim-karatsu-nagoya-ruins-01",
+        "claim-karatsu-hadomisaki-01"
+      ],
+      "concepts": [
+        "末盧国・菜畑遺跡",
+        "玄界灘海上祭祀",
+        "加部島首長墓",
+        "文禄・慶長の役",
+        "日朝交流史"
+      ],
+      "facets": [
+        {
+          "id": "itinerary",
+          "label": "現地訪問行程",
+          "weight": 4
+        }
+      ],
+      "lensId": "itinerary",
+      "topicId": null,
+      "displayMode": "line",
+      "eras": [
+        {
+          "id": "era-karatsu-yobuko-nagoya-2026-12-12",
+          "label": "2026-12-12 唐津・呼子・名護屋現地踏査",
+          "range": "2026-12-12",
+          "mapLabel": "唐津・呼子・名護屋 7地点実査ルート",
+          "mapLayer": "present",
+          "spotIds": [
+            "spot-nabatake-matsurokan",
+            "spot-tajima-jinja-kabeshima",
+            "spot-yobuko-tourism-hall",
+            "spot-hyotanzuka-kofun-kabeshima",
+            "spot-nagoya-castle-museum",
+            "spot-nagoya-castle-ruins",
+            "spot-hadomisaki-undersea-tower"
+          ],
+          "claimIds": [
+            "claim-karatsu-nabatake-01",
+            "claim-karatsu-tajima-01",
+            "claim-karatsu-yobuko-01",
+            "claim-karatsu-hyotanzuka-01",
+            "claim-karatsu-nagoya-museum-01",
+            "claim-karatsu-nagoya-ruins-01",
+            "claim-karatsu-hadomisaki-01"
+          ]
+        }
+      ]
     }
   ],
   "suggestions": [
@@ -10998,6 +11242,79 @@
       "connectionIds": [],
       "lensId": "people",
       "topicId": "ancient-chieftains-network",
+      "initialStatus": "suggested"
+    },
+    {
+      "id": "next-kuri-sozui-kofun",
+      "title": "久里双水古墳（末盧国期の実物前方後円墳と松浦川流域首長墓の検証）",
+      "targetName": "久里双水古墳",
+      "targetKind": "knowledge_unvisited",
+      "actionType": "field_visit",
+      "latitude": 33.396425,
+      "longitude": 129.986117,
+      "question": "全長108.5m・3世紀末〜4世紀初頭の久里双水古墳の立地は、末盧館に収蔵された主体部出土品（舶載盤龍鏡・末盧国最接年代）と松浦川水運上でどのように結びつくか？",
+      "missingInformation": "墳丘の地形立地・松浦川との位置関係・墳頂眺望の確認。",
+      "reason": "菜畑遺跡・末盧館（縄文晩期〜弥生中期）との年代差を補い、『魏志倭人伝』の末盧国に最も近接する実物遺構として比較する必要があるため。",
+      "expectedObservation": "松浦川を望む丘陵上の前方後円墳墳丘、主体部調査位置、周辺支石墓・弥生遺跡群との地形連携。",
+      "uncertainty": "末盧国首長系譜との直接継承関係は墳丘の立地実見と出土品報告（佐賀県文化財資料）を照合して検証する。",
+      "claimIds": [],
+      "anchorSpotIds": [
+        "spot-nabatake-matsurokan"
+      ],
+      "connectionIds": [],
+      "lensId": "route",
+      "topicId": "wajinden-route-comparison",
+      "initialStatus": "suggested"
+    },
+    {
+      "id": "next-kakarashima-obiyaura",
+      "title": "加唐島・オビヤ浦（武寧王461年出生伝承 × 神功皇后着帯伝承の交差海岸）",
+      "targetName": "加唐島・オビヤ浦",
+      "targetPlaceId": "kakarashima-obiyaura",
+      "targetKind": "knowledge_unvisited",
+      "actionType": "field_visit",
+      "latitude": 33.600833,
+      "longitude": 129.856111,
+      "question": "『日本書紀』461年各羅嶋・武寧王出生記事と1952年坪井洋文調査による神功皇后オビヤ浦着帯伝承は、加唐島のどの港湾地形・浜の空間構成と結びついているか？",
+      "missingInformation": "オビヤ浦の浜の地形・着岸条件・産屋伝承碑および瓢塚古墳・名護屋城からの視認方向の実地検証。",
+      "reason": "佐賀県立名護屋城博物館と瓢塚古墳から望んだ加唐島が、百済王族と神功皇后の二つの渡海懐妊・出産伝承が重なる重要離島拠点であるため。",
+      "expectedObservation": "オビヤ浦の地形（帯状砂浜/産屋窟伝承）・武寧王誕生碑・対馬暖流と壱岐方面の航路眺望。",
+      "uncertainty": "口承伝承の古層性・地名由来（産屋 vs 帯状地形）は現地地形観察と民俗資料を分けて評価する。",
+      "claimIds": [],
+      "anchorSpotIds": [
+        "spot-nagoya-castle-museum",
+        "spot-hyotanzuka-kofun-kabeshima"
+      ],
+      "connectionIds": [
+        "jingu-chikushi-birth-corridor"
+      ],
+      "lensId": "mythology",
+      "topicId": "jingu-kogo-legend-preset",
+      "initialStatus": "suggested"
+    },
+    {
+      "id": "next-kagamiyama-karatsu",
+      "title": "鏡山（領巾振山・『肥前国風土記』弟日姫子伝承の原舞台）",
+      "targetName": "鏡山（領巾振山）",
+      "targetKind": "knowledge_unvisited",
+      "actionType": "field_visit",
+      "latitude": 33.429167,
+      "longitude": 130.0225,
+      "question": "『肥前国風土記』に記された鏡山山頂の池・蛇神伝承と領巾振り舞台は、田島神社・佐與姫神社の望夫石伝説や唐津湾・玄界灘海上航路の眺望とどう分節されるか？",
+      "missingInformation": "鏡山山頂の領巾振山展望台からの唐津湾・加部島視認範囲と山頂池（鏡山神社周辺）の実地確認。",
+      "reason": "呼子町観光物産館で確認した『肥前国風土記』第一層（弟日姫子・蛇神）と加部島の後世展開（佐與姫神社望夫石）を現地地形で比較分離するため。",
+      "expectedObservation": "鏡山山頂の池・鏡山神社・領巾振伝説碑・玄界灘と加部島方面を一望する眺望線。",
+      "uncertainty": "後世の佐用姫悲恋伝説と8世紀前半の風土記原話の空間的切り分けを現地構造で確認する。",
+      "claimIds": [],
+      "anchorSpotIds": [
+        "spot-tajima-jinja-kabeshima",
+        "spot-yobuko-tourism-hall"
+      ],
+      "connectionIds": [
+        "marine-three-lineages-axis"
+      ],
+      "lensId": "mythology",
+      "topicId": "marine-deities-preset",
       "initialStatus": "suggested"
     }
   ]
