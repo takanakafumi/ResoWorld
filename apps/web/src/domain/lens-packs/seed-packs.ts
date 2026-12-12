@@ -787,9 +787,3 @@ export const religionRelationsPack = LensKnowledgePackSchema.parse({
     },
   ],
 });
-
-export const seedLensKnowledgePacks = [
-  japaneseMythologyPack,
-  wajindenRoutesPack,
-  religionRelationsPack,
-];

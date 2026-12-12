@@ -24,6 +24,7 @@ import {
   getSpotStratumDetailReport,
   resolveNonStratumReason,
 } from "@/domain/review/stratum-types";
+import { lensLayoutArchetypeLabels } from "@/domain/lens-packs/registry/types";
 import type { ReviewDataset } from "@/domain/review/types";
 import { ADR_ONTOLOGY_INDEX } from "./adr-index";
 import {
@@ -33,6 +34,7 @@ import {
   FORBIDDEN_CONFLATIONS,
   HISTORICAL_NATURE_TO_SPOT_EPISTEMIC_NATURE,
   LENS_ENTITY_KIND_TO_CLAIM_TYPE,
+  LENS_PERSPECTIVE_IDS,
   LENS_RELATION_FAMILY_TO_PRESENTATION,
   ORTHOGONAL_AXIS_SPECIFICATIONS,
   SANCTUARY_COMPLEXES,
@@ -306,5 +308,98 @@ describe("Domain Core Ontology Invariants (Ontology Lv.1 & Lv.2)", () => {
       { spotId: "spot-synthetic-invalid-cat", siteCategory: "not_a_category" },
     ]);
     expect(synthetic.sanctuaryComplexViolations.some((v) => v.kind === "dangling_spot_id")).toBe(true);
+  });
+
+  it("Invariant O9: Spec Hygiene & Doc-to-Code Parity across docs/README.md, ADR template, ontology.md, and axes", () => {
+    const docsDir = path.join(REPO_ROOT, "docs");
+    const readmePath = path.join(docsDir, "README.md");
+    const templatePath = path.join(DECISIONS_DIR, "_template.md");
+    const ontologyMdPath = path.join(docsDir, "ontology.md");
+
+    expect(fs.existsSync(readmePath), "Missing docs/README.md spec index").toBe(true);
+    expect(fs.existsSync(templatePath), "Missing docs/decisions/_template.md").toBe(true);
+
+    const templateContent = fs.readFileSync(templatePath, "utf8");
+    expect(templateContent).toContain("## Retires / Supersedes");
+    expect(templateContent).toContain("## CI Guard");
+
+    const readmeContent = fs.readFileSync(readmePath, "utf8");
+    const linkMatches = [...readmeContent.matchAll(/\[[^\]]+\]\(([^)#\s]+)(?:#[^)\s]*)?\)/g)];
+    expect(linkMatches.length).toBeGreaterThan(0);
+
+    const linkedResolvedPaths = new Set<string>();
+    for (const match of linkMatches) {
+      const target = match[1];
+      if (!target || target.startsWith("http://") || target.startsWith("https://")) continue;
+      const resolved = path.resolve(docsDir, target);
+      expect(fs.existsSync(resolved), `Broken relative link in docs/README.md: ${target}`).toBe(true);
+      linkedResolvedPaths.add(resolved);
+    }
+
+    const collectMarkdownFiles = (dir: string): string[] => {
+      const files: string[] = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (path.resolve(full) === path.resolve(DECISIONS_DIR)) continue;
+          files.push(...collectMarkdownFiles(full));
+        } else if (entry.name.endsWith(".md")) {
+          files.push(full);
+        }
+      }
+      return files;
+    };
+
+    const nonAdrDocs = collectMarkdownFiles(docsDir).filter(
+      (docPath) => path.resolve(docPath) !== path.resolve(readmePath),
+    );
+    const orphanDocs = nonAdrDocs.filter((docPath) => !linkedResolvedPaths.has(path.resolve(docPath)));
+    expect(
+      orphanDocs.map((docPath) => path.relative(REPO_ROOT, docPath)),
+      "All docs/*.md (outside docs/decisions/) must be indexed in docs/README.md",
+    ).toEqual([]);
+
+    const tier3Match = readmeContent.match(/## Tier 3:[^\n]*\n([\s\S]*?)(?:\n## |$)/);
+    expect(tier3Match, "docs/README.md must declare a ## Tier 3: section").not.toBeNull();
+    const tier3Links = [...tier3Match![1]!.matchAll(/\[[^\]]+\]\(([^)#\s]+\.md)(?:#[^)\s]*)?\)/g)].map(
+      (m) => m[1]!,
+    );
+    expect(tier3Links.length).toBeGreaterThanOrEqual(7);
+    for (const relTarget of tier3Links) {
+      const absTarget = path.resolve(docsDir, relTarget);
+      expect(fs.existsSync(absTarget), `Missing Tier 3 doc: ${relTarget}`).toBe(true);
+      const docContent = fs.readFileSync(absTarget, "utf8");
+      expect(
+        docContent,
+        `Tier 3 archive doc ${relTarget} must include "Document Status: Historical Archive" banner`,
+      ).toContain("Document Status: Historical Archive");
+    }
+
+    const perspectiveCount = LENS_PERSPECTIVE_IDS.length;
+    const archetypeCount = Object.keys(lensLayoutArchetypeLabels).length;
+    const latestAdrNum = Math.max(
+      ...ADR_ONTOLOGY_INDEX.map((entry) => Number.parseInt(entry.adrNumber.replace("ADR-", ""), 10)),
+    );
+    const latestAdrPadded = String(latestAdrNum).padStart(4, "0");
+
+    const ontologyMd = fs.readFileSync(ontologyMdPath, "utf8");
+    expect(ontologyMd).toContain(`${perspectiveCount}大LENS × ${archetypeCount}アーキタイプ`);
+    expect(ontologyMd).toContain(`0001–${latestAdrPadded}`);
+    expect(ontologyMd).not.toContain("6アーキタイプ");
+    expect(ontologyMd).not.toContain("6型");
+
+    const perspectiveAxis = ORTHOGONAL_AXIS_SPECIFICATIONS.find((axis) => axis.id === "lens-perspective");
+    const archetypeAxis = ORTHOGONAL_AXIS_SPECIFICATIONS.find((axis) => axis.id === "lens-archetype");
+    const horizontalLayer = CORE_ONTOLOGY_LAYERS.find((layer) => layer.id === "horizontal-lens");
+
+    expect(perspectiveAxis?.jaLabel).toContain(`${perspectiveCount}大LENS`);
+    expect(archetypeAxis?.jaLabel).toContain(`${archetypeCount}型`);
+    expect(archetypeAxis?.jaLabel).not.toContain("6型");
+    expect(archetypeAxis?.question).not.toContain("・地層");
+    expect(horizontalLayer?.jaLabel).toContain(`${perspectiveCount}大LENS & ${archetypeCount}アーキタイプ`);
+    expect(horizontalLayer?.summary).toContain(`${perspectiveCount}大観点`);
+    expect(horizontalLayer?.summary).toContain(`${archetypeCount}認知アーキタイプ`);
+    expect(horizontalLayer?.jaLabel).not.toContain("6アーキタイプ");
+    expect(horizontalLayer?.summary).not.toContain("6アーキタイプ");
   });
 });

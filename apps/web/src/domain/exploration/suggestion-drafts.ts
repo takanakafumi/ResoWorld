@@ -27,10 +27,6 @@ export const SuggestionDraftItemSchema = z.object({
 export const SuggestionDraftOutputSchema = z.object({
   suggestions: z.array(SuggestionDraftItemSchema).min(1).max(2),
 });
-export const SuggestionDraftJsonSchema = z.toJSONSchema(SuggestionDraftOutputSchema, {
-  target: "draft-7",
-  unrepresentable: "throw",
-});
 
 export type SuggestionDraftOutput = z.infer<typeof SuggestionDraftOutputSchema>;
 export const SuggestionDraftFileSchema = z.object({

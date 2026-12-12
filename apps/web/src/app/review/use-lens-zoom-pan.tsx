@@ -293,7 +293,7 @@ export function useLensZoomPan(options: UseLensZoomPanOptions = {}) {
       // Single pointer drag / pan
       const clientDx = e.clientX - dragStartRef.current.lastScreen.x;
       const clientDy = e.clientY - dragStartRef.current.lastScreen.y;
-      const dist = Math.hypot(clientDx, clientDy);
+      const { dist } = evaluateDragDelta({ dx: clientDx, dy: clientDy });
       dragStartRef.current.totalMoved += dist;
       dragStartRef.current.lastScreen = { x: e.clientX, y: e.clientY };
 

@@ -1,6 +1,9 @@
 # 古層祭祀景観 仕様案
 
-- Status: Active pilot
+> **Document Status: Historical Archive**  
+> 本ドキュメントは過去の PoC・検証・初期仕様の記録（参照専用）です。現行の正本仕様は [`AGENTS.md`](../AGENTS.md) / [`docs/ontology.md`](./ontology.md) / [`docs/README.md`](./README.md) を参照してください。
+
+- Status: Historical archive (superseded by ADR-0013 / ADR-0019 / ADR-0032)
 - Date: 2026-09-23
 - Scope: 宮島・弥山を起点とするパイロット設計
 

@@ -145,11 +145,4 @@ export function materializeJourneyRegistration(atlas: ReviewAtlas, draft: Journe
   return { ...atlas, journeys, spots: [...spotById.values()], connections: [...connectionById.values()] };
 }
 
-export function materializedSpotIds(draft: JourneyRegistrationDraft): string[] {
-  return draft.placeCandidates.flatMap((candidate) => {
-    const resolution = draft.placeResolutions[journeyPlaceCandidateKey(candidate)];
-    return resolution ? [spotId(candidate, resolution.selected.id)] : [];
-  });
-}
-
 export type MaterializedJourneySpot = ReviewAtlasSpot;

@@ -46,22 +46,6 @@ export function isMapVisitSpot(spot: Pick<ReviewAtlasSpot, "mapRole">) {
 }
 
 /**
- * 現地未訪問の探索候補地点（Candidate Spot）であるかを判定する。
- * 単一責任の原則: 未訪問候補地は mapRole === "candidate-place" のみとする。
- */
-export function isMapCandidateSpot(spot: Pick<ReviewAtlasSpot, "mapRole">) {
-  return spot.mapRole === "candidate-place";
-}
-
-/**
- * 地図上にピン（訪問ピンまたは候補ピン）として描画可能な地点であるかを判定する。
- * 行政区域や広域地域などの背景コンテキスト（area-context）は除外する。
- */
-export function isMapDisplayableSpot(spot: Pick<ReviewAtlasSpot, "mapRole">) {
-  return spot.mapRole === "visited-place" || spot.mapRole === "candidate-place" || !spot.mapRole;
-}
-
-/**
  * スポットの認識的歴史的性格（Epistemic Nature）
  */
 export type SpotEpistemicNature =

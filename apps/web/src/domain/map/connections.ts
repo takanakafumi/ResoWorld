@@ -353,46 +353,6 @@ export function projectKnowledgeMapConnections(
   });
 }
 
-export function projectSuggestionMapConnection(
-  suggestion: ReviewExplorationSuggestion,
-  spots: ReviewAtlasSpot[],
-): MapConnectionProjection | undefined {
-  const spotById = new Map(spots.map((spot) => [spot.id, spot]));
-  const points: MapConnectionProjection["points"] = suggestion.anchorSpotIds.flatMap((id) => {
-    const spot = spotById.get(id);
-    return spot ? [visitedPoint(spot)] : [];
-  });
-  points.push({
-    id: suggestion.id,
-    label: suggestion.targetName,
-    latitude: suggestion.latitude,
-    longitude: suggestion.longitude,
-    kind: "suggested",
-  });
-  if (points.length < 2) return undefined;
-
-  return {
-    id: `suggestion:${suggestion.id}`,
-    sourceId: suggestion.id,
-    title: suggestion.title,
-    summary: suggestion.reason,
-    displayMode: "line",
-    origin: "suggestion",
-    connectionKind: "suggestion",
-    selected: false,
-    emphasized: true,
-    points,
-    claimIds: suggestion.claimIds,
-    assertionIds: [],
-    sourceIds: [],
-    confidences: ["not-rated"],
-    relationFamilies: [],
-    reviewStatus: "derived",
-    lensId: suggestion.lensId,
-    lensRefs: [],
-  };
-}
-
 export type ConnectionPointClickTarget =
   | { kind: "lens-entity"; entityId: string }
   | { kind: "spot"; spotId: string }

@@ -1,5 +1,8 @@
 # Codex CLIによる公開情報調査
 
+> **Document Status: Historical Archive**  
+> 本ドキュメントは過去の PoC・検証・初期仕様の記録（参照専用）です。現行の正本仕様は [`AGENTS.md`](../AGENTS.md) / [`docs/ontology.md`](./ontology.md) / [`docs/README.md`](./README.md) を参照してください。
+
 ## 目的
 
 ResoWorldの「次に見る候補」を、OpenAI APIをアプリへ直接組み込まずに公開情報で補強するためのPoCです。ローカルにインストール済みのCodex CLIと、その既存ログイン情報を利用します。

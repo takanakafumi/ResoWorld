@@ -95,16 +95,6 @@ export function knowledgeMapConnectionsForLens(lensId: string, spots?: ReviewAtl
   return spots ? connections.filter((connection) => connectionTouchesSpots(connection, spots)) : connections;
 }
 
-export function knowledgeMapConnectionsForVisitedSpots(spots: ReviewAtlasSpot[]) {
-  const spotIds = new Set(spots.map((s) => s.id));
-  return registeredKnowledgeMapConnections.filter((connection) => (
-    connection.places.length >= 2 && connection.places.every((place) => {
-      const hasExplicitPrimarySpotInAtlas = Boolean(place.primarySpotId && spotIds.has(place.primarySpotId));
-      return spots.some((spot) => placeMatchesSpot(place, spot, { hasExplicitPrimarySpotInAtlas }));
-    })
-  ));
-}
-
 export type KnowledgeVisitFrontier = {
   placeId: string;
   label: string;

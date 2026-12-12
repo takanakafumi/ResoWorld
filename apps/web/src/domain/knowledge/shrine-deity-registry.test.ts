@@ -1,29 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
-  isShrineSpot,
   resolveSpotDeityContext,
   SHRINE_DEITY_REGISTRY,
 } from "./shrine-deity-registry";
 
 describe("shrine deity registry and spot resolver (ADR-0019)", () => {
-  describe("isShrineSpot guard", () => {
-    it("correctly identifies shrine spots", () => {
-      expect(isShrineSpot({ name: "筑紫神社", kind: "神社" })).toBe(true);
-      expect(isShrineSpot({ name: "宇佐神宮", kind: "神社・八幡信仰" })).toBe(true);
-      expect(isShrineSpot({ name: "宇美八幡宮", kind: "神社・祭祀" })).toBe(true);
-      expect(isShrineSpot({ name: "宗像大社 辺津宮", kind: "神社・祭祀" })).toBe(true);
-      expect(isShrineSpot({ name: "和田八幡宮（刻線の石）", kind: "神社・神仏習合" })).toBe(true);
-    });
-
-    it("correctly rejects non-shrine spots", () => {
-      expect(isShrineSpot({ name: "宮島口", kind: "station" })).toBe(false);
-      expect(isShrineSpot({ name: "九州歴史資料館", kind: "博物館" })).toBe(false);
-      expect(isShrineSpot({ name: "大野城跡", kind: "城跡" })).toBe(false);
-      expect(isShrineSpot({ name: "水城跡", kind: "史跡" })).toBe(false);
-      expect(isShrineSpot({ name: "岩戸山古墳", kind: "古墳" })).toBe(false);
-    });
-  });
-
   describe("resolveSpotDeityContext", () => {
     it("resolves Deep Stratigraphy profile for Chikushi Shrine with hasStratigraphyProfile = true", () => {
       const context = resolveSpotDeityContext({

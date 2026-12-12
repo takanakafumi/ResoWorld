@@ -1,5 +1,8 @@
 # Evidence Graph review workspace
 
+> **Document Status: Historical Archive**  
+> 本ドキュメントは過去の PoC・検証・初期仕様の記録（参照専用）です。現行の正本仕様は [`AGENTS.md`](../AGENTS.md) / [`docs/ontology.md`](./ontology.md) / [`docs/README.md`](./README.md) を参照してください。
+
 Issue #6 introduces a local working surface for validating the core ResoWorld
 experience: select a Relation, inspect the Claim that creates it, return to the
 supporting passage, and make a human review decision.

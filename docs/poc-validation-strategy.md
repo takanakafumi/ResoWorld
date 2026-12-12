@@ -1,5 +1,8 @@
 # ResoWorld PoC検証戦略
 
+> **Document Status: Historical Archive**  
+> 本ドキュメントは過去の PoC・検証・初期仕様の記録（参照専用）です。現行の正本仕様は [`AGENTS.md`](../AGENTS.md) / [`docs/ontology.md`](./ontology.md) / [`docs/README.md`](./README.md) を参照してください。
+
 ## 1. 目的
 
 PoCで検証する中心命題は次のとおりである。

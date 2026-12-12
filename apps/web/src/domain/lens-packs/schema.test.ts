@@ -3,9 +3,14 @@ import { describe, expect, it } from "vitest";
 import {
   japaneseMythologyPack,
   religionRelationsPack,
-  seedLensKnowledgePacks,
   wajindenRoutesPack,
 } from "./seed-packs";
+
+const seedPacks = [
+  japaneseMythologyPack,
+  wajindenRoutesPack,
+  religionRelationsPack,
+];
 import {
   LensAssertionSchema,
   LensEntitySchema,
@@ -112,7 +117,7 @@ describe("LensSourceSchema", () => {
 describe("LensKnowledgePackSchema", () => {
   it("accepts every seed knowledge pack", () => {
     expect(
-      seedLensKnowledgePacks.map((pack) =>
+      seedPacks.map((pack) =>
         LensKnowledgePackSchema.parse(pack),
       ),
     ).toHaveLength(3);
@@ -171,7 +176,7 @@ describe("LensKnowledgePackSchema", () => {
 
 describe("seed lens knowledge packs", () => {
   it("reviews only the first directly supported assertions", () => {
-    const reviewedIds = seedLensKnowledgePacks.flatMap((pack) =>
+    const reviewedIds = seedPacks.flatMap((pack) =>
       pack.assertions
         .filter((assertion) => assertion.reviewStatus === "reviewed")
         .map((assertion) => assertion.id),

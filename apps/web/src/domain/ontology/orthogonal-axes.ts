@@ -52,6 +52,9 @@ export const LENS_PERSPECTIVE_IDS: readonly LensPerspectiveId[] = [
   "people",
 ];
 
+const LENS_PERSPECTIVE_COUNT = LENS_PERSPECTIVE_IDS.length;
+const LENS_ARCHETYPE_COUNT = Object.keys(lensLayoutArchetypeLabels).length;
+
 export const TOPIC_SPATIAL_SCALES: readonly TopicSpatialScale[] = ["regional", "national"];
 
 export const ORTHOGONAL_AXIS_SPECIFICATIONS: readonly OrthogonalAxisSpecification[] = [
@@ -167,7 +170,7 @@ export const ORTHOGONAL_AXIS_SPECIFICATIONS: readonly OrthogonalAxisSpecificatio
   },
   {
     id: "lens-perspective",
-    jaLabel: "5大LENS観点",
+    jaLabel: `${LENS_PERSPECTIVE_COUNT}大LENS観点`,
     enLabel: "LensPerspectiveId",
     question: "どの意味領域（神話・信仰・移動・政治・人物）の切口で関係を読むか？",
     values: LENS_PERSPECTIVE_IDS,
@@ -177,9 +180,9 @@ export const ORTHOGONAL_AXIS_SPECIFICATIONS: readonly OrthogonalAxisSpecificatio
   },
   {
     id: "lens-archetype",
-    jaLabel: "認知アーキタイプ (6型)",
+    jaLabel: `認知アーキタイプ (${LENS_ARCHETYPE_COUNT}型)`,
     enLabel: "LensLayoutArchetype",
-    question: "知識構造をどの認知幾何（回廊・系譜・求心・陣営・対比・地層）で描画するか？",
+    question: "知識構造をどの認知幾何（回廊・系譜・求心・陣営・対比）で描画するか？",
     values: Object.keys(lensLayoutArchetypeLabels) as LensLayoutArchetype[],
     codeSymbol: "lensLayoutArchetypeLabels",
     sourceFile: "apps/web/src/domain/lens-packs/registry/types.ts",

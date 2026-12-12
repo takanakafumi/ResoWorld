@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  isMapCandidateSpot,
-  isMapDisplayableSpot,
   isMapVisitSpot,
   mapSpotPresentation,
   resolveSpotEpistemicNature,
@@ -35,19 +33,6 @@ describe("map spot presentation", () => {
     expect(isMapVisitSpot({ mapRole: "candidate-place" })).toBe(false);
     expect(isMapVisitSpot({ mapRole: "visited-place" })).toBe(true);
     expect(isMapVisitSpot({})).toBe(true);
-  });
-
-  it("identifies candidate spots correctly by mapRole only (Orthogonal Concerns)", () => {
-    expect(isMapCandidateSpot({ mapRole: "candidate-place" })).toBe(true);
-    expect(isMapCandidateSpot({ mapRole: "visited-place" })).toBe(false);
-    expect(isMapCandidateSpot({ mapRole: "area-context" })).toBe(false);
-  });
-
-  it("identifies displayable spots on the map", () => {
-    expect(isMapDisplayableSpot({ mapRole: "visited-place" })).toBe(true);
-    expect(isMapDisplayableSpot({ mapRole: "candidate-place" })).toBe(true);
-    expect(isMapDisplayableSpot({})).toBe(true);
-    expect(isMapDisplayableSpot({ mapRole: "area-context" })).toBe(false);
   });
 });
 
@@ -116,7 +101,7 @@ describe("Spot Epistemic Nature Resolution & Layer Filtering (Issue #36)", () =>
       positionStatus: "confirmed",
     };
     expect(resolveSpotEpistemicNature(okinoshima)).toBe("candidate_frontier");
-    expect(isMapCandidateSpot(okinoshima)).toBe(true);
+    expect(isMapVisitSpot(okinoshima)).toBe(false);
   });
 
   it("Invariant 3: Distinct classification between Modern Religious and Museum Archive", () => {
@@ -250,7 +235,7 @@ describe("Spot Epistemic Nature Resolution & Layer Filtering (Issue #36)", () =>
       positionStatus: "candidate",
     };
     expect(resolveSpotEpistemicNature(visitedPlaceWithCandidatePosition)).not.toBe("candidate_frontier");
-    expect(isMapCandidateSpot(visitedPlaceWithCandidatePosition)).toBe(false);
+    expect(isMapVisitSpot(visitedPlaceWithCandidatePosition)).toBe(true);
   });
 
   it("Invariant 8: Memorial halls (祈念館) are recognized as museum_archive (Issue #39)", () => {

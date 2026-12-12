@@ -3,50 +3,20 @@ import { describe, expect, it } from "vitest";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
 import { validClaimFixture } from "@/domain/knowledge/fixtures";
 
-import { resolveApplicableLensPresets, resolveLensEntityForSpot, resolveLensPresetForSpot, selectAvailableLensPreset } from "./preset-selection";
+import { resolveApplicableLensPresets, resolveLensEntityForSpot } from "./preset-selection";
 import { religionRelationsPack, wajindenRoutesPack } from "./seed-packs";
 
 function spot(name: string): ReviewAtlasSpot {
   return { id: `spot-${name}`, name, region: "地域", kind: "訪問地点", latitude: 0, longitude: 0, claimIds: [] };
 }
 
-describe("resolveLensPresetForSpot", () => {
-  it("opens the local shrine preset for a Yamatai shrine visit", () => {
-    expect(resolveLensPresetForSpot(religionRelationsPack, spot("筑紫神社"))).toEqual({
-      presetId: "archaic-local-shrines",
-      entityId: "chikushi-shrine",
-    });
-  });
-
-  it("resolves Yodohime Shrine into archaic-local-shrines", () => {
-    expect(resolveLensPresetForSpot(religionRelationsPack, spot("與止日女神社"))).toEqual({
-      presetId: "archaic-local-shrines",
-      entityId: "yodohime-jinja",
-    });
-  });
-
-  it("does not choose a preset for an unrelated broad place", () => {
-    expect(resolveLensPresetForSpot(religionRelationsPack, spot("福岡"))).toBeUndefined();
-  });
-
+describe("resolveLensEntityForSpot", () => {
   it("finds a visited archaeological entity inside the route preset", () => {
     expect(resolveLensEntityForSpot(
       wajindenRoutesPack,
       "wajinden-comparison",
       spot("伊都国歴史博物館"),
     )?.id).toBe("ito-history-museum");
-  });
-});
-
-describe("selectAvailableLensPreset", () => {
-  it("keeps a valid manual preset when map selection changes the automatic preset", () => {
-    const applicable = new Set(["wajinden-politics", "wajinden-comparison"]);
-    expect(selectAvailableLensPreset(applicable, "wajinden-politics", "wajinden-comparison", "wajinden-comparison")).toBe("wajinden-politics");
-  });
-
-  it("falls back when the manual preset leaves the exploration scope", () => {
-    const applicable = new Set(["wajinden-comparison"]);
-    expect(selectAvailableLensPreset(applicable, "wajinden-politics", "wajinden-comparison", "wajinden-comparison")).toBe("wajinden-comparison");
   });
 });
 describe("resolveApplicableLensPresets", () => {

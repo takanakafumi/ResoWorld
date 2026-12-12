@@ -11,7 +11,6 @@ import { PALEO_VIEWSHED_MANIFEST } from "@/domain/paleo-viewshed";
 import type { ReviewAtlasSpot, ReviewDataset } from "@/domain/review/types";
 import {
   TOPIC_VISUAL_DISCLAIMER,
-  hasTopicVisual,
   listRegisteredTopicVisuals,
   resolveTopicVisual,
 } from "./topic-visuals";
@@ -50,9 +49,9 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77
       for (const resolved of uiTopics) {
         visibleLensTopicIds.add(resolved.id);
         expect(
-          hasTopicVisual(resolved.id),
+          resolveTopicVisual(resolved.id),
           `UI-visible topic "${resolved.id}" in perspective "${perspectiveId}" must have a registered topic visual`,
-        ).toBe(true);
+        ).not.toBeNull();
       }
     }
 
@@ -66,7 +65,6 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77
         `Topic visual "${visual.topicId}" must be reachable in resolveLensTopics() across the 5 LENS perspectives`,
       ).toBe(true);
 
-      expect(hasTopicVisual(visual.topicId)).toBe(true);
       expect(resolveTopicVisual(visual.topicId)).toBe(visual);
       expect(visual.imageUrl).toMatch(
         new RegExp(`^/maps/topic-visuals/${visual.topicId}\\.webp$`),
@@ -96,7 +94,6 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77
 
     expect(resolveTopicVisual("toString")).toBeNull();
     expect(resolveTopicVisual("nonexistent-topic-id")).toBeNull();
-    expect(hasTopicVisual("nonexistent-topic-id")).toBe(false);
   });
 
   it("renders basePath-aware thumbnail trigger and lightbox in StructuralThesisBanner only for topics with visuals", () => {

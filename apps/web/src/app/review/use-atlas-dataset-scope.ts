@@ -11,7 +11,7 @@ import type {
 
 import { useConnectionStatuses, usePositionStatuses } from "./use-atlas-statuses";
 
-export function makeFallbackAtlas(dataset: ReviewDataset): ReviewAtlas {
+function makeFallbackAtlas(dataset: ReviewDataset): ReviewAtlas {
   return {
     title: `${dataset.documents.length}件の記録・位置未確認`,
     spots: [],

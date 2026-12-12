@@ -7,8 +7,6 @@ import {
 } from "@/domain/knowledge/stratigraphy-profiles";
 import {
   CHRONOLOGICAL_STRATA,
-  NON_PREHISTORIC_L1_KIND_BLOCK_TOKENS,
-  STRATUM_CALENDAR_YEAR_BOUNDS,
   STRATUM_EVIDENCE_RULES,
   buildClaimsByIdMap,
   getSpotStratumMemberships,
@@ -23,8 +21,6 @@ import {
 import type { ReviewAtlasSpot } from "./types";
 
 export {
-  NON_PREHISTORIC_L1_KIND_BLOCK_TOKENS,
-  STRATUM_CALENDAR_YEAR_BOUNDS,
   isCalendarTimeWithinStratumBounds,
   isNonPrehistoricSpotForL1Kind,
   isUmbrellaCrossSpotClaimForSpot,

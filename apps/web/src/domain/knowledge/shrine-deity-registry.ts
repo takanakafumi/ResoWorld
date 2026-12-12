@@ -438,35 +438,6 @@ function normalizeSpotName(value: string): string {
 }
 
 /**
- * スポットが神社・神宮・祭祀拠点であるかを判定する
- */
-export function isShrineSpot(spot: {
-  name: string;
-  kind?: string;
-}): boolean {
-  const kind = spot.kind ?? "";
-  if (
-    kind.includes("神社") ||
-    kind.includes("神宮") ||
-    kind.includes("大社") ||
-    kind.includes("八幡信仰") ||
-    kind.includes("海浜祭祀") ||
-    kind.includes("山岳祭祀")
-  ) {
-    return true;
-  }
-  const normalized = normalizeSpotName(spot.name);
-  return (
-    normalized.endsWith("神社") ||
-    normalized.endsWith("神宮") ||
-    normalized.endsWith("大社") ||
-    normalized.endsWith("八幡宮") ||
-    normalized.endsWith("宮") ||
-    normalized.endsWith("社")
-  );
-}
-
-/**
  * スポット情報および登録プロファイル・辞書から祭神・古層神格コンテキストを解決する
  *
  * 解決優先度:

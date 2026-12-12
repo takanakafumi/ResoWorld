@@ -79,11 +79,6 @@ export function resolveViewshedsForTopic(topicId: string): readonly TopicViewshe
   return getTopicViewshedsMap().get(topicId) ?? EMPTY_TOPIC_VIEWSHEDS;
 }
 
-/** O(1) 判定：指定 LENS TOPIC に紐づく 3D 古代視界が存在するか */
-export function hasViewshedForTopic(topicId: string): boolean {
-  return resolveViewshedsForTopic(topicId).length > 0;
-}
-
 /** 指定 LENS TOPIC の関連 3D 地点内に閉じた巡回（前へ／次へ／一覧）メタ情報を返す */
 export function resolveTopicViewshedTourNav(
   topicId: string,

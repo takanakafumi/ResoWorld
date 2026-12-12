@@ -1,58 +1,5 @@
 /* Colocated styles extracted from atlas.module.css for atlas-lenses.tsx (Issue #58) */
 
-.historicalLayer {
-  pointer-events: none;
-}
-
-.historicalLayer path,
-.historicalLayer circle {
-  fill: none;
-  opacity: .52;
-  stroke: var(--connection-color);
-  stroke-dasharray: 7 10;
-  stroke-width: 2;
-}
-
-.historicalLayer[data-layer="mythic"] circle {
-  fill: color-mix(in srgb, var(--connection-color) 9%, transparent);
-  filter: blur(1px);
-}
-
-.historicalLayer[data-layer="maritime"] path:first-child {
-  filter: blur(5px);
-  opacity: .34;
-  stroke-width: 28;
-}
-
-.historicalLayer[data-layer="religious"] circle {
-  fill: color-mix(in srgb, var(--connection-color) 6%, transparent);
-}
-
-.historicalLayer[data-layer="domain"] path:first-child {
-  fill: color-mix(in srgb, var(--connection-color) 8%, transparent);
-  stroke-dasharray: 4 6;
-}
-
-.historicalLayer[data-layer="modern"] path {
-  opacity: .32;
-  stroke-dasharray: 3 5;
-}
-
-.historicalLayer text {
-  fill: var(--connection-color);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .08em;
-}
-
-.historicalLayer .layerCaveat {
-  fill: var(--faint);
-  font-size: var(--font-minimum);
-  font-weight: 400;
-  letter-spacing: .12em;
-}
-
 .eraRail {
   align-items: stretch;
   background: rgba(6, 20, 20, .9);

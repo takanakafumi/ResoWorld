@@ -3,14 +3,13 @@ import { describe, expect, it } from "vitest";
 import { ishinFiguresPack } from "@/domain/lens-packs/ishin-figures-pack";
 import { projectLensMapPreset } from "@/domain/lens-packs/projection";
 import { wajindenRoutesPack } from "@/domain/lens-packs/seed-packs";
-import type { ReviewAtlasConnection, ReviewAtlasSpot, ReviewExplorationSuggestion } from "@/domain/review/types";
+import type { ReviewAtlasConnection, ReviewAtlasSpot } from "@/domain/review/types";
 
 import {
   type MapConnectionProjection,
   projectKnowledgeMapConnections,
   projectMapReferenceMarkers,
   projectReviewMapConnections,
-  projectSuggestionMapConnection,
   mapReferencePointKey,
   referencePointOverlapsVisitedSpot,
 } from "./connections";
@@ -150,28 +149,6 @@ describe("map connection projections", () => {
     expect(birthplacePoint?.kind).toBe("visited");
     expect(birthplacePoint?.latitude).toBe(34.415);
     expect(birthplacePoint?.longitude).toBe(131.395);
-  });
-
-  it("projects a suggestion through the same map contract", () => {
-    const suggestion = {
-      id: "next-a",
-      title: "次の候補",
-      targetName: "候補地",
-      actionType: "field_visit",
-      latitude: 4,
-      longitude: 4,
-      question: "問い",
-      missingInformation: "不足",
-      reason: "訪問記録から続くため",
-      expectedObservation: "観察",
-      uncertainty: "未確認",
-      claimIds: ["claim-a"],
-      anchorSpotIds: ["a"],
-      connectionIds: ["one"],
-      initialStatus: "suggested",
-    } satisfies ReviewExplorationSuggestion;
-
-    expect(projectSuggestionMapConnection(suggestion, spots)).toMatchObject({ id: "suggestion:next-a", sourceId: "next-a", origin: "suggestion", selected: false, emphasized: true, claimIds: ["claim-a"] });
   });
 
   it("uses a visited marker instead of placing a second Knowledge marker on the same place", () => {

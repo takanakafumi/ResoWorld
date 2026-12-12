@@ -5,27 +5,11 @@ import { lensEntityNamesMatch } from "./entity-identity";
 import { projectLensPreset } from "./projection";
 import type { LensKnowledgePack } from "./schema";
 
-export type SpotLensPresetSelection = {
-  presetId: string;
-  entityId: string;
-};
-
 export type ApplicableLensPreset = {
   presetId: string;
   claimIds: string[];
   spotIds: string[];
 };
-
-export function selectAvailableLensPreset(
-  applicablePresetIds: ReadonlySet<string>,
-  manualPresetId: string,
-  automaticPresetId: string,
-  fallbackPresetId: string,
-) {
-  if (manualPresetId && applicablePresetIds.has(manualPresetId)) return manualPresetId;
-  if (automaticPresetId && applicablePresetIds.has(automaticPresetId)) return automaticPresetId;
-  return fallbackPresetId;
-}
 
 export function resolveApplicableLensPresets(
   pack: LensKnowledgePack,
@@ -55,22 +39,4 @@ export function resolveLensEntityForSpot(
   return projection.nodes.find((entity) =>
     [entity.label, ...entity.aliases].some((name) => lensEntityNamesMatch(spot.name, name)),
   );
-}
-
-export function resolveLensPresetForSpot(
-  pack: LensKnowledgePack,
-  spot: ReviewAtlasSpot | undefined,
-): SpotLensPresetSelection | undefined {
-  if (!spot) return undefined;
-  const matchedEntityIds = new Set(pack.entities.filter((entity) =>
-    [entity.label, ...entity.aliases].some((name) => lensEntityNamesMatch(spot.name, name)),
-  ).map((entity) => entity.id));
-
-  if (matchedEntityIds.size === 0) return undefined;
-  for (const preset of pack.presets) {
-    const projection = projectLensPreset(pack, preset.id);
-    const entity = projection.nodes.find((node) => matchedEntityIds.has(node.id));
-    if (entity) return { presetId: preset.id, entityId: entity.id };
-  }
-  return undefined;
 }

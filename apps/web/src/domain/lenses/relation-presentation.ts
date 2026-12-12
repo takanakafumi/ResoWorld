@@ -191,26 +191,9 @@ export function getRelationMeta(predicate: string, relationFamily?: string): Rel
  * 宣言的トピック構造見取り図（Structural Thesis Dictionary）
  * 図を開いた瞬間に、何と何がどういう構造的結論を主張しているのかを1行で提示する。
  */
-import {
-  TOPIC_STRUCTURAL_GUIDES,
-  getTopicStructuralGuide,
-  type TopicStructuralGuide,
-} from "./structural-guides";
+import { getTopicStructuralThesis } from "./structural-guides";
 
-export {
-  TOPIC_STRUCTURAL_GUIDES,
-  getTopicStructuralGuide,
-  type TopicStructuralGuide,
-};
-
-export function getTopicStructuralThesis(topic: {
-  id: string;
-  label?: string;
-  description?: string;
-  archetypeLabel?: string;
-}): string {
-  return getTopicStructuralGuide(topic).thesis;
-}
+export { getTopicStructuralThesis };
 
 /**
  * Historical travel & transit segment notes connecting successive stations in route sequences.

@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { getKnowledgePack, shikinaishaChikuzenBuzenPack } from "./pack-loader";
+import {
+  ancientDefenseNetworkPack,
+  ancientHighwaysNetworkPack,
+  ichinomiyaWesternNetworkPack,
+  jinmuToseiNetworkPack,
+  shikinaishaChikuzenBuzenPack,
+  yayoiArchaeologyNetworkPack,
+} from "./pack-loader";
 import { projectLensMapPreset } from "./projection";
 import { LensKnowledgePackSchema } from "./schema";
 import { knowledgeVisitFrontierSuggestionsForVisitedSpots } from "../map/registry";
@@ -10,13 +17,8 @@ describe("pack-loader & shikinaisha pack", () => {
     expect(() => LensKnowledgePackSchema.parse(shikinaishaChikuzenBuzenPack)).not.toThrow();
     expect(shikinaishaChikuzenBuzenPack.id).toBe("shikinaisha-chikuzen-buzen");
     expect(shikinaishaChikuzenBuzenPack.entities.length).toBeGreaterThanOrEqual(10);
-  });
-
-  it("retrieves the pack via getKnowledgePack", () => {
-    const pack = getKnowledgePack("shikinaisha-chikuzen-buzen");
-    expect(pack).toBeDefined();
-    expect(pack?.presets).toHaveLength(1);
-    expect(pack?.presets[0]?.id).toBe("shikinaisha-network-preset");
+    expect(shikinaishaChikuzenBuzenPack.presets).toHaveLength(1);
+    expect(shikinaishaChikuzenBuzenPack.presets[0]?.id).toBe("shikinaisha-network-preset");
   });
 
   it("preserves explorationQuestions in mapConnection projection", () => {
@@ -56,19 +58,16 @@ describe("pack-loader & shikinaisha pack", () => {
     expect(shigaSuggestion?.question).toContain("志賀");
     expect(shigaSuggestion?.reason.length).toBeGreaterThan(15);
 
-    const shikinaishaPack = getKnowledgePack("shikinaisha-chikuzen-buzen");
-    const shikinaishaConns = projectLensMapPreset(shikinaishaPack!, "shikinaisha-network-preset");
+    const shikinaishaConns = projectLensMapPreset(shikinaishaChikuzenBuzenPack, "shikinaisha-network-preset");
     const shigaQ = shikinaishaConns.flatMap((c) => Object.values(c.explorationQuestions ?? {}));
     expect(shigaQ.some((q) => q.question.includes("志賀海神社"))).toBe(true);
     expect(shigaQ.some((q) => q.reason.includes("玄界灘・周防灘海上守護回廊"))).toBe(true);
   });
 
   it("validates and projects ancient defense network pack", () => {
-    const pack = getKnowledgePack("ancient-defense-network");
-    expect(pack).toBeDefined();
-    expect(() => LensKnowledgePackSchema.parse(pack)).not.toThrow();
+    expect(() => LensKnowledgePackSchema.parse(ancientDefenseNetworkPack)).not.toThrow();
 
-    const projected = projectLensMapPreset(pack!, "dazaifu-defense-preset");
+    const projected = projectLensMapPreset(ancientDefenseNetworkPack, "dazaifu-defense-preset");
     expect(projected.length).toBe(4);
 
     const dazaifuCore = projected.find((c) => c.id === "dazaifu-core-defense-network");
@@ -99,11 +98,9 @@ describe("pack-loader & shikinaisha pack", () => {
   });
 
   it("validates and projects western ichinomiya pack", () => {
-    const pack = getKnowledgePack("ichinomiya-western-network");
-    expect(pack).toBeDefined();
-    expect(() => LensKnowledgePackSchema.parse(pack)).not.toThrow();
+    expect(() => LensKnowledgePackSchema.parse(ichinomiyaWesternNetworkPack)).not.toThrow();
 
-    const projected = projectLensMapPreset(pack!, "ichinomiya-western-preset");
+    const projected = projectLensMapPreset(ichinomiyaWesternNetworkPack, "ichinomiya-western-preset");
     expect(projected.length).toBe(3);
 
     const kyushuCircuit = projected.find((c) => c.id === "kyushu-ichinomiya-circuit");
@@ -119,33 +116,10 @@ describe("pack-loader & shikinaisha pack", () => {
     expect(hakozakiQ?.reason).toBeDefined();
   });
 
-  it("validates and projects shoka sonjuku network pack", () => {
-    const pack = getKnowledgePack("shoka-sonjuku-network");
-    expect(pack).toBeDefined();
-    expect(() => LensKnowledgePackSchema.parse(pack)).not.toThrow();
-
-    const projected = projectLensMapPreset(pack!, "shoka-sonjuku-action-preset");
-    expect(projected.length).toBe(3);
-
-    const kaiten = projected.find((c) => c.id === "hagi-shimonoseki-kaiten-corridor");
-    expect(kaiten).toBeDefined();
-    expect(kaiten?.places.map((p) => p.label)).toContain("松下村塾");
-    expect(kaiten?.places.map((p) => p.label)).toContain("功山寺");
-    expect(kaiten?.places.map((p) => p.label)).toContain("東行庵");
-
-    // Check explorationQuestions
-    const kouzanjiQ = kaiten?.explorationQuestions?.["place-kouzanji"];
-    expect(kouzanjiQ).toBeDefined();
-    expect(kouzanjiQ?.question).toBeDefined();
-    expect(kouzanjiQ?.reason).toBeDefined();
-  });
-
   it("validates and projects ancient highways network pack", () => {
-    const pack = getKnowledgePack("ancient-highways-network");
-    expect(pack).toBeDefined();
-    expect(() => LensKnowledgePackSchema.parse(pack)).not.toThrow();
+    expect(() => LensKnowledgePackSchema.parse(ancientHighwaysNetworkPack)).not.toThrow();
 
-    const projected = projectLensMapPreset(pack!, "ancient-highways-preset");
+    const projected = projectLensMapPreset(ancientHighwaysNetworkPack, "ancient-highways-preset");
     expect(projected.length).toBeGreaterThanOrEqual(3);
 
     const saikaido = projected.find((c) => c.id === "saikaido-dazaifu-official-road");
@@ -166,11 +140,9 @@ describe("pack-loader & shikinaisha pack", () => {
   });
 
   it("validates and projects yayoi archaeology network pack", () => {
-    const pack = getKnowledgePack("yayoi-archaeology-network");
-    expect(pack).toBeDefined();
-    expect(() => LensKnowledgePackSchema.parse(pack)).not.toThrow();
+    expect(() => LensKnowledgePackSchema.parse(yayoiArchaeologyNetworkPack)).not.toThrow();
 
-    const projected = projectLensMapPreset(pack!, "yayoi-archaeology-preset");
+    const projected = projectLensMapPreset(yayoiArchaeologyNetworkPack, "yayoi-archaeology-preset");
     expect(projected.length).toBeGreaterThanOrEqual(4);
 
     const corridor = projected.find((c) => c.id === "chikugo-ariake-settlement-corridor");
@@ -189,11 +161,9 @@ describe("pack-loader & shikinaisha pack", () => {
   });
 
   it("validates and projects jinmu tosei network pack", () => {
-    const pack = getKnowledgePack("jinmu-tosei-network");
-    expect(pack).toBeDefined();
-    expect(() => LensKnowledgePackSchema.parse(pack)).not.toThrow();
+    expect(() => LensKnowledgePackSchema.parse(jinmuToseiNetworkPack)).not.toThrow();
 
-    const yamatoProjected = projectLensMapPreset(pack!, "jinmu-yamato-conquest-preset");
+    const yamatoProjected = projectLensMapPreset(jinmuToseiNetworkPack, "jinmu-yamato-conquest-preset");
     expect(yamatoProjected.length).toBe(3);
 
     const seaRoute = yamatoProjected.find((c) => c.id === "jinmu-setouchi-sea-route");

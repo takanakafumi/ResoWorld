@@ -400,10 +400,6 @@ export function resolveTopicVisual(topicId: string): LensTopicVisual | null {
   return TOPIC_VISUALS_BY_ID[topicId] ?? null;
 }
 
-export function hasTopicVisual(topicId: string): boolean {
-  return resolveTopicVisual(topicId) !== null;
-}
-
 export function listRegisteredTopicVisuals(): readonly LensTopicVisual[] {
   return Object.values(TOPIC_VISUALS_BY_ID);
 }

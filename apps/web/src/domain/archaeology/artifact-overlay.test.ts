@@ -5,7 +5,7 @@ import {
   JADE_AND_JASPER_OVERLAY,
   CINNABAR_RED_PIGMENTS_OVERLAY,
   KOFUN_TYPOLOGY_OVERLAY,
-  AVAILABLE_ARTIFACT_OVERLAYS,
+  ARCHAEOLOGICAL_OVERLAYS,
 } from "./artifact-data";
 import {
   calculateBubbleRadius,
@@ -13,11 +13,15 @@ import {
 } from "./artifact-projection";
 import { resolveSpotArtifactOverlays } from "./artifact-overlay-types";
 
+const ALL_ARTIFACT_OVERLAYS = Object.values(ARCHAEOLOGICAL_OVERLAYS).filter(
+  (overlay): overlay is NonNullable<typeof overlay> => overlay !== null,
+);
+
 describe("Archaeological Material Overlays (出土遺物・物質文化オーバーレイ)", () => {
   it("verifies integrity and unique IDs across all archaeological sites", () => {
     const allSiteIds = new Set<string>();
 
-    for (const overlay of AVAILABLE_ARTIFACT_OVERLAYS) {
+    for (const overlay of ALL_ARTIFACT_OVERLAYS) {
       expect(overlay.sites.length).toBeGreaterThan(0);
 
       for (const site of overlay.sites) {
@@ -296,7 +300,7 @@ describe("Archaeological Material Overlays (出土遺物・物質文化オーバ
   describe("Material Provenance & Supply Chain Invariants (産地・工房・流通経路不変条件)", () => {
     it("guarantees 100% of sites across all overlays declare valid material provenance (Zero-Stragglers)", () => {
       let siteCount = 0;
-      for (const overlay of AVAILABLE_ARTIFACT_OVERLAYS) {
+      for (const overlay of ALL_ARTIFACT_OVERLAYS) {
         expect(overlay.sites.length).toBeGreaterThan(0);
         for (const site of overlay.sites) {
           siteCount++;

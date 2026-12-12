@@ -1,7 +1,4 @@
-import {
-  ARCHAEOLOGICAL_OVERLAYS,
-  AVAILABLE_ARTIFACT_OVERLAYS,
-} from "./artifact-data";
+import { ARCHAEOLOGICAL_OVERLAYS } from "./artifact-data";
 import type {
   ArchaeologicalSite,
   ArtifactOverlayDefinition,
@@ -268,8 +265,4 @@ export function projectArtifactOverlay(
     originTrajectory,
     legend: extendedLegend,
   };
-}
-
-export function getAvailableArtifactOverlays(): ArtifactOverlayDefinition[] {
-  return AVAILABLE_ARTIFACT_OVERLAYS;
 }

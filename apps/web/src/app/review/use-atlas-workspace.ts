@@ -16,7 +16,7 @@ import type {
 } from "@/domain/review/types";
 
 import { dominantFacet, facetColor } from "./atlas-lenses";
-import { useAtlasDatasetScope, makeFallbackAtlas } from "./use-atlas-dataset-scope";
+import { useAtlasDatasetScope } from "./use-atlas-dataset-scope";
 import { useAtlasStratumState } from "./use-atlas-stratum-state";
 import {
   recognitionLensDefinitions,
@@ -26,7 +26,7 @@ import {
 import { useAtlasKnowledgeConnections } from "./use-atlas-knowledge-connections";
 import { useAtlasSuggestions } from "./use-atlas-suggestions";
 
-export { recognitionLensDefinitions, makeFallbackAtlas };
+export { recognitionLensDefinitions };
 export type { RecognitionLensDefinition };
 
 export type UseAtlasWorkspaceOptions = {

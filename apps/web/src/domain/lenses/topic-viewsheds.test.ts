@@ -4,7 +4,6 @@ import { registeredLensTopics } from "@/domain/lens-packs/knowledge-registry";
 import { projectLensPreset } from "@/domain/lens-packs/projection";
 import { resolveViewshedForSpot } from "@/domain/paleo-viewshed";
 import {
-  hasViewshedForTopic,
   resolveTopicViewshedTourNav,
   resolveViewshedsForTopic,
 } from "./topic-viewsheds";
@@ -17,7 +16,6 @@ describe("Topic ⇔ 3D Paleo Viewshed Declarative Resolver (Issue #64)", () => {
 
     for (const topic of registeredLensTopics) {
       const resolved = resolveViewshedsForTopic(topic.id);
-      expect(hasViewshedForTopic(topic.id)).toBe(resolved.length > 0);
       if (resolved.length === 0) continue;
 
       topicsWithViewshed++;
@@ -89,9 +87,7 @@ describe("Topic ⇔ 3D Paleo Viewshed Declarative Resolver (Issue #64)", () => {
     expect(hyuga.map((e) => e.spotId)).toContain("spot-entity-c7a88993fa1035fe5cf1");
 
     expect(resolveViewshedsForTopic("hagi-domain-politics")).toEqual([]);
-    expect(hasViewshedForTopic("hagi-domain-politics")).toBe(false);
     expect(resolveViewshedsForTopic("nonexistent-topic-id")).toEqual([]);
-    expect(hasViewshedForTopic("nonexistent-topic-id")).toBe(false);
   });
 
   it("T4: Topic-scoped 3D tour navigation wraps cleanly within the topic's spots and rejects foreign spots", () => {

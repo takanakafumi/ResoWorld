@@ -1,5 +1,8 @@
 # Issue #13 3D Map Spike: 国東半島・六郷満山 2D / 3D Terrain 比較検証結果（不採用）
 
+> **Document Status: Historical Archive**  
+> 本ドキュメントは過去の PoC・検証・初期仕様の記録（参照専用）です。現行の正本仕様は [`AGENTS.md`](../../AGENTS.md) / [`docs/ontology.md`](../ontology.md) / [`docs/README.md`](../README.md) を参照してください。
+
 - **Issue**: [#13 `[3D Map Spike] 国東の地形表現が再認識を高めるか検証する`](https://github.com/takanakafumi/ResoWorld/issues/13)
 - **検証コミット**: `e5a8c7f`（PoC 実装）→ 本コミットにて PoC コードを完全撤去し 2D 地図へ復帰
 - **結論**: **不採用（2D 地図＋既存 STRATIGRAPHY 表現を維持）**

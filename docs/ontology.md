@@ -3,7 +3,7 @@
 > **正本（Executable SSOT）**: [`apps/web/src/domain/ontology/core-ontology.ts`](../apps/web/src/domain/ontology/core-ontology.ts) / [`site-category.ts`](../apps/web/src/domain/ontology/site-category.ts) / [`sanctuary-complex.ts`](../apps/web/src/domain/ontology/sanctuary-complex.ts) / [`adr-index.ts`](../apps/web/src/domain/ontology/adr-index.ts) / [`ontology-audit.ts`](../apps/web/src/domain/ontology/ontology-audit.ts)  
 > **CI 検証**: [`apps/web/src/domain/ontology/ontology-invariants.test.ts`](../apps/web/src/domain/ontology/ontology-invariants.test.ts)
 
-本ドキュメントは、ResoWorld のコンセプト・データモデル・直交認識軸・全 ADR（0001–0030）・不変条件を **1 枚の軽量ドメインオントロジー（Lv.1）** として統合する索引・憲章である。RDF/OWL などの重量級セマンティックWeb基盤は採用せず、**TypeScript / Zod スキーマと CI 不変条件テストに直結した実行可能なオントロジー**として運用する。
+本ドキュメントは、ResoWorld のコンセプト・データモデル・直交認識軸・全 ADR（0001–0032）・不変条件を **1 枚の軽量ドメインオントロジー（Lv.1）** として統合する索引・憲章である。RDF/OWL などの重量級セマンティックWeb基盤は採用せず、**TypeScript / Zod スキーマと CI 不変条件テストに直結した実行可能なオントロジー**として運用する。
 
 ---
 
@@ -22,7 +22,7 @@ flowchart TB
 
   subgraph PROJ["派生投影レイヤー（Derived Projections — 事前実体化）"]
     L4["4. 垂直地層投影 (STRATUM L1–L5)<br/>1地点の足元に重なる時代堆積を証拠駆動で判定"]
-    L5["5. 水平観点投影 (5大LENS × 6アーキタイプ)<br/>神話・信仰・移動・政治・人物の観点網を投影"]
+    L5["5. 水平観点投影 (5大LENS × 5アーキタイプ)<br/>神話・信仰・移動・政治・人物の観点網を投影"]
   end
 
   L6["6. 空間投影・フロンティア (Atlas & Frontier)<br/>三空間双射バインド / ReviewAtlasConnection / 次の探索候補"]
@@ -116,7 +116,7 @@ ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）�
 ### Lv.1 導入時に即時検知・是正された構造不整合
 1. **原則⑯の用語ドリフト検知・解消**: `HISTORICAL_NATURE_META.B_BEDROCK_CANDIDATE` に残存していた旧表記「古層候補」を自動検知し、「古層伝承地」へ統一＋CI ガード化。
 2. **LENS 関係ラベルの英語フォールバック根絶**: `LensRelationFamily`（13種）と `relation-presentation.ts`（旧6種のみ分岐）の乖離により全 Pack Assertion の **45.9%（275/599件）** が生英語 `snake_case` で表示されていた問題を、オントロジー全射辞書接続により **0%（100% 日本語意味ラベル化）** へ改善。
-3. **ADR / 仕様ドキュメントの孤立・陳腐化ゼロ化**: 全 30 ADR とコード参照先ファイルの実在性を CI で機械検証可能化。
+3. **ADR / 仕様ドキュメントの孤立・陳腐化ゼロ化**: Lv.1導入当時の全 30 ADR とコード参照先ファイルの実在性を CI で機械検証可能化。
 
 ### Lv.2 導入（`SiteCategory` 9分類統制語彙）で検知・解消された実不具合
 113 種へ分散していた自由文字列 `ReviewAtlasSpot.kind` に対し、機械判定 SSOT として 9 分類の閉じた列挙型 [`SiteCategorySchema`](../apps/web/src/domain/ontology/site-category.ts) を導入し、全 210 スポットへ明示付与（100% カバレッジ・CI `Invariant O7` 強制）＋下流 4 モジュール（`spot-presentation.ts` / `stratum/eligibility.ts` / `entity-visit-state.ts` / `materialize-journey.ts` & `ingest-travelogue.ts`）を全面移行した。

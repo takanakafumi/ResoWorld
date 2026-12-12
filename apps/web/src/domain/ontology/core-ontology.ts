@@ -39,6 +39,11 @@ export {
   type SanctuaryMemberSpec,
   type SpotSanctuaryMembership,
 } from "./sanctuary-complex";
+import { lensLayoutArchetypeLabels } from "@/domain/lens-packs/registry/types";
+import { LENS_PERSPECTIVE_IDS } from "./orthogonal-axes";
+
+const LENS_PERSPECTIVE_COUNT = LENS_PERSPECTIVE_IDS.length;
+const LENS_ARCHETYPE_COUNT = Object.keys(lensLayoutArchetypeLabels).length;
 
 export type OntologyLayerId =
   | "experience-source"
@@ -121,10 +126,10 @@ export const CORE_ONTOLOGY_LAYERS: readonly OntologyLayerDefinition[] = [
   {
     id: "horizontal-lens",
     order: 5,
-    jaLabel: "水平観点投影 (5大LENS & 6アーキタイプ)",
+    jaLabel: `水平観点投影 (${LENS_PERSPECTIVE_COUNT}大LENS & ${LENS_ARCHETYPE_COUNT}アーキタイプ)`,
     enLabel: "Horizontal Thematic Lens Projection",
     role: "derived-projection",
-    summary: "5大観点（神話・信仰・移動・政治・人物）×6認知アーキタイプ×空間スケールで地点間の意味網を投影。",
+    summary: `${LENS_PERSPECTIVE_COUNT}大観点（神話・信仰・移動・政治・人物）×${LENS_ARCHETYPE_COUNT}認知アーキタイプ×空間スケールで地点間の意味網を投影。`,
   },
   {
     id: "frontier-projection",

@@ -227,9 +227,9 @@ describe("Architecture Invariant Guards (Veteran Engineering Standards)", () => 
           /expect\(\s*(?:registeredLensTopics(?:\.filter\([^)]*\))?|hubSpokeTopics|genealogyTopics|sequenceTopics|matrixTopics|factionTopics)(?:\.length)?\s*\)\.(?:toBe|toHaveLength)\(\s*\d+\s*\)/,
       },
       {
-        label: "exact length on AVAILABLE_ARTIFACT_OVERLAYS or total artifact siteCount",
+        label: "exact length on ARCHAEOLOGICAL_OVERLAYS / ALL_ARTIFACT_OVERLAYS or total artifact siteCount",
         regex:
-          /expect\(\s*(?:AVAILABLE_ARTIFACT_OVERLAYS(?:\.length)?|siteCount)\s*\)\.(?:toBe|toHaveLength)\(\s*\d+\s*\)/,
+          /expect\(\s*(?:(?:AVAILABLE_ARTIFACT_OVERLAYS|ALL_ARTIFACT_OVERLAYS|ARCHAEOLOGICAL_OVERLAYS)(?:\.length)?|siteCount)\s*\)\.(?:toBe|toHaveLength)\(\s*\d+\s*\)/,
       },
     ];
 

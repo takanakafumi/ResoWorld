@@ -1,5 +1,6 @@
 import { hasViewshedForSpot } from "@/domain/paleo-viewshed";
 import type { ReviewAtlasSpot, ReviewExplorationSuggestion } from "@/domain/review/types";
+import { haversineDistanceKm as haversineDistanceKmCoords } from "./coordinate-provenance";
 
 export type GeoCoordinate = {
   latitude: number;
@@ -27,12 +28,6 @@ export type FieldSearchResultItem = FieldSearchIndexItem & {
   distanceKm: number | null;
 };
 
-const EARTH_RADIUS_KM = 6371.0088;
-
-function toRadians(degrees: number): number {
-  return (degrees * Math.PI) / 180;
-}
-
 function normalizeForSearch(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("ja").trim();
 }
@@ -41,18 +36,7 @@ function normalizeForSearch(value: string): string {
  * 球面三角法（Haversine）による2点間の大円距離（km）。
  */
 export function haversineDistanceKm(a: GeoCoordinate, b: GeoCoordinate): number {
-  const dLat = toRadians(b.latitude - a.latitude);
-  const dLng = toRadians(b.longitude - a.longitude);
-  const lat1 = toRadians(a.latitude);
-  const lat2 = toRadians(b.latitude);
-
-  const sinHalfLat = Math.sin(dLat / 2);
-  const sinHalfLng = Math.sin(dLng / 2);
-  const h =
-    sinHalfLat * sinHalfLat +
-    Math.cos(lat1) * Math.cos(lat2) * sinHalfLng * sinHalfLng;
-  const clamped = Math.min(1, Math.max(0, h));
-  return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(clamped));
+  return haversineDistanceKmCoords(a.latitude, a.longitude, b.latitude, b.longitude);
 }
 
 /**

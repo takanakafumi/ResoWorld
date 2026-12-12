@@ -11,12 +11,5 @@ export const DataTransportPolicySchema = z.object({
   providerIds: z.array(z.string().trim().min(1)).default([]),
 });
 
-export const DEFAULT_DATA_TRANSPORT_POLICY = {
-  storage: "local",
-  analysis: "local",
-  contextScope: "minimum-brief",
-  providerIds: [],
-} as const;
-
 export type DataTransportPolicy = z.infer<typeof DataTransportPolicySchema>;
 

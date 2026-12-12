@@ -79,7 +79,7 @@ export function haversineDistanceKm(
   latB: number,
   lonB: number,
 ): number {
-  const earthRadiusKm = 6371;
+  const earthRadiusKm = 6371.0088;
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const dLat = toRad(latB - latA);
   const dLon = toRad(lonB - lonA);

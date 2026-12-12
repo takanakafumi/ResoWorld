@@ -1,27 +1,33 @@
 import { describe, expect, it } from "vitest";
 
-import { buildLensTimelineEntries } from "./assertion-presentation";
+import { lensHistoricalTimeLabel } from "./assertion-presentation";
 import { munakataOkinoshimaSacredLandscapePack } from "./munakata-okinoshima-pack";
 import { projectLensPreset } from "./projection";
 
 describe("munakataOkinoshimaSacredLandscapePack", () => {
   it("separates archaeological evidence from institutional history", () => {
-    const timelineAssertions = munakataOkinoshimaSacredLandscapePack.assertions.filter(
-      (assertion) => assertion.relationFamily !== "enshrinement" && assertion.relationFamily !== "association",
-    );
-    const entries = buildLensTimelineEntries(
-      timelineAssertions,
-      munakataOkinoshimaSacredLandscapePack.entities,
+    const timelineAssertions = munakataOkinoshimaSacredLandscapePack.assertions
+      .filter((assertion) => assertion.relationFamily !== "enshrinement" && assertion.relationFamily !== "association")
+      .slice()
+      .sort((a, b) => (a.sequence ?? Number.MAX_SAFE_INTEGER) - (b.sequence ?? Number.MAX_SAFE_INTEGER));
+    const timeLabels = [...new Set(
+      timelineAssertions.map((assertion) => lensHistoricalTimeLabel(assertion.historicalTime)),
+    )];
+    const entityById = new Map(
+      munakataOkinoshimaSacredLandscapePack.entities.map((entity) => [entity.id, entity]),
     );
 
-    expect(entries.map((entry) => entry.timeLabel)).toEqual([
+    expect(timeLabels).toEqual([
       "4世紀～9世紀末（約300–899年）",
       "4世紀後半以降（約350–899年）",
       "古墳時代を中心とする対外交流期（約350–599年）",
       "寛平6年（894年）",
       "昭和8年（1933年）",
     ]);
-    expect(entries[2].labels).toEqual(["ヤマト王権", "宗像氏"]);
+    expect([
+      entityById.get(timelineAssertions[2]!.subjectId)?.label,
+      entityById.get(timelineAssertions[2]!.objectId)?.label,
+    ]).toEqual(["ヤマト王権", "宗像氏"]);
     expect(new Set(timelineAssertions.map((assertion) => assertion.evidenceBasis))).toEqual(
       new Set(["modern-documentation", "institutional-tradition"]),
     );
