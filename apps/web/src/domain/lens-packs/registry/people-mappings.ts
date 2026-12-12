@@ -18,7 +18,6 @@ export const peoplePackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "patriot-alliance",
         spatialScale: "regional",
         archetype: "faction",
-        renderer: "pack-relationship",
         features: ["structural", "narrative"],
         scopeClusters: [
           {
@@ -95,7 +94,6 @@ export const peoplePackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "chieftain-alliance",
         spatialScale: "regional",
         archetype: "faction",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
         scopeClusters: [
           {
@@ -278,7 +276,6 @@ export const peoplePackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "genpei-clash",
         spatialScale: "regional",
         archetype: "faction",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
         scopeClusters: [
           {

@@ -48,7 +48,7 @@ describe("cross-topic-portals (ADR-0022)", () => {
     expect(usaPortals.length).toBeGreaterThanOrEqual(2);
 
     const topicIds = usaPortals.map((p) => p.topicId);
-    expect(topicIds).toContain("religion-syncretism");
+    expect(topicIds).toContain("usa-rokugo-syncretism-preset");
     expect(topicIds).toContain("ichinomiya-western-preset");
   });
 
@@ -90,9 +90,9 @@ describe("cross-topic-portals (ADR-0022)", () => {
     expect(kyuhakuTopicIds).toContain("prehistoric-supply-chain-preset");
   });
 
-  it("resolves working non-stratum LENS portals for Kunisaki, Chikushi archaic shrines, Ito-jo, and Early Modern Nagasaki spots (Issue #42)", async () => {
+  it("resolves working LENS portals for Kunisaki, Chikushi archaic shrines, Ito-jo, and Early Modern Nagasaki spots (Issue #42)", async () => {
     const { registeredLensTopics } = await import("./knowledge-registry");
-    const stratumTopicIds = new Set(registeredLensTopics.filter((t) => t.isStratum).map((t) => t.id));
+    const validTopicIds = new Set(registeredLensTopics.map((t) => t.id));
 
     const expectedPortals: Array<{ spotId: string; name: string; expectedTopicId: string }> = [
       { spotId: "futagoji", name: "両子寺", expectedTopicId: "usa-rokugo-syncretism-preset" },
@@ -112,17 +112,17 @@ describe("cross-topic-portals (ADR-0022)", () => {
       const topicIds = portals.map((p) => p.topicId);
       expect(topicIds, `${name} (${spotId}) should resolve portal ${expectedTopicId}`).toContain(expectedTopicId);
 
-      // Must include at least one navigable non-stratum LENS topic so STRATUM -> LENS jump never drops to fallback
-      const nonStratumPortals = portals.filter((p) => !stratumTopicIds.has(p.topicId));
-      expect(
-        nonStratumPortals.length,
-        `${name} (${spotId}) must have at least 1 clickable non-stratum LENS portal`,
-      ).toBeGreaterThanOrEqual(1);
+      // Every resolved portal must point to a valid canonical registered LENS topic
+      for (const portal of portals) {
+        expect(
+          validTopicIds.has(portal.topicId),
+          `${name} (${spotId}) portal "${portal.topicId}" must belong to registeredLensTopics`,
+        ).toBe(true);
+      }
     }
 
-    // Kunisaki also remains connected in religion-syncretism stratum
     expect(resolveCrossTopicPortals({ id: "futagoji", name: "両子寺" }).map((p) => p.topicId)).toContain(
-      "religion-syncretism",
+      "usa-rokugo-syncretism-preset",
     );
   });
 

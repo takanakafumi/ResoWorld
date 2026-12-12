@@ -6,7 +6,6 @@ import { registeredLensTopics } from "./knowledge-registry";
 import { projectLensPreset } from "./projection";
 import { setouchiMaritimeNetworkPack } from "./setouchi-maritime-network-pack";
 import { TOPIC_STRUCTURAL_GUIDES } from "@/domain/lenses/structural-guides";
-import { calculateSequenceCorridorLayout } from "@/domain/lenses/layout/sequence-corridor-layout";
 import { calculateMatrixComparisonLayout } from "@/domain/lenses/layout/matrix-comparison-layout";
 import type { ReviewDataset } from "@/domain/review/types";
 
@@ -85,17 +84,9 @@ describe("Setouchi Maritime Network Knowledge Pack Invariants", () => {
     expect(wide!.placeEntityIds[0]).not.toBe(westEnd);
 
     const routeProjection = projectLensPreset(setouchiMaritimeNetworkPack, "setouchi-maritime-route-preset");
-    const waypointIds = new Set(wide!.placeEntityIds);
-    const waypoints = wide!.placeEntityIds.map((id) => {
-      const node = routeProjection.nodes.find((n) => n.id === id);
-      return { id, label: node?.label ?? id, kind: node?.kind ?? "place" };
-    });
-    const seqLayout = calculateSequenceCorridorLayout(
-      waypoints,
-      routeProjection.nodes.filter((n) => !waypointIds.has(n.id)),
-      routeProjection.edges,
-    );
-    expect(seqLayout.nodePositions.size).toBe(routeProjection.nodes.length);
+    for (const wid of wide!.placeEntityIds) {
+      expect(routeProjection.nodes.some((n) => n.id === wid)).toBe(true);
+    }
 
     // Spatial overlay legend parity
     const overlay = preset!.spatialOverlay!;

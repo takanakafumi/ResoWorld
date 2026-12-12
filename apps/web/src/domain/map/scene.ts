@@ -271,7 +271,7 @@ export function projectMapScene({
   }
 
   // Collect unique geographic area zones (spatialGranularity === "area" with radiusKm)
-  // from both projected knowledge connections AND activeLensNodes (e.g., religion-syncretism's Kunisaki Peninsula).
+  // from both projected knowledge connections AND activeLensNodes (e.g., usa-rokugo-syncretism-preset's Kunisaki Peninsula).
   const areaZoneById = new Map<string, MapAreaZoneDescriptor>();
   for (const connection of knowledge) {
     const isConnActive = connection.selected;

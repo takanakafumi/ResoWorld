@@ -34,19 +34,19 @@ describe("All Lens Topics Integrity and Isolation Test", () => {
 
     const syncretism = religionConnections.find((c: any) => c.id === "shinbutsu-as-space");
     expect(syncretism).toBeDefined();
-    expect(syncretism.topicId).toBe("religion-syncretism");
+    expect(syncretism.topicId).toBe("usa-rokugo-syncretism-preset");
 
     const mountain = religionConnections.find((c: any) => c.id === "mountain-is-sanctuary");
     expect(mountain).toBeDefined();
-    expect(mountain.topicId).toBe("religion-syncretism");
+    expect(mountain.topicId).toBe("usa-rokugo-syncretism-preset");
 
     const ritualState = religionConnections.find((c: any) => c.id === "ritual-to-state");
     expect(ritualState).toBeDefined();
-    expect(ritualState.topicId).toBe("religion-syncretism");
+    expect(ritualState.topicId).toBe("munakata-three-shrines");
 
     const religionNet = religionConnections.find((c: any) => c.id === "religion-as-network");
     expect(religionNet).toBeDefined();
-    expect(religionNet.topicId).toBe("religion-syncretism");
+    expect(religionNet.topicId).toBe("usa-rokugo-syncretism-preset");
   });
 
   it("ensures no Buddhist/Syncretic connections leak into Mythology lens topics", () => {

@@ -53,7 +53,6 @@ describe("Workspace Stress & State Transition Invariants (Systematic Safety Nets
         claims,
         spots,
         selectedSpotId: spot.id,
-        includeUnvisited: true,
       });
       expect(topics.length).toBeGreaterThan(0);
 
@@ -225,7 +224,6 @@ describe("Workspace Stress & State Transition Invariants (Systematic Safety Nets
         perspectiveId: lens.id,
         claims,
         spots,
-        includeUnvisited: true,
       });
 
       for (const topic of topics) {

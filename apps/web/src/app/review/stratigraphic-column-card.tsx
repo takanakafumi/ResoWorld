@@ -25,7 +25,6 @@ const BASIS_KIND_LABELS: Record<string, { label: string; icon: string }> = {
   claim_observation: { label: "現地観察Claim", icon: "📖" },
   historical_source: { label: "由緒史料・記録", icon: "📜" },
   spot_kind: { label: "遺構形態・種別", icon: "⛩️" },
-  topic_link: { label: "探索トピック", icon: "🏷️" },
   known_tradition: { label: "公知由緒・伝統", icon: "🏛️" },
 };
 

@@ -21,7 +21,6 @@ export const mythologyPackTopicMappings: readonly KnowledgePackTopicMapping[] = 
         focus: "genealogy",
         spatialScale: "regional",
         archetype: "genealogy",
-        renderer: "pack-relationship",
         features: ["narrative"],
       },
     ],
@@ -40,7 +39,6 @@ export const mythologyPackTopicMappings: readonly KnowledgePackTopicMapping[] = 
         focus: "dynasty-founding",
         spatialScale: "national",
         archetype: "sequence",
-        renderer: "pack-relationship",
         features: ["narrative"],
         scopeClusters: [
           {
@@ -98,7 +96,6 @@ export const mythologyPackTopicMappings: readonly KnowledgePackTopicMapping[] = 
         focus: "clan-legend",
         spatialScale: "national",
         archetype: "matrix",
-        renderer: "pack-relationship",
         features: ["structural"],
         scopeClusters: [
           {
@@ -177,7 +174,6 @@ export const mythologyPackTopicMappings: readonly KnowledgePackTopicMapping[] = 
         focus: "genealogy",
         spatialScale: "regional",
         archetype: "genealogy",
-        renderer: "pack-relationship",
         features: ["narrative"],
       },
       {
@@ -189,7 +185,6 @@ export const mythologyPackTopicMappings: readonly KnowledgePackTopicMapping[] = 
         focus: "coast-myth",
         spatialScale: "regional",
         archetype: "sequence",
-        renderer: "pack-relationship",
         features: ["narrative"],
       },
     ],
@@ -208,7 +203,6 @@ export const mythologyPackTopicMappings: readonly KnowledgePackTopicMapping[] = 
         focus: "kunitsukami",
         spatialScale: "regional",
         archetype: "faction",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
       },
       {
@@ -220,7 +214,6 @@ export const mythologyPackTopicMappings: readonly KnowledgePackTopicMapping[] = 
         focus: "kunitsukami",
         spatialScale: "national",
         archetype: "hub-spoke",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
       },
     ],
@@ -239,7 +232,6 @@ export const mythologyPackTopicMappings: readonly KnowledgePackTopicMapping[] = 
         focus: "royal-legend",
         spatialScale: "regional",
         archetype: "sequence",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
         scopeClusters: [
           {

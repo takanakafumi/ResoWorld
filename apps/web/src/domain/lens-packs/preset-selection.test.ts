@@ -18,10 +18,10 @@ describe("resolveLensPresetForSpot", () => {
     });
   });
 
-  it("keeps an established regional shrine in the syncretism view", () => {
-    expect(resolveLensPresetForSpot(religionRelationsPack, spot("宗像大社 辺津宮"))).toEqual({
-      presetId: "religion-syncretism",
-      entityId: "munakata-taisha",
+  it("resolves Yodohime Shrine into archaic-local-shrines", () => {
+    expect(resolveLensPresetForSpot(religionRelationsPack, spot("與止日女神社"))).toEqual({
+      presetId: "archaic-local-shrines",
+      entityId: "yodohime-jinja",
     });
   });
 
@@ -40,13 +40,13 @@ describe("resolveLensPresetForSpot", () => {
 
 describe("selectAvailableLensPreset", () => {
   it("keeps a valid manual preset when map selection changes the automatic preset", () => {
-    const applicable = new Set(["religion-history", "religion-syncretism"]);
-    expect(selectAvailableLensPreset(applicable, "religion-history", "religion-syncretism", "religion-syncretism")).toBe("religion-history");
+    const applicable = new Set(["wajinden-politics", "wajinden-comparison"]);
+    expect(selectAvailableLensPreset(applicable, "wajinden-politics", "wajinden-comparison", "wajinden-comparison")).toBe("wajinden-politics");
   });
 
   it("falls back when the manual preset leaves the exploration scope", () => {
-    const applicable = new Set(["religion-syncretism"]);
-    expect(selectAvailableLensPreset(applicable, "religion-history", "religion-syncretism", "religion-syncretism")).toBe("religion-syncretism");
+    const applicable = new Set(["wajinden-comparison"]);
+    expect(selectAvailableLensPreset(applicable, "wajinden-politics", "wajinden-comparison", "wajinden-comparison")).toBe("wajinden-comparison");
   });
 });
 describe("resolveApplicableLensPresets", () => {

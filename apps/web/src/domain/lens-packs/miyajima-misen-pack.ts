@@ -334,15 +334,5 @@ export const miyajimaMisenSacredLandscapePack = LensKnowledgePackSchema.parse({
         },
       ],
     },
-    {
-      id: "miyajima-shrine-history",
-      label: "宮島摂末社の史的変遷",
-      lensType: "timeline",
-      description: "1180年の滝宮神社参詣、三翁神社の日吉山王勧請、粟島神社の旧鎮守関係と明治維新後の移転を、現在祭祀から分けて見る。",
-      rootEntityIds: ["takimiya-shrine-miyajima", "awashima-shrine-miyajima", "sano-shrine-miyajima"],
-      relationFamilies: ["historical-context"],
-      viewpointIds: ["miyajima-shrine-history"],
-      expansionDepth: 3,
-    },
   ],
 });

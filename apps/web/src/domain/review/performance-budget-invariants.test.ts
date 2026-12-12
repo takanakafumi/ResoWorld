@@ -34,7 +34,6 @@ describe("Performance Budget Invariants (Systematic Safety Nets)", () => {
         perspectiveId: lens.id as any,
         claims,
         spots,
-        includeUnvisited: true,
       });
       totalTopics += topics.length;
     }
@@ -50,7 +49,6 @@ describe("Performance Budget Invariants (Systematic Safety Nets)", () => {
         claims,
         spots,
         selectedSpotId: spots[0]?.id,
-        includeUnvisited: true,
       });
       expect(warmTopics.length).toBeGreaterThan(0);
     }
@@ -108,8 +106,7 @@ describe("Performance Budget Invariants (Systematic Safety Nets)", () => {
           perspectiveId: lens.id as any,
           claims,
           spots,
-          includeUnvisited: true,
-        }),
+          }),
       );
 
     const start = performance.now();

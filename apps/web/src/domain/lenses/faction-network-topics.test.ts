@@ -89,7 +89,6 @@ describe("Faction Network Archetype Topics Verification", () => {
       perspectiveId: "politics",
       claims: [],
       spots: [],
-      includeUnvisited: true,
     });
 
     const yamataiResolved = resolvedPolitics.find((t) => t.id === "yamatai-politics");
@@ -101,7 +100,6 @@ describe("Faction Network Archetype Topics Verification", () => {
       perspectiveId: "mythology",
       claims: [],
       spots: [],
-      includeUnvisited: true,
     });
 
     const izumoResolved = resolvedMythology.find((t) => t.id === "izumo-kunitsukami-preset");

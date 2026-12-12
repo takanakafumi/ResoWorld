@@ -15,8 +15,8 @@ describe("TopicViewshedStrip & LensTopicSidebar 3D UI Integration (Issue #64)", 
   it("renders nothing for LENS topics without 3D viewsheds", () => {
     const html = renderToStaticMarkup(
       createElement(TopicViewshedStrip, {
-        topicId: "religion-concepts",
-        topicLabel: "宗教・祭祀の基本概念",
+        topicId: "hagi-domain-politics",
+        topicLabel: "萩・長州の近代移行",
       }),
     );
     expect(html).toBe("");
@@ -66,7 +66,6 @@ describe("TopicViewshedStrip & LensTopicSidebar 3D UI Integration (Issue #64)", 
       perspectiveId: "religion",
       claims,
       spots,
-      includeUnvisited: true,
     });
     expect(religionTopics.length).toBeGreaterThanOrEqual(2);
 

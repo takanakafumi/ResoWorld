@@ -80,7 +80,6 @@ describe("Sequence Route Archetype Topics Verification", () => {
       perspectiveId: "mythology",
       claims: [],
       spots: [],
-      includeUnvisited: true,
     });
 
     const jinguResolved = resolvedMythology.find((t) => t.id === "jingu-kogo-legend-preset");

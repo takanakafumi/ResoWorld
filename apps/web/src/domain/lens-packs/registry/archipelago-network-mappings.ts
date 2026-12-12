@@ -18,7 +18,6 @@ export const archipelagoNetworkPackTopicMappings: readonly KnowledgePackTopicMap
         focus: "chieftain-alliance",
         spatialScale: "national",
         archetype: "faction",
-        renderer: "pack-relationship",
         features: ["structural"],
         designatedFactions: [
           {
@@ -97,7 +96,6 @@ export const archipelagoNetworkPackTopicMappings: readonly KnowledgePackTopicMap
         focus: "highways",
         spatialScale: "national",
         archetype: "hub-spoke",
-        renderer: "pack-relationship",
         features: ["structural"],
         scopeClusters: [
           {
@@ -141,7 +139,6 @@ export const archipelagoNetworkPackTopicMappings: readonly KnowledgePackTopicMap
           "玄界灘〜関門海峡〜周防灘西岸（豊前京都平野）〜厳島・大三島・鞆の浦〜吉備〜難波・大和を結ぶ狭水道と潮待ち港の海陸交通ネットワーク",
         focus: "sea-corridor",
         archetype: "sequence",
-        renderer: "pack-relationship",
         features: ["structural"],
         spatialScale: "national",
         scopeClusters: [
@@ -166,7 +163,6 @@ export const archipelagoNetworkPackTopicMappings: readonly KnowledgePackTopicMap
           "玄界灘海人祭祀提携・筑紫君磐井の対立・豊前4〜6世紀首長墓と7世紀国家施設の時代区分・吉備巨大勢力再編・難波大和中枢を対比する比較マトリクス",
         focus: "chieftain-alliance",
         archetype: "matrix",
-        renderer: "pack-relationship",
         features: ["structural"],
         spatialScale: "national",
         scopeClusters: [

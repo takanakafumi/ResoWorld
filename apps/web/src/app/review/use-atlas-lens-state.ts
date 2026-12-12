@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import type { Dispatch } from "react";
 
 import type { LensPerspectiveId } from "@/domain/lens-packs/knowledge-registry";
-import { resolveUiVisibleLensTopics, type ResolvedLensTopic } from "@/domain/lenses/topic-resolver";
+import { resolveLensTopics, type ResolvedLensTopic } from "@/domain/lenses/topic-resolver";
 import type { AtlasSelectionEvent } from "@/domain/map/selection";
 import type { ReviewAtlasSpot, ReviewDataset } from "@/domain/review/types";
 
@@ -58,7 +58,7 @@ export function useAtlasLensState({
 
   const currentLensTopics = useMemo<ResolvedLensTopic[]>(() => {
     if (isOverview) return [];
-    return resolveUiVisibleLensTopics({
+    return resolveLensTopics({
       perspectiveId: selectedRecognitionLens as LensPerspectiveId,
       claims: scopedClaims,
       spots: scopedAtlasSpots,
@@ -80,7 +80,7 @@ export function useAtlasLensState({
     return recognitionLensDefinitions.filter((lens) =>
       lens.id === "overview"
         ? true
-        : resolveUiVisibleLensTopics({
+        : resolveLensTopics({
             perspectiveId: lens.id,
             claims: scopedClaims,
             spots: scopedAtlasSpots,
@@ -100,7 +100,7 @@ export function useAtlasLensState({
       setSelectedLensTopicId("");
       return;
     }
-    const topicsForLens = resolveUiVisibleLensTopics({
+    const topicsForLens = resolveLensTopics({
       perspectiveId: lens.id,
       claims: scopedClaims,
       spots: scopedAtlasSpots,

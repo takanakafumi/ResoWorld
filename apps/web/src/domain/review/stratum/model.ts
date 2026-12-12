@@ -17,14 +17,12 @@ export type StratumLayer = {
   subtitle: string;
   description: string;
   keyConcepts: readonly string[];
-  associatedTopicIds: readonly string[];
   targetSpotKinds: readonly string[];
   spotMatchers: (spot: ReviewAtlasSpot, context?: StratumResolutionContext) => boolean;
 };
 
 export type StratumResolutionContext = {
   connections?: readonly ReviewAtlasConnection[];
-  topicIdsBySpotId?: Map<string, Set<string>>;
   claimsById?: ReadonlyMap<string, Claim>;
 };
 
@@ -32,7 +30,6 @@ export type StratumMatchBasisKind =
   | "claim_observation" // 📖 旅行記の観察・記録Claim（一次根拠）
   | "historical_source" // 📜 聖地プロファイル・由緒史料（二次根拠）
   | "spot_kind" // ⛩️ 遺構・施設種別（形態根拠）
-  | "topic_link" // 🏷️ 探索トピック（概念連動）
   | "known_tradition"; // 🏛️ 代表社・公知由緒・地名アーキタイプ
 
 export type StratumMatchBasis = {
@@ -176,7 +173,6 @@ export const BASE_STRATA_DEFINITIONS = [
     description:
       "先史〜弥生の考古物証や磐座・神体山・孤島（重みA）、および記紀・古代風土記・万葉集に明記された自然神・境界祭祀（重みB）を時代軸の基底層として判定します。お潮井・綾杉・御神木・注連縄巨岩・霊石等は重みC参考枠（層数外）とし、直交軸「祈り層 P1」で厚みを可視化します。",
     keyConcepts: ["考古・弥生遺構", "磐座・神体山", "記紀・風土記・万葉", "境界・海神祭祀", "自然依代（祈り層P1）"],
-    associatedTopicIds: ["religion-concepts"],
     targetSpotKinds: ["遺跡", "遺跡・古墳", "遺跡・歴史公園", "神社"],
   },
   {
@@ -189,7 +185,6 @@ export const BASE_STRATA_DEFINITIONS = [
     description:
       "前方後円墳・古代山城・大型倉庫群・威信財（重みA）、および8世紀以前の基礎文献に明記された古代国家祭祀・海人拠点（重みB）を判定します。後世社伝のみの神功皇后伝承や現行祭神名列挙は重みC（層数外・参考）として分離記録します。",
     keyConcepts: ["古墳・首長墓", "古代山城・那津官家", "記紀・古代風土記", "万葉集・続日本紀", "後世社伝（別枠）"],
-    associatedTopicIds: ["religion-history", "marine-deities-preset"],
     targetSpotKinds: ["神社", "大社", "神宮", "遺跡・古墳"],
   },
   {
@@ -202,7 +197,6 @@ export const BASE_STRATA_DEFINITIONS = [
     description:
       "律令国家による神祇官体制の整備に伴い、延喜式神名帳への登載（官社・式内社）や諸国一宮制度を通じて、列島各地の有力神社が公的秩序の中に組み込まれた地層です。",
     keyConcepts: ["延喜式神名帳", "式内名神大社", "諸国一宮", "国司祭祀", "官社制度"],
-    associatedTopicIds: ["shikinaisha-network-preset", "ichinomiya-western-preset"],
     targetSpotKinds: ["神社", "大社", "神宮"],
   },
   {
@@ -215,7 +209,6 @@ export const BASE_STRATA_DEFINITIONS = [
     description:
       "仏教の普及と本地垂迹説の定着に伴い、武士団が殺生の罪障消滅と戦勝祈願のために寺社を庇護。さらに天険の要害（霊山・山城）と神仏信仰、村落共同体（宮座）の自治祭祀が一体となって重層した中世社会の信仰景観です。",
     keyConcepts: ["神宮寺・本地垂迹説", "武家祈祷・八幡大菩薩", "修験道・山岳密教", "中世山城・山岳要害", "村落共同体・宮座"],
-    associatedTopicIds: ["religion-syncretism"],
     targetSpotKinds: ["寺院", "神社", "史跡", "城跡", "山城"],
   },
   {
@@ -228,7 +221,6 @@ export const BASE_STRATA_DEFINITIONS = [
     description:
       "近世大名（毛利氏・黒田氏等）による社殿修造・城下町鎮守の整備と、明治維新時の神仏分離令・国家神道・近代社格制度（官国幣社・勅祭社・護国神社）によって形作られた近現代の表層景観です。",
     keyConcepts: ["藩主庇護・社殿再建", "近世城下町鎮守", "明治神仏分離", "官幣社・国幣社・勅祭社", "現代参詣・観光景観"],
-    associatedTopicIds: ["hagi-domain-politics", "ishin-figures-network"],
     targetSpotKinds: ["神社", "史跡", "城跡"],
   },
 ] as const;

@@ -294,11 +294,8 @@ describe("seed lens knowledge packs", () => {
     expect(families).toContain("enshrinement");
   });
 
-  it("keeps historical, syncretic, and conceptual religion views separate", () => {
+  it("keeps religionRelationsPack focused on archaic-local-shrines while preserving comparative assertions", () => {
     expect(religionRelationsPack.presets.map((preset) => preset.id)).toEqual([
-      "religion-history",
-      "religion-syncretism",
-      "religion-concepts",
       "archaic-local-shrines",
     ]);
 
@@ -312,6 +309,7 @@ describe("seed lens knowledge packs", () => {
     expect(localShrines?.mapConnections.map((connection) => connection.id)).toEqual([
       "takasu-sazare-tradition",
       "kumano-sugu-overlap",
+      "kase-river-water-stone-landscape",
     ]);
 
     const islamRelation = religionRelationsPack.assertions.find(

@@ -6,7 +6,7 @@ import { buildLensExplorationLinksByIdentity } from "@/domain/lens-packs/explora
 import { projectLensPreset } from "@/domain/lens-packs/projection";
 import type { LensPerspectiveId } from "@/domain/lens-packs/knowledge-registry";
 import { buildTopicHoverIndex } from "@/domain/lenses/topic-hover-index";
-import { resolveUiVisibleLensTopics, selectLensTopic } from "@/domain/lenses/topic-resolver";
+import { resolveLensTopics, selectLensTopic } from "@/domain/lenses/topic-resolver";
 import type {
   ReviewAtlasConnection,
   ReviewAtlasSpot,
@@ -21,7 +21,6 @@ import { FactionNetworkLens } from "./faction-network-lens";
 import { GenealogyTreeLens } from "./genealogy-tree-lens";
 import { HubSpokeTopologyLens } from "./hub-spoke-topology-lens";
 import { LensTopicSidebar } from "./lens-topic-sidebar";
-import { PackRelationshipLens } from "./pack-relationship-lens";
 import { SequenceRouteLens } from "./sequence-route-lens";
 import { TopicViewshedStrip } from "./topic-viewshed-strip";
 
@@ -117,7 +116,7 @@ export const ContextualPerspectiveLens = memo(function ContextualPerspectiveLens
 
   const topics = useMemo(
     () =>
-      resolveUiVisibleLensTopics({
+      resolveLensTopics({
         perspectiveId,
         claims,
         spots,
@@ -221,130 +220,129 @@ export const ContextualPerspectiveLens = memo(function ContextualPerspectiveLens
             onSelectSpot={onSelectSpot}
             onHoverSpotIds={onHoverSpotIds}
           />
-      {selectedTopic.archetype === "sequence" ? (
-        <SequenceRouteLens
-          key={selectedTopic.id}
-          lensLabel={config.label}
-          topic={selectedTopic}
-          claims={claims}
-          spots={spots}
-          selectedSpotId={selectedSpotId}
-          selectedNodeId={selectedNodeId}
-          selectedSuggestion={selectedSuggestion}
-          suggestions={suggestions}
-          activeScopeClusterId={activeScopeClusterId}
-          onSelectScopeCluster={onSelectScopeCluster}
-          onSelectSpot={onSelectSpot}
-          onSelectNode={handleSelectNode}
-          onSelectSuggestion={onSelectSuggestion}
-          onSelectPortal={handleSelectPortal}
-          connection={connection}
-          selectedKnowledgeConnectionId={selectedKnowledgeConnectionId}
-          onSelectKnowledgeConnection={onSelectKnowledgeConnection}
-          hoveredNodeIds={hoveredNodeIds}
-          onHoverNode={handleHoverNode}
-        />
-      ) : selectedTopic.archetype === "faction" ? (
-        <FactionNetworkLens
-          key={selectedTopic.id}
-          lensLabel={config.label}
-          topic={selectedTopic}
-          claims={claims}
-          spots={spots}
-          selectedSpotId={selectedSpotId}
-          selectedNodeId={selectedNodeId}
-          selectedSuggestion={selectedSuggestion}
-          suggestions={suggestions}
-          activeScopeClusterId={activeScopeClusterId}
-          onSelectScopeCluster={onSelectScopeCluster}
-          onSelectSpot={onSelectSpot}
-          onSelectNode={handleSelectNode}
-          onSelectSuggestion={onSelectSuggestion}
-          onSelectPortal={handleSelectPortal}
-          connection={connection}
-          selectedKnowledgeConnectionId={selectedKnowledgeConnectionId}
-          onSelectKnowledgeConnection={onSelectKnowledgeConnection}
-          hoveredNodeIds={hoveredNodeIds}
-          onHoverNode={handleHoverNode}
-        />
-      ) : selectedTopic.archetype === "genealogy" ? (
-        <GenealogyTreeLens
-          key={selectedTopic.id}
-          lensLabel={config.label}
-          topic={selectedTopic}
-          claims={claims}
-          spots={spots}
-          selectedSpotId={selectedSpotId}
-          selectedNodeId={selectedNodeId}
-          selectedSuggestion={selectedSuggestion}
-          suggestions={suggestions}
-          onSelectSpot={onSelectSpot}
-          onSelectNode={handleSelectNode}
-          onSelectSuggestion={onSelectSuggestion}
-          onSelectPortal={handleSelectPortal}
-          hoveredNodeIds={hoveredNodeIds}
-          onHoverNode={handleHoverNode}
-        />
-      ) : selectedTopic.archetype === "matrix" ? (
-        <ComparisonMatrixLens
-          key={selectedTopic.id}
-          lensLabel={config.label}
-          topic={selectedTopic}
-          claims={claims}
-          spots={spots}
-          selectedSpotId={selectedSpotId}
-          selectedNodeId={selectedNodeId}
-          selectedSuggestion={selectedSuggestion}
-          suggestions={suggestions}
-          activeScopeClusterId={activeScopeClusterId}
-          onSelectScopeCluster={onSelectScopeCluster}
-          onSelectSpot={onSelectSpot}
-          onSelectNode={handleSelectNode}
-          onSelectSuggestion={onSelectSuggestion}
-          onSelectPortal={handleSelectPortal}
-          connection={connection}
-          selectedKnowledgeConnectionId={selectedKnowledgeConnectionId}
-          onSelectKnowledgeConnection={onSelectKnowledgeConnection}
-          hoveredNodeIds={hoveredNodeIds}
-          onHoverNode={handleHoverNode}
-        />
-      ) : selectedTopic.archetype === "hub-spoke" ? (
-        <HubSpokeTopologyLens
-          key={selectedTopic.id}
-          lensLabel={config.label}
-          topic={selectedTopic}
-          claims={claims}
-          spots={spots}
-          selectedSpotId={selectedSpotId}
-          selectedNodeId={selectedNodeId}
-          selectedSuggestion={selectedSuggestion}
-          suggestions={suggestions}
-          onSelectSpot={onSelectSpot}
-          onSelectNode={handleSelectNode}
-          onSelectSuggestion={onSelectSuggestion}
-          onSelectPortal={handleSelectPortal}
-          hoveredNodeIds={hoveredNodeIds}
-          onHoverNode={handleHoverNode}
-        />
-      ) : (
-        <PackRelationshipLens
-          key={selectedTopic.id}
-          lensLabel={config.label}
-          topicId={selectedTopic.id}
-          claims={claims}
-          spots={spots}
-          selectedSpotId={selectedSpotId}
-          selectedNodeId={selectedNodeId}
-          selectedSuggestion={selectedSuggestion}
-          suggestions={suggestions}
-          onSelectSpot={onSelectSpot}
-          onSelectNode={handleSelectNode}
-          onSelectSuggestion={onSelectSuggestion}
-          onSelectPortal={handleSelectPortal}
-          hoveredNodeIds={hoveredNodeIds}
-          onHoverNode={handleHoverNode}
-        />
-      )}
+      {(() => {
+        switch (selectedTopic.archetype) {
+          case "sequence":
+            return (
+              <SequenceRouteLens
+                key={selectedTopic.id}
+                lensLabel={config.label}
+                topic={selectedTopic}
+                claims={claims}
+                spots={spots}
+                selectedSpotId={selectedSpotId}
+                selectedNodeId={selectedNodeId}
+                selectedSuggestion={selectedSuggestion}
+                suggestions={suggestions}
+                activeScopeClusterId={activeScopeClusterId}
+                onSelectScopeCluster={onSelectScopeCluster}
+                onSelectSpot={onSelectSpot}
+                onSelectNode={handleSelectNode}
+                onSelectSuggestion={onSelectSuggestion}
+                onSelectPortal={handleSelectPortal}
+                connection={connection}
+                selectedKnowledgeConnectionId={selectedKnowledgeConnectionId}
+                onSelectKnowledgeConnection={onSelectKnowledgeConnection}
+                hoveredNodeIds={hoveredNodeIds}
+                onHoverNode={handleHoverNode}
+              />
+            );
+          case "faction":
+            return (
+              <FactionNetworkLens
+                key={selectedTopic.id}
+                lensLabel={config.label}
+                topic={selectedTopic}
+                claims={claims}
+                spots={spots}
+                selectedSpotId={selectedSpotId}
+                selectedNodeId={selectedNodeId}
+                selectedSuggestion={selectedSuggestion}
+                suggestions={suggestions}
+                activeScopeClusterId={activeScopeClusterId}
+                onSelectScopeCluster={onSelectScopeCluster}
+                onSelectSpot={onSelectSpot}
+                onSelectNode={handleSelectNode}
+                onSelectSuggestion={onSelectSuggestion}
+                onSelectPortal={handleSelectPortal}
+                connection={connection}
+                selectedKnowledgeConnectionId={selectedKnowledgeConnectionId}
+                onSelectKnowledgeConnection={onSelectKnowledgeConnection}
+                hoveredNodeIds={hoveredNodeIds}
+                onHoverNode={handleHoverNode}
+              />
+            );
+          case "genealogy":
+            return (
+              <GenealogyTreeLens
+                key={selectedTopic.id}
+                lensLabel={config.label}
+                topic={selectedTopic}
+                claims={claims}
+                spots={spots}
+                selectedSpotId={selectedSpotId}
+                selectedNodeId={selectedNodeId}
+                selectedSuggestion={selectedSuggestion}
+                suggestions={suggestions}
+                onSelectSpot={onSelectSpot}
+                onSelectNode={handleSelectNode}
+                onSelectSuggestion={onSelectSuggestion}
+                onSelectPortal={handleSelectPortal}
+                hoveredNodeIds={hoveredNodeIds}
+                onHoverNode={handleHoverNode}
+              />
+            );
+          case "matrix":
+            return (
+              <ComparisonMatrixLens
+                key={selectedTopic.id}
+                lensLabel={config.label}
+                topic={selectedTopic}
+                claims={claims}
+                spots={spots}
+                selectedSpotId={selectedSpotId}
+                selectedNodeId={selectedNodeId}
+                selectedSuggestion={selectedSuggestion}
+                suggestions={suggestions}
+                activeScopeClusterId={activeScopeClusterId}
+                onSelectScopeCluster={onSelectScopeCluster}
+                onSelectSpot={onSelectSpot}
+                onSelectNode={handleSelectNode}
+                onSelectSuggestion={onSelectSuggestion}
+                onSelectPortal={handleSelectPortal}
+                connection={connection}
+                selectedKnowledgeConnectionId={selectedKnowledgeConnectionId}
+                onSelectKnowledgeConnection={onSelectKnowledgeConnection}
+                hoveredNodeIds={hoveredNodeIds}
+                onHoverNode={handleHoverNode}
+              />
+            );
+          case "hub-spoke":
+            return (
+              <HubSpokeTopologyLens
+                key={selectedTopic.id}
+                lensLabel={config.label}
+                topic={selectedTopic}
+                claims={claims}
+                spots={spots}
+                selectedSpotId={selectedSpotId}
+                selectedNodeId={selectedNodeId}
+                selectedSuggestion={selectedSuggestion}
+                suggestions={suggestions}
+                onSelectSpot={onSelectSpot}
+                onSelectNode={handleSelectNode}
+                onSelectSuggestion={onSelectSuggestion}
+                onSelectPortal={handleSelectPortal}
+                hoveredNodeIds={hoveredNodeIds}
+                onHoverNode={handleHoverNode}
+              />
+            );
+          default: {
+            const _exhaustive: never = selectedTopic.archetype;
+            return _exhaustive;
+          }
+        }
+      })()}
         </div>
       </div>
     </div>

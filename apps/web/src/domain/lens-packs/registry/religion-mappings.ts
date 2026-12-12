@@ -7,50 +7,11 @@ import { religionRelationsPack } from "../seed-packs";
 import type { KnowledgePackTopicMapping } from "./types";
 
 export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
-  // 8. 宗教諸関係（通史・時代地層基盤）
+  // 8. 弥生・地域古層祭礼
   {
     pack: religionRelationsPack,
     packCategory: "sacred-landscape-pack",
     topics: [
-      {
-        id: "religion-history",
-        presetId: "religion-history",
-        perspectiveId: "religion",
-        label: "古代祭祀の変遷と神道・仏教の接触",
-        description: "日本列島の古代神祭りから神仏習合への展開と歴史的接触を見る",
-        focus: "buddhist-contact",
-        spatialScale: "regional",
-        archetype: "stratum",
-        renderer: "pack-relationship",
-        features: ["narrative", "structural"],
-        isStratum: true,
-      },
-      {
-        id: "religion-syncretism",
-        presetId: "religion-syncretism",
-        perspectiveId: "religion",
-        label: "神仏習合と八幡大菩薩・修験山岳信仰",
-        description: "宇佐・国東・宝満山・英彦山・宮島・朝倉に見られる神宮寺・八幡信仰と密教・修験山岳信仰の重層を見る",
-        focus: "syncretism",
-        spatialScale: "regional",
-        archetype: "stratum",
-        renderer: "pack-relationship",
-        features: ["narrative", "structural"],
-        isStratum: true,
-      },
-      {
-        id: "religion-concepts",
-        presetId: "religion-concepts",
-        perspectiveId: "religion",
-        label: "自然崇拝・アニミズムと原初祭祀景観",
-        description: "巨石・岩礁・海浜などの自然物への信仰と、後世の制度化された宗教を比較する",
-        focus: "animism",
-        spatialScale: "regional",
-        archetype: "stratum",
-        renderer: "pack-relationship",
-        features: ["structural"],
-        isStratum: true,
-      },
       {
         id: "archaic-local-shrines",
         presetId: "archaic-local-shrines",
@@ -60,7 +21,6 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "archaic-rite",
         spatialScale: "regional",
         archetype: "matrix",
-        renderer: "pack-relationship",
         features: ["structural"],
       },
     ],
@@ -79,7 +39,6 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
           "八幡総本宮・宇佐神宮を中核に、両子寺・熊野磨崖仏・富貴寺の六郷満山寺院群や筑紫の神仏併祀空間（浄心院）へ広がる神仏習合の求心構造",
         focus: "syncretism",
         archetype: "hub-spoke",
-        renderer: "pack-relationship",
         features: ["structural", "narrative"],
         spatialScale: "regional",
       },
@@ -92,7 +51,6 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
           "宝満山山頂上宮（5層）を求心核に、中宮跡・下宮大山寺跡・英彦山・求菩提山の九州修験網と若杉山（太祖神社・1994年造成宝満神宮寺）を対比する",
         focus: "syncretism",
         archetype: "hub-spoke",
-        renderer: "pack-relationship",
         features: ["structural", "narrative"],
         spatialScale: "regional",
       },
@@ -112,7 +70,6 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "sacred-space",
         spatialScale: "regional",
         archetype: "matrix",
-        renderer: "pack-relationship",
         features: ["structural"],
         scopeClusters: [
           {
@@ -139,7 +96,6 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "mountain-pilgrimage",
         spatialScale: "regional",
         archetype: "sequence",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
       },
       {
@@ -151,7 +107,6 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "warrior-patronage",
         spatialScale: "regional",
         archetype: "faction",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
       },
     ],
@@ -170,7 +125,6 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "sacred-space",
         spatialScale: "regional",
         archetype: "hub-spoke",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
       },
     ],
@@ -189,7 +143,6 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "state-system",
         spatialScale: "regional",
         archetype: "hub-spoke",
-        renderer: "pack-relationship",
         features: ["structural"],
       },
     ],
@@ -208,7 +161,6 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "regional-order",
         spatialScale: "national",
         archetype: "matrix",
-        renderer: "pack-relationship",
         features: ["structural"],
         scopeClusters: [
           {
@@ -247,7 +199,6 @@ export const religionPackTopicMappings: readonly KnowledgePackTopicMapping[] = [
         focus: "sacred-space",
         spatialScale: "regional",
         archetype: "matrix",
-        renderer: "pack-relationship",
         features: ["structural", "narrative"],
         scopeClusters: [
           {

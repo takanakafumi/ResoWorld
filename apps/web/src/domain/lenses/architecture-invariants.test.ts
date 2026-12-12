@@ -11,25 +11,32 @@ import {
 } from "./candidate-matching";
 
 describe("Architecture Invariant Guards (Veteran Engineering Standards)", () => {
-  it("Invariant 1: Zero Stragglers - All registered topics use canonical pack-relationship renderer", () => {
-    expect(registeredLensTopics.length).toBeGreaterThanOrEqual(27);
+  it("Invariant 1: Zero Stragglers - All registered topics declare one of the 5 canonical cognitive archetypes", () => {
+    expect(registeredLensTopics.length).toBeGreaterThanOrEqual(34);
+
+    const canonicalArchetypes = new Set<LensLayoutArchetype>([
+      "sequence",
+      "genealogy",
+      "hub-spoke",
+      "faction",
+      "matrix",
+    ]);
 
     for (const topic of registeredLensTopics) {
       expect(
-        topic.renderer,
-        `Topic ${topic.id} has non-canonical renderer "${topic.renderer}". Stragglers and bespoke renderers are forbidden.`,
-      ).toBe("pack-relationship");
+        canonicalArchetypes.has(topic.archetype),
+        `Topic ${topic.id} has non-canonical archetype "${topic.archetype}".`,
+      ).toBe(true);
     }
   });
 
-  it("Invariant 2: Complete Archetype Coverage - All non-stratum topics belong to canonical cognitive archetypes", () => {
+  it("Invariant 2: Complete Archetype Coverage - All 5 canonical cognitive archetypes are represented", () => {
     const validArchetypes: LensLayoutArchetype[] = [
       "sequence",
       "genealogy",
       "hub-spoke",
       "faction",
       "matrix",
-      "stratum",
     ];
 
     for (const topic of registeredLensTopics) {

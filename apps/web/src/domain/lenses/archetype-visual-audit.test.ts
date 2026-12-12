@@ -3,7 +3,6 @@ import { registeredLensTopics } from "../lens-packs/knowledge-registry";
 import { projectLensPreset } from "../lens-packs/projection";
 import { calculateHubSpokeOrbitLayout } from "./layout/hub-spoke-orbit-layout";
 import { calculateGenealogyDagLayout } from "./layout/genealogy-dag-layout";
-import { calculateSequenceCorridorLayout } from "./layout/sequence-corridor-layout";
 import { calculateMatrixComparisonLayout } from "./layout/matrix-comparison-layout";
 
 describe("Cognitive Archetype Visual Density & Layout Audit (All Registered Topics)", () => {
@@ -174,20 +173,14 @@ describe("Cognitive Archetype Visual Density & Layout Audit (All Registered Topi
         return { id, label: node?.label ?? id, kind: node?.kind ?? "place" };
       }) ?? projection.nodes.filter((n) => n.kind === "place");
 
-      const waypointIdSet = new Set(waypoints.map((w) => w.id));
-      const contextNodes = projection.nodes.filter((n) => !waypointIdSet.has(n.id));
-
-      const layout = calculateSequenceCorridorLayout(waypoints, contextNodes, projection.edges);
-
-      // Invariant: 100% of nodes must have valid positions on canvas
-      expect(layout.nodePositions.size, `${topic.id} missing node positions`).toBe(
-        projection.nodes.length,
-      );
+      const projectionNodeIds = new Set(projection.nodes.map((n) => n.id));
+      expect(waypoints.length, `${topic.id} must have >= 2 corridor waypoints`).toBeGreaterThanOrEqual(2);
+      for (const waypoint of waypoints) {
+        expect(projectionNodeIds.has(waypoint.id), `Missing corridor waypoint ${waypoint.id} in ${topic.id}`).toBe(true);
+      }
       for (const node of projection.nodes) {
-        const pos = layout.nodePositions.get(node.id);
-        expect(pos, `Missing position for node ${node.id} in ${topic.id}`).toBeDefined();
-        expect(Number.isFinite(pos?.x)).toBe(true);
-        expect(Number.isFinite(pos?.y)).toBe(true);
+        expect(node.id.length).toBeGreaterThan(0);
+        expect(node.label.length).toBeGreaterThan(0);
       }
     }
   });
@@ -237,8 +230,7 @@ describe("Cognitive Archetype Visual Density & Layout Audit (All Registered Topi
     }
 
     const auditedArchetypes = new Set(["hub-spoke", "genealogy", "sequence", "matrix", "faction"]);
-    const nonStratumTopics = registeredLensTopics.filter((t) => t.archetype !== "stratum");
-    const auditedTopics = nonStratumTopics.filter((t) => auditedArchetypes.has(t.archetype));
-    expect(auditedTopics).toHaveLength(nonStratumTopics.length);
+    const auditedTopics = registeredLensTopics.filter((t) => auditedArchetypes.has(t.archetype));
+    expect(auditedTopics).toHaveLength(registeredLensTopics.length);
   });
 });

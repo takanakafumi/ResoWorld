@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import publishedDataset from "@/data/published-review-dataset.json";
 import { recognitionLensDefinitions } from "@/app/review/use-atlas-lens-state";
 import { registeredLensTopics, type LensPerspectiveId } from "@/domain/lens-packs/knowledge-registry";
-import { resolveUiVisibleLensTopics } from "@/domain/lenses/topic-resolver";
+import { resolveLensTopics } from "@/domain/lenses/topic-resolver";
 import { PALEO_VIEWSHED_MANIFEST } from "@/domain/paleo-viewshed";
 import type { ReviewAtlasSpot, ReviewDataset } from "@/domain/review/types";
 import {
@@ -23,13 +23,12 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77
   const topicIds = new Set(registeredLensTopics.map((topic) => topic.id));
   const dataset = publishedDataset as unknown as ReviewDataset;
 
-  it("validates exact 100% bijection across all 34 UI-visible LENS topics (via resolveUiVisibleLensTopics SSOT), non-STRATUM topics, WebP assets (<=250KB), and exact bytes", () => {
+  it("validates exact 100% bijection across all 34 LENS topics (via resolveLensTopics SSOT), WebP assets (<=250KB), and exact bytes", () => {
     const visuals = listRegisteredTopicVisuals();
     expect(visuals.length).toBeGreaterThanOrEqual(34);
 
-    const topicById = new Map(registeredLensTopics.map((topic) => [topic.id, topic]));
-    const nonStratumRegisteredIds = new Set(
-      registeredLensTopics.filter((topic) => !topic.isStratum).map((topic) => topic.id),
+    const registeredTopicIds = new Set(
+      registeredLensTopics.map((topic) => topic.id),
     );
     const allSpots = (dataset.atlas?.spots ?? []) as ReviewAtlasSpot[];
     const visibleLensTopicIds = new Set<string>();
@@ -38,7 +37,7 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77
       .map((lens) => lens.id);
 
     for (const perspectiveId of allPerspectives) {
-      const uiTopics = resolveUiVisibleLensTopics({
+      const uiTopics = resolveLensTopics({
         perspectiveId,
         claims: dataset.claims,
         spots: allSpots,
@@ -57,19 +56,14 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77
       }
     }
 
-    expect(visibleLensTopicIds).toEqual(nonStratumRegisteredIds);
+    expect(visibleLensTopicIds).toEqual(registeredTopicIds);
     expect(visuals.length).toBe(visibleLensTopicIds.size);
 
     for (const visual of visuals) {
       expect(topicIds.has(visual.topicId), `Unknown topicId: ${visual.topicId}`).toBe(true);
-      const registeredTopic = topicById.get(visual.topicId);
-      expect(
-        Boolean(registeredTopic?.isStratum),
-        `Topic visual "${visual.topicId}" must not target a STRATUM-only hidden topic`,
-      ).toBe(false);
       expect(
         visibleLensTopicIds.has(visual.topicId),
-        `Topic visual "${visual.topicId}" must be reachable in resolveUiVisibleLensTopics() across the 5 LENS perspectives`,
+        `Topic visual "${visual.topicId}" must be reachable in resolveLensTopics() across the 5 LENS perspectives`,
       ).toBe(true);
 
       expect(hasTopicVisual(visual.topicId)).toBe(true);
@@ -247,7 +241,7 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77
     process.env.NEXT_PUBLIC_BASE_PATH = "/ResoWorld";
     try {
       for (const c of cases) {
-        const topics = resolveUiVisibleLensTopics({
+        const topics = resolveLensTopics({
           perspectiveId: c.perspectiveId,
           claims: dataset.claims,
           spots: allSpots,

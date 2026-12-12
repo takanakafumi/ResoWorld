@@ -1,8 +1,6 @@
 import type { KnowledgePackCategory } from "@/domain/knowledge/source-evaluation";
 import type { LensKnowledgePack } from "../schema";
 
-export type LensTopicRenderer = "pack-relationship";
-
 export type LensPerspectiveId = "mythology" | "religion" | "route" | "politics" | "people";
 
 export type TopicFeature = "narrative" | "structural";
@@ -16,8 +14,7 @@ export type LensLayoutArchetype =
   | "genealogy"   // ② 樹状・系譜型（親子・神統譜・師弟ツリー）
   | "hub-spoke"   // ③ 中心・外縁型（本宮・求心トポロジー・同心円）
   | "faction"     // ④ 勢力・相関型（アライアンス・対立・陣営ブロック）
-  | "matrix"      // ⑤ 仮説対比・マトリクス型（論争・複数系統対照・比較表）
-  | "stratum";    // ⑥ 積層・地層型（時代変遷・深層から表層の重層）
+  | "matrix";     // ⑤ 仮説対比・マトリクス型（論争・複数系統対照・比較表）
 
 export const lensLayoutArchetypeLabels: Record<LensLayoutArchetype, string> = {
   sequence: "シーケンス・回廊型",
@@ -25,7 +22,6 @@ export const lensLayoutArchetypeLabels: Record<LensLayoutArchetype, string> = {
   "hub-spoke": "中心・外縁型",
   faction: "勢力・相関型",
   matrix: "仮説対比・マトリクス型",
-  stratum: "積層・地層型",
 };
 
 /**
@@ -56,9 +52,7 @@ export type TopicFocus =
   | "warrior-patronage" // 武家庇護（平氏政権・瀬戸内海壇・厳島社殿）
   | "patriot-alliance"  // 志士同盟（維新志士・薩長同盟・相関網）
   | "chieftain-alliance" // 首長・王権統合（古代海人首長・大和王権同盟・地域別統合比較）
-  | "genpei-clash"      // 源平決戦（源平合戦・瀬戸内海壇・壇ノ浦決戦）
-  | "buddhist-contact"  // 神仏接触（仏教初伝・神祇と仏教の初期接触）
-  | "animism";          // 自然崇拝（アニミズム・磐座・巨石・神体山景観）
+  | "genpei-clash";     // 源平決戦（源平合戦・瀬戸内海壇・壇ノ浦決戦）
 
 export const topicFocusLabels: Record<TopicFocus, string> = {
   genealogy: "神統譜",
@@ -85,8 +79,6 @@ export const topicFocusLabels: Record<TopicFocus, string> = {
   "patriot-alliance": "志士同盟",
   "chieftain-alliance": "首長・王権統合",
   "genpei-clash": "源平決戦",
-  "buddhist-contact": "神仏接触",
-  animism: "自然崇拝",
 };
 
 export type TopicScopeCluster = {
@@ -129,9 +121,7 @@ export type RegisteredLensTopic = {
   packCategory: KnowledgePackCategory;
   packCategoryLabel: string;
   presetId: string;
-  renderer: LensTopicRenderer;
   features: readonly TopicFeature[];
-  isStratum?: boolean;
   spatialScale: TopicSpatialScale;
   scopeClusters?: readonly TopicScopeCluster[];
   designatedFactions?: readonly TopicDesignatedFaction[];
@@ -152,10 +142,8 @@ export type KnowledgePackTopicMapping = {
     label?: string; // 指定がなければ pack.presets から取得
     description?: string; // 指定がなければ pack.presets から取得
     focus: TopicFocus; // 単一の焦点（必須）
-    archetype?: LensLayoutArchetype; // 認知アーキタイプ
-    renderer: LensTopicRenderer;
+    archetype: LensLayoutArchetype; // 認知アーキタイプ（必須）
     features?: readonly TopicFeature[]; // 指定がなければ ["structural"]
-    isStratum?: boolean; // 通史・時代地層専用トピック（LENS水平バーからは除外）
     spatialScale: TopicSpatialScale; // 空間探索スケール（ADR-0029 必須明示宣言: regional | national）
     scopeClusters?: readonly TopicScopeCluster[];
     designatedFactions?: readonly TopicDesignatedFaction[];

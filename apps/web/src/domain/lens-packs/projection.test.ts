@@ -66,25 +66,14 @@ describe("projectLensPreset", () => {
     expect(projection.nodes.some((node) => node.id === "northern-kyushu" || node.id === "nara-basin")).toBe(false);
   });
 
-  it("keeps religion history, syncretism, and concepts as separate projections", () => {
-    const history = projectLensPreset(religionRelationsPack, "religion-history");
-    const syncretism = projectLensPreset(religionRelationsPack, "religion-syncretism");
-    const concepts = projectLensPreset(religionRelationsPack, "religion-concepts");
-
-    expect(history.edges.every((edge) => edge.relationFamily !== "syncretism")).toBe(true);
-    expect(syncretism.edges.every((edge) => ["syncretism", "enshrinement", "association"].includes(edge.relationFamily))).toBe(true);
-    expect(concepts.edges.every((edge) => edge.relationFamily !== "historical-context")).toBe(true);
-    expect(syncretism.nodes.map((node) => node.id)).toEqual(
-      expect.arrayContaining(["shinto", "buddhism", "shinbutsu-shugo", "shugendo"]),
-    );
-  });
-
-  it("projects archaic local shrines and their archaeological and ritual ties", () => {
+  it("keeps archaic local shrines assertions scoped to association/ritual and projects Kase River water/stone nodes", () => {
     const localShrines = projectLensPreset(
       religionRelationsPack,
       "archaic-local-shrines",
     );
 
+    expect(localShrines.edges.every((edge) => ["association", "ritual"].includes(edge.relationFamily))).toBe(true);
+    expect(localShrines.edges.every((edge) => edge.relationFamily !== "historical-context")).toBe(true);
     expect(localShrines.nodes.map((node) => node.id)).toEqual(
       expect.arrayContaining([
         "takasu-shrine",
@@ -93,6 +82,8 @@ describe("projectLensPreset", () => {
         "religion-sugu-okamoto-site",
         "chikushi-shrine",
         "chikushi-kayu-ritual",
+        "yodohime-jinja",
+        "hizen-yamato-kyoseki-park",
       ]),
     );
     expect(localShrines.edges.some((edge) => edge.id === "religion-034")).toBe(true);

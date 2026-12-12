@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   getRelationMeta,
   getTopicStructuralThesis,
-  TOPIC_STRUCTURAL_THESIS,
 } from "./relation-presentation";
 import { getNodeVisualTier } from "./entity-presentation";
 import { registeredLensTopics } from "../lens-packs/knowledge-registry";

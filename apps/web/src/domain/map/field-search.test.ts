@@ -72,7 +72,7 @@ const SAMPLE_SUGGESTIONS: ReviewExplorationSuggestion[] = [
     anchorSpotIds: ["spot-yodohime-jinja"],
     connectionIds: [],
     lensId: "religion",
-    topicId: "religion-concepts",
+    topicId: "archaic-local-shrines",
     initialStatus: "suggested",
   },
 ];

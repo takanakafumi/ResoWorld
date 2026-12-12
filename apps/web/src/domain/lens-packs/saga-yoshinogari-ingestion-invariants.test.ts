@@ -88,7 +88,7 @@ describe("Saga & Yoshinogari 2026-11-24 Travelogue Ingestion & Tri-Space Invaria
     const kyoseki = suggestions.find((s) => s.id === "next-saga-kyoseki-park");
     expect(kyoseki).toBeDefined();
     expect(kyoseki?.lensId).toBe("religion");
-    expect(kyoseki?.topicId).toBe("religion-concepts");
+    expect(kyoseki?.topicId).toBe("archaic-local-shrines");
     expect(kyoseki?.anchorSpotIds).toContain("spot-yodohime-jinja");
   });
 
@@ -149,8 +149,8 @@ describe("Saga & Yoshinogari 2026-11-24 Travelogue Ingestion & Tri-Space Invaria
       expect.arrayContaining(["place-yoshinogari", "place-karako-kagi", "place-ikegami-sone", "place-makimuku-yayoi"]),
     );
 
-    // 2. religion-concepts cross-links visited Yodohime Shrine and unvisited Kyoseki Park via focus-only comparison
-    const conceptsTopic = registeredLensTopics.find((t) => t.id === "religion-concepts")!;
+    // 2. archaic-local-shrines cross-links visited Yodohime Shrine and unvisited Kyoseki Park via water/stone heritage
+    const conceptsTopic = registeredLensTopics.find((t) => t.id === "archaic-local-shrines")!;
     const conceptsProj = projectLensPreset(conceptsTopic.pack, conceptsTopic.presetId);
     const conceptsLinks = buildLensExplorationLinksByIdentity(claims, spots, conceptsProj.nodes);
     const yodohimeConceptNode = conceptsProj.nodes.find((n) => n.id === "yodohime-jinja");

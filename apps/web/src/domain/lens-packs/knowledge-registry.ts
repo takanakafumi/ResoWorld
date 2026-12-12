@@ -20,7 +20,6 @@ export {
   type KnowledgePackTopicMapping,
   type LensLayoutArchetype,
   type LensPerspectiveId,
-  type LensTopicRenderer,
   type RegisteredLensKnowledgePack,
   type RegisteredLensTopic,
   type TopicBoundaryAxis,
@@ -44,14 +43,13 @@ export const canonicalKnowledgePackTopicMappings: readonly KnowledgePackTopicMap
 ];
 
 /**
- * 登録済みLENSトピック一覧（正本マッピングから自動導出）
+ * 登録済みLENSトピック一覧（正本マッピングから自動導出・実UI表示全34件と1:1対応）
  */
 export const registeredLensTopics: readonly RegisteredLensTopic[] = canonicalKnowledgePackTopicMappings.flatMap(
   (mapping) =>
     mapping.topics.map((t) => {
       const preset = mapping.pack.presets.find((p) => p.id === t.presetId);
       const packCategory = mapping.pack.packCategory ?? mapping.packCategory;
-      const archetype = t.archetype ?? (t.isStratum ? "stratum" : "sequence");
       return {
         id: t.id,
         perspectiveId: t.perspectiveId,
@@ -63,11 +61,9 @@ export const registeredLensTopics: readonly RegisteredLensTopic[] = canonicalKno
         presetId: t.presetId,
         focus: t.focus,
         focusLabel: topicFocusLabels[t.focus],
-        archetype,
-        archetypeLabel: lensLayoutArchetypeLabels[archetype],
-        renderer: t.renderer,
+        archetype: t.archetype,
+        archetypeLabel: lensLayoutArchetypeLabels[t.archetype],
         features: t.features ?? ["structural"],
-        isStratum: t.isStratum ?? false,
         spatialScale: t.spatialScale,
         scopeClusters: t.scopeClusters,
         designatedFactions: t.designatedFactions,

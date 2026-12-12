@@ -203,18 +203,6 @@ export {
   type TopicStructuralGuide,
 };
 
-export const TOPIC_STRUCTURAL_THESIS: Record<string, string> = new Proxy(
-  {},
-  {
-    get(_target, prop: string) {
-      return TOPIC_STRUCTURAL_GUIDES[prop]?.thesis;
-    },
-    has(_target, prop: string) {
-      return prop in TOPIC_STRUCTURAL_GUIDES;
-    },
-  },
-);
-
 export function getTopicStructuralThesis(topic: {
   id: string;
   label?: string;

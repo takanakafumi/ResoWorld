@@ -88,8 +88,8 @@ describe("Topic ⇔ 3D Paleo Viewshed Declarative Resolver (Issue #64)", () => {
     const hyuga = resolveViewshedsForTopic("hyuga-mythology-preset");
     expect(hyuga.map((e) => e.spotId)).toContain("spot-entity-c7a88993fa1035fe5cf1");
 
-    expect(resolveViewshedsForTopic("religion-concepts")).toEqual([]);
-    expect(hasViewshedForTopic("religion-concepts")).toBe(false);
+    expect(resolveViewshedsForTopic("hagi-domain-politics")).toEqual([]);
+    expect(hasViewshedForTopic("hagi-domain-politics")).toBe(false);
     expect(resolveViewshedsForTopic("nonexistent-topic-id")).toEqual([]);
     expect(hasViewshedForTopic("nonexistent-topic-id")).toBe(false);
   });
@@ -112,7 +112,7 @@ describe("Topic ⇔ 3D Paleo Viewshed Declarative Resolver (Issue #64)", () => {
     expect(lastNav!.nextSpotId).toBe(firstId);
 
     expect(resolveTopicViewshedTourNav("dazaifu-defense-preset", "spot-import-3048de44")).toBeNull();
-    expect(resolveTopicViewshedTourNav("religion-concepts", "usa-jingu")).toBeNull();
+    expect(resolveTopicViewshedTourNav("hagi-domain-politics", "usa-jingu")).toBeNull();
   });
 
   it("T5: All Phase-2 3D viewshed spots keep observer diorama projection inside frame (Issue #70)", () => {

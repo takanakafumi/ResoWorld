@@ -10,12 +10,15 @@ import publishedDataset from "@/data/published-review-dataset.json";
 import type { ReviewAtlasSpot, ReviewExplorationSuggestion } from "../review/types";
 
 describe("Topic Structural Guides Domain (全トピック構造図解説ガイドの完全性 / Issue #35)", () => {
-  const nonStratumTopics = registeredLensTopics.filter((t) => !t.isStratum);
+  const allTopics = registeredLensTopics;
 
-  it("Invariant 1: Zero Stragglers - 100% of non-stratum topics declare complete structural guides", () => {
-    expect(nonStratumTopics.length).toBeGreaterThanOrEqual(24);
+  it("Invariant 1: Zero Stragglers - 100% of registered LENS topics declare complete structural guides", () => {
+    expect(allTopics.length).toBeGreaterThanOrEqual(34);
+    expect(new Set(Object.keys(TOPIC_STRUCTURAL_GUIDES))).toEqual(
+      new Set(allTopics.map((t) => t.id)),
+    );
 
-    for (const topic of nonStratumTopics) {
+    for (const topic of allTopics) {
       const guide = TOPIC_STRUCTURAL_GUIDES[topic.id];
       expect(
         guide,
@@ -37,7 +40,7 @@ describe("Topic Structural Guides Domain (全トピック構造図解説ガイ�
   });
 
   it("Invariant 2: Backwards Compatibility - getTopicStructuralThesis matches getTopicStructuralGuide.thesis", () => {
-    for (const topic of nonStratumTopics) {
+    for (const topic of allTopics) {
       const thesis = getTopicStructuralThesis(topic);
       const guide = getTopicStructuralGuide(topic);
 

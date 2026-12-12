@@ -345,24 +345,7 @@ export function detectSpotStratumMatch(
     }
   }
 
-  // 4. スポット固有のトピック指定がある場合の判定
-  if (!basis && context?.topicIdsBySpotId) {
-    const spotTopics = context.topicIdsBySpotId.get(spot.id);
-    if (spotTopics) {
-      const matchedTopicId = stratum.associatedTopicIds.find((topicId) =>
-        spotTopics.has(topicId),
-      );
-      if (matchedTopicId) {
-        basis = {
-          kind: "topic_link",
-          matchedToken: matchedTopicId,
-          evidenceQuote: `探索トピック「${matchedTopicId}」に関連`,
-        };
-      }
-    }
-  }
-
-  // 5. 代表社・公知由緒の単体モックスポット等に対するフォールバック
+  // 4. 代表社・公知由緒の単体モックスポット等に対するフォールバック
   if (!basis) {
     const matchedKnownToken = rule.knownSpotTokens.find((token) =>
       spot.name === token || spot.name.startsWith(token),

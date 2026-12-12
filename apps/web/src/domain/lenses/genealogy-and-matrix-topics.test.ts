@@ -6,7 +6,7 @@ import { hyugaMythologyPack } from "../lens-packs/hyuga-mythology-pack";
 import { japaneseMythologyPack } from "../lens-packs/seed-packs";
 import { ishinFiguresPack } from "../lens-packs/ishin-figures-pack";
 import { marineDeitiesPack } from "../lens-packs/marine-deities-pack";
-import { asakuraConnectionsPack } from "../lens-packs/asakura-pack";
+import { wajindenRoutesPack } from "../lens-packs/seed-packs";
 import { resolveLensTopics } from "./topic-resolver";
 import type { ReviewAtlasSpot, ReviewDataset } from "../review/types";
 
@@ -64,10 +64,10 @@ describe("Genealogy and Matrix archetype topic mappings and projections (Issue 4
     const groups = marineProjection.nodes.filter((n) => n.kind === "group");
     expect(groups.length).toBeGreaterThanOrEqual(3);
 
-    // Asakura hypothesis comparison
-    const asakuraProjection = projectLensPreset(asakuraConnectionsPack, "asakura-yamatai-context");
-    expect(asakuraProjection.nodes.length).toBeGreaterThan(0);
-    expect(asakuraProjection.edges.some((e) => e.predicate === "proposed_as" || e.predicate === "interpreted_as")).toBe(true);
+    // Canonical Yamatai comparison (Asakura hypothesis comparison integrated in wajinden-comparison)
+    const wajindenProjection = projectLensPreset(wajindenRoutesPack, "wajinden-comparison");
+    expect(wajindenProjection.nodes.length).toBeGreaterThan(0);
+    expect(wajindenProjection.edges.some((e) => e.hypothesisGroupId === "yamatai-location-asakura")).toBe(true);
   });
 
   it("resolves topics with populated archetype metadata for both perspectives", () => {
@@ -79,7 +79,6 @@ describe("Genealogy and Matrix archetype topic mappings and projections (Issue 4
       claims: emptyClaims,
       spots,
       selectedSpotId: "",
-      includeUnvisited: true,
     });
 
     const hyugaTopic = mythologyTopics.find((t) => t.id === "hyuga-mythology-preset");
@@ -97,7 +96,6 @@ describe("Genealogy and Matrix archetype topic mappings and projections (Issue 4
       claims: emptyClaims,
       spots,
       selectedSpotId: "",
-      includeUnvisited: true,
     });
 
     const ishinTopic = peopleTopics.find((t) => t.id === "ishin-figures-network");

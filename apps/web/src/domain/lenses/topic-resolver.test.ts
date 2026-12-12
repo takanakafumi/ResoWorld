@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { validClaimFixture } from "@/domain/knowledge/fixtures";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
 
-import { hasRegisteredLensMaterial, resolveLensTopics, resolveStratumTopics, selectLensTopic } from "./topic-resolver";
+import { hasRegisteredLensMaterial, resolveLensTopics, selectLensTopic } from "./topic-resolver";
 
 function claim(id: string, subjectName: string) {
   return {
@@ -55,29 +55,19 @@ describe("resolveLensTopics", () => {
       selectedSpotId: "spot-hagi",
     });
 
-    expect(topics.map((topic) => topic.id)).toEqual(["hagi-domain-politics", "yamatai-politics"]);
+    expect(topics.slice(0, 2).map((topic) => topic.id)).toEqual(["hagi-domain-politics", "yamatai-politics"]);
     expect(topics[0].directlyConnectedToSelection).toBe(true);
   });
 
-  it("returns only topics supported by the current journey claims", () => {
+  it("ranks supported topics first while including unvisited registered topics by default", () => {
     const topics = resolveLensTopics({
       perspectiveId: "politics",
       claims: [claim("claim-yamatai", "卑弥呼")],
       spots: [spots[0]],
-    });
-
-    expect(topics.map((topic) => topic.id)).toEqual(["yamatai-politics"]);
-  });
-
-  it("allows resolving unvisited registered topics when includeUnvisited is true", () => {
-    const topics = resolveLensTopics({
-      perspectiveId: "politics",
-      claims: [claim("claim-yamatai", "卑弥呼")],
-      spots: [spots[0]],
-      includeUnvisited: true,
     });
 
     expect(topics[0].id).toBe("yamatai-politics");
+    expect(topics[0].claimIds.length).toBeGreaterThan(0);
     expect(topics.map((t) => t.id)).toContain("dazaifu-defense-preset");
   });
 
@@ -92,7 +82,6 @@ describe("resolveLensTopics", () => {
 
     expect(topics).toContainEqual(expect.objectContaining({
       id: "yayoi-archaeology-preset",
-      renderer: "pack-relationship",
       directlyConnectedToSelection: true,
     }));
   });
@@ -142,20 +131,24 @@ describe("resolveLensTopics", () => {
     );
   });
 
-  it("does not substitute an unrelated fixed topic", () => {
-    expect(resolveLensTopics({
+  it("returns all perspective topics with empty evidence when claims are unrelated", () => {
+    const topics = resolveLensTopics({
       perspectiveId: "politics",
       claims: [claim("claim-other", "無関係な対象")],
       spots: [],
-    })).toEqual([]);
+    });
+    expect(topics.length).toBeGreaterThan(0);
+    expect(topics.every((t) => t.claimIds.length === 0 && t.spotIds.length === 0)).toBe(true);
   });
 
   it("does not activate a topic from a peripheral node without a root subject", () => {
-    expect(resolveLensTopics({
+    const topics = resolveLensTopics({
       perspectiveId: "politics",
       claims: [claim("claim-wei", "魏")],
       spots: [],
-    })).toEqual([]);
+    });
+    expect(topics.length).toBeGreaterThan(0);
+    expect(topics.every((t) => t.claimIds.length === 0 && t.spotIds.length === 0)).toBe(true);
   });
 
   it("does not activate a topic when a root is mentioned only as the object", () => {
@@ -165,11 +158,13 @@ describe("resolveLensTopics", () => {
       entity: { id: "yamatai-state", name: "邪馬台国", type: "Concept" },
     };
 
-    expect(resolveLensTopics({
+    const topics = resolveLensTopics({
       perspectiveId: "politics",
       claims: [contextualClaim],
       spots: [],
-    })).toEqual([]);
+    });
+    expect(topics.length).toBeGreaterThan(0);
+    expect(topics.every((t) => t.claimIds.length === 0 && t.spotIds.length === 0)).toBe(true);
   });
 
   it("keeps a manually selected topic when a Lens node changes the map selection", () => {
@@ -191,7 +186,7 @@ describe("resolveLensTopics", () => {
       selectedSpotId: "spot-yamatai",
     });
 
-    expect(selectLensTopic(topics, "hagi-domain-politics")?.id).toBe("yamatai-politics");
+    expect(selectLensTopic(topics, "munakata-three-shrines")?.id).toBe("yamatai-politics");
   });
 
   it("resolves religion topics and connects directly when Munakata Shrine is selected", () => {
@@ -220,35 +215,22 @@ describe("resolveLensTopics", () => {
     expect(sacredTopic?.spotIds).toContain("spot-munakata");
   });
 
-  it("strictly filters out 0-activity topics in default mode (Approach 1: travel-first)", () => {
+  it("includes unvisited perspective topics by default (Knowledge-First) while ranking matched topics first", () => {
     // Only Northern Kyushu mythology claim
     const munakataClaim = claim("claim-munakata", "宗像三女神");
     munakataClaim.subject.id = "munakata-triad";
 
-    const defaultTopics = resolveLensTopics({
+    const resolvedTopics = resolveLensTopics({
       perspectiveId: "mythology",
       claims: [munakataClaim],
       spots: [{ id: "spot-munakata", name: "宗像大社 辺津宮", region: "宗像", kind: "神社", latitude: 33.8, longitude: 130.5, claimIds: [munakataClaim.id] }],
-      includeUnvisited: false,
     });
 
-    // Munakata genealogy is active
-    expect(defaultTopics.map((t) => t.id)).toContain("munakata-genealogy");
-    // Completely unvisited mythology topics (e.g. Izumo Kunitsukami, Hyuga) MUST NOT be present
-    expect(defaultTopics.map((t) => t.id)).not.toContain("izumo-kunitsukami-preset");
-    expect(defaultTopics.map((t) => t.id)).not.toContain("hyuga-mythology-preset");
-
-    // But when includeUnvisited is explicitly true (Approach 2: knowledge-first), they are present
-    const explicitTopics = resolveLensTopics({
-      perspectiveId: "mythology",
-      claims: [munakataClaim],
-      spots: [{ id: "spot-munakata", name: "宗像大社 辺津宮", region: "宗像", kind: "神社", latitude: 33.8, longitude: 130.5, claimIds: [munakataClaim.id] }],
-      includeUnvisited: true,
-    });
-    expect(explicitTopics.map((t) => t.id)).toContain("izumo-kunitsukami-preset");
-    expect(explicitTopics.map((t) => t.id)).toContain("hyuga-mythology-preset");
+    expect(resolvedTopics.map((t) => t.id)).toContain("izumo-kunitsukami-preset");
+    expect(resolvedTopics.map((t) => t.id)).toContain("hyuga-mythology-preset");
     // And the active topic is ranked first
-    expect(explicitTopics[0].id).toBe("munakata-genealogy");
+    expect(resolvedTopics[0].id).toBe("munakata-genealogy");
+    expect(resolvedTopics[0].claimIds.length).toBeGreaterThan(0);
   });
 
   it("preserves narrative and structural features on resolved topics", () => {
@@ -256,7 +238,6 @@ describe("resolveLensTopics", () => {
       perspectiveId: "mythology",
       claims: [],
       spots: [],
-      includeUnvisited: true,
     });
 
     const izumo = topics.find((t) => t.id === "izumo-kunitsukami-preset");
@@ -274,7 +255,6 @@ describe("resolveLensTopics", () => {
       perspectiveId: "mythology",
       claims: [],
       spots: [],
-      includeUnvisited: true,
     });
 
     const munakata = topics.find((t) => t.id === "munakata-genealogy");
@@ -295,7 +275,6 @@ describe("resolveLensTopics", () => {
       perspectiveId: "mythology",
       claims: [],
       spots: [],
-      includeUnvisited: true,
     });
     expect(mythologyTopics.map((t) => t.id)).toContain("jingu-kogo-legend-preset");
 
@@ -303,17 +282,15 @@ describe("resolveLensTopics", () => {
       perspectiveId: "religion",
       claims: [],
       spots: [],
-      includeUnvisited: true,
     });
     expect(religionTopics.map((t) => t.id)).not.toContain("jingu-kogo-legend-preset");
   });
 
-  it("excludes chronological stratum topics from regular lens topics", () => {
+  it("excludes retired legacy stratum topic IDs and resolves live religion topics directly", () => {
     const topics = resolveLensTopics({
       perspectiveId: "religion",
       claims: [],
       spots: [],
-      includeUnvisited: true,
     });
 
     const topicIds = topics.map((t) => t.id);
@@ -321,17 +298,6 @@ describe("resolveLensTopics", () => {
     expect(topicIds).not.toContain("religion-syncretism");
     expect(topicIds).not.toContain("religion-concepts");
     expect(topicIds).toContain("archaic-local-shrines");
-  });
-
-  it("provides chronological stratum topics via resolveStratumTopics()", () => {
-    const stratumTopics = resolveStratumTopics();
-    expect(stratumTopics.length).toBeGreaterThan(0);
-    expect(stratumTopics.every((t) => t.isStratum === true)).toBe(true);
-
-    const stratumIds = stratumTopics.map((t) => t.id);
-    expect(stratumIds).toContain("religion-history");
-    expect(stratumIds).toContain("religion-syncretism");
-    expect(stratumIds).toContain("religion-concepts");
-    expect(stratumIds).not.toContain("archaic-local-shrines");
+    expect(topicIds).toContain("usa-rokugo-syncretism-preset");
   });
 });

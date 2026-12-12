@@ -182,7 +182,7 @@ describe("MAP Candidate to LENS Node Synchronization", () => {
     expect(matchedRouteNode?.id).toBe("northern-kyushu");
 
     // 2. Religion Lens - Religion relationship
-    const religionTopic = registeredLensTopics.find((t) => t.id === "religion-syncretism")!;
+    const religionTopic = registeredLensTopics.find((t) => t.id === "usa-rokugo-syncretism-preset")!;
     const religionProjection = projectLensPreset(religionTopic.pack, religionTopic.presetId);
     const usaSuggestion = {
       id: "suggestion-usa",

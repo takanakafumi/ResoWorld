@@ -4,7 +4,6 @@ import {
   registeredLensTopics,
   type LensLayoutArchetype,
   type LensPerspectiveId,
-  type LensTopicRenderer,
   type RegisteredLensTopic,
   type TopicBoundaryAxis,
   type TopicFeature,
@@ -26,7 +25,6 @@ export type ResolvedLensTopic = {
   focusLabel: string;
   archetype: LensLayoutArchetype;
   archetypeLabel: string;
-  renderer: LensTopicRenderer;
   features: readonly TopicFeature[];
   spatialScale: TopicSpatialScale;
   scopeClusters?: readonly TopicScopeCluster[];
@@ -64,10 +62,6 @@ export function selectLensTopic(
   return topics.find((topic) => topic.id === manualTopicId) ?? topics[0];
 }
 
-export function resolveStratumTopics(): readonly RegisteredLensTopic[] {
-  return registeredLensTopics.filter((definition) => Boolean(definition.isStratum));
-}
-
 const topicMaterialCache = new WeakMap<
   ReviewDataset["claims"],
   Map<string, { claimIds: string[]; spotIds: string[] }>
@@ -78,13 +72,11 @@ export function resolveLensTopics({
   claims,
   spots,
   selectedSpotId,
-  includeUnvisited = false,
 }: {
   perspectiveId: LensPerspectiveId;
   claims: ReviewDataset["claims"];
   spots: ReviewAtlasSpot[];
   selectedSpotId?: string;
-  includeUnvisited?: boolean;
 }): ResolvedLensTopic[] {
   let materialByTopic = topicMaterialCache.get(claims);
   if (!materialByTopic) {
@@ -93,7 +85,7 @@ export function resolveLensTopics({
   }
 
   return registeredLensTopics
-    .filter((definition) => definition.perspectiveId === perspectiveId && !definition.isStratum)
+    .filter((definition) => definition.perspectiveId === perspectiveId)
     .flatMap((definition, index) => {
       let material = materialByTopic!.get(definition.id);
       if (!material) {
@@ -110,7 +102,6 @@ export function resolveLensTopics({
       }
 
       const { claimIds, spotIds } = material;
-      if (!includeUnvisited && claimIds.length === 0 && spotIds.length === 0) return [];
       const directlyConnectedToSelection = Boolean(selectedSpotId && spotIds.includes(selectedSpotId));
       const hasActivity = claimIds.length > 0 || spotIds.length > 0;
       return [{
@@ -125,7 +116,6 @@ export function resolveLensTopics({
         focusLabel: definition.focusLabel,
         archetype: definition.archetype,
         archetypeLabel: definition.archetypeLabel,
-        renderer: definition.renderer,
         features: definition.features,
         spatialScale: definition.spatialScale ?? "regional",
         scopeClusters: definition.scopeClusters,
@@ -139,13 +129,4 @@ export function resolveLensTopics({
       }];
     })
     .sort((left, right) => right.score - left.score || left.originalIndex - right.originalIndex);
-}
-
-export function resolveUiVisibleLensTopics(params: {
-  perspectiveId: LensPerspectiveId;
-  claims: ReviewDataset["claims"];
-  spots: ReviewAtlasSpot[];
-  selectedSpotId?: string;
-}): ResolvedLensTopic[] {
-  return resolveLensTopics({ ...params, includeUnvisited: true });
 }

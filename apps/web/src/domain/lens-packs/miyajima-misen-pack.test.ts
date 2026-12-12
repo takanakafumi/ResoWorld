@@ -59,12 +59,14 @@ describe("miyajimaMisenSacredLandscapePack", () => {
     expect(mapConnections.every((c) => c.places.every((p) => p.coordinates !== undefined))).toBe(true);
   });
 
-  it("projects shrine history separately from current enshrinement", () => {
-    const history = projectLensPreset(miyajimaMisenSacredLandscapePack, "miyajima-shrine-history");
+  it("keeps shrine historical-context assertions separate from live patronage and enshrinement presets", () => {
+    const historyAssertions = miyajimaMisenSacredLandscapePack.assertions.filter((assertion) =>
+      assertion.viewpointIds.includes("miyajima-shrine-history"),
+    );
 
-    expect(history.edges).toHaveLength(7);
-    expect(history.edges.every((edge) => edge.relationFamily === "historical-context")).toBe(true);
-    expect(history.edges.map((edge) => edge.id)).toEqual(expect.arrayContaining([
+    expect(historyAssertions).toHaveLength(7);
+    expect(historyAssertions.every((assertion) => assertion.relationFamily === "historical-context")).toBe(true);
+    expect(historyAssertions.map((assertion) => assertion.id)).toEqual(expect.arrayContaining([
       "miyajima-024",
       "miyajima-025",
       "miyajima-026",
@@ -73,12 +75,14 @@ describe("miyajimaMisenSacredLandscapePack", () => {
       "miyajima-029",
       "miyajima-030",
     ]));
-    expect(history.nodes.map((node) => node.id)).toEqual(expect.arrayContaining([
-      "takakura-visit-takimiya-1180",
-      "awashima-relocation-after-meiji",
-      "hie-sanno-enshrinement-miyajima",
-    ]));
-    expect(history.edges.some((edge) => edge.relationFamily === "enshrinement")).toBe(false);
+
+    const historyIds = new Set(historyAssertions.map((assertion) => assertion.id));
+    expect(historyAssertions.some((assertion) => assertion.relationFamily === "enshrinement")).toBe(false);
+
+    const sacred = projectLensPreset(miyajimaMisenSacredLandscapePack, "miyajima-sacred-relations");
+    const patronage = projectLensPreset(miyajimaMisenSacredLandscapePack, "miyajima-patronage-and-space");
+    expect(sacred.edges.some((edge) => historyIds.has(edge.id))).toBe(false);
+    expect(patronage.edges.some((edge) => historyIds.has(edge.id))).toBe(false);
   });
 
   it("contains only external references and no copied exploration observations", () => {

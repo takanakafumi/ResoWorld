@@ -149,7 +149,7 @@ const BASE_MANIFEST: TravelogueIngestManifest = {
       anchorSpotIds: ["spot-yodohime-jinja"],
       connectionIds: [],
       lensId: "religion",
-      topicId: "religion-concepts",
+      topicId: "archaic-local-shrines",
     },
   ],
 };
@@ -303,7 +303,7 @@ describe("ingestTravelogue canonical pipeline", () => {
           addSuggestions: [
             {
               ...BASE_MANIFEST.addSuggestions[0],
-              lensId: "route", // mismatches religion-concepts perspectiveId ("religion")
+              lensId: "route", // mismatches archaic-local-shrines perspectiveId ("religion")
             },
           ],
         },

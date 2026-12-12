@@ -41,10 +41,9 @@ function withLensReferences(
 }
 
 /**
- * ADR-0029: 地図接続レジストリは canonical registeredLensTopics（非STRATUM）から単一正本自動導出する。
+ * ADR-0029: 地図接続レジストリは canonical registeredLensTopics（34 UI表示トピック）から単一正本自動導出する。
  */
 const knowledgeMapRegistrations = registeredLensTopics
-  .filter((topic) => !topic.isStratum)
   .map((topic) => ({
     lensIds: [topic.perspectiveId] as readonly LensPerspectiveId[],
     pack: topic.pack,

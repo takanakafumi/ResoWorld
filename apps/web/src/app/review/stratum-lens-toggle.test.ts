@@ -26,7 +26,6 @@ describe("STRATUM and LENS switching investigation & Invariant Guards", () => {
         perspectiveId: lens.id,
         claims: dataset.claims,
         spots: dataset.atlas!.spots,
-        includeUnvisited: true,
       });
       expect(topics.length).toBeGreaterThan(0);
     }

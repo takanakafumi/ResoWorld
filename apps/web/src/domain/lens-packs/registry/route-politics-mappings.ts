@@ -25,7 +25,6 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
         focus: "text-identification",
         spatialScale: "national",
         archetype: "sequence",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
         scopeClusters: [
           {
@@ -74,7 +73,6 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
         focus: "diplomacy-structure",
         spatialScale: "regional",
         archetype: "faction",
-        renderer: "pack-relationship",
         features: ["structural"],
         scopeClusters: [
           {
@@ -165,7 +163,6 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
         focus: "highways",
         spatialScale: "national",
         archetype: "sequence",
-        renderer: "pack-relationship",
         features: ["structural"],
       },
     ],
@@ -184,7 +181,6 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
         focus: "chieftain-network",
         spatialScale: "national",
         archetype: "matrix",
-        renderer: "pack-relationship",
         features: ["structural"],
         scopeClusters: [
           {
@@ -227,7 +223,6 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
         focus: "domain-reform",
         spatialScale: "regional",
         archetype: "faction",
-        renderer: "pack-relationship",
         features: ["structural"],
       },
     ],
@@ -246,7 +241,6 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
           "平戸・出島・長崎奉行所・鞆の浦の近世対外交易・海港網と、諏訪神社・松森天満宮に刻まれた職人尽・五釐金近代水道・公共記憶を対比する",
         focus: "maritime-network",
         archetype: "matrix",
-        renderer: "pack-relationship",
         features: ["structural", "narrative"],
         spatialScale: "national",
       },
@@ -266,7 +260,6 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
         focus: "ancient-defense",
         spatialScale: "regional",
         archetype: "faction",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
         scopeClusters: [
           {
@@ -367,7 +360,6 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
         focus: "chieftain-alliance",
         spatialScale: "regional",
         archetype: "matrix",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
         scopeClusters: [
           {
@@ -410,7 +402,6 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
         focus: "chieftain-network",
         spatialScale: "regional",
         archetype: "matrix",
-        renderer: "pack-relationship",
         features: ["narrative", "structural"],
         scopeClusters: [
           {

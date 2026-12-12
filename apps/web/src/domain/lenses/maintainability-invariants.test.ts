@@ -57,7 +57,6 @@ const ATLAS_CSS_LEGACY_CONSUMERS: readonly string[] = [
   "faction-network-lens.tsx",
   "genealogy-tree-lens.tsx",
   "hub-spoke-topology-lens.tsx",
-  "pack-relationship-lens.tsx",
   "sequence-route-lens.tsx",
   "stratum-landscape-lens.tsx",
 ];

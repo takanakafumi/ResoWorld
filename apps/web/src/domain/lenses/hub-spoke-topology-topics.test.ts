@@ -72,7 +72,6 @@ describe("Hub & Spoke Topology Archetype Topics Verification (Issue 5)", () => {
       "hub-spoke",
       "faction",
       "matrix",
-      "stratum",
     ]);
 
     expect(registeredLensTopics.length).toBeGreaterThanOrEqual(25);

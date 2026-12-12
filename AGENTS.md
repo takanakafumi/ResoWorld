@@ -13,6 +13,7 @@
 ### 2. ゼロ・ストラグラ & クリーンアップ徹底（旧 ②③）
 - **禁止**: 新基盤・汎用アーキタイプ導入時に一部トピックだけ旧コードへ残す並行稼働、および不要になった旧関数・旧コンポーネント・未使用 import・重複辞書を「念のため」残すこと。
 - **遵守**: 移行は同一ターン内に 100% 完遂し、変更ファイルは変更直後にデッドコードゼロへ清掃する（Boy Scout Rule）。
+- **3階層リファクタリング（仕様 → 設計・型 → コード＆テスト）**: リファクタリングは必ず「① 仕様レイヤ（語彙・概念・単一正本の再定義）→ ② 設計・型レイヤ（境界・型・プリセット・UI到達導線の1対1整合）→ ③ コード＆旧テストレイヤ（死蔵ファイル・旧モード・テストのみで延命される Test-Locked Legacy の完全削除）」の順で完遂する。
 
 ### 3. 単一FSM・一方向描画・事前実体化 O(1)（旧 ⑤⑥⑦⑧）
 - **禁止**: モード・トピック・地層・選択を個別 `useState` に直積散乱させて `useEffect` で同期すること、MapLibre から React ビジネス状態へ逆流イベントを発行すること、レンダリングパス（`useMemo`/ハンドラ内）で全クレーム・全スポットを多重走査すること、無関係な神格ノードクリックで現地へカメラ移動させること（Plan A 違反）。
@@ -52,6 +53,7 @@
 | **STRATUM 地層判定**（旧 ㉗） | `calendar.startYear/endYear` 優先 / 広域まとめ Claim 隔離 / 境界保護パターン / 単一主座原則 / 史料Cの古層誤成立防止（9項目監査） | [ADR-0030](docs/decisions/0030-stratum-classification-governance-and-anti-false-positive-guards.md) / [`stratum-governance.ts`](apps/web/src/domain/review/stratum-governance.ts) | [`stratum-governance-invariants.test.ts`](apps/web/src/domain/review/stratum-governance-invariants.test.ts) |
 | **座標根拠・SSOT整合**（Issue #60/#61/#63） | 全Atlas検証済み `coordinateSource` 100%必須 / Atlas⇔LENS `<= 0.5km` 整合 / GSI逆引きは助言CLIに限定 / `sync:check` CI強制 | [ADR-0031](docs/decisions/0031-coordinate-provenance-and-advisory-audit.md) / [`coordinate-provenance.ts`](apps/web/src/domain/map/coordinate-provenance.ts) / [`audit-coordinates.ts`](apps/web/scripts/audit-coordinates.ts) | [`coordinate-integrity-invariants.test.ts`](apps/web/src/domain/map/coordinate-integrity-invariants.test.ts) |
 | **垂直二軸直交（時代層⇄祈り層）** | 時代軸 L1 純化 / 聖域・基盤2トラック / 祈り層 P1–P5 独立根拠・古墳開放評価・引用モチーフ分離（5項目監査） | [ADR-0032](docs/decisions/0032-dual-vertical-stratum-era-and-devotion-orthogonality.md) / [`devotion/governance.ts`](apps/web/src/domain/review/devotion/governance.ts) | [`devotion-governance-invariants.test.ts`](apps/web/src/domain/review/devotion-governance-invariants.test.ts) |
+| **本番到達性・LENS 5層双射** | Next.js App Router + CLI からの本番到達性監査（Test-Locked Legacy 禁止） / 正本JSONの `topicId`/`lensId` 実在保証 / Pack⇔Registry⇔Resolver⇔Guide⇔Visual の 100% 双射 | [AGENTS.md](AGENTS.md) 原則2 / [`knowledge-registry.ts`](apps/web/src/domain/lens-packs/knowledge-registry.ts) | [`production-reachability-invariants.test.ts`](apps/web/src/domain/lenses/production-reachability-invariants.test.ts) |
 
 ---
 

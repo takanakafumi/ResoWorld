@@ -114,7 +114,9 @@ describe("historical-overlays (LENS空間構造プロジェクションエンジ
     }
 
     // 4. Munakata Okinoshima Pack
-    const munakataOverlay = munakataOkinoshimaSacredLandscapePack.presets[1]?.spatialOverlay;
+    const munakataOverlay = munakataOkinoshimaSacredLandscapePack.presets.find(
+      (p) => p.id === "munakata-three-shrines",
+    )?.spatialOverlay;
     expect(munakataOverlay).toBeDefined();
     expect(munakataOverlay?.features.length).toBeGreaterThanOrEqual(4);
     const munakataIds = munakataOverlay!.features.map((f) => f.properties.id);
@@ -275,7 +277,8 @@ describe("historical-overlays (LENS空間構造プロジェクションエンジ
       true,
     );
 
-    const munakataConnections = munakataOkinoshimaSacredLandscapePack.presets[1]?.mapConnections ?? [];
+    const munakataConnections =
+      munakataOkinoshimaSacredLandscapePack.presets.find((p) => p.id === "munakata-three-shrines")?.mapConnections ?? [];
     expect(
       munakataConnections.some((c) => c.id === "munakata-three-shrines-landscape" && c.displayMode === "focus-only"),
     ).toBe(true);

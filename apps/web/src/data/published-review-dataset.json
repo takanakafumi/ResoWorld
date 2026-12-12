@@ -68219,7 +68219,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "topicId": "munakata-three-shrines",
         "eras": [
           {
             "id": "mythic-order",
@@ -68316,7 +68316,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "topicId": "usa-rokugo-syncretism-preset",
         "eras": [
           {
             "id": "syncretic-age",
@@ -68417,7 +68417,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "topicId": "usa-rokugo-syncretism-preset",
         "eras": [
           {
             "id": "sacred-depth",
@@ -68515,7 +68515,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "topicId": "usa-rokugo-syncretism-preset",
         "eras": [
           {
             "id": "ancient-state",
@@ -69314,7 +69314,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "topicId": "archaic-local-shrines",
         "eras": [
           {
             "id": "era-kasuya-goryo-network",
@@ -69375,7 +69375,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-concepts",
+        "topicId": "chikuzen-homan-shugendo-preset",
         "eras": [
           {
             "id": "era-hisayama-kofun-bedrock",
@@ -69640,7 +69640,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-concepts",
+        "topicId": "archaic-local-shrines",
         "eras": [
           {
             "id": "era-kashii-koga-salmon-mountain-folklife",
@@ -69703,7 +69703,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "topicId": "chikuzen-homan-shugendo-preset",
         "eras": [
           {
             "id": "era-kashii-koga-syncretism-modern-merger",
@@ -69836,7 +69836,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-concepts",
+        "topicId": "chikuzen-homan-shugendo-preset",
         "eras": [
           {
             "id": "era-wakasugi-taiso-lineage",
@@ -69903,7 +69903,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "topicId": "chikuzen-homan-shugendo-preset",
         "eras": [
           {
             "id": "era-homan-shinguji-modern-conception",
@@ -70094,7 +70094,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "topicId": "chikuzen-homan-shugendo-preset",
         "eras": [
           {
             "id": "era-tonogami-sacred-shift",
@@ -70228,7 +70228,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-concepts",
+        "topicId": "archaic-local-shrines",
         "eras": [
           {
             "id": "era-moji-four-shrines-comparison",
@@ -70628,7 +70628,7 @@
           }
         ],
         "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "topicId": "archaic-local-shrines",
         "eras": [
           {
             "id": "era-dazaifu-shinkoshiki",
@@ -71767,8 +71767,8 @@
             "weight": 4
           }
         ],
-        "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "lensId": "politics",
+        "topicId": "early-modern-port-network-preset",
         "eras": [
           {
             "id": "era-nagasaki-shrines-urban-memory",
@@ -71897,8 +71897,8 @@
             "weight": 4
           }
         ],
-        "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "lensId": "politics",
+        "topicId": "early-modern-port-network-preset",
         "eras": [
           {
             "id": "era-nagasaki-multi-religious-landscape",
@@ -73090,8 +73090,8 @@
         "connectionIds": [
           "conn-nagasaki-religious-syncretism-layers"
         ],
-        "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "lensId": "politics",
+        "topicId": "early-modern-port-network-preset",
         "initialStatus": "suggested"
       },
       {
@@ -73119,8 +73119,8 @@
         "connectionIds": [
           "conn-nagasaki-religious-syncretism-layers"
         ],
-        "lensId": "religion",
-        "topicId": "religion-syncretism",
+        "lensId": "politics",
+        "topicId": "early-modern-port-network-preset",
         "initialStatus": "suggested"
       },
       {
@@ -73484,7 +73484,7 @@
         ],
         "connectionIds": [],
         "lensId": "religion",
-        "topicId": "religion-concepts",
+        "topicId": "archaic-local-shrines",
         "initialStatus": "suggested"
       },
       {
