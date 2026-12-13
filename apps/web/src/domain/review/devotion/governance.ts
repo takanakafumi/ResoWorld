@@ -113,6 +113,21 @@ const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
     reason: "全国一律の明治期「村社」を P4（国家・公儀）に算入するパターンが含まれています",
   },
   {
+    layerCode: "state_public",
+    sample: "延喜式内社論社として比定される海浜古社",
+    reason: "比定段階の「延喜式内社論社」を P4（国家・公儀）に算入する無境界の式内社パターンが含まれています",
+  },
+  {
+    layerCode: "folk_ritual",
+    sample: "一般的な市場調査と商業開発の記録",
+    reason: "一般商業記述に誤一致する無境界の市場パターンが含まれています",
+  },
+  {
+    layerCode: "folk_ritual",
+    sample: "水利権の行政手続きに関する記録",
+    reason: "一般行政記述に誤一致する無境界の水利パターンが含まれています",
+  },
+  {
     layerCode: "narrative_memory",
     sample: "近世地誌『筑前国続風土記』に記される",
     reason: "江戸時代の『筑前国続風土記』に誤一致する風土記パターンが含まれています",
@@ -126,6 +141,11 @@ const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
     layerCode: "narrative_memory",
     sample: "吉田松陰幽囚ノ旧宅を訪問した",
     reason: "旧宅訪問記のみの「吉田松陰」に誤一致する無境界パターンが含まれています",
+  },
+  {
+    layerCode: "narrative_memory",
+    sample: "創建時期や由緒伝承は未確認である",
+    reason: "未確認記述に誤一致する無境界の裸「伝承」パターンが含まれています",
   },
 ];
 

@@ -203,4 +203,68 @@ export const DAZAIFU_HOMAN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
         "太宰府市発掘調査（第37次礎石群・堂宇遺構）と境内掲示の対比により、L3〜L5の3層構造が検証可能",
     },
   },
+  {
+    id: "stratigraphy-tenkai-inari-okunoin",
+    primarySpotIds: ["spot-tenkai-inari-okunoin"],
+    primarySpotNames: ["天開稲荷社 奥の院"],
+    targetSpotIds: ["spot-tenkai-inari-okunoin"],
+    targetRegion: "太宰府",
+    spotNames: ["天開稲荷社 奥の院", "天開稲荷社"],
+    title: "天開稲荷社 奥の院 祭祀景観の層構造",
+    summary:
+      "鎌倉時代末期に京都伏見稲荷大社より大宰府天満宮境内の東北丘陵へ勧請された九州最古の稲荷社伝承地。奥の院には巨石で組まれた洞穴・石室状の空間が残され、稲荷の食物・商売祈願と岩窟祭祀の景観を伝える。",
+    currentDeities: "宇迦之御魂大神",
+    claimedOrigin: {
+      statement:
+        "鎌倉時代末期に京都伏見稲荷大社より勧請され、巨石で組まれた洞穴・石室状の奥の院を御神体空間として祀ったとする由緒伝承。",
+      sourceTitle: "天開稲荷社由緒案内",
+      sourceCategory: "C",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "近代〜現代境内由緒案内",
+        targetEra: "鎌倉時代末期",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "鎌倉末期勧請（鎌倉時代末期に京都伏見稲荷大社より勧請）と伝えられる中世期以降の天満宮境内鎮護社であり、先史・律令期の独立史料は未確認である。",
+      sourceTitle: "太宰府天満宮境内社記録",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "近世〜近代境内誌",
+        targetEra: "鎌倉時代末期〜近現代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "天満宮本殿背後の丘陵上に鎮座し、石段上の拝殿背後に巨石を組んだ石室状洞穴の奥の院を保持している。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "鎌倉時代末期（勧請伝承）",
+        description:
+          "伏見稲荷大社より宇迦之御魂大神を勧請し、中世大宰府安楽寺天満宮境内の北東丘陵を鎮護する稲荷社として成立したと伝わる。",
+        certaintyTier: "B",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "巨石で組まれた洞穴・石室状の特異な空間構造（一般的な木造社殿と異なる岩穴・石積み空間）。発掘遺構は確認されておらず、重みCの自然祭祀参考要素として扱う。",
+      features: [
+        "巨石で組まれた洞穴・石室状の奥の院空間",
+        "太宰府天満宮境内北東丘陵の参道石段",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["大宰府天満宮社家", "伏見稲荷信仰の参詣圏"],
+      routeAndPoliticalContext:
+        "太宰府天満宮境内の周縁丘陵に位置し、中世以降の天満宮複合信仰圏の中で食物・生業守護の分掌を担った。",
+      certaintyTier: "B",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
 ];

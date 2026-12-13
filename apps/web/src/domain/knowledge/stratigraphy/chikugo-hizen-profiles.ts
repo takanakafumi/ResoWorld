@@ -1547,6 +1547,65 @@ export const CHIKUGO_HIZEN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
     historicalNature: "A_BEDROCK_CONTINUITY",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-kora-san-okunoin",
+    primarySpotIds: ["spot-kora-san-okunoin"],
+    primarySpotNames: ["高良山奥の院（水分神社）"],
+    targetSpotIds: ["spot-kora-san-okunoin"],
+    targetRegion: "久留米",
+    spotNames: ["高良山奥の院（水分神社）", "高良山奥の院"],
+    title: "高良山奥の院（水分神社） 祭祀景観の層構造",
+    summary:
+      "江戸時代まで高良大明神の御廟所（別所）として毘沙門堂・戒壇・無熱池伝承を擁した山岳神仏習合の奥所。17世紀後半には即心上人が45年間庵居し、明治初期の神仏分離で水分神社へ改称後も初寅祭が継承されている。",
+    currentDeities: "天水分神・国水分神（旧高良大明神御廟所・毘沙門天）",
+    claimedOrigin: {
+      statement:
+        "7世紀後半に龍渓上人が開創し、無熱池伝承とともに高良大明神の御廟所（別所）となったとする山岳縁起伝承。",
+      sourceTitle: "高良山奥の院縁起・境内案内",
+      sourceCategory: "C",
+      certaintyTier: "B",
+      chronology: { compilationEra: "近世縁起", targetEra: "中世以前伝承" },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "中世以降の高良山御廟所（別所）・毘沙門堂・戒壇として修験と仏教密教の霊場を形成し、江戸時代前期（17世紀後半）には即心上人が毘沙門谷で45年間庵居した。",
+      sourceTitle: "『高良山十景』・高良山奥の院記録",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: { compilationEra: "江戸時代以降", targetEra: "中世〜近世" },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "高良山奥の院（毘沙門谷）の現在地に水分神社社殿・旧御廟所域・無熱池・即心上人の墓を保持する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "中世〜江戸時代前期（高良山別所・毘沙門堂・即心上人庵居）",
+        description:
+          "高良大明神の御廟所（別所）・毘沙門堂・戒壇として展開し、17世紀後半には50世座主寂源に師事した即心上人が極楽寺再興後45年間庵居した。",
+        certaintyTier: "B",
+      },
+      {
+        era: "近代〜現代（明治初期の神仏分離・水分神社改称と初寅祭継承）",
+        description:
+          "明治初期の神仏分離で水分神社へ改称された後も、毘沙門天信仰に由来する初寅祭が今日まで継承されている。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement: "高良山山頂東奥の毘沙門谷に湧く無熱池および霊場谷地形。",
+      features: ["無熱池・毘沙門谷", "即心上人の墓"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["高良山座主・修験衆徒", "即心上人"],
+      routeAndPoliticalContext: "高良大社本宮背後の奥の院として神仏習合〜分離の山岳宗教動線を体現。",
+      certaintyTier: "B",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
 ];
 
 

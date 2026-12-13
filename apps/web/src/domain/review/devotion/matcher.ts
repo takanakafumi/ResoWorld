@@ -1,4 +1,7 @@
 import {
+  resolveExactShrineDeityEntry,
+} from "../../knowledge/shrine-deity-registry";
+import {
   isPrimarySiteForStratigraphy,
   resolveSpotStratigraphyProfile,
 } from "../../knowledge/stratigraphy-profiles";
@@ -9,6 +12,7 @@ import type { ReviewAtlasSpot } from "../types";
 import {
   DEVOTION_LAYERS,
   type BorrowedMotifEvidence,
+  type DeityAnchor,
   type DevotionLayerDefinition,
   type DevotionMatchBasis,
   type SpotDevotionLayerDetail,
@@ -27,6 +31,20 @@ import {
 export function isSpotDevotionEligible(spot: ReviewAtlasSpot): boolean {
   const category = resolveSiteCategory(spot);
   return category !== "museum" && category !== "infrastructure" && category !== "area_region";
+}
+
+function resolveClaimDeityAnchor(statements: readonly string[]): string | undefined {
+  for (const statement of statements) {
+    const colonMatch = statement.match(/(?:主)?祭神[：:]\s*([^）\n。]+)/);
+    if (colonMatch?.[1]?.trim()) {
+      return colonMatch[1].trim();
+    }
+    const isMatch = statement.match(/(?:主)?祭神は\s*([^。\n]+?)(?:である|とされる|です)?(?:。|$)/);
+    if (isMatch?.[1]?.trim()) {
+      return isMatch[1].trim();
+    }
+  }
+  return undefined;
 }
 
 function collectBorrowedMotifs(
@@ -74,7 +92,7 @@ function collectBorrowedMotifs(
 }
 
 /**
- * 単一スポットに対して祈り層（P1〜P5）の所属・根拠・構想先行引用モチーフを判定する。
+ * 単一スポットに対して祈り層（P1〜P5）の所属・根拠・構想先行引用モチーフ・奉斎神格土台を判定する。
  */
 export function detectSpotDevotionMembership(
   spot: ReviewAtlasSpot,
@@ -169,6 +187,22 @@ export function detectSpotDevotionMembership(
     );
   }
 
+  const category = resolveSiteCategory(spot);
+  const isSanctuaryCategory = category === "shrine" || category === "temple";
+  const exactDeityEntry = isSanctuaryCategory ? resolveExactShrineDeityEntry(spot) : undefined;
+
+  const claimDeities = isSanctuaryCategory
+    ? resolveClaimDeityAnchor(spotClaims.map((c) => c.statement))
+    : undefined;
+  const deityAnchor: DeityAnchor | undefined =
+    isPrimary && profile?.currentDeities
+      ? { deities: profile.currentDeities, source: "stratigraphy_profile" }
+      : exactDeityEntry?.currentDeities
+        ? { deities: exactDeityEntry.currentDeities, source: "deity_registry" }
+        : claimDeities
+          ? { deities: claimDeities, source: "claim" }
+          : undefined;
+
   const details: SpotDevotionLayerDetail[] = DEVOTION_LAYERS.map((layer) => {
     const patterns = DEVOTION_EVIDENCE_RULES[layer.code];
     let basis: DevotionMatchBasis | undefined;
@@ -211,6 +245,22 @@ export function detectSpotDevotionMembership(
       }
     }
 
+    if (!basis && exactDeityEntry) {
+      const legend = exactDeityEntry.ancientBedrockOrLegend;
+      for (const pattern of patterns) {
+        const match = legend.match(pattern);
+        if (match && !isDevotionEvidenceExempt(legend, layer.code, match[0])) {
+          basis = {
+            kind: "deity_registry",
+            matchedToken: match[0],
+            evidenceQuote: legend,
+            sourceTitle: `神社基礎台帳（${exactDeityEntry.sourceNote}）`,
+          };
+          break;
+        }
+      }
+    }
+
     if (!basis && layer.code === "nature_vessel" && /磐座|島嶼|神体山|海上祭祀/.test(spot.kind)) {
       basis = {
         kind: "spot_kind",
@@ -235,7 +285,6 @@ export function detectSpotDevotionMembership(
   });
 
   const matchedLayers = details.filter((d) => d.matched).map((d) => d.layer);
-  const category = resolveSiteCategory(spot);
 
   return {
     spotId: spot.id,
@@ -244,6 +293,7 @@ export function detectSpotDevotionMembership(
     devotionCount: matchedLayers.length,
     details,
     borrowedMotifs,
+    ...(deityAnchor ? { deityAnchor } : {}),
     isConceptionDrivenSuppressed: false,
     isModernConceptionSignature:
       eraMatchedCount === 0 && matchedLayers.length === 0 && borrowedMotifs.length > 0,

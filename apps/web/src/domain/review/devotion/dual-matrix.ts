@@ -1,5 +1,9 @@
 import type { SpotStratumMembership } from "../stratum/model";
 import type { ReviewAtlasSpot } from "../types";
+import {
+  buildSanctuaryComplexResonanceIndex,
+  type SpotSanctuaryResonance,
+} from "./complex-resonance";
 import { isSpotDevotionEligible } from "./matcher";
 import type { SpotDevotionMembership } from "./model";
 
@@ -15,6 +19,7 @@ export type DualMatrixSpotEntry = {
   devotionCount: number;
   eraMembership?: SpotStratumMembership;
   devotionMembership: SpotDevotionMembership;
+  sanctuaryResonance?: SpotSanctuaryResonance;
   quadrantId: DualMatrixQuadrantId;
   cellKey: string;
 };
@@ -47,6 +52,7 @@ export type DualStratumMatrixProjection = {
   totalEligibleSpots: number;
   excludedCount: number;
   maxCellCount: number;
+  sanctuaryResonanceBySpotId: ReadonlyMap<string, SpotSanctuaryResonance>;
   quadrants: readonly DualMatrixQuadrant[];
   quadrantById: Readonly<Record<DualMatrixQuadrantId, DualMatrixQuadrant>>;
   cellsByKey: ReadonlyMap<string, DualMatrixCell>;
@@ -165,6 +171,11 @@ export function buildDualStratumMatrixProjection(
   fullEraMemberships: ReadonlyMap<string, SpotStratumMembership>,
   fullDevotionMemberships: ReadonlyMap<string, SpotDevotionMembership>,
 ): DualStratumMatrixProjection {
+  const resonanceIndex = buildSanctuaryComplexResonanceIndex(
+    spots,
+    fullEraMemberships,
+    fullDevotionMemberships,
+  );
   const cellBuckets = new Map<string, DualMatrixSpotEntry[]>();
   for (let era = 5; era >= 0; era--) {
     for (let dev = 0; dev <= 5; dev++) {
@@ -197,6 +208,7 @@ export function buildDualStratumMatrixProjection(
     const devotionCount = clampLayerCount(devotionMembership.devotionCount);
     const quadrantId = classifyDualMatrixQuadrant(eraCount, devotionCount);
     const cellKey = `${eraCount}:${devotionCount}`;
+    const sanctuaryResonance = resonanceIndex.bySpotId.get(spot.id);
 
     const entry: DualMatrixSpotEntry = {
       spot,
@@ -204,6 +216,7 @@ export function buildDualStratumMatrixProjection(
       devotionCount,
       eraMembership,
       devotionMembership,
+      ...(sanctuaryResonance ? { sanctuaryResonance } : {}),
       quadrantId,
       cellKey,
     };
@@ -260,6 +273,7 @@ export function buildDualStratumMatrixProjection(
     totalEligibleSpots,
     excludedCount,
     maxCellCount,
+    sanctuaryResonanceBySpotId: resonanceIndex.bySpotId,
     quadrants,
     quadrantById,
     cellsByKey,

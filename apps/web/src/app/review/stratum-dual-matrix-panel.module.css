@@ -368,7 +368,10 @@
 
 .dualCoordBadge,
 .conceptionBadge,
-.archDevotionBadge {
+.archDevotionBadge,
+.sanctuaryCoreBadge,
+.sanctuarySubBadge,
+.sanctuaryHubBadge {
   border-radius: 3px;
   font-family: var(--font-geist-mono), monospace;
   font-size: 9.5px;
@@ -399,6 +402,24 @@
   background: rgba(104, 199, 189, 0.16);
   border: 1px solid rgba(104, 199, 189, 0.42);
   color: #a7f3d0;
+}
+
+.sanctuaryCoreBadge {
+  background: rgba(104, 199, 189, 0.18);
+  border: 1px solid rgba(104, 199, 189, 0.46);
+  color: #b7f5ec;
+}
+
+.sanctuarySubBadge {
+  background: rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  color: #e2e8f0;
+}
+
+.sanctuaryHubBadge {
+  background: rgba(213, 180, 109, 0.18);
+  border: 1px solid rgba(213, 180, 109, 0.46);
+  color: #f8e3ae;
 }
 
 @media (max-width: 768px) {

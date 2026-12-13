@@ -31,12 +31,15 @@ export {
   PrecinctRoleSchema,
   SANCTUARY_COMPLEXES,
   SANCTUARY_COMPLEX_BY_SPOT_ID,
+  SANCTUARY_STANCE_META,
   SanctuaryComplexSchema,
   SanctuaryMemberSpecSchema,
+  SanctuaryStanceSchema,
   resolveSanctuaryComplexForSpot,
   type PrecinctRole,
   type SanctuaryComplex,
   type SanctuaryMemberSpec,
+  type SanctuaryStance,
   type SpotSanctuaryMembership,
 } from "./sanctuary-complex";
 import { lensLayoutArchetypeLabels } from "@/domain/lens-packs/registry/types";

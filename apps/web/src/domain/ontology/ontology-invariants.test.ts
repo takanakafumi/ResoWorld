@@ -215,7 +215,19 @@ describe("Domain Core Ontology Invariants (Ontology Lv.1 & Lv.2)", () => {
     expect(homanGegu?.complex.id).toBe("complex-homan-kamado");
     expect(homanChugu?.complex.id).toBe("complex-homan-kamado");
     expect(homanJogu?.member.role).toBe("primary_precinct");
+    expect(homanJogu?.member.stance).toBe("primary_hub");
     expect(homanGegu?.member.role).toBe("sub_precinct");
+    expect(homanGegu?.member.stance).toBe("functional_shrine");
+
+    const itsukushimaHub = resolveSanctuaryComplexForSpot("spot-import-3048de44");
+    expect(itsukushimaHub?.complex.members).toHaveLength(10);
+    for (const c of SANCTUARY_COMPLEXES) {
+      for (const m of c.members) {
+        expect(["primary_hub", "inner_core", "functional_shrine", "ritual_landmark", "historic_context"]).toContain(
+          m.stance,
+        );
+      }
+    }
 
     // 筑前国一宮 住吉神社 resolves as primary site for stratigraphy-sumiyoshi
     const sumiyoshiSpot = dataset.atlas?.spots.find((s) => s.id === "spot-sumiyoshi-hakata");
@@ -280,8 +292,8 @@ describe("Domain Core Ontology Invariants (Ontology Lv.1 & Lv.2)", () => {
           primarySpotId: "spot-nonexistent-primary",
           summary: "テスト用",
           members: [
-            { spotId: "spot-nonexistent-primary", role: "primary_precinct", roleLabel: "主座", shortName: "主座" },
-            { spotId: "spot-nonexistent-sub", role: "sub_precinct", roleLabel: "下宮", shortName: "下宮" },
+            { spotId: "spot-nonexistent-primary", role: "primary_precinct", stance: "primary_hub", roleLabel: "主座", shortName: "主座" },
+            { spotId: "spot-nonexistent-sub", role: "sub_precinct", stance: "inner_core", roleLabel: "下宮", shortName: "下宮" },
           ],
         },
       ],

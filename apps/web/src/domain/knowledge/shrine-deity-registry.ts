@@ -114,7 +114,7 @@ export const SHRINE_DEITY_REGISTRY: readonly ShrineDeityEntry[] = [
   },
   {
     matchNames: ["荒胡子神社"],
-    currentDeities: "素戔嗚尊",
+    currentDeities: "素戔嗚尊・事代主神",
     ancientBedrockOrLegend:
       "厳島海中大鳥居を正面に望む丘陵に鎮座。中世〜近世に宮島の町衆や海商が勧請した市場守護・えびす信仰の拠点。",
     sourceNote: "厳島神社境外摂社記",
@@ -435,6 +435,29 @@ function normalizeSpotName(value: string): string {
     .replace(/[\s・（）()「」『』]/g, "")
     .replace(/嚴/g, "厳")
     .toLowerCase();
+}
+
+/**
+ * 祈り層（P1–P5）判定用に、正規化名称が厳格完全一致（===）する基礎台帳エントリのみを解決する。
+ * 双方向部分一致による同名・近似名汚染を防ぎ、宮島・大元神社（spot-import-93854014）と
+ * 宇佐御許山・大元神社（omoto-jinja）の異地同名衝突もスポットIDで分離する。
+ */
+export function resolveExactShrineDeityEntry(spot: {
+  id?: string;
+  name: string;
+}): ShrineDeityEntry | undefined {
+  const normalizedTarget = normalizeSpotName(spot.name);
+  if (!normalizedTarget) return undefined;
+
+  return SHRINE_DEITY_REGISTRY.find((entry) => {
+    if (spot.id === "spot-import-93854014" && entry.matchNames.includes("御許山")) {
+      return false;
+    }
+    if (spot.id === "omoto-jinja" && entry.matchNames.includes("宮島 大元神社")) {
+      return false;
+    }
+    return entry.matchNames.some((alias) => normalizeSpotName(alias) === normalizedTarget);
+  });
 }
 
 /**

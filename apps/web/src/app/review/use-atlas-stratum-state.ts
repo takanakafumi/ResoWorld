@@ -22,12 +22,14 @@ import {
   DEVOTION_LAYERS,
   buildDevotionPatternProjection,
   buildDualStratumMatrixProjection,
+  buildSanctuaryComplexResonanceIndex,
   getSpotDevotionMemberships,
   resolveDualMatrixFilterMeta,
   type DevotionPatternProjection,
   type DualMatrixFilter,
   type DualMatrixFilterMeta,
   type DualStratumMatrixProjection,
+  type SanctuaryComplexResonanceIndex,
   type SpotDevotionMembership,
   type StratumAxis,
 } from "@/domain/review/devotion-types";
@@ -113,6 +115,10 @@ export function useAtlasStratumState({
     if (explorationMode !== "stratum") return undefined;
     return buildDualStratumMatrixProjection(spots, fullEraMemberships, fullDevotionMemberships);
   }, [explorationMode, spots, fullEraMemberships, fullDevotionMemberships]);
+
+  const sanctuaryResonanceIndex = useMemo<SanctuaryComplexResonanceIndex>(() => {
+    return buildSanctuaryComplexResonanceIndex(spots, fullEraMemberships, fullDevotionMemberships);
+  }, [spots, fullEraMemberships, fullDevotionMemberships]);
 
   const activeDualMatrixFilterMeta = useMemo<DualMatrixFilterMeta | undefined>(() => {
     if (explorationMode !== "stratum") return undefined;
@@ -260,6 +266,7 @@ export function useAtlasStratumState({
     setDualMatrixFilter,
     clearDualMatrixFilter,
     activeDualMatrixFilterMeta,
+    sanctuaryResonanceIndex,
     surfaceHorizonIndex,
     stratumCountBySpotId,
     stratumMatchingSpotIds,

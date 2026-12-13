@@ -6,6 +6,7 @@ import {
   formatDevotionDepthSummary,
   type SpotDevotionLayerDetail,
   type SpotDevotionMembership,
+  type SpotSanctuaryResonance,
 } from "@/domain/review/devotion-types";
 import { resolveSiteCategory } from "@/domain/ontology/site-category";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
@@ -51,10 +52,12 @@ export const DevotionIndicatorDots = memo(function DevotionIndicatorDots({
 export const DevotionColumnSection = memo(function DevotionColumnSection({
   spot,
   membership,
+  sanctuaryResonance,
   compact = false,
 }: {
   spot: ReviewAtlasSpot;
   membership: SpotDevotionMembership;
+  sanctuaryResonance?: SpotSanctuaryResonance;
   compact?: boolean;
 }) {
   const siteCategory = resolveSiteCategory(spot);
@@ -63,10 +66,13 @@ export const DevotionColumnSection = memo(function DevotionColumnSection({
     isModernConceptionSignature: membership.isModernConceptionSignature,
     eligible: membership.eligible,
     siteCategory,
+    hasDeityAnchor: Boolean(membership.deityAnchor),
   });
-  const zeroDevotionNote = isSanctuaryCategory
-    ? "現役の社寺ですが、現在の記録は訪問メモ・祭神名中心のため、固有の祈り相（P1〜P5）の根拠が未採取です。"
-    : "古墳・史跡・自然景勝等のため、固有の祈り相（P1〜P5）の痕跡は現在確認されていません。";
+  const zeroDevotionNote = membership.deityAnchor
+    ? `奉斎神格（土台）: ${membership.deityAnchor.deities} — 祭祀相（P1〜P5）の具体的祭礼・由緒は未採取です。`
+    : isSanctuaryCategory
+      ? "現役の社寺ですが、現在の記録は訪問メモ・祭神名中心のため、固有の祈り相（P1〜P5）の根拠が未採取です。"
+      : "古墳・史跡・自然景勝等のため、固有の祈り相（P1〜P5）の痕跡は現在確認されていません。";
 
   // 垂直柱状図の慣例に従い P5（物語）〜 P1（自然依代）の昇降順で表示
   const orderedDetails = [...membership.details].sort((a, b) => b.layer.order - a.layer.order);
@@ -88,6 +94,23 @@ export const DevotionColumnSection = memo(function DevotionColumnSection({
           <DevotionIndicatorDots details={membership.details} />
         </div>
       </div>
+
+      {sanctuaryResonance?.isInnerCore ? (
+        <div className={localStyles.devotionResonanceCoreCallout}>
+          🏔️ 聖域の奥所・純化核（本宮「{sanctuaryResonance.complex.primarySpotName}
+          」と一対 — 多機能5相ではなく自然依代・根源祭祀へ純化された祈りの核）
+        </div>
+      ) : null}
+
+      {sanctuaryResonance?.isPrimaryHub &&
+      sanctuaryResonance.complex.innerCoreCount + sanctuaryResonance.complex.functionalShrineCount >=
+        1 ? (
+        <div className={localStyles.devotionResonanceHubCallout}>
+          ⛩️ 複合聖域エコシステム（配下 奥宮/核 {sanctuaryResonance.complex.innerCoreCount} ·
+          分掌小宮 {sanctuaryResonance.complex.functionalShrineCount} · 聖域全体 祈
+          {sanctuaryResonance.complex.unionDevotionCount}相）
+        </div>
+      ) : null}
 
       {membership.isDevotionalArchaeologicalSite ? (
         <div className={localStyles.devotionArchaeologicalCallout}>

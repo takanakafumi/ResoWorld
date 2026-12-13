@@ -146,7 +146,7 @@ describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)"
     ]);
   });
 
-  it("calibrates horizontal devotion layers (P1–P5) and honest P=0 profiles across early & western sanctuaries (Phase 2 guard)", () => {
+  it("calibrates horizontal devotion layers (P1–P5), deity_registry exact resolution, DeityAnchor, and honest P=0 profiles across sanctuaries (Phase 2 + Semantics-First guard)", () => {
     const expectedDevotions: ReadonlyArray<readonly [string, readonly string[]]> = [
       ["spot-import-eea73b37", ["folk_ritual", "lord_sect", "state_public"]],
       ["spot-import-60a6b15a", ["folk_ritual", "lord_sect", "state_public"]],
@@ -171,7 +171,17 @@ describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)"
       ["spot-entity-0c392070234e783c7103", ["nature_vessel"]],
       ["spot-import-93854014", ["nature_vessel", "folk_ritual", "lord_sect", "narrative_memory"]],
       ["spot-awashima-jinja-moji", ["folk_ritual"]],
+      ["spot-import-fec07e77", ["folk_ritual"]],
+      ["spot-import-d053db18", ["nature_vessel", "folk_ritual"]],
+      ["spot-import-d739d15a", ["folk_ritual"]],
+      ["spot-import-368d8f47", ["narrative_memory"]],
+      ["spot-koga-jinja", ["narrative_memory"]],
+      ["spot-entity-a53cfb5c6869c4a342d4", ["folk_ritual", "lord_sect"]],
+      ["spot-kora-san-okunoin", ["nature_vessel", "folk_ritual", "lord_sect", "narrative_memory"]],
+      ["spot-kamado-jinja-gegu", ["nature_vessel", "folk_ritual", "lord_sect", "state_public", "narrative_memory"]],
+      ["spot-umi-obiegaura-okumiya", ["nature_vessel", "folk_ritual", "narrative_memory"]],
       ["spot-fuchikami-jinja", []],
+      ["spot-import-166598d0", []],
     ];
 
     for (const [spotId, expectedLayers] of expectedDevotions) {
@@ -180,6 +190,14 @@ describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)"
       expect(m!.devotionCount, `${spotId} devotion count`).toBe(expectedLayers.length);
       expect(m!.layers.map((l) => l.code), `${spotId} devotion layers`).toEqual([...expectedLayers]);
     }
+
+    // 延喜式内社論社 must NEVER leak into P4 (state_public) even after exact deity_registry connection
+    const nata = devotionMemberships.get("spot-nata-shikishiki")!;
+    expect(nata.layers.some((l) => l.code === "state_public")).toBe(false);
+
+    // DeityAnchor separation on honest P=0 shrines
+    expect(devotionMemberships.get("spot-fuchikami-jinja")?.deityAnchor?.deities).toBeTruthy();
+    expect(devotionMemberships.get("spot-import-166598d0")?.deityAnchor).toBeUndefined();
 
     const shoinSpot = spots.find((s) => s.id === "spot-shoin-jinja");
     expect(shoinSpot).toBeDefined();

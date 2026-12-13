@@ -89,6 +89,22 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
       {entry.devotionMembership.isDevotionalArchaeologicalSite ? (
         <span className={localStyles.archDevotionBadge}>祈りの遺跡</span>
       ) : null}
+      {entry.sanctuaryResonance?.isInnerCore ? (
+        <span className={localStyles.sanctuaryCoreBadge}>
+          🏔️ 奥宮核·{entry.sanctuaryResonance.complex.primarySpotName}
+        </span>
+      ) : entry.sanctuaryResonance?.isFunctionalShrine ? (
+        <span className={localStyles.sanctuarySubBadge}>
+          ⛩️ 小宮·{entry.sanctuaryResonance.complex.primarySpotName}
+        </span>
+      ) : entry.sanctuaryResonance?.isPrimaryHub &&
+        entry.sanctuaryResonance.complex.innerCoreCount +
+          entry.sanctuaryResonance.complex.functionalShrineCount >=
+          1 ? (
+        <span className={localStyles.sanctuaryHubBadge}>
+          聖域{entry.sanctuaryResonance.complex.totalMemberCount}区画
+        </span>
+      ) : null}
       <small>{entry.spot.region}</small>
     </button>
   );

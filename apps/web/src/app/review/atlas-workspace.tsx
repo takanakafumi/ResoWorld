@@ -391,6 +391,7 @@ export function AtlasWorkspace({
                 membership={ws.spotStratumMemberships?.get(ws.selectedSpot.id)}
                 stratumAxis={ws.stratumAxis}
                 devotionMembership={ws.fullDevotionMemberships?.get(ws.selectedSpot.id)}
+                sanctuaryResonance={ws.sanctuaryResonanceIndex.bySpotId.get(ws.selectedSpot.id)}
                 stratumContext={ws.stratumContext}
                 surfaceResolution={ws.surfaceHorizonIndex.bySpotId.get(ws.selectedSpot.id)}
                 activeArtifactOverlay={activeArtifactOverlay}

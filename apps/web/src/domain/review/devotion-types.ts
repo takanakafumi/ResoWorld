@@ -3,6 +3,7 @@ export {
   DevotionLayerCodeSchema,
   formatDevotionDepthSummary,
   type BorrowedMotifEvidence,
+  type DeityAnchor,
   type DevotionLayerCode,
   type DevotionLayerDefinition,
   type DevotionMatchBasis,
@@ -17,6 +18,13 @@ export {
   DEVOTION_EVIDENCE_RULES,
   isDevotionEvidenceExempt,
 } from "./devotion/rules";
+
+export {
+  buildSanctuaryComplexResonanceIndex,
+  type SanctuaryComplexResonanceIndex,
+  type SanctuaryComplexResonanceSummary,
+  type SpotSanctuaryResonance,
+} from "./devotion/complex-resonance";
 
 export {
   buildDevotionPatternProjection,

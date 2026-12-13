@@ -96,6 +96,7 @@ export const DEVOTION_LAYERS: readonly DevotionLayerDefinition[] = [
 export type DevotionMatchBasisKind =
   | "claim_observation"
   | "historical_source"
+  | "deity_registry"
   | "spot_kind";
 
 export type DevotionMatchBasis = {
@@ -104,6 +105,11 @@ export type DevotionMatchBasis = {
   evidenceQuote: string;
   claimId?: string;
   sourceTitle?: string;
+};
+
+export type DeityAnchor = {
+  deities: string;
+  source: "stratigraphy_profile" | "deity_registry" | "claim";
 };
 
 export type BorrowedMotifEvidence = {
@@ -125,6 +131,7 @@ export type SpotDevotionMembership = {
   devotionCount: number;
   details: readonly SpotDevotionLayerDetail[]; // P1 -> P5
   borrowedMotifs: readonly BorrowedMotifEvidence[];
+  deityAnchor?: DeityAnchor;
   isConceptionDrivenSuppressed: boolean;
   isModernConceptionSignature: boolean;
   isDevotionalArchaeologicalSite: boolean;
@@ -140,6 +147,7 @@ export function formatDevotionDepthSummary(
     isModernConceptionSignature?: boolean;
     eligible?: boolean;
     siteCategory?: SiteCategory;
+    hasDeityAnchor?: boolean;
   },
 ): string {
   if (options?.eligible === false) {
@@ -150,7 +158,7 @@ export function formatDevotionDepthSummary(
   }
   if (devotionCount <= 0) {
     if (options?.siteCategory === "shrine" || options?.siteCategory === "temple") {
-      return "祭祀相・未調査";
+      return options?.hasDeityAnchor ? "奉斎確認・祭祀相未調査" : "祭祀相・未調査";
     }
     if (
       options?.siteCategory === "archaeological_site" ||

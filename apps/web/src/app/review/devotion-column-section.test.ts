@@ -3,8 +3,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import publishedDataset from "@/data/published-review-dataset.json";
 import type { Claim } from "@/domain/knowledge/schema";
-import { detectSpotDevotionMembership } from "@/domain/review/devotion-types";
-import { buildClaimsByIdMap } from "@/domain/review/stratum-types";
+import {
+  CHRONOLOGICAL_STRATA,
+  buildClaimsByIdMap,
+  getSpotStratumMemberships,
+} from "@/domain/review/stratum-types";
+import {
+  DEVOTION_LAYERS,
+  buildSanctuaryComplexResonanceIndex,
+  detectSpotDevotionMembership,
+  getSpotDevotionMemberships,
+} from "@/domain/review/devotion-types";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
 import { DevotionColumnSection } from "./devotion-column-section";
 
@@ -12,6 +21,14 @@ describe("DevotionColumnSection (祈り層 P1–P5 UI Section)", () => {
   const spots = publishedDataset.atlas.spots as ReviewAtlasSpot[];
   const claimsById = buildClaimsByIdMap(publishedDataset.claims as Claim[]);
   const spotById = new Map(spots.map((s) => [s.id, s]));
+  const eraMemberships = getSpotStratumMemberships(spots, CHRONOLOGICAL_STRATA, { claimsById });
+  const devotionMemberships = getSpotDevotionMemberships(
+    spots,
+    DEVOTION_LAYERS,
+    { claimsById },
+    eraMemberships,
+  );
+  const resonanceIndex = buildSanctuaryComplexResonanceIndex(spots, eraMemberships, devotionMemberships);
 
   it("renders full 5-phase devotion cards (5相フル結晶) on Kashii-gu", () => {
     const kashii = spotById.get("spot-kashii-gu")!;
@@ -48,15 +65,49 @@ describe("DevotionColumnSection (祈り層 P1–P5 UI Section)", () => {
     expect(html).toContain('data-devotion-count="0"');
   });
 
-  it("distinguishes uninvestigated active shrines (祭祀相・未調査) from non-devotional archaeological burials (非祭祀遺構・痕跡なし)", () => {
+  it("renders bidirectional SanctuaryComplexResonance callouts for inner-core okumiya and primary-hub sanctuaries", () => {
+    const omoto = spotById.get("omoto-jinja")!;
+    const omotoHtml = renderToStaticMarkup(
+      createElement(DevotionColumnSection, {
+        spot: omoto,
+        membership: devotionMemberships.get("omoto-jinja")!,
+        sanctuaryResonance: resonanceIndex.bySpotId.get("omoto-jinja"),
+      }),
+    );
+    expect(omotoHtml).toContain("聖域の奥所・純化核");
+    expect(omotoHtml).toContain("宇佐神宮");
+
+    const itsukushima = spotById.get("spot-import-3048de44")!;
+    const itsukushimaHtml = renderToStaticMarkup(
+      createElement(DevotionColumnSection, {
+        spot: itsukushima,
+        membership: devotionMemberships.get("spot-import-3048de44")!,
+        sanctuaryResonance: resonanceIndex.bySpotId.get("spot-import-3048de44"),
+      }),
+    );
+    expect(itsukushimaHtml).toContain("複合聖域エコシステム");
+  });
+
+  it("distinguishes anchored 0-phase shrines (奉斎確認・祭祀相未調査), unanchored shrines (祭祀相・未調査), and non-devotional burials (非祭祀遺構・痕跡なし)", () => {
     const fuchikami = spotById.get("spot-fuchikami-jinja")!;
     const fuchikamiMem = detectSpotDevotionMembership(fuchikami, { claimsById }, 1);
     const fuchikamiHtml = renderToStaticMarkup(
       createElement(DevotionColumnSection, { spot: fuchikami, membership: fuchikamiMem }),
     );
     expect(fuchikamiMem.devotionCount).toBe(0);
-    expect(fuchikamiHtml).toContain("祭祀相・未調査");
-    expect(fuchikamiHtml).toContain("固有の祈り相（P1〜P5）の根拠が未採取です");
+    expect(fuchikamiMem.deityAnchor?.deities).toBeTruthy();
+    expect(fuchikamiHtml).toContain("奉斎確認・祭祀相未調査");
+    expect(fuchikamiHtml).toContain("奉斎神格（土台）");
+
+    const goshadaimyojin = spotById.get("spot-import-166598d0")!;
+    const goshadaimyojinMem = detectSpotDevotionMembership(goshadaimyojin, { claimsById }, 1);
+    const goshadaimyojinHtml = renderToStaticMarkup(
+      createElement(DevotionColumnSection, { spot: goshadaimyojin, membership: goshadaimyojinMem }),
+    );
+    expect(goshadaimyojinMem.devotionCount).toBe(0);
+    expect(goshadaimyojinMem.deityAnchor).toBeUndefined();
+    expect(goshadaimyojinHtml).toContain("祭祀相・未調査");
+    expect(goshadaimyojinHtml).toContain("固有の祈り相（P1〜P5）の根拠が未採取です");
 
     const iwatoyama = spotById.get("spot-iwatoyama-kofun")!;
     const iwatoyamaMem = detectSpotDevotionMembership(iwatoyama, { claimsById }, 1);

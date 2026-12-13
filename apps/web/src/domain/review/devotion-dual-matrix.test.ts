@@ -190,5 +190,25 @@ describe("Issue #66/#67/#68 Dual-Axis Era × Devotion 2D Matrix, Live Filter Met
     expect(yoshinogari?.devotionMembership.isDevotionalArchaeologicalSite).toBe(true);
     expect(yoshinogari?.devotionMembership.layers.map((l) => l.code)).toEqual(["nature_vessel"]);
   });
+
+  it("pre-materializes bidirectional SanctuaryComplexResonance across primary hubs and inner-core sanctuaries", () => {
+    const itsukushima = matrix.sanctuaryResonanceBySpotId.get("spot-import-3048de44");
+    expect(itsukushima).toBeDefined();
+    expect(itsukushima?.isPrimaryHub).toBe(true);
+    expect(itsukushima?.complex.totalMemberCount).toBe(10);
+    expect(itsukushima?.complex.functionalShrineCount).toBeGreaterThanOrEqual(6);
+
+    for (const innerCoreId of [
+      "omoto-jinja",
+      "spot-import-ce8f62f9",
+      "spot-umi-obiegaura-okumiya",
+      "spot-kora-san-okunoin",
+      "spot-tenkai-inari-okunoin",
+    ]) {
+      const res = matrix.sanctuaryResonanceBySpotId.get(innerCoreId);
+      expect(res, `Expected SanctuaryComplexResonance for ${innerCoreId}`).toBeDefined();
+      expect(res?.isInnerCore, `${innerCoreId} must have inner_core stance`).toBe(true);
+    }
+  });
 });
 

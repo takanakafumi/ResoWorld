@@ -351,7 +351,12 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(matchedCodesOf("spot-sumiyoshi-shiga-sha")).not.toContain("ritsuryo");
     expect(matchedCodesOf("spot-takasugi-grave")).toEqual(["modern-reconstruction"]);
     expect(matchedCodesOf("spot-kin-in-park")).toEqual(["ancient-state"]);
-    expect(matchedCodesOf("spot-mishima-shrine")).toEqual([]);
+    expect(matchedCodesOf("spot-mishima-shrine")).toEqual(["animism"]);
+    expect(
+      getSpotStratumDetailReport(spots.find((s) => s.id === "spot-mishima-shrine")!, CHRONOLOGICAL_STRATA, { claimsById })
+        .details.find((d) => d.layer.code === "animism")?.groundingTier,
+    ).toBe("A_ARCHAEOLOGICAL");
+    expect(matchedCodesOf("spot-hamao-shrine")).not.toContain("animism");
     expect(matchedCodesOf("spot-gekko-jinja")).toEqual(["syncretism", "modern-reconstruction"]);
     expect(matchedCodesOf("spot-ino-tenshoko-daijingu")).toEqual([
       "ancient-state",
@@ -377,7 +382,7 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(matchedCodesOf("spot-nabatake-matsurokan")).toEqual(["animism"]);
   });
 
-  it("isolates 4+ place umbrella claims including subject reverse bleed and recovers Heian/Medieval/Modern evidence accurately", () => {
+  it("isolates 4+ place umbrella claims including subject reverse bleed and recovers L1/L4/L5 chronological omissions accurately", () => {
     const claimsById = buildClaimsByIdMap(claims);
     const reportOf = (spotId: string) => {
       const spot = spots.find((s) => s.id === spotId);
@@ -399,6 +404,18 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(matchedCodesOf("spot-ojo-jinja-tonokoga")).toEqual(["ancient-state", "syncretism", "modern-reconstruction"]);
     expect(matchedCodesOf("spot-koseki-oki-no-ido")).toEqual(["modern-reconstruction"]);
     expect(matchedCodesOf("spot-awashima-jinja-moji")).toEqual(["modern-reconstruction"]);
+
+    // Semantics-First chronological rescues (independent profiles + L1 maritime + L4 medieval eras + L5 community/chronicle/Meiji/Taisho/Showa)
+    const tenkaiReport = reportOf("spot-tenkai-inari-okunoin");
+    expect(tenkaiReport.matchedLayers.map((l) => l.code)).toEqual(["syncretism"]);
+    expect(tenkaiReport.details.find((d) => d.layer.code === "animism")?.matched).toBe(false);
+    expect(tenkaiReport.details.find((d) => d.layer.code === "animism")?.groundingTier).toBe("C_FOLK_NATURE_TRADITION");
+
+    expect(matchedCodesOf("spot-nata-shikishiki")).toEqual(["modern-reconstruction"]);
+    expect(matchedCodesOf("spot-hebi-hachiman")).toContain("syncretism");
+    expect(matchedCodesOf("kumano-magaibutsu")).toContain("modern-reconstruction");
+    expect(matchedCodesOf("spot-kashii-furumiya-shrine")).toContain("modern-reconstruction");
+    expect(matchedCodesOf("spot-homan-kameishibo-rock-hotel")).toContain("modern-reconstruction");
 
     const miyajimaOmotoReport = reportOf("spot-import-93854014");
     expect(miyajimaOmotoReport.matchedLayers.map((l) => l.code)).toEqual([

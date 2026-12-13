@@ -19,7 +19,11 @@ import { DevotionColumnSection, DevotionIndicatorDots } from "./devotion-column-
 import { StratigraphyProfileCard } from "./stratigraphy-profile-card";
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
 import { PaleoViewshedCard } from "./paleo-viewshed-card";
-import type { SpotDevotionMembership, StratumAxis } from "@/domain/review/devotion-types";
+import type {
+  SpotDevotionMembership,
+  SpotSanctuaryResonance,
+  StratumAxis,
+} from "@/domain/review/devotion-types";
 import inspectorStyles from "./map-floating-inspector.module.css";
 import stratumStyles from "./stratum-shared.module.css";
 
@@ -29,6 +33,7 @@ export type StratumMapInspectorProps = {
   membership?: SpotStratumMembership;
   stratumAxis?: StratumAxis;
   devotionMembership?: SpotDevotionMembership;
+  sanctuaryResonance?: SpotSanctuaryResonance;
   stratumContext?: StratumResolutionContext;
   surfaceResolution?: SurfaceHorizonResolution;
   onClose: () => void;
@@ -50,6 +55,7 @@ export function StratumMapInspector({
   membership,
   stratumAxis = "era",
   devotionMembership,
+  sanctuaryResonance,
   stratumContext,
   surfaceResolution,
   onClose,
@@ -186,7 +192,11 @@ export function StratumMapInspector({
         }}
       >
         {/* 複合聖域階層（Ontology Lv.3 part_of） */}
-        <SanctuaryComplexCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} />
+        <SanctuaryComplexCard
+          spotId={selectedSpot.id}
+          resonance={sanctuaryResonance}
+          onSelectSpot={onSelectSpot}
+        />
 
         {/* 古代視界（Plan B ジオラマ・海面比較） */}
         <PaleoViewshedCard spotId={selectedSpot.id} onSelectSpot={onSelectSpot} onHoverSpotIds={onHoverSpotIds} />
@@ -238,6 +248,7 @@ export function StratumMapInspector({
             <DevotionColumnSection
               spot={selectedSpot}
               membership={devotionMembership}
+              sanctuaryResonance={sanctuaryResonance}
               compact={true}
             />
             <StratigraphicColumnCard
@@ -259,6 +270,7 @@ export function StratumMapInspector({
               <DevotionColumnSection
                 spot={selectedSpot}
                 membership={devotionMembership}
+                sanctuaryResonance={sanctuaryResonance}
                 compact={true}
               />
             ) : null}

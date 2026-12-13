@@ -80,15 +80,26 @@ describe("StratigraphicColumnCard — L1/L2 3-Tier Epistemic Grounding UI (ADR-0
   });
 
   it("renders stratigraphic column with dashed Tier C cards (not 判定保留) when a shrine has only Tier C references", () => {
+    const wajiro = spotById.get("spot-wajiro-yonsha")!;
+    const wajiroHtml = renderToStaticMarkup(
+      createElement(StratigraphicColumnCard, {
+        spot: wajiro,
+        stratumContext: { claimsById },
+      }),
+    );
+    expect(wajiroHtml).toContain("参考要素あり（層数外）");
+    expect(wajiroHtml).toContain("参考検出語: 神功皇后");
+    expect(wajiroHtml).not.toContain("判定保留");
+
     const nata = spotById.get("spot-nata-shikishiki")!;
-    const html = renderToStaticMarkup(
+    const nataHtml = renderToStaticMarkup(
       createElement(StratigraphicColumnCard, {
         spot: nata,
         stratumContext: { claimsById },
       }),
     );
-    expect(html).toContain("参考要素あり（層数外）");
-    expect(html).toContain("参考検出語: お潮井");
-    expect(html).not.toContain("判定保留");
+    expect(nataHtml).toContain("単層");
+    expect(nataHtml).toContain("参考検出語: お潮井");
+    expect(nataHtml).not.toContain("判定保留");
   });
 });

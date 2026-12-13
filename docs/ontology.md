@@ -140,12 +140,13 @@ ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）�
 - 複合名・寺院の誤分類: `宝満神宮寺`（`社 → 寺`）、`大聖院`（`社 → 寺`）、`水城`・`高良山神籠石`（`史 → 遺`）
 - 地層除外辞書（`NON_STRATUM_KINDS` vs `INFRASTRUCTURE_KINDS`）の二重管理ズレ: `長門湯本`・`唐戸市場`・`関門橋` の適格性判定を完全統一し、[`eligibility.ts`](../apps/web/src/domain/review/stratum/eligibility.ts) を 246 行 → 94 行へ削減
 
-### Lv.3 導入（`SanctuaryComplex` 複合聖域 `part_of` 階層モデル）
-上宮・中宮跡・下宮、本宮・奥宮・御旅所・境内摂社・旧別当寺院・神籠石など、物理的に複数スポットへ分かれる単一聖域群を [`sanctuary-complex.ts`](../apps/web/src/domain/ontology/sanctuary-complex.ts) に宣言登録し、O(1) 静的辞書（`SANCTUARY_COMPLEX_BY_SPOT_ID`）と 3 モード対称インスペクタカード（[`SanctuaryComplexCard`](../apps/web/src/app/review/sanctuary-complex-card.tsx)）を実装した。
+### Lv.3 導入（`SanctuaryComplex` 複合聖域 `part_of` 階層モデルと双方向共鳴）
+上宮・中宮跡・下宮、本宮・奥宮・御旅所・境内摂末社・旧別当寺院・神籠石など、物理的に複数スポットへ分かれる単一聖域群を [`sanctuary-complex.ts`](../apps/web/src/domain/ontology/sanctuary-complex.ts) に宣言登録し、O(1) 静的辞書（`SANCTUARY_COMPLEX_BY_SPOT_ID`）と 3 モード対称インスペクタカード（[`SanctuaryComplexCard`](../apps/web/src/app/review/sanctuary-complex-card.tsx)）、および [`complex-resonance.ts`](../apps/web/src/domain/review/devotion/complex-resonance.ts) による双方向共鳴索引を構築した。
 
-- **登録複合聖域**: 12 聖域群 / 45 スポット（宝満山・竈門神社 7 地点、香椎宮 7 地点、厳島神社・弥山 5 地点、高良大社・高良山 4 地点、伊野・山田邑斎宮 4 地点、皇石宮・小山田斎宮 4 地点、志賀海・志賀島 3 地点、太宰府天満宮 3 地点、博多住吉神社 2 地点、宇美八幡宮 2 地点、宇佐・御許山 2 地点、国東・六郷満山 2 地点）
-- **地層判定との直交保護**: `part_of` は空間ナビゲーション・文脈共有を担い、ADR-0030 基準 5（単一主座規則）による各スポット固有の層判定独立性はそのまま維持する。
+- **登録複合聖域（15聖域群 / `SanctuaryStance` 5位相）**: 宝満山・竈門神社、香椎宮、厳島神社・弥山（宮島5摂末社を含む10地点統合）、高良大社・高良山、伊野・山田邑斎宮、皇石宮・小山田斎宮、志賀海・志賀島、太宰府天満宮、博多住吉神社、宇美八幡宮、宇佐・御許山、国東・六郷満山、筥崎宮・恵光院、名島神社・名島弁財天、鏡山・鏡神社。各メンバーに `SanctuaryStance`（`primary_hub` 本宮・総合核 / `inner_core` 奥宮・純化核 / `functional_shrine` 分掌小宮 / `ritual_landmark` 祭祀遺構 / `historic_context` 関連史跡）を明示宣言する。
+- **地層判定との直交保護**: `part_of` および `SanctuaryComplexResonance` は空間ナビゲーションと聖域全体の立体把握（本宮側の分掌生態系・奥宮側の純化核位相）を担い、ADR-0030 基準 5（単一主座規則）による各スポット単体の層数・相数判定の独立性はそのまま厳格に維持する。
 - **Lv.3 監査で同時検知・是正された実不具合**:
   - `stratigraphy-sumiyoshi` の主座 ID が旧 ID（`spot-sumiyoshi-jinja-fukuoka`）のまま残存し、`spot-sumiyoshi-hakata`（筑前国一宮 住吉神社）が従属扱いになっていたバグを是正。
   - `AtlasMapInspector` 内の旧ローカル辞書（`B_HISTORICAL_REORGANIZATION` 等の失効キー）を撤去し `HISTORICAL_NATURE_META` 正本へ統一。
-  - 最後の `under_investigation`（`spot-import-166598d0` 鞆の浦・正一位五社大明神）を近世城下町鎮守（L5）として史料裏付け分類し、全 210 スポットの判定保留 **0 件**を達成。
+  - 最後の `under_investigation`（`spot-import-166598d0` 鞆の浦・正一位五社大明神）を近世城下町鎮守（L5）として史料裏付け分類し、判定保留 **0 件**を達成。
+  - 太宰府天満宮プロファイルに同居していた `天開稲荷社 奥の院` および未独立だった `高良山奥の院（水分神社）` をそれぞれ独立7項目プロファイルへ分離し、厳島境外5社を厳島聖域群へ統合した。

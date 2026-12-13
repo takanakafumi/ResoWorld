@@ -93,3 +93,27 @@
   background: rgba(240, 207, 128, 0.24);
   color: #f4d998;
 }
+
+.resonanceBanner {
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(213, 180, 109, 0.28);
+  background: rgba(213, 180, 109, 0.1);
+  color: #f8e3ae;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.resonanceBanner[data-stance="inner_core"] {
+  border-color: rgba(104, 199, 189, 0.42);
+  background: rgba(104, 199, 189, 0.12);
+  color: #b7f5ec;
+}
+
+.memberDepthTag {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.62rem;
+  color: rgba(213, 180, 109, 0.88);
+  margin-left: 2px;
+}
