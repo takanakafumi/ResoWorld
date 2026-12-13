@@ -139,9 +139,9 @@ describe("Karatsu, Yobuko & Nagoya 2026-12-12 Travelogue Ingestion & Tri-Space I
     expect(kakaraNode).toBeDefined();
     expect(resolveEntityVisitState(kakaraNode!, jinguLinks.get(kakaraNode!.id), spots).isVisited).toBe(false);
 
-    // 5. Plan A Frontier suggestions (3 strictly LENS-scoped spots) and absence of visited nodes in live Frontier
-    const kuri = suggestions.find((s) => s.id === "next-kuri-sozui-kofun");
-    expect(kuri).toMatchObject({ lensId: "route", topicId: "wajinden-route-comparison" });
+    // 5. Plan A Frontier suggestions: Kuri-Sozui & Kagamiyama retired upon 2026-12-13 visits, while Kakarashima remains active
+    expect(suggestions.find((s) => s.id === "next-kuri-sozui-kofun")).toBeUndefined();
+    expect(suggestions.find((s) => s.id === "next-kagamiyama-karatsu")).toBeUndefined();
 
     const kakaraSugg = suggestions.find((s) => s.id === "next-kakarashima-obiyaura");
     expect(kakaraSugg).toMatchObject({
@@ -149,9 +149,6 @@ describe("Karatsu, Yobuko & Nagoya 2026-12-12 Travelogue Ingestion & Tri-Space I
       topicId: "jingu-kogo-legend-preset",
       targetPlaceId: "kakarashima-obiyaura",
     });
-
-    const kagamiyama = suggestions.find((s) => s.id === "next-kagamiyama-karatsu");
-    expect(kagamiyama).toMatchObject({ lensId: "mythology", topicId: "marine-deities-preset" });
 
     const liveFrontier = knowledgeVisitFrontierSuggestionsForVisitedSpots(spots, {
       includeUnanchored: true,

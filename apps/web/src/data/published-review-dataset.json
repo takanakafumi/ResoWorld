@@ -463,6 +463,17 @@
       "observedAt": "2026-12-12",
       "documentedAt": "2026-12-12",
       "dateStatus": "known"
+    },
+    {
+      "id": "document-44f7a549670e4f76",
+      "title": "2026年12月13日 唐津・糸島 古代史・祭祀景観探索記録（決定版）",
+      "path": "旅行記/唐津・糸島古代史祭祀景観探索記録_2026-12-13.md",
+      "sha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+      "authorType": "user-authored",
+      "privacy": "private",
+      "observedAt": "2026-12-13",
+      "documentedAt": "2026-12-13",
+      "dateStatus": "known"
     }
   ],
   "claims": [
@@ -64286,6 +64297,1822 @@
         }
       ],
       "createdAt": "2026-12-12T12:35:30Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-karatsu-jinja-01",
+      "statement": "唐津神社（唐津大明神）は一ノ宮に住吉三神、二ノ宮に神田宗次公、相殿に水波能女神を祀り、社伝は神功皇后の宝鏡懸納や天平勝宝7年（755年）の宝鏡奏聞を伝える一方、奈良時代の正史等に神田宗次の実在を直接裏付ける一次史料は確認されていない。",
+      "subject": {
+        "id": "spot-karatsu-jinja",
+        "name": "唐津神社",
+        "type": "Place"
+      },
+      "predicate": "enshrines_with_legend_qualification",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "住吉三神・神田宗次公・水波能女神",
+          "type": "Deity"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "古代伝承〜社伝（一次史料未確認注記付）",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-karatsu-jinja",
+          "name": "唐津神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 19,
+            "endLine": 29,
+            "quote": "1. 唐津神社（唐津大明神・旧県社）\n * 鎮座地：佐賀県唐津市南城内3番13号\n * 御祭神\n   * 一ノ宮：住吉三神（底筒男命・中筒男命・表筒男命）\n   * 二ノ宮：神田宗次公\n   * 相殿：水波能女神\n * 由緒（現地案内板および社伝）\n   * 神功皇后が三韓渡海に際し住吉三神に航路安全を祈願し、帰朝後、松浦の海浜に宝鏡を懸げて三神の霊を祀ったとされる。\n   * 数百年を経て、時の領主・神田宗次公が一夕神夢を得て海浜に至ると一筐が浮かび来たり、開けると一宝鏡であったため帝に奏聞し、天平勝宝7年（755年）9月29日に「唐津大明神」の神号を賜ったと伝わる。\n   * 社伝では、文治2年（1186年）の社殿再建時に神田宗次公を二ノ宮に合祀、慶長7年（1602年）の唐津城築城時に初代藩主・寺沢広高が現在地へ社殿を新築し、火伏せの神として水波能女神を相殿に勧請した。\n   * ※奈良時代の正史等に神田宗次の実在を直接裏付ける一次史料は確認されていない。",
+            "passageSha256": "645f0d896415c55fd7e83acee0c5d8ccd6ae6aeeb9a75d6cf310bbd92a9442dd"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-karatsu-jinja-02",
+      "statement": "社伝では文治2年（1186年）の再建時に神田宗次公を二ノ宮に合祀したとされ、慶長7年（1602年）に初代唐津藩主・寺沢広高が現在地へ社殿を新築して火伏せの水波能女神を相殿勧請し、毎年11月の唐津くんち14台曳山巡行へ連なっている。",
+      "subject": {
+        "id": "spot-karatsu-jinja",
+        "name": "唐津神社",
+        "type": "Place"
+      },
+      "predicate": "rebuilt_under_domain_patronage",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "慶長7年社殿造営・唐津くんち",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "中世再建伝承〜近世唐津藩期",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-karatsu-jinja",
+          "name": "唐津神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 28,
+            "endLine": 30,
+            "quote": "* 社伝では、文治2年（1186年）の社殿再建時に神田宗次公を二ノ宮に合祀、慶長7年（1602年）の唐津城築城時に初代藩主・寺沢広高が現在地へ社殿を新築し、火伏せの神として水波能女神を相殿に勧請した。\n   * ※奈良時代の正史等に神田宗次の実在を直接裏付ける一次史料は確認されていない。\n * 御祭礼（唐津くんち）：毎年11月2日（宵曳山）・3日（御旅所神幸）・4日（翌日祭）。14台の曳山が巡行する。",
+            "passageSha256": "1f271bb237e5a1a352889d80563bf2f5d8903fbb2af222b54584d9f47e55f6b5"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-karatsu-jinja-03",
+      "statement": "境内社として、天明年間勧請・大正期奉遷の鳥居天満宮（撫牛安置）および昭和24年（1949年）西の浜建立・昭和39年（1964年）現在地移築の水天宮ほか、火伏稲荷・廿日恵比須・白玉稲荷等を確認した。",
+      "subject": {
+        "id": "spot-karatsu-jinja",
+        "name": "唐津神社",
+        "type": "Place"
+      },
+      "predicate": "hosts_precinct_shrines",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "鳥居天満宮・水天宮等境内社",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "近世後期〜現代（境内社遷座・移築）",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-karatsu-jinja",
+          "name": "唐津神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 31,
+            "endLine": 34,
+            "quote": "* 境内社（撮影確認分）\n   * 鳥居天満宮：御祭神は菅原道真公。天明年間に唐津京町の豪商・日野屋（常安九右衛門保道）が大宰府天満宮へ唐金大鳥居を奉献する成就祈願のため、木綿町の鋳造場に勧請したことが起源。大正年中に法令により唐津神社境内へ奉遷。木綿町奉納の「撫牛」を安置。\n   * 水天宮：御祭神は天御中主神・安徳天皇・高倉平中宮・二位の尼（本宮：久留米市瀬下町水天宮）。唐津筑後人会が昭和24年（1949年）9月に唐津市西の浜へ建立し、昭和39年（1964年）10月に現在地へ移築、平成12年（2000年）3月に修復建立。\n   * その他境内案内図記載社：火伏稲荷神社・廿日恵比須神社・白玉稲荷神社・白飛稲荷神社・寿社・粟島神社",
+            "passageSha256": "3dcf8c32ae6175feea81f14255c4e5e519c496ba330ff1c970ae9129f07cac82"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-outer-moat-01",
+      "statement": "唐津神社から移動する際、唐津市役所周辺の石垣と堀を確認し、近世唐津城下町の政治・軍事的な防御構造の遺構として観察した（現地案内板・写真データは無し）。",
+      "subject": {
+        "id": "spot-karatsu-castle-outer-moat",
+        "name": "唐津市役所周辺（唐津城外堀・石垣）",
+        "type": "Place"
+      },
+      "predicate": "preserves_fortification_remnant",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "近世唐津城下町石垣・外堀",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "近世（江戸時代・唐津城下町期）",
+        "startYear": 1602,
+        "endYear": 1868,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-karatsu-castle-outer-moat",
+          "name": "唐津市役所周辺（唐津城外堀・石垣）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 35,
+            "endLine": 37,
+            "quote": "2. 唐津市役所周辺\n * 観察記録（訪問メモ）：唐津神社から移動する際、唐津市役所周辺の石垣と堀を確認。近世唐津城下町の政治・軍事的な防御構造の遺構として観察。\n * ※現地案内板・写真の撮影データは無し。",
+            "passageSha256": "a7814ee216f97c8aecf928774b4a8b6d9c891d420230050391cd46e86495c33d"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kumanohara-01",
+      "statement": "熊野原神社は熊野三所権現・大山祇命・応神天皇・猿田彦命・神田五郎宗次霊を祀り、往古の「不知火神社」伝承および白鳳5年（676年）の霊鴉飛来による熊野原神社改称伝承を現地案内板に記す。",
+      "subject": {
+        "id": "spot-kumanohara-jinja",
+        "name": "熊野原神社",
+        "type": "Place"
+      },
+      "predicate": "enshrines_kumano_and_local_lord",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "熊野三所権現・神田五郎宗次霊",
+          "type": "Deity"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "古代伝承〜近世社伝（白鳳・天平勝宝伝承）",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-kumanohara-jinja",
+          "name": "熊野原神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 39,
+            "endLine": 42,
+            "quote": "* 熊野原神社\n   * 御祭神：家津御子大神（素盞鳴尊）、熊野速玉大神（伊弉諾尊）、熊野夫須美大神（伊弉冉尊）、大山祇命、応神天皇、猿田彦命、神田五郎宗次霊（奈良時代・天平勝宝年間に唐津一帯を治め、特に神田地区開拓に尽力した豪族と記される）。\n   * 由緒：往古は松原であり、神功皇后の三韓渡航に際し松原の上に白光が現れて海路を示したことから「不知火神社」と祝ったと伝わる。白鳳5年（676年）の疫癘流行時に祈願すると、水無月初旬に東天より「胸白の霊鴉」が飛来して境内の古木に羽を並べて霊光を放ち疫癘が治まり、「熊野に坐す大神の神霊也」との宣示により6月15日に熊野原神社と称したと伝わる。\n   * 御祭礼：祈年祭（2月24日）、祇園祭（7月15日）、茅輪くぐり神事（8月3日）、新嘗祭（11月24日）",
+            "passageSha256": "1fcc6d257e5e323e2a96485f3df3e4a1c2a93440c4ca53da9ab694202ca34336"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-nishiteramachi-01",
+      "statement": "熊野原神社に隣接する浄土寺（平安時代後期・木造阿弥陀如来立像、天保8年修復墨書木札納入）、大聖院（14世紀高麗末期・銅造如来形坐像）、長得寺（1300年前後高麗時代・銅造菩薩形坐像）の指定文化財仏像群を確認した。",
+      "subject": {
+        "id": "spot-karatsu-nishiteramachi-temples",
+        "name": "唐津・西寺町三寺院・高須熊雄の墓",
+        "type": "Place"
+      },
+      "predicate": "preserves_heian_and_goryeo_statues",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "平安後期阿弥陀仏・高麗仏2軀",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "平安後期〜高麗末期（12〜14世紀仏教彫像）",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-karatsu-nishiteramachi-temples",
+          "name": "唐津・西寺町三寺院・高須熊雄の墓",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 43,
+            "endLine": 46,
+            "quote": "* 隣接3寺院の指定文化財\n   * 浄土寺（唐津市重要文化財）：木造阿弥陀如来立像。像高69.5cm、檜材寄木造の漆箔像（頭部は一木彫り出し、肉髻・白毫に水晶嵌入、彫眼）。平安時代後期（藤原後期）の京仏師作と考えられ、胎内に天保8年（1837年）の修復名墨書木札を納入\n   * 大聖院（唐津市指定重要文化財）：銅造如来形坐像。像高46.7cm、14世紀・高麗時代末期の銅一鋳造像（体内中型土残存、背面正方形の型もち痕跡・鍍金跡あり）。右足外の結跏趺坐\n   * 長得寺（佐賀県重要文化財）：銅造菩薩形坐像。像高75.5cm、おおむね土型鋳造（頭頂の高い結髪は欠損、別鋳の可能性が高い）。天暦3年（1330年）制作の長崎県観音寺像と13世紀後期制作の鹿島市普明寺像の中間に位置し、1300年前後の高麗時代制作と考えられる",
+            "passageSha256": "58108d15a5fd95265a1e80aa41dec6acd1b4dc689c212478ce263ae9d814a526"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-nishiteramachi-02",
+      "statement": "隣接墓域で箱館新選組隊士・高須熊雄（1843–1915年）の墓を確認。天保14年江戸唐津藩邸生、明治元年上野戦争・会津戦争（母成峠で右目負傷）・仙台新選組入隊・五稜郭弁天島台場守備を経て赦免後、唐津で剣道を教えた経歴が記される。",
+      "subject": {
+        "id": "spot-karatsu-nishiteramachi-temples",
+        "name": "唐津・西寺町三寺院・高須熊雄の墓",
+        "type": "Place"
+      },
+      "predicate": "commemorates_bakumatsu_warrior",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "箱館新選組隊士・高須熊雄",
+          "type": "Person"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "幕末〜大正初期",
+        "startYear": 1843,
+        "endYear": 1915,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-karatsu-nishiteramachi-temples",
+          "name": "唐津・西寺町三寺院・高須熊雄の墓",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 47,
+            "endLine": 49,
+            "quote": "* 箱館新選組隊士 高須熊雄の墓\n   * 天保14年（1843年）江戸唐津藩邸生〜大正4年（1915年）没。\n   * 明治元年（1868年）5月15日の上野戦争に小笠原胖之助に従い彰義隊と参戦、敗北後に蒸気船「長鯨」で江戸を離れ同月30日に会津到着。会津戦争に唐津藩士14名で参加し、8月20日の母成峠（勝軍山）の戦いで右目を負傷。仙台で小笠原長行に従い唐津藩士23名と共に新選組へ入隊、「沖ノ口」取締を経て第二分隊所属。明治2年（1869年）5月の五稜郭降伏時は弁天島台場を守備。明治3年（1870年）赦免後、晩年は唐津の道場や学校で剣道を教えたと伝わる",
+            "passageSha256": "c8005da001c0fa621c496e179b6d8ab6214775d3241d070aa36f675da3442800"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kasuga-yobuta-01",
+      "statement": "唐津市養母田331の春日神社は昭和10年代に初代宮司・中島ムメノが祈祷を始めたことを起源とし、昭和27年（1952年）宗教法人登記、昭和30年（1955年）3月29日に天照坐皇大御神荒御魂を伊勢より合祀、昭和59年現本殿へ遷座した。",
+      "subject": {
+        "id": "spot-kasuga-jinja-yobuta",
+        "name": "春日神社（唐津市養母田）",
+        "type": "Place"
+      },
+      "predicate": "founded_in_modern_era",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "昭和期創建・天照坐皇大御神荒御魂・天乃大太刀命",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "昭和10年代〜昭和59年",
+        "startYear": 1935,
+        "endYear": 1984,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kasuga-jinja-yobuta",
+          "name": "春日神社（唐津市養母田）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 50,
+            "endLine": 53,
+            "quote": "4. 春日神社（唐津市養母田331）\n * 御祭神：天照坐皇大御神荒御魂（唐津観光協会案内では天照大御神）、天乃大太刀命（一般的な春日四神は祀られていない）。\n * 沿革（公開由緒・法人登記記録）：昭和10年代に初代宮司・中島ムメノが祈祷を始めたことが起源。昭和26年（1951年）鳥居建立、昭和27年（1952年）宗教法人「春日神社」登記、昭和30年（1955年）3月29日に伊勢参りを重ねた末に天照坐皇大御神荒御魂の御分霊を受け合祀祭斎行。昭和39年（1964年）車祓殿竣工、昭和59年（1984年）9月29日現本殿へ遷座。\n * 建築・境内特徴：鉄筋コンクリート造の社殿と室内参拝所・車祓殿を備える。",
+            "passageSha256": "b460459f4ec62a870b826c0d0647a272cf5bbf8ffb2a1afb83cd6530e1345e09"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kasuga-yobuta-02",
+      "statement": "一般的な春日四神は祀られておらず、「春日神社」社号の採用経緯、昭和30年合祀の具体的授与記録、「天乃大太刀命」の神格・由来、および古代祭祀遺跡との関連を示す文献・発掘データはいずれも資料上未確認である。",
+      "subject": {
+        "id": "spot-kasuga-jinja-yobuta",
+        "name": "春日神社（唐津市養母田）",
+        "type": "Place"
+      },
+      "predicate": "lacks_ancient_continuity_evidence",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "社号由来・古代遺跡連続性データ欠如",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "資料未確認（近代創建社）"
+      },
+      "places": [
+        {
+          "entityId": "spot-kasuga-jinja-yobuta",
+          "name": "春日神社（唐津市養母田）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 51,
+            "endLine": 54,
+            "quote": "* 御祭神：天照坐皇大御神荒御魂（唐津観光協会案内では天照大御神）、天乃大太刀命（一般的な春日四神は祀られていない）。\n * 沿革（公開由緒・法人登記記録）：昭和10年代に初代宮司・中島ムメノが祈祷を始めたことが起源。昭和26年（1951年）鳥居建立、昭和27年（1952年）宗教法人「春日神社」登記、昭和30年（1955年）3月29日に伊勢参りを重ねた末に天照坐皇大御神荒御魂の御分霊を受け合祀祭斎行。昭和39年（1964年）車祓殿竣工、昭和59年（1984年）9月29日現本殿へ遷座。\n * 建築・境内特徴：鉄筋コンクリート造の社殿と室内参拝所・車祓殿を備える。\n * 資料上の未記載事項：「春日神社」という社号の採用経緯、昭和30年合祀の具体的授与記録、「天乃大太刀命」の神格・由来、および古代祭祀遺跡との関連を示す文献・発掘データは無い。",
+            "passageSha256": "6f4ce9aef21b1491cf8ef97471afe05efbca2e79cf1203877c6a56a0bdc083eb"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kuri-sozui-01",
+      "statement": "佐賀県史跡・久里双水古墳は古墳時代前期前半・全長90m（唐津市内最大・柄鏡形に近い墳丘、段築・葺石未確認）の前方後円墳で、後円部竪穴式石槨（長さ2.65m）から後漢代（2世紀以降）盤龍鏡1面・碧玉製管玉2点・鉄製刀子1点が出土した。",
+      "subject": {
+        "id": "spot-kuri-sozui-kofun",
+        "name": "久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）",
+        "type": "Place"
+      },
+      "predicate": "preserves_early_kofun_burial",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "全長90m前方後円墳・盤龍鏡・竪穴式石槨",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代前期前半",
+        "startYear": 250,
+        "endYear": 350,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kuri-sozui-kofun",
+          "name": "久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 56,
+            "endLine": 60,
+            "quote": "* 久里双水古墳（佐賀県史跡）\n   * 発見・調査：昭和56年（1981年）4月に団地造成に伴う山林伐採・測量で発見。昭和63年市史跡、平成元年3月公有化、平成3〜6年発掘調査、平成28年4月佐賀県史跡指定。\n   * 墳丘：古墳時代前期前半の前方後円墳。全長90m（調査前推定108m）、後円部径47m、前方部幅29m（唐津市内最大）。前方部と後円部の比率がほぼ1:1で「柄鏡形」に近い。丘陵削り出し（前方部上半のみ盛土）で、明瞭な段築や葺石は確認されていない。\n   * 埋葬施設：後円部に砂岩と玄武岩の板石を交互に積み上げた竪穴式石槨（長さ2.65m・幅0.92m、内面ベンガラ塗布、天井石3枚と粘土で密閉）。粘土床形状から前方後円墳では類例のない舟底状木棺の可能性。100m級の規模に対して石槨長が一般的な前期古墳の半分程度。\n   * 副葬品（佐賀県重要文化財）：石槨内から後漢代（2世紀以降）製作と考えられる盤龍鏡1面（径約12cm、頭部付近）、碧玉製管玉2点（長さ7〜9mm）、石槨上端と天井石の間から鉄製刀子1点（長さ7cm）。墳丘規模に対する副葬品の少なさや鏡の入手経路は未決着の課題と記される",
+            "passageSha256": "f8811f7c6701ca5f3dc0202f987c30075355b3953f6cc5e2cf0cb3b99d9d5e83"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kuri-sozui-02",
+      "statement": "同一丘陵の双水迫古墳群（前期後半〜中期・5基、5号墳箱式石棺を公園移設展示）および南東約400mの双水柴山古墳群（全長32m前方後円墳2号墳等）が周辺墳墓群を構成する一方、盤龍鏡の入手経路や副葬品の少なさは未決着課題である。",
+      "subject": {
+        "id": "spot-kuri-sozui-kofun",
+        "name": "久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）",
+        "type": "Place"
+      },
+      "predicate": "accompanied_by_adjacent_kofun_clusters",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "双水迫古墳群・双水柴山古墳群",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代前期〜中期",
+        "startYear": 300,
+        "endYear": 450,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kuri-sozui-kofun",
+          "name": "久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 60,
+            "endLine": 62,
+            "quote": "* 副葬品（佐賀県重要文化財）：石槨内から後漢代（2世紀以降）製作と考えられる盤龍鏡1面（径約12cm、頭部付近）、碧玉製管玉2点（長さ7〜9mm）、石槨上端と天井石の間から鉄製刀子1点（長さ7cm）。墳丘規模に対する副葬品の少なさや鏡の入手経路は未決着の課題と記される\n * 双水迫古墳群：久里双水古墳と同一丘陵上の南東50mにあった古墳時代前期後半〜中期の小墳墓5基（直径10〜12m）。1号墳（石棺系石室・鉄剣1・刀子1）、2号墳（土坑・周溝から土師器）、3号墳（箱式石棺・刀子2）、5号墳（箱式石棺・良好な熟年男性人骨）。調査後消滅し、5号墳の箱式石棺を公園内に移設展示\n * 双水柴山古墳群（唐津市史跡）：南東約400mの丘陵上に位置する古墳3基（1〜3号墳）と北側谷部の小墳墓1基（4号墳）。古墳時代前期前半〜中期。2号墳は久里双水古墳とほぼ同時期の全長32mの前方後円墳（盛土築造）。1・3号墳から計5体分の人骨、4号墳以外から鉄器・玉類が出土",
+            "passageSha256": "2daaa9ada60cce82b30b529e68c83fd786e003cc26fa23db57bad7a1ec922e40"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kuri-sozui-03",
+      "statement": "久里双水古墳の後円部埋葬施設真上（粘土を一部除去し天井石を露出させた基盤上）から、平安時代末期頃（九州最古段階）の双水迫経塚が発見され、滑石製外筒・鋳銅製経筒・青白磁合子等が出土し古墳脇に移築復元されている。",
+      "subject": {
+        "id": "spot-kuri-sozui-kofun",
+        "name": "久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）",
+        "type": "Place"
+      },
+      "predicate": "reused_for_late_heian_sutra_mound",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "双水迫経塚（九州最古段階）",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "平安時代末期",
+        "startYear": 1050,
+        "endYear": 1185,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kuri-sozui-kofun",
+          "name": "久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 63,
+            "endLine": 63,
+            "quote": "* 双水迫経塚：久里双水古墳の後円部埋葬施設真上（粘土を一部除去し天井石を露出させた基盤上）から発見された、平安時代末期頃（九州最古段階）の経塚。上方に二段の方形石列（一辺約2.5m・約1.7m）。滑石製外筒・鋳銅製経筒（内部に紙断片）・青白磁合子・硝子製小玉・二枚組土師皿が出土。古墳脇に移築復元",
+            "passageSha256": "841db01b0ed002d38ed45616e377c14f051b5d9a108fa9d724879a91a9b69e8d"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kagami-jinja-01",
+      "statement": "鏡神社（旧県社、旧称・鏡宮／松浦廟宮）は一の宮に息長足姫命（仲哀天皇御宇・鏡山頂での宝鏡祈願伝承）、二の宮に天平17年（745年）吉備真備勅使による大宰少弐藤原廣嗣朝臣霊鎮祀伝承を伝える。",
+      "subject": {
+        "id": "spot-kagami-jinja-karatsu",
+        "name": "鏡神社",
+        "type": "Place"
+      },
+      "predicate": "enshrines_jingu_and_hirotsugu",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "息長足姫命（一の宮）・藤原廣嗣朝臣（二の宮）",
+          "type": "Deity"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "仲哀朝・天平17年創建伝承〜古代",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-kagami-jinja-karatsu",
+          "name": "鏡神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 64,
+            "endLine": 68,
+            "quote": "6. 鏡神社（旧県社）\n * 鎮座地：佐賀県唐津市鏡宮の原（旧称：鏡宮・松浦宮・鏡尊廟・松浦廟宮・板櫃社）\n * 御祭神・創立\n   * 一の宮：息長足姫命（神功皇后）／仲哀天皇御宇（西暦200年頃）創立伝承。鏡山頂で7日7夜宝鏡を捧げて異国降伏を祈願し、凱旋時に宝鏡を当社に鎮めたとされる。\n   * 二の宮：大宰少弐藤原廣嗣朝臣／天平17年（745年）創立。反乱に敗れ松浦郡で没した後に災害が頻発したため、肥前国守・吉備真備を勅使として霊を祀らせたことに始まる。",
+            "passageSha256": "192911f922d2db697df91215bc26efccd973f070eb9fa094b12b84bbd4b43ef5"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kagami-jinja-02",
+      "statement": "社殿は一の宮本殿が明和8年唐津藩主水野忠任再建（昭和61年再建）、二の宮本殿が寛政2年水野忠鼎再建で、国指定重要文化財・高麗仏画「楊柳観音画像」（明徳2年〔1391年〕銘）や廣嗣朝臣御鎧を宝物とする。",
+      "subject": {
+        "id": "spot-kagami-jinja-karatsu",
+        "name": "鏡神社",
+        "type": "Place"
+      },
+      "predicate": "preserves_medieval_painting_and_edo_halls",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "国重文楊柳観音画像・水野氏再建本殿",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "南北朝・室町初期（1391年銘宝物）〜近世後期造営",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-kagami-jinja-karatsu",
+          "name": "鏡神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 69,
+            "endLine": 69,
+            "quote": "* 社殿・宝物：一の宮本殿は明和8年唐津藩主水野忠任再建（昭和25年解体、昭和61年10月9日再建）、二の宮本殿は寛政2年水野忠鼎再建。宝物に国指定重要文化財「楊柳観音画像」（明徳2年〔1391年〕）、廣嗣朝臣御鎧など。",
+            "passageSha256": "29a1846c60ee5c28d7ffc70f627f542c2314db98e28a6d4da832af077b1d7526"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kagami-jinja-03",
+      "statement": "境内にて安産・長寿の霊水、五宝檜・歯固石納所「いのこ石」、昭和4年（1929年）遷座・昭和61年祠建立の立神祠、寺沢広高公墓地、紫式部歌碑、草野次郎大宮司碑を確認した。",
+      "subject": {
+        "id": "spot-kagami-jinja-karatsu",
+        "name": "鏡神社",
+        "type": "Place"
+      },
+      "predicate": "contains_sacred_spring_and_monuments",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "安産霊水・立神祠・寺沢広高墓・紫式部歌碑",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "中近世記念碑〜昭和期祠建立",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-kagami-jinja-karatsu",
+          "name": "鏡神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 70,
+            "endLine": 74,
+            "quote": "* その他境内確認事項\n   * 安産・長寿の霊水：懐妊中の神功皇后が激しい陣痛を起こした際、林中の湧水を飲んで回復・安産したとの伝承を持つ清水。\n   * 五宝檜・歯固石納所「いのこ石」：一株から4本の幹が育つ檜（合わせて五宝檜）と、お食い初め後の歯固め石を納める丸石。\n   * 立神祠（Tategami Hokora）：身心の痛みを癒す神（形代を奉納する習わし）。鏡地区の他所から昭和4年（1929年）遷座、昭和61年（1986年）8月に祠建立。\n   * 境内案内図記載要素：鎮守の森（22,000㎡）、寺沢志摩守広高公の墓地、紫式部の歌碑、草野次郎大宮司碑、旧神殿跡、古代の森会館ほか",
+            "passageSha256": "f97f1e3f7f42fd787dec7b50e595ad3976004ebb89ca1212a32cc28d8dc104c3"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kagamiyama-jinja-01",
+      "statement": "鏡山山頂の鏡山神社（境内に現代設置の恋愛伝説案内板あり）と鏡山神社宮司・本田正博記が由緒を記す霊岩「度瓊可久岩（とにかくいわ）」（9月9日重陽祈願と神集島島尻への見通し伝承）を確認した（先史祭祀の発掘論文・古代創建発掘データは無し）。",
+      "subject": {
+        "id": "spot-kagamiyama-jinja",
+        "name": "鏡山神社（鏡山稲荷神社）・度瓊可久岩",
+        "type": "Place"
+      },
+      "predicate": "records_summit_legend_without_excavation",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "鏡山神社・度瓊可久岩（先史・古代発掘データ無し）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "現代（現地案内板・宮司記・発掘根拠未確認）",
+        "startYear": 1945,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kagamiyama-jinja",
+          "name": "鏡山神社（鏡山稲荷神社）・度瓊可久岩",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 79,
+            "endLine": 80,
+            "quote": "| 鏡山神社 | 鏡山山頂の神社。神功皇后の鏡・戦勝祈願伝承を伝える。境内に恋愛伝説案内板（玉鬘と白狐／松浦佐用姫／浜崎諏訪神社の誓来と諏訪姫の3伝説、「愛しとーと」設置）あり | 古代創建を裏付ける考古学的発掘データは無し |\n| 度瓊可久岩（とにかくいわ） | 鏡山神社の磐座。神功皇后が9月9日（重陽の日）に登頂し、五百枝の真榊に真澄の鏡を捧げ祈願した際、「この磐座と神集島の島尻を合わせ船出せよ。必勝」との御神託を得た古事を記す（鏡山神社宮司・本田正博記） | 盤座周辺の先史時代祭祀を示す発掘調査論文は無し |",
+            "passageSha256": "e6c962ac150364c590300aa913a944426f9c6d55aff262e62329068d9117b38e"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-kagamiyama-jinja-02",
+      "statement": "鏡山神社参道奥の黒岩大神、斜面・山側の御山嶽大明神、海側急崖下の岸壁に接して祀られる白玉稲荷大神の実在を現地で確認したが、いずれも創建年・公式由緒・文献データは確認されていない。",
+      "subject": {
+        "id": "spot-kagamiyama-jinja",
+        "name": "鏡山神社（鏡山稲荷神社）・度瓊可久岩",
+        "type": "Place"
+      },
+      "predicate": "observes_undocumented_mountain_sanctuaries",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "黒岩大神・御山嶽大明神・白玉稲荷大神",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "創建年・公式由緒未確認（現代現認）"
+      },
+      "places": [
+        {
+          "entityId": "spot-kagamiyama-jinja",
+          "name": "鏡山神社（鏡山稲荷神社）・度瓊可久岩",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 82,
+            "endLine": 84,
+            "quote": "| 黒岩大神 | 鏡山神社参道奥に位置し、「黒岩大神」の神額鳥居と岩に関わる祭祀空間を確認（訪問メモ・実在確認） | 創建年・公式由緒・文献データは無し |\n| 御山嶽大明神 | 斜面・山側に「御山嶽大明神」の鳥居を持つ独立した神域を確認（訪問メモ・実在確認） | 創建年・公式由緒・文献データは無し |\n| 白玉稲荷大神 | 鏡山神社海側の急崖を下った岸壁・大岩に接して祀られる稲荷社（訪問メモ・実在確認） | 創建年・公式由緒・文献データは無し |",
+            "passageSha256": "d67398067d722bcb953b6bcfed0ffc0fc0d3610cc332e902dd67f59a11882d88"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-sayohime-01",
+      "statement": "鏡山山頂の佐用姫神社は537年の大伴狭手彦出兵を見送った松浦佐用姫の愛を奉るため平成24年（2012年）3月3日に「佐用姫神社の会」が建立した社殿であり、伝承の古さと社殿の現代創建（2012年）は明確に区分される。",
+      "subject": {
+        "id": "spot-sayohime-jinja-kagamiyama",
+        "name": "佐用姫神社（鏡山山頂）",
+        "type": "Place"
+      },
+      "predicate": "distinguishes_ancient_legend_from_modern_founding",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "平成24年建立佐用姫神社・佐用姫伝承",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "平成24年（2012年）現代創建",
+        "startYear": 2012,
+        "endYear": 2012,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-sayohime-jinja-kagamiyama",
+          "name": "佐用姫神社（鏡山山頂）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 81,
+            "endLine": 81,
+            "quote": "| 佐用姫神社 | 537年の大伴狭手彦出兵を領巾を振って見送った松浦佐用姫の愛を奉るため、平成24年（2012年）3月3日に「佐用姫神社の会」が山頂に建立 | 佐用姫伝説の古さと社殿の現代創建（2012年）は明確に区別される |",
+            "passageSha256": "e9890a5786504b440c911156ec321d7c969ecc2a880cabc4b115113c18555f7d"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-aizenin-01",
+      "statement": "真言宗醍醐派・照鏡山愛染院（唐津四国八十八ヶ所第30番札所）は郷土史誌『末廬國』第128号によれば昭和42年（1967年）に山麓の矢作地区から山頂付近へ移転し、奥の院で観音仏像群と自然露岩・木造片流れ屋根・石扉・割石積みの岩壁祠（建造年未確認・古代自然岩信仰との直接連結データ無し）を確認した。",
+      "subject": {
+        "id": "spot-aizenin-kagamiyama",
+        "name": "照鏡山 愛染院・奥の院（観音仏像群・岩壁祠）",
+        "type": "Place"
+      },
+      "predicate": "records_relocated_mountain_temple_and_cave_shrine",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "照鏡山愛染院（昭和42年移転）・奥の院岩壁祠",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "昭和42年（1967年）移転〜現代",
+        "startYear": 1967,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-aizenin-kagamiyama",
+          "name": "照鏡山 愛染院・奥の院（観音仏像群・岩壁祠）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 85,
+            "endLine": 85,
+            "quote": "| 愛染院および奥の院（観音仏像群・岩壁祠） | 真言宗醍醐派・照鏡山愛染院（唐津市鏡448-174、本尊：命婦十一面観世音菩薩、唐津四国八十八ヶ所第30番札所）。郷土史誌『末廬國』第128号（広瀬茂「鏡山遍路考」）によれば、昭和42年（1967年）に山麓の矢作地区から山頂付近へ移転。奥の院で未整備の観音仏像群と、自然露岩に木造片流れ屋根・コンクリート庇・石扉・割石積みを組み合わせた岩壁祠を確認 | 岩壁祠の個別名称・正確な建造年・内部安置物の公式記録は無し。古代磐座信仰との直接的連結データも無し |",
+            "passageSha256": "646051a614e6d5167b522b86a8e836c8b2af76396461d476ae549e380daa1b03"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-dosojin-01",
+      "statement": "鏡山道祖神（俗称さやんかみ、左端銘文「命婦十一面観世音菩薩 祈神奉賽」）は悪霊防遏・男女生殖・出産・交通安全等の祈願碑文を備え（建立年未確認）、近傍で旧鏡村宇木凱旋兵士3名建立の「日露戦争の碑」を確認した。",
+      "subject": {
+        "id": "spot-kagamiyama-dosojin",
+        "name": "鏡山道祖神・日露戦争の碑（山頂民間信仰域）",
+        "type": "Place"
+      },
+      "predicate": "observes_boundary_deity_and_war_monument",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "鏡山道祖神（命婦十一面観音銘）・日露戦争の碑",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "明治日露戦後期〜現代（道祖神建立年未確認）",
+        "startYear": 1904,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kagamiyama-dosojin",
+          "name": "鏡山道祖神・日露戦争の碑（山頂民間信仰域）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 86,
+            "endLine": 87,
+            "quote": "| 鏡山道祖神 | 碑文題字「［判読不能］山道祖神の由来」、副題「俗称 さやんかみ」、左端銘文「命婦十一面観世音菩薩 祈神奉賽」。巨石象徴・悪霊防遏・男女の生殖・下症平癒・出産・家庭円満・商売繁昌・幼児守護・交通安全・子孫繁栄を記す | 碑の正確な建立年・設置経緯の公式記録は無し |\n| 日露戦争の碑 | 旧鏡村宇木の凱旋兵士3名が連名で自ら建立した戦勝記念碑（進藤彦興記） | — |",
+            "passageSha256": "53b7438da366df4de73115f7a8f98e995762684f197afc13205c147ffa0fa338"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-tamashima-01",
+      "statement": "玉島神社は松浦県玉島里の小川中の「紫石」（現・万葉垂綸石公園）での神功皇后若鮎占釣伝承（宣化・欽明朝創建伝承）および奈良時代『万葉集』巻五（山上憶良「松浦河に遊ぶ序」と贈答歌群）の舞台であり、旧暦8月14・15日の放生会・釣竿竹安産祈願が継承される。",
+      "subject": {
+        "id": "spot-tamashima-jinja",
+        "name": "玉島神社・万葉垂綸石公園",
+        "type": "Place"
+      },
+      "predicate": "anchors_manyoshu_and_ayu_divination_tradition",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "万葉集巻五（松浦河序）・若鮎占釣伝承・紫石",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "奈良時代文献（万葉集巻五）〜現代神事継承",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-tamashima-jinja",
+          "name": "玉島神社・万葉垂綸石公園",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 88,
+            "endLine": 91,
+            "quote": "8. 玉島神社・万葉垂綸石公園\n * 鎮座地：佐賀県唐津市浜玉町南山（参拝ノ栞記載：東松浦郡玉島村大字南山）\n * 御祭神：神功皇后（息長足姫命／神功皇后聖母大明神子安神）\n * 由緒・創建：三韓出兵時、松浦県玉島里の小川中の「紫石」（現・万葉垂綸石公園）に立ち、金の素針を投じて若鮎を釣り戦勝を占った（「希見物〔めづら〕」の地名由来）。創建は宣化天皇御宇（別録縁起では欽明天皇24年）。",
+            "passageSha256": "392536c766148f85fcf94e510ffd83a488e837886dc59fee855350c811272b70"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-tamashima-02",
+      "statement": "現本殿は享保21年（1736年）唐津藩主・土井利実建立で、宝物に旧国宝指定（大正9年文部省告示第260号）の応永21年（1414年）備州長船家助銘太刀・元文2年（1737年）高田本行太刀・勾玉三連222個を伝え、摂社・須賀神社（明治41年宮地岳神祭外五社合祀）を併設する。",
+      "subject": {
+        "id": "spot-tamashima-jinja",
+        "name": "玉島神社・万葉垂綸石公園",
+        "type": "Place"
+      },
+      "predicate": "preserves_muromachi_sword_and_edo_main_hall",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "応永21年備州長船家助太刀・享保21年本殿・須賀神社",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "室町時代（1414年太刀）〜近世唐津藩（1736年本殿）・明治41年合祀",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-tamashima-jinja",
+          "name": "玉島神社・万葉垂綸石公園",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 92,
+            "endLine": 100,
+            "quote": "* 建造物・宝物\n   * 本殿（流造銅葺）：享保21年（1736年）2月下旬、唐津藩主・土井大炊頭源利実が建立（棟札記載）。\n   * 旧国宝指定太刀一口：銘「備州長船家助應永二十一年二月日」（大正9年4月15日文部省告示第260号指定）。\n   * 太刀一口：銘「肥州唐津住高田河内守源本行」（元文2年〔1737年〕）、勾玉三連（222個）、古代耳環、土井利実書の額面「神功皇后宮」・印札「神功御立石」。\n * 特殊神事・伝承・文学\n   * 放生会（旧暦8月14日・15日）：藩政時代の唐津藩主代参饗応の古事を継承し、氏子青年が神前に鮎を献じた後、川に放つ。\n   * 釣竿竹・腹帯：拝殿西側の釣竿竹の笹の葉や腹帯による安産祈願。\n   * 『万葉集』巻五：山上憶良の歌（「人皆の見らむ松浦の玉島を見ずてやわれはこひつゝをらむ」）および「松浦河に遊ぶ序」と贈答歌群の舞台。\n * 摂社・須賀神社：御祭神は素盞鳴尊（掲示板表記：素盞鳴尊・素戔嗚尊・建速須佐之男命・須佐乃袁尊・牛頭天王／以上一柱）。参拝ノ栞によれば明治41年3月に宮地岳神祭外五社を合祀",
+            "passageSha256": "5252f304c03ab6a90846a1f24ca6f41e59edda8e2be5c7269f9c997bd6c49e00"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-taniguchi-01",
+      "statement": "十坊山南西麓丘陵上の谷口古墳は4世紀末頃築造の前方後円墳（全長約77m・葺石と家形／朝顔形／円筒埴輪）で、後円部に玄武岩板石造のわが国最古段階の竪穴系横口式石室2基（東石室が先行）と畿内大王級に類する長持形石棺各1基、前方部に舟形石棺を備える。",
+      "subject": {
+        "id": "spot-taniguchi-kofun",
+        "name": "谷口古墳",
+        "type": "Place"
+      },
+      "predicate": "exhibits_earliest_yokoguchishiki_and_nagamochigata",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "4世紀末前方後円墳・最古段階横口式石室・長持形石棺",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代前期末（4世紀末頃）",
+        "startYear": 370,
+        "endYear": 410,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-taniguchi-kofun",
+          "name": "谷口古墳",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 101,
+            "endLine": 106,
+            "quote": "9. 谷口古墳\n * 立地・規模：十坊山南西麓の丘陵上（標高20〜25m）に造営された4世紀末頃の前方後円墳。全長約77m、主軸はほぼ南北方向。墳丘上に葺石と家形・朝顔形・円筒埴輪を伴う。\n * 埋葬施設：\n   * 後円部に主軸並行の東西2基の竪穴系横口式石室（玄武岩板石構築、南側に横口を設けたわが国最古段階の横口式石室。東石室が西石室より先行）。\n   * 両石室内部に、畿内の大王級古墳に採用される長持形石棺を1基ずつ安置（西石室棺は6枚板石組合せ、長さ約2.6m・幅約0.6〜0.8m、蓋・長側板・底板に各2個の縄掛突起。九州で類例が少なく佐賀県内は唐津市和多田権現山古墳のみ）。\n   * その他、前方部に舟形石棺1基、西側くびれ部付近に壺棺1基。",
+            "passageSha256": "d503f64817e41533aaca112704756f0b4016bcd48040301bd1ffa4d596ec72cd"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-taniguchi-02",
+      "statement": "東西両石室から計4面の仿製三角縁神獣鏡（岐阜・滋賀・大阪・福岡に同笵鏡出土例）や「位至三公」銘双獣鏡・九州最多の碧玉製石釧11点等が出土した一方、被葬者を特定文献上の氏族・人物に直結させる直接の考古学データは未確認である。",
+      "subject": {
+        "id": "spot-taniguchi-kofun",
+        "name": "谷口古墳",
+        "type": "Place"
+      },
+      "predicate": "shares_sankakubuchi_molds_with_kinai_axis",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "仿製三角縁神獣鏡4面同笵網・碧玉製石釧11点",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "古墳時代前期末（4世紀末頃）",
+        "startYear": 370,
+        "endYear": 410,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-taniguchi-kofun",
+          "name": "谷口古墳",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 108,
+            "endLine": 111,
+            "quote": "* 東石室（棺内）：人骨1、仿製三角縁神獣鏡2（径21.0cm・21.2cm）、「位至三公」銘双獣鏡1（径8.2cm）、変形四獣鏡2（径7.3cm・8.3cm）、硬玉製勾玉5、玻璃製勾玉3、碧玉製管玉292、玻璃製小玉1553、真珠小玉1、碧玉製石釧11（九州最多）、鉄剣1／（棺外）鉄剣1、鉄刀10以上、鉄斧1、鉄鏃多数。\n   * 西石室（棺内）：仿製三角縁神獣鏡2（径21.8cm×2）、鉄刀71／（棺外）鉄剣5、鉄斧1、刀子1、鉄鎌1、鉄錐（？）1、ヤリガンナ（？）1、ノミ（？）、櫛1ほか。\n   * 前方部舟形石棺：30歳代後半男性人骨1、碧玉製管玉2、鉄剣2。\n   * ※出土した仿製三角縁神獣鏡の同笵鏡は岐阜県・滋賀県・大阪府・福岡県の古墳からも出土している",
+            "passageSha256": "c885ce815a6cb3a506294669ae9dba78bd5354d53dee99da0634b558d833d7d1"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-fuchikami-01",
+      "statement": "唐津市浜玉町渕上1230-2の渕上神社は浜玉・谷口周辺域訪問の後に立ち寄った川沿いの地域神社であり、現地案内板の撮影データおよび周辺の既知埋葬施設との直接的な祭祀連続性を裏付ける文献・考古学データはいずれも未確認である。",
+      "subject": {
+        "id": "spot-fuchikami-jinja",
+        "name": "渕上神社",
+        "type": "Place"
+      },
+      "predicate": "observed_without_kofun_continuity_evidence",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "川沿いの地域神社（連続性データ未確認）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "資料未確認（現地立寄実認）"
+      },
+      "places": [
+        {
+          "entityId": "spot-fuchikami-jinja",
+          "name": "渕上神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 112,
+            "endLine": 115,
+            "quote": "10. 渕上神社\n * 鎮座地：佐賀県唐津市浜玉町渕上1230-2\n * 観察記録（訪問メモ）：谷口古墳の後に立ち寄った川沿いの地域神社。\n * 資料上の未確認事項：現地案内板の撮影データは無く、谷口古墳との直接的な祭祀上の連続性を裏付ける文献・考古学データも無い。",
+            "passageSha256": "8fbc13ffb66b148c52f9c38ab22a5084e099759946afb9e85a38473b6abb8a37"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-chinkaiseki-01",
+      "statement": "鎮懐石八幡宮（糸島市二丈深江2310-2）は神功皇后・應神天皇・武内宿祢を祀り、子負ヶ原に拝納された「鎮懐石」信仰と神亀3年（726年）筑前国守赴任時の山上憶良長歌・反歌を伝え、昭和11年（1936年）に深江字津ノ上から現在地（字萩ノ原）へ遷座した。",
+      "subject": {
+        "id": "spot-chinkaiseki-hachimangu",
+        "name": "鎮懐石八幡宮",
+        "type": "Place"
+      },
+      "predicate": "enshrines_chinkaiseki_and_manyoshu_tradition",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "鎮懐石信仰・万葉集巻五（山上憶良歌）・昭和11年遷座",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "奈良時代文献（万葉集巻五）〜昭和11年現社地遷座",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-chinkaiseki-hachimangu",
+          "name": "鎮懐石八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 116,
+            "endLine": 123,
+            "quote": "11. 鎮懐石八幡宮\n * 鎮座地：福岡県糸島市二丈深江2310番地の2（旧・糸島郡二丈町大字深江字萩原）\n * 御祭神：神功皇后、應神天皇（八幡大神）、武内宿祢\n * 例祭日：放生会（9月末の日曜日、昔は旧暦8月15日）\n * 由緒・沿革：三韓出兵時に懐妊中の神功皇后が出産延期を祈願して卵形の2個の石を肌身に抱き、宇美での応神天皇安産後、子負ヶ原の丘上に拝納した「鎮懐石」の奇魂を崇拝したことが起源。もとは深江字津ノ上の石垣高台にあったが、昭和11年（1936年）に現在地（字萩ノ原）へ遷座し幣殿・拝殿を新築。拝殿床板には幅85cmを超える松板が使われている。\n * 境内石碑・古代交通\n   * 鎮懐石萬葉歌碑（旧二丈町指定有形文化財）：安政6年（1859年）6月建立の九州最古の万葉歌碑（書：豊前中津藩深江在住の儒学者・日巡武澄）。神亀3年（726年）筑前国守赴任時の山上憶良が、筑前蓑島の住人・建部牛麿から伝説を聞いて詠んだ長歌・反歌・題詞を刻む。\n     * 反歌原文：「阿米都知能（あめつちの） 等母爾比佐斯久（ともにひさしく） 伊比都夏等（いいつげと） 許能久斯美多麻（このくしみたま） 志可志家良斯母（しかしけらしも）」",
+            "passageSha256": "a5239335269a15f8672d2593d09a1f550e5cd67f0b09a9ab132250a212b33737"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-chinkaiseki-02",
+      "statement": "境内に文化11年（1814年）建立の鎮懐石碑（文：江上源伯・書：上村樗）および安政6年（1859年）建立の九州最古の万葉歌碑「鎮懐石萬葉歌碑」（書：日巡武澄、旧二丈町指定有形文化財）を確認し、長歌中の「深江駅家」は塚田南遺跡（万葉公園）に比定される。",
+      "subject": {
+        "id": "spot-chinkaiseki-hachimangu",
+        "name": "鎮懐石八幡宮",
+        "type": "Place"
+      },
+      "predicate": "preserves_edo_manyoshu_stele_and_ekika_context",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "文化11年鎮懐石碑・安政6年万葉歌碑・深江駅家（塚田南遺跡）",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "古代駅家比定〜江戸後期文人顕彰碑（1814・1859年）",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-chinkaiseki-hachimangu",
+          "name": "鎮懐石八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 122,
+            "endLine": 125,
+            "quote": "* 鎮懐石萬葉歌碑（旧二丈町指定有形文化財）：安政6年（1859年）6月建立の九州最古の万葉歌碑（書：豊前中津藩深江在住の儒学者・日巡武澄）。神亀3年（726年）筑前国守赴任時の山上憶良が、筑前蓑島の住人・建部牛麿から伝説を聞いて詠んだ長歌・反歌・題詞を刻む。\n     * 反歌原文：「阿米都知能（あめつちの） 等母爾比佐斯久（ともにひさしく） 伊比都夏等（いいつげと） 許能久斯美多麻（このくしみたま） 志可志家良斯母（しかしけらしも）」\n   * 深江駅家：長歌中の『深江駅家』は、平成8〜9年の調査で官道と大型建物群跡が発掘された塚田南遺跡（平成11年に塚田南遺跡萬葉公園として整備）に比定されている。\n   * 鎮懐石碑：文化11年（1814年）建立（文：亀井南冥高弟・江上源伯、書：福岡藩藩医・上村樗）。",
+            "passageSha256": "768c9a9ea3d975dc1c8b5c79afe47b5ed3717c86c6e953c077b2777639d415cc"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-chinkaiseki-03",
+      "statement": "境内で塞三柱大神（八衢比古神・八衢比賣神・久那斗神）・猿田彦神（庚申様）による境界守護信仰、陰陽石による子宝・安産信仰、および嵐や台風から神殿を守ったと伝える願い石を確認した。",
+      "subject": {
+        "id": "spot-chinkaiseki-hachimangu",
+        "name": "鎮懐石八幡宮",
+        "type": "Place"
+      },
+      "predicate": "hosts_boundary_and_fertility_stone_worship",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "塞神・陰陽石・願い石",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "民間信仰・境内末社要素（時代特定保留）"
+      },
+      "places": [
+        {
+          "entityId": "spot-chinkaiseki-hachimangu",
+          "name": "鎮懐石八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 126,
+            "endLine": 128,
+            "quote": "* その他境内信仰\n   * 塞神・陰陽石：塞三柱大神（八衢比古神・八衢比賣神・久那斗神）、猿田彦神（庚申様）による村境・道分岐点の守護と、陰陽石による「生々化育」・子宝・安産信仰。\n   * 願い石：神殿天井で嵐・台風の災害から鎮め守ってきた石（厄除・道開き・子授け・安産）",
+            "passageSha256": "3140552d40d5d5a92b9f79094cf21843ce945698ab0ea785fcfff7a822d455ef"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-synthesis-kofun",
+      "statement": "4世紀前半の松浦川流域（久里双水古墳：全長90m・段築/葺石なし・竪穴式石槨・後漢代盤龍鏡）から4世紀末の玉島川流域（谷口古墳：全長約77m・最古段階竪穴系横口式石室・長持形石棺・仿製三角縁神獣鏡4面）への首長墓葬制の変遷を一次資料で対比した（被葬者氏族の直接特定データは未確認）。",
+      "subject": {
+        "id": "spot-taniguchi-kofun",
+        "name": "谷口古墳",
+        "type": "Place"
+      },
+      "predicate": "contrasts_early_kofun_burial_evolution",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "唐津平野4世紀前半〜末首長墓葬制変遷",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "synthesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "synthesis"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "4世紀前半〜末（唐津平野首長墓変遷）",
+        "startYear": 300,
+        "endYear": 410,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-taniguchi-kofun",
+          "name": "谷口古墳",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 130,
+            "endLine": 132,
+            "quote": "* 古墳時代前期における唐津平野の首長墓と葬制の変遷（4世紀前半〜末）\n   * 松浦川流域（久里双水古墳：全長90m・段築/葺石なし・竪穴式石槨長2.65m・後漢代盤龍鏡1面、双水柴山2号墳：全長32m）から、玉島川流域（谷口古墳：4世紀末・全長約77m・葺石/埴輪・最古段階竪穴系横口式石室2基・縄掛突起付長持形石棺・仿製三角縁神獣鏡4面・碧玉製石釧11個）へ至る具体的変遷を一次資料で対比できた。\n   * ただし、これらの古墳の被葬者を特定の文献上の氏族・人物に直結させる直接的な考古学データは確認されていない。",
+            "passageSha256": "cbf5671370b60846e1b1e23b419d8f6482b62dfc3728d95dd95b78e345183c2a"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-synthesis-jingu-maritime",
+      "statement": "玄界灘沿岸の古社群（唐津神社・熊野原神社・鏡神社・度瓊可久岩・玉島神社・鎮懐石八幡宮）に三韓渡海・懐妊・宝鏡伝承が共通定着し、玉島川と深江駅家（塚田南遺跡）は奈良時代『万葉集』巻五に記録され江戸後期（1814・1859年）の石碑群で顕彰が継続された。",
+      "subject": {
+        "id": "spot-chinkaiseki-hachimangu",
+        "name": "鎮懐石八幡宮",
+        "type": "Place"
+      },
+      "predicate": "synthesizes_genkai_jingu_and_manyoshu_corridor",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "玄界灘神功皇后伝承網・万葉集顕彰線",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "synthesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "synthesis"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "奈良時代文献〜江戸後期顕彰碑",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-chinkaiseki-hachimangu",
+          "name": "鎮懐石八幡宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 133,
+            "endLine": 135,
+            "quote": "* 玄界灘沿岸の「神功皇后伝承」と海上・陸上交通の接点\n   * 唐津神社（宝鏡）・熊野原神社（不知火）・鏡神社（宝鏡）・度瓊可久岩（神集島への見通し）・玉島神社（紫石と若鮎）・鎮懐石八幡宮（鎮懐石と安産）と、沿岸部の古社群に共通して三韓渡海・帰朝・懐妊伝承が定着している。\n   * 玉島川と深江駅家（塚田南遺跡）は奈良時代の『万葉集』巻五（山上憶良ら）に記録され、江戸後期の文化11年鎮懐石碑・安政6年万葉歌碑の建立を通じて顕彰が継続された。",
+            "passageSha256": "c1ad651b83d4451d81bf874db684a74f80bd33afd10a271aec0b7daa3d38d36c"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-synthesis-medieval-edo",
+      "statement": "国家的神話とは別に、神田宗次伝承（唐津神社・熊野原神社）、藤原広嗣鎮魂（鏡神社二ノ宮）、平安後期仏・高麗仏（浄土寺・大聖院・長得寺・鏡神社楊柳観音画像）、双水迫経塚など中世以前の多層的宗教痕跡と、近世唐津藩主・町人の造営寄進層を確認した。",
+      "subject": {
+        "id": "spot-kagami-jinja-karatsu",
+        "name": "鏡神社",
+        "type": "Place"
+      },
+      "predicate": "synthesizes_medieval_buddhist_and_domain_strata",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "中世対外仏教・鎮魂伝承・近世藩政寄進層",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "synthesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "synthesis"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "平安末・中世対外仏教〜近世藩政・町人寄進",
+        "precision": "broad-range"
+      },
+      "places": [
+        {
+          "entityId": "spot-kagami-jinja-karatsu",
+          "name": "鏡神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 136,
+            "endLine": 138,
+            "quote": "* 中世〜近世の地域領主・政治的敗者・対外仏教文化の重層\n   * 国家的神話とは別に、唐津神社と熊野原神社における「神田（五郎）宗次」の地域伝承、鏡神社二ノ宮における「藤原広嗣」の怨霊鎮魂、浄土寺・大聖院・長得寺に残る平安後期仏・高麗仏（1300年前後〜14世紀）および鏡神社の高麗時代「楊柳観音画像」、久里双水古墳墳頂を再利用した平安末期の双水迫経塚など、中世以前の多層的な宗教痕跡が確認できる。\n   * 近世には唐津藩主（寺沢広高・土井利実・水野忠任・水野忠鼎）による社殿造営・再建や城下町の石垣・堀整備が行われる一方、町人（鳥居天満宮の常安九右衛門保道）の寄進も確認された。",
+            "passageSha256": "1640217449d7ba57ae84762ba1b47bb74df36b9233240dd58ed226541081921a"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-karatsu13-synthesis-modern-stratigraphy",
+      "statement": "鏡山・鎮懐石八幡宮に見られる境界・生殖・山岳・仏教の複合祭祀景観は、昭和11年鎮懐石八幡宮遷座・昭和10年代/30年養母田春日神社創始合祀・昭和39年水天宮移築・昭和42年愛染院移転・平成24年佐用姫神社建立など近現代の再編層を切り分けて評価する必要がある。",
+      "subject": {
+        "id": "spot-kasuga-jinja-yobuta",
+        "name": "春日神社（唐津市養母田）",
+        "type": "Place"
+      },
+      "predicate": "distinguishes_modern_relocation_layers",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "近現代移転・新設再編層の分離基準",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "synthesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "synthesis"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "近現代（昭和〜平成の再編層分離視点）",
+        "startYear": 1935,
+        "endYear": 2012,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kasuga-jinja-yobuta",
+          "name": "春日神社（唐津市養母田）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-44f7a549670e4f76",
+            "documentSha256": "44f7a549670e4f768c0c76e49a409883d7d2aa3abf10a1d3c5606a95abae8b68",
+            "startLine": 139,
+            "endLine": 141,
+            "quote": "* 鏡山と鎮懐石八幡宮に見る複合祭祀景観と近代〜現代の成立層\n   * 鏡山では、神功皇后・佐用姫伝承のほかに、岩（度瓊可久岩・黒岩大神）、山（御山嶽大明神）、岸壁の稲荷（白玉稲荷大神）、仏教（愛染院・観音仏像群・岩壁祠）、境界・生殖信仰（鏡山道祖神）、近代戦勝碑（日露戦争の碑）が同一山域に並存している。境界と生殖の結合は、鎮懐石八幡宮の塞神・陰陽石にも共通する要素である。\n   * 一方で、愛染院の山頂移転（昭和42年）、佐用姫神社建立（平成24年）、養母田・春日神社の祈祷開始（昭和10年代）と伊勢合祀（昭和30年）、鎮懐石八幡宮の現社地遷座（昭和11年）、唐津神社水天宮の移築（昭和39年）など、現存する祭祀景観の相当部分が近代〜現代の移転・新設を経ているため、古代の古層と近現代の形成層は厳密に切り分けて扱う必要がある。",
+            "passageSha256": "f2d0336659feb1841760fdaa6135a9edec354aa8902ff6191fc9e7638ec6414a"
+          }
+        }
+      ],
+      "createdAt": "2026-12-13T06:10:00Z"
     }
   ],
   "atlas": {
@@ -64962,6 +66789,33 @@
         ],
         "connectionIds": [
           "itinerary-karatsu-yobuko-nagoya-2026-12-12"
+        ]
+      },
+      {
+        "id": "journey-karatsu-itoshima-2026-12-13",
+        "label": "2026年12月13日 唐津・糸島探索（唐津神社・熊野原神社・久里双水古墳・鏡神社・鏡山・玉島神社・谷口古墳・鎮懐石八幡宮）",
+        "documentIds": [
+          "document-44f7a549670e4f76"
+        ],
+        "spotIds": [
+          "spot-karatsu-jinja",
+          "spot-karatsu-castle-outer-moat",
+          "spot-kumanohara-jinja",
+          "spot-karatsu-nishiteramachi-temples",
+          "spot-kasuga-jinja-yobuta",
+          "spot-kuri-sozui-kofun",
+          "spot-kagami-jinja-karatsu",
+          "spot-kagamiyama-jinja",
+          "spot-sayohime-jinja-kagamiyama",
+          "spot-aizenin-kagamiyama",
+          "spot-kagamiyama-dosojin",
+          "spot-tamashima-jinja",
+          "spot-taniguchi-kofun",
+          "spot-fuchikami-jinja",
+          "spot-chinkaiseki-hachimangu"
+        ],
+        "connectionIds": [
+          "itinerary-karatsu-itoshima-2026-12-13"
         ]
       }
     ],
@@ -69984,6 +71838,308 @@
           "reference": "NAVITIME・Wikipedia確認 唐津市鎮西町波戸1628-1 玄海海中展望塔（陸岸から86m桟橋沖合・波戸岬）",
           "verifiedAt": "2026-12-12"
         }
+      },
+      {
+        "id": "spot-karatsu-jinja",
+        "name": "唐津神社",
+        "region": "唐津",
+        "kind": "神社・旧県社",
+        "siteCategory": "shrine",
+        "latitude": 33.452222,
+        "longitude": 129.969556,
+        "claimIds": [
+          "claim-karatsu13-karatsu-jinja-01",
+          "claim-karatsu13-karatsu-jinja-02",
+          "claim-karatsu13-karatsu-jinja-03"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "gsi-geocoder",
+          "reference": "Wikipedia唐津神社・佐賀県唐津市南城内3-13（唐津神社）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-karatsu-castle-outer-moat",
+        "name": "唐津市役所周辺（唐津城外堀・石垣）",
+        "region": "唐津",
+        "kind": "城郭遺構・石垣・堀",
+        "siteCategory": "historic_site",
+        "latitude": 33.449364,
+        "longitude": 129.968521,
+        "claimIds": [
+          "claim-karatsu13-outer-moat-01"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "gsi-geocoder",
+          "reference": "国土地理院ジオコーダ 佐賀県唐津市西城内1番1号（唐津市役所周辺）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-kumanohara-jinja",
+        "name": "熊野原神社",
+        "region": "唐津",
+        "kind": "神社",
+        "siteCategory": "shrine",
+        "latitude": 33.448408,
+        "longitude": 129.964455,
+        "claimIds": [
+          "claim-karatsu13-kumanohara-01"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "official-poi",
+          "reference": "マピオン POI 佐賀県唐津市西寺町1371-1（熊野原神社）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-karatsu-nishiteramachi-temples",
+        "name": "唐津・西寺町三寺院・高須熊雄の墓",
+        "region": "唐津",
+        "kind": "寺院群・史跡墓所",
+        "siteCategory": "temple",
+        "latitude": 33.447708,
+        "longitude": 129.964355,
+        "claimIds": [
+          "claim-karatsu13-nishiteramachi-01",
+          "claim-karatsu13-nishiteramachi-02"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "official-poi",
+          "reference": "マピオン POI 佐賀県唐津市西寺町（浄土寺・大聖院1369・長得寺1376隣接寺院群）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-kasuga-jinja-yobuta",
+        "name": "春日神社（唐津市養母田）",
+        "region": "唐津・養母田",
+        "kind": "神社",
+        "siteCategory": "shrine",
+        "latitude": 33.410297,
+        "longitude": 129.978271,
+        "claimIds": [
+          "claim-karatsu13-kasuga-yobuta-01",
+          "claim-karatsu13-kasuga-yobuta-02",
+          "claim-karatsu13-synthesis-modern-stratigraphy"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "gsi-geocoder",
+          "reference": "国土地理院ジオコーダ 佐賀県唐津市養母田331番地（春日神社）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-kuri-sozui-kofun",
+        "name": "久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）",
+        "region": "唐津・久里",
+        "kind": "前方後円墳・古墳群・経塚",
+        "siteCategory": "archaeological_site",
+        "latitude": 33.396425,
+        "longitude": 129.986117,
+        "claimIds": [
+          "claim-karatsu13-kuri-sozui-01",
+          "claim-karatsu13-kuri-sozui-02",
+          "claim-karatsu13-kuri-sozui-03"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "heritage-db",
+          "reference": "佐賀県史跡 久里双水古墳（唐津市双水・既存アトラス登録座標）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-kagami-jinja-karatsu",
+        "name": "鏡神社",
+        "region": "唐津・鏡",
+        "kind": "神社・旧県社",
+        "siteCategory": "shrine",
+        "latitude": 33.432222,
+        "longitude": 130.008611,
+        "claimIds": [
+          "claim-karatsu13-kagami-jinja-01",
+          "claim-karatsu13-kagami-jinja-02",
+          "claim-karatsu13-kagami-jinja-03",
+          "claim-karatsu13-synthesis-medieval-edo"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "gsi-geocoder",
+          "reference": "Wikipedia鏡神社 佐賀県唐津市鏡1827（鏡宮の原）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-kagamiyama-jinja",
+        "name": "鏡山神社（鏡山稲荷神社）・度瓊可久岩",
+        "region": "唐津・鏡山",
+        "kind": "神社・霊岩",
+        "siteCategory": "shrine",
+        "latitude": 33.429432,
+        "longitude": 130.023358,
+        "claimIds": [
+          "claim-karatsu13-kagamiyama-jinja-01",
+          "claim-karatsu13-kagamiyama-jinja-02"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "official-poi",
+          "reference": "NAVITIME POI 佐賀県唐津市鏡6052-20（鏡山神社・鏡山稲荷神社）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-sayohime-jinja-kagamiyama",
+        "name": "佐用姫神社（鏡山山頂）",
+        "region": "唐津・鏡山",
+        "kind": "神社",
+        "siteCategory": "modern_religious",
+        "latitude": 33.430604,
+        "longitude": 130.018033,
+        "claimIds": [
+          "claim-karatsu13-sayohime-01"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "official-poi",
+          "reference": "NAVITIME POI 鏡山展望台至近（ひれふり展望台・佐用姫神社）佐賀県唐津市鏡",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-aizenin-kagamiyama",
+        "name": "照鏡山 愛染院・奥の院（観音仏像群・岩壁祠）",
+        "region": "唐津・鏡山",
+        "kind": "寺院・仏教窟祠",
+        "siteCategory": "temple",
+        "latitude": 33.42815,
+        "longitude": 130.0226,
+        "claimIds": [
+          "claim-karatsu13-aizenin-01"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "official-poi",
+          "reference": "ホトカミ 照鏡山愛染院（鏡山稲荷神社から南南西163m・佐賀県唐津市鏡448-174）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-kagamiyama-dosojin",
+        "name": "鏡山道祖神・日露戦争の碑（山頂民間信仰域）",
+        "region": "唐津・鏡山",
+        "kind": "道祖神・石碑群",
+        "siteCategory": "historic_site",
+        "latitude": 33.42885,
+        "longitude": 130.02225,
+        "claimIds": [
+          "claim-karatsu13-dosojin-01"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "official-poi",
+          "reference": "NAVITIME 鏡山山頂駐車場南隣（鏡山道祖神・佐賀県唐津市半田448付近）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-tamashima-jinja",
+        "name": "玉島神社・万葉垂綸石公園",
+        "region": "唐津・浜玉",
+        "kind": "神社・万葉記念公園",
+        "siteCategory": "shrine",
+        "latitude": 33.441548,
+        "longitude": 130.063576,
+        "claimIds": [
+          "claim-karatsu13-tamashima-01",
+          "claim-karatsu13-tamashima-02"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "official-poi",
+          "reference": "NAVITIME ゼンリン POI 佐賀県唐津市浜玉町南山2396（玉島神社）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-taniguchi-kofun",
+        "name": "谷口古墳",
+        "region": "唐津・浜玉",
+        "kind": "前方後円墳・国史跡",
+        "siteCategory": "archaeological_site",
+        "latitude": 33.452807,
+        "longitude": 130.054507,
+        "claimIds": [
+          "claim-karatsu13-taniguchi-01",
+          "claim-karatsu13-taniguchi-02",
+          "claim-karatsu13-synthesis-kofun"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "heritage-db",
+          "reference": "NAVITIME ゼンリン POI・国史跡 佐賀県唐津市浜玉町谷口字立中876（谷口古墳）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-fuchikami-jinja",
+        "name": "渕上神社",
+        "region": "唐津・浜玉",
+        "kind": "神社",
+        "siteCategory": "shrine",
+        "latitude": 33.455391,
+        "longitude": 130.044036,
+        "claimIds": [
+          "claim-karatsu13-fuchikami-01"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "official-poi",
+          "reference": "NAVITIME ゼンリン POI 佐賀県唐津市浜玉町渕上1230-2（渕上神社）",
+          "verifiedAt": "2026-12-13"
+        }
+      },
+      {
+        "id": "spot-chinkaiseki-hachimangu",
+        "name": "鎮懐石八幡宮",
+        "region": "糸島・二丈深江",
+        "kind": "八幡宮",
+        "siteCategory": "shrine",
+        "latitude": 33.511229,
+        "longitude": 130.131464,
+        "claimIds": [
+          "claim-karatsu13-chinkaiseki-01",
+          "claim-karatsu13-chinkaiseki-02",
+          "claim-karatsu13-chinkaiseki-03",
+          "claim-karatsu13-synthesis-jingu-maritime"
+        ],
+        "positionStatus": "confirmed",
+        "mapRole": "visited-place",
+        "coordinateSource": {
+          "provider": "official-poi",
+          "reference": "NAVITIME POI 福岡県糸島市二丈深江2310-2（鎮懐石八幡宮）",
+          "verifiedAt": "2026-12-13"
+        }
       }
     ],
     "connections": [
@@ -74514,6 +76670,142 @@
             ]
           }
         ]
+      },
+      {
+        "id": "itinerary-karatsu-itoshima-2026-12-13",
+        "connectionKind": "itinerary",
+        "initialStatus": "confirmed",
+        "eyebrow": "2026-12-13 唐津・糸島 実地踏査ルート",
+        "title": "唐津城下〜久里双水〜鏡・鏡山〜浜玉〜二丈深江 15地点踏査行路",
+        "summary": "2026年12月13日日帰りソロ探索。唐津神社・城下外堀・西寺町寺院群・養母田春日神社から松浦川流域の久里双水古墳、鏡神社・鏡山山頂複合祭祀景観を経て、浜玉（玉島神社・谷口古墳・渕上神社）および糸島・二丈深江の鎮懐石八幡宮へ至る全15地点の実踏行程。",
+        "spotIds": [
+          "spot-karatsu-jinja",
+          "spot-karatsu-castle-outer-moat",
+          "spot-kumanohara-jinja",
+          "spot-karatsu-nishiteramachi-temples",
+          "spot-kasuga-jinja-yobuta",
+          "spot-kuri-sozui-kofun",
+          "spot-kagami-jinja-karatsu",
+          "spot-kagamiyama-jinja",
+          "spot-sayohime-jinja-kagamiyama",
+          "spot-aizenin-kagamiyama",
+          "spot-kagamiyama-dosojin",
+          "spot-tamashima-jinja",
+          "spot-taniguchi-kofun",
+          "spot-fuchikami-jinja",
+          "spot-chinkaiseki-hachimangu"
+        ],
+        "claimIds": [
+          "claim-karatsu13-karatsu-jinja-01",
+          "claim-karatsu13-karatsu-jinja-02",
+          "claim-karatsu13-karatsu-jinja-03",
+          "claim-karatsu13-outer-moat-01",
+          "claim-karatsu13-kumanohara-01",
+          "claim-karatsu13-nishiteramachi-01",
+          "claim-karatsu13-nishiteramachi-02",
+          "claim-karatsu13-kasuga-yobuta-01",
+          "claim-karatsu13-kasuga-yobuta-02",
+          "claim-karatsu13-kuri-sozui-01",
+          "claim-karatsu13-kuri-sozui-02",
+          "claim-karatsu13-kuri-sozui-03",
+          "claim-karatsu13-kagami-jinja-01",
+          "claim-karatsu13-kagami-jinja-02",
+          "claim-karatsu13-kagami-jinja-03",
+          "claim-karatsu13-kagamiyama-jinja-01",
+          "claim-karatsu13-kagamiyama-jinja-02",
+          "claim-karatsu13-sayohime-01",
+          "claim-karatsu13-aizenin-01",
+          "claim-karatsu13-dosojin-01",
+          "claim-karatsu13-tamashima-01",
+          "claim-karatsu13-tamashima-02",
+          "claim-karatsu13-taniguchi-01",
+          "claim-karatsu13-taniguchi-02",
+          "claim-karatsu13-fuchikami-01",
+          "claim-karatsu13-chinkaiseki-01",
+          "claim-karatsu13-chinkaiseki-02",
+          "claim-karatsu13-chinkaiseki-03",
+          "claim-karatsu13-synthesis-kofun",
+          "claim-karatsu13-synthesis-jingu-maritime",
+          "claim-karatsu13-synthesis-medieval-edo",
+          "claim-karatsu13-synthesis-modern-stratigraphy"
+        ],
+        "concepts": [
+          "玄界灘神功皇后伝承",
+          "唐津平野古墳変遷",
+          "鏡山複合祭祀景観",
+          "万葉集と深江駅家",
+          "近現代成立層分離"
+        ],
+        "facets": [
+          {
+            "id": "itinerary",
+            "label": "現地訪問行程",
+            "weight": 4
+          }
+        ],
+        "lensId": "itinerary",
+        "topicId": null,
+        "displayMode": "line",
+        "eras": [
+          {
+            "id": "era-karatsu-itoshima-2026-12-13",
+            "label": "2026-12-13 唐津・糸島現地踏査",
+            "range": "2026-12-13",
+            "mapLabel": "唐津・糸島 15地点実査ルート",
+            "mapLayer": "present",
+            "spotIds": [
+              "spot-karatsu-jinja",
+              "spot-karatsu-castle-outer-moat",
+              "spot-kumanohara-jinja",
+              "spot-karatsu-nishiteramachi-temples",
+              "spot-kasuga-jinja-yobuta",
+              "spot-kuri-sozui-kofun",
+              "spot-kagami-jinja-karatsu",
+              "spot-kagamiyama-jinja",
+              "spot-sayohime-jinja-kagamiyama",
+              "spot-aizenin-kagamiyama",
+              "spot-kagamiyama-dosojin",
+              "spot-tamashima-jinja",
+              "spot-taniguchi-kofun",
+              "spot-fuchikami-jinja",
+              "spot-chinkaiseki-hachimangu"
+            ],
+            "claimIds": [
+              "claim-karatsu13-karatsu-jinja-01",
+              "claim-karatsu13-karatsu-jinja-02",
+              "claim-karatsu13-karatsu-jinja-03",
+              "claim-karatsu13-outer-moat-01",
+              "claim-karatsu13-kumanohara-01",
+              "claim-karatsu13-nishiteramachi-01",
+              "claim-karatsu13-nishiteramachi-02",
+              "claim-karatsu13-kasuga-yobuta-01",
+              "claim-karatsu13-kasuga-yobuta-02",
+              "claim-karatsu13-kuri-sozui-01",
+              "claim-karatsu13-kuri-sozui-02",
+              "claim-karatsu13-kuri-sozui-03",
+              "claim-karatsu13-kagami-jinja-01",
+              "claim-karatsu13-kagami-jinja-02",
+              "claim-karatsu13-kagami-jinja-03",
+              "claim-karatsu13-kagamiyama-jinja-01",
+              "claim-karatsu13-kagamiyama-jinja-02",
+              "claim-karatsu13-sayohime-01",
+              "claim-karatsu13-aizenin-01",
+              "claim-karatsu13-dosojin-01",
+              "claim-karatsu13-tamashima-01",
+              "claim-karatsu13-tamashima-02",
+              "claim-karatsu13-taniguchi-01",
+              "claim-karatsu13-taniguchi-02",
+              "claim-karatsu13-fuchikami-01",
+              "claim-karatsu13-chinkaiseki-01",
+              "claim-karatsu13-chinkaiseki-02",
+              "claim-karatsu13-chinkaiseki-03",
+              "claim-karatsu13-synthesis-kofun",
+              "claim-karatsu13-synthesis-jingu-maritime",
+              "claim-karatsu13-synthesis-medieval-edo",
+              "claim-karatsu13-synthesis-modern-stratigraphy"
+            ]
+          }
+        ]
       }
     ],
     "suggestions": [
@@ -75535,28 +77827,6 @@
         "initialStatus": "suggested"
       },
       {
-        "id": "next-kuri-sozui-kofun",
-        "title": "久里双水古墳（末盧国期の実物前方後円墳と松浦川流域首長墓の検証）",
-        "targetName": "久里双水古墳",
-        "targetKind": "knowledge_unvisited",
-        "actionType": "field_visit",
-        "latitude": 33.396425,
-        "longitude": 129.986117,
-        "question": "全長108.5m・3世紀末〜4世紀初頭の久里双水古墳の立地は、末盧館に収蔵された主体部出土品（舶載盤龍鏡・末盧国最接年代）と松浦川水運上でどのように結びつくか？",
-        "missingInformation": "墳丘の地形立地・松浦川との位置関係・墳頂眺望の確認。",
-        "reason": "菜畑遺跡・末盧館（縄文晩期〜弥生中期）との年代差を補い、『魏志倭人伝』の末盧国に最も近接する実物遺構として比較する必要があるため。",
-        "expectedObservation": "松浦川を望む丘陵上の前方後円墳墳丘、主体部調査位置、周辺支石墓・弥生遺跡群との地形連携。",
-        "uncertainty": "末盧国首長系譜との直接継承関係は墳丘の立地実見と出土品報告（佐賀県文化財資料）を照合して検証する。",
-        "claimIds": [],
-        "anchorSpotIds": [
-          "spot-nabatake-matsurokan"
-        ],
-        "connectionIds": [],
-        "lensId": "route",
-        "topicId": "wajinden-route-comparison",
-        "initialStatus": "suggested"
-      },
-      {
         "id": "next-kakarashima-obiyaura",
         "title": "加唐島・オビヤ浦（武寧王461年出生伝承 × 神功皇后着帯伝承の交差海岸）",
         "targetName": "加唐島・オビヤ浦",
@@ -75583,22 +77853,51 @@
         "initialStatus": "suggested"
       },
       {
-        "id": "next-kagamiyama-karatsu",
-        "title": "鏡山（領巾振山・『肥前国風土記』弟日姫子伝承の原舞台）",
-        "targetName": "鏡山（領巾振山）",
+        "id": "next-tsukada-minami-fukae-ekika",
+        "title": "塚田南遺跡・万葉公園（『万葉集』・古代官道「深江駅家」推定地）",
+        "targetName": "塚田南遺跡・万葉公園",
         "targetKind": "knowledge_unvisited",
         "actionType": "field_visit",
-        "latitude": 33.429167,
-        "longitude": 130.0225,
-        "question": "『肥前国風土記』に記された鏡山山頂の池・蛇神伝承と領巾振り舞台は、田島神社・佐與姫神社の望夫石伝説や唐津湾・玄界灘海上航路の眺望とどう分節されるか？",
-        "missingInformation": "鏡山山頂の領巾振山展望台からの唐津湾・加部島視認範囲と山頂池（鏡山神社周辺）の実地確認。",
-        "reason": "呼子町観光物産館で確認した『肥前国風土記』第一層（弟日姫子・蛇神）と加部島の後世展開（佐與姫神社望夫石）を現地地形で比較分離するため。",
-        "expectedObservation": "鏡山山頂の池・鏡山神社・領巾振伝説碑・玄界灘と加部島方面を一望する眺望線。",
-        "uncertainty": "後世の佐用姫悲恋伝説と8世紀前半の風土記原話の空間的切り分けを現地構造で確認する。",
-        "claimIds": [],
+        "latitude": 33.511116,
+        "longitude": 130.137421,
+        "question": "鎮懐石八幡宮の万葉歌碑に詠まれた『深江駅家』の比定地・塚田南遺跡は、古代西海道官道と大型建物群の地形配置において八幡宮旧社地（深江字津ノ上）や唐津・博多間の海岸交通とどう接続していたか？",
+        "missingInformation": "塚田南遺跡・万葉公園の遺構表示板（官道跡・大型建物群配置）および鎮懐石八幡宮旧社地（深江字津ノ上）との比高・動線関係の確認。",
+        "reason": "鎮懐石八幡宮の安政6年万葉歌碑で確認された『深江駅家』と古代官道・海陸結節を実地で検証する必要があるため。",
+        "expectedObservation": "平成8〜9年発掘調査で検出された官道遺構・大型建物群の案内表示および深江湾・鎮懐石八幡宮方面の地形連関。",
+        "uncertainty": "文学上の深江駅家詠唱と発掘官道遺構の年代幅・津々浦々との接続経路は現地案内板と糸島市調査資料を照合して検証する。",
+        "claimIds": [
+          "claim-karatsu13-chinkaiseki-02"
+        ],
         "anchorSpotIds": [
-          "spot-tajima-jinja-kabeshima",
-          "spot-yobuko-tourism-hall"
+          "spot-chinkaiseki-hachimangu"
+        ],
+        "connectionIds": [
+          "saikaido-dazaifu-official-road"
+        ],
+        "lensId": "route",
+        "topicId": "ancient-highways-preset",
+        "initialStatus": "suggested"
+      },
+      {
+        "id": "next-kashiwajima-sumiyoshi",
+        "title": "神集島・住吉神社（鏡山・度瓊可久岩『島尻』見通し伝承と海上航路拠点）",
+        "targetName": "神集島（住吉神社）",
+        "targetPlaceId": "kashiwajima-sumiyoshi",
+        "targetKind": "knowledge_unvisited",
+        "actionType": "field_visit",
+        "latitude": 33.533333,
+        "longitude": 129.972222,
+        "question": "鏡山山頂の度瓊可久岩の由緒が伝える『この霊岩と神集島の島尻を合わせ船出せよ』という見通し伝承および『万葉集』遣新羅使寄泊地としての神集島・住吉神社は、唐津湾海上祭祀網の中でどのような地理・祭祀構造を持つか？",
+        "missingInformation": "神集島南端（島尻）と鏡山山頂間の相互視認性、島内住吉神社の立地・海向き参道配置と万葉歌碑の現地観察。",
+        "reason": "唐津神社（住吉三神）・鏡山（度瓊可久岩）と田島神社（加部島）を結ぶ玄界灘・唐津湾海上ネットワークの未踏結節点であるため。",
+        "expectedObservation": "神集島住吉神社の海浜立地・遣新羅使『万葉集』関連碑・唐津湾越しに望む鏡山の稜線。",
+        "uncertainty": "鏡山の近代宮司記伝承と奈良時代『万葉集』遣新羅使歌および住吉社創建年代の先後関係は史料区分を保って検証する。",
+        "claimIds": [
+          "claim-karatsu13-kagamiyama-jinja-01"
+        ],
+        "anchorSpotIds": [
+          "spot-karatsu-jinja",
+          "spot-kagamiyama-jinja"
         ],
         "connectionIds": [
           "marine-three-lineages-axis"

@@ -673,6 +673,33 @@
       "connectionIds": [
         "itinerary-karatsu-yobuko-nagoya-2026-12-12"
       ]
+    },
+    {
+      "id": "journey-karatsu-itoshima-2026-12-13",
+      "label": "2026年12月13日 唐津・糸島探索（唐津神社・熊野原神社・久里双水古墳・鏡神社・鏡山・玉島神社・谷口古墳・鎮懐石八幡宮）",
+      "documentIds": [
+        "document-44f7a549670e4f76"
+      ],
+      "spotIds": [
+        "spot-karatsu-jinja",
+        "spot-karatsu-castle-outer-moat",
+        "spot-kumanohara-jinja",
+        "spot-karatsu-nishiteramachi-temples",
+        "spot-kasuga-jinja-yobuta",
+        "spot-kuri-sozui-kofun",
+        "spot-kagami-jinja-karatsu",
+        "spot-kagamiyama-jinja",
+        "spot-sayohime-jinja-kagamiyama",
+        "spot-aizenin-kagamiyama",
+        "spot-kagamiyama-dosojin",
+        "spot-tamashima-jinja",
+        "spot-taniguchi-kofun",
+        "spot-fuchikami-jinja",
+        "spot-chinkaiseki-hachimangu"
+      ],
+      "connectionIds": [
+        "itinerary-karatsu-itoshima-2026-12-13"
+      ]
     }
   ],
   "spots": [
@@ -5694,6 +5721,308 @@
         "reference": "NAVITIME・Wikipedia確認 唐津市鎮西町波戸1628-1 玄海海中展望塔（陸岸から86m桟橋沖合・波戸岬）",
         "verifiedAt": "2026-12-12"
       }
+    },
+    {
+      "id": "spot-karatsu-jinja",
+      "name": "唐津神社",
+      "region": "唐津",
+      "kind": "神社・旧県社",
+      "siteCategory": "shrine",
+      "latitude": 33.452222,
+      "longitude": 129.969556,
+      "claimIds": [
+        "claim-karatsu13-karatsu-jinja-01",
+        "claim-karatsu13-karatsu-jinja-02",
+        "claim-karatsu13-karatsu-jinja-03"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "Wikipedia唐津神社・佐賀県唐津市南城内3-13（唐津神社）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-karatsu-castle-outer-moat",
+      "name": "唐津市役所周辺（唐津城外堀・石垣）",
+      "region": "唐津",
+      "kind": "城郭遺構・石垣・堀",
+      "siteCategory": "historic_site",
+      "latitude": 33.449364,
+      "longitude": 129.968521,
+      "claimIds": [
+        "claim-karatsu13-outer-moat-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 佐賀県唐津市西城内1番1号（唐津市役所周辺）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-kumanohara-jinja",
+      "name": "熊野原神社",
+      "region": "唐津",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.448408,
+      "longitude": 129.964455,
+      "claimIds": [
+        "claim-karatsu13-kumanohara-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "マピオン POI 佐賀県唐津市西寺町1371-1（熊野原神社）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-karatsu-nishiteramachi-temples",
+      "name": "唐津・西寺町三寺院・高須熊雄の墓",
+      "region": "唐津",
+      "kind": "寺院群・史跡墓所",
+      "siteCategory": "temple",
+      "latitude": 33.447708,
+      "longitude": 129.964355,
+      "claimIds": [
+        "claim-karatsu13-nishiteramachi-01",
+        "claim-karatsu13-nishiteramachi-02"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "マピオン POI 佐賀県唐津市西寺町（浄土寺・大聖院1369・長得寺1376隣接寺院群）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-kasuga-jinja-yobuta",
+      "name": "春日神社（唐津市養母田）",
+      "region": "唐津・養母田",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.410297,
+      "longitude": 129.978271,
+      "claimIds": [
+        "claim-karatsu13-kasuga-yobuta-01",
+        "claim-karatsu13-kasuga-yobuta-02",
+        "claim-karatsu13-synthesis-modern-stratigraphy"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 佐賀県唐津市養母田331番地（春日神社）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-kuri-sozui-kofun",
+      "name": "久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）",
+      "region": "唐津・久里",
+      "kind": "前方後円墳・古墳群・経塚",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.396425,
+      "longitude": 129.986117,
+      "claimIds": [
+        "claim-karatsu13-kuri-sozui-01",
+        "claim-karatsu13-kuri-sozui-02",
+        "claim-karatsu13-kuri-sozui-03"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "heritage-db",
+        "reference": "佐賀県史跡 久里双水古墳（唐津市双水・既存アトラス登録座標）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-kagami-jinja-karatsu",
+      "name": "鏡神社",
+      "region": "唐津・鏡",
+      "kind": "神社・旧県社",
+      "siteCategory": "shrine",
+      "latitude": 33.432222,
+      "longitude": 130.008611,
+      "claimIds": [
+        "claim-karatsu13-kagami-jinja-01",
+        "claim-karatsu13-kagami-jinja-02",
+        "claim-karatsu13-kagami-jinja-03",
+        "claim-karatsu13-synthesis-medieval-edo"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "Wikipedia鏡神社 佐賀県唐津市鏡1827（鏡宮の原）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-kagamiyama-jinja",
+      "name": "鏡山神社（鏡山稲荷神社）・度瓊可久岩",
+      "region": "唐津・鏡山",
+      "kind": "神社・霊岩",
+      "siteCategory": "shrine",
+      "latitude": 33.429432,
+      "longitude": 130.023358,
+      "claimIds": [
+        "claim-karatsu13-kagamiyama-jinja-01",
+        "claim-karatsu13-kagamiyama-jinja-02"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME POI 佐賀県唐津市鏡6052-20（鏡山神社・鏡山稲荷神社）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-sayohime-jinja-kagamiyama",
+      "name": "佐用姫神社（鏡山山頂）",
+      "region": "唐津・鏡山",
+      "kind": "神社",
+      "siteCategory": "modern_religious",
+      "latitude": 33.430604,
+      "longitude": 130.018033,
+      "claimIds": [
+        "claim-karatsu13-sayohime-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME POI 鏡山展望台至近（ひれふり展望台・佐用姫神社）佐賀県唐津市鏡",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-aizenin-kagamiyama",
+      "name": "照鏡山 愛染院・奥の院（観音仏像群・岩壁祠）",
+      "region": "唐津・鏡山",
+      "kind": "寺院・仏教窟祠",
+      "siteCategory": "temple",
+      "latitude": 33.42815,
+      "longitude": 130.0226,
+      "claimIds": [
+        "claim-karatsu13-aizenin-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "ホトカミ 照鏡山愛染院（鏡山稲荷神社から南南西163m・佐賀県唐津市鏡448-174）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-kagamiyama-dosojin",
+      "name": "鏡山道祖神・日露戦争の碑（山頂民間信仰域）",
+      "region": "唐津・鏡山",
+      "kind": "道祖神・石碑群",
+      "siteCategory": "historic_site",
+      "latitude": 33.42885,
+      "longitude": 130.02225,
+      "claimIds": [
+        "claim-karatsu13-dosojin-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME 鏡山山頂駐車場南隣（鏡山道祖神・佐賀県唐津市半田448付近）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-tamashima-jinja",
+      "name": "玉島神社・万葉垂綸石公園",
+      "region": "唐津・浜玉",
+      "kind": "神社・万葉記念公園",
+      "siteCategory": "shrine",
+      "latitude": 33.441548,
+      "longitude": 130.063576,
+      "claimIds": [
+        "claim-karatsu13-tamashima-01",
+        "claim-karatsu13-tamashima-02"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME ゼンリン POI 佐賀県唐津市浜玉町南山2396（玉島神社）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-taniguchi-kofun",
+      "name": "谷口古墳",
+      "region": "唐津・浜玉",
+      "kind": "前方後円墳・国史跡",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.452807,
+      "longitude": 130.054507,
+      "claimIds": [
+        "claim-karatsu13-taniguchi-01",
+        "claim-karatsu13-taniguchi-02",
+        "claim-karatsu13-synthesis-kofun"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "heritage-db",
+        "reference": "NAVITIME ゼンリン POI・国史跡 佐賀県唐津市浜玉町谷口字立中876（谷口古墳）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-fuchikami-jinja",
+      "name": "渕上神社",
+      "region": "唐津・浜玉",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.455391,
+      "longitude": 130.044036,
+      "claimIds": [
+        "claim-karatsu13-fuchikami-01"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME ゼンリン POI 佐賀県唐津市浜玉町渕上1230-2（渕上神社）",
+        "verifiedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "spot-chinkaiseki-hachimangu",
+      "name": "鎮懐石八幡宮",
+      "region": "糸島・二丈深江",
+      "kind": "八幡宮",
+      "siteCategory": "shrine",
+      "latitude": 33.511229,
+      "longitude": 130.131464,
+      "claimIds": [
+        "claim-karatsu13-chinkaiseki-01",
+        "claim-karatsu13-chinkaiseki-02",
+        "claim-karatsu13-chinkaiseki-03",
+        "claim-karatsu13-synthesis-jingu-maritime"
+      ],
+      "positionStatus": "confirmed",
+      "mapRole": "visited-place",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIME POI 福岡県糸島市二丈深江2310-2（鎮懐石八幡宮）",
+        "verifiedAt": "2026-12-13"
+      }
     }
   ],
   "connections": [
@@ -10224,6 +10553,142 @@
           ]
         }
       ]
+    },
+    {
+      "id": "itinerary-karatsu-itoshima-2026-12-13",
+      "connectionKind": "itinerary",
+      "initialStatus": "confirmed",
+      "eyebrow": "2026-12-13 唐津・糸島 実地踏査ルート",
+      "title": "唐津城下〜久里双水〜鏡・鏡山〜浜玉〜二丈深江 15地点踏査行路",
+      "summary": "2026年12月13日日帰りソロ探索。唐津神社・城下外堀・西寺町寺院群・養母田春日神社から松浦川流域の久里双水古墳、鏡神社・鏡山山頂複合祭祀景観を経て、浜玉（玉島神社・谷口古墳・渕上神社）および糸島・二丈深江の鎮懐石八幡宮へ至る全15地点の実踏行程。",
+      "spotIds": [
+        "spot-karatsu-jinja",
+        "spot-karatsu-castle-outer-moat",
+        "spot-kumanohara-jinja",
+        "spot-karatsu-nishiteramachi-temples",
+        "spot-kasuga-jinja-yobuta",
+        "spot-kuri-sozui-kofun",
+        "spot-kagami-jinja-karatsu",
+        "spot-kagamiyama-jinja",
+        "spot-sayohime-jinja-kagamiyama",
+        "spot-aizenin-kagamiyama",
+        "spot-kagamiyama-dosojin",
+        "spot-tamashima-jinja",
+        "spot-taniguchi-kofun",
+        "spot-fuchikami-jinja",
+        "spot-chinkaiseki-hachimangu"
+      ],
+      "claimIds": [
+        "claim-karatsu13-karatsu-jinja-01",
+        "claim-karatsu13-karatsu-jinja-02",
+        "claim-karatsu13-karatsu-jinja-03",
+        "claim-karatsu13-outer-moat-01",
+        "claim-karatsu13-kumanohara-01",
+        "claim-karatsu13-nishiteramachi-01",
+        "claim-karatsu13-nishiteramachi-02",
+        "claim-karatsu13-kasuga-yobuta-01",
+        "claim-karatsu13-kasuga-yobuta-02",
+        "claim-karatsu13-kuri-sozui-01",
+        "claim-karatsu13-kuri-sozui-02",
+        "claim-karatsu13-kuri-sozui-03",
+        "claim-karatsu13-kagami-jinja-01",
+        "claim-karatsu13-kagami-jinja-02",
+        "claim-karatsu13-kagami-jinja-03",
+        "claim-karatsu13-kagamiyama-jinja-01",
+        "claim-karatsu13-kagamiyama-jinja-02",
+        "claim-karatsu13-sayohime-01",
+        "claim-karatsu13-aizenin-01",
+        "claim-karatsu13-dosojin-01",
+        "claim-karatsu13-tamashima-01",
+        "claim-karatsu13-tamashima-02",
+        "claim-karatsu13-taniguchi-01",
+        "claim-karatsu13-taniguchi-02",
+        "claim-karatsu13-fuchikami-01",
+        "claim-karatsu13-chinkaiseki-01",
+        "claim-karatsu13-chinkaiseki-02",
+        "claim-karatsu13-chinkaiseki-03",
+        "claim-karatsu13-synthesis-kofun",
+        "claim-karatsu13-synthesis-jingu-maritime",
+        "claim-karatsu13-synthesis-medieval-edo",
+        "claim-karatsu13-synthesis-modern-stratigraphy"
+      ],
+      "concepts": [
+        "玄界灘神功皇后伝承",
+        "唐津平野古墳変遷",
+        "鏡山複合祭祀景観",
+        "万葉集と深江駅家",
+        "近現代成立層分離"
+      ],
+      "facets": [
+        {
+          "id": "itinerary",
+          "label": "現地訪問行程",
+          "weight": 4
+        }
+      ],
+      "lensId": "itinerary",
+      "topicId": null,
+      "displayMode": "line",
+      "eras": [
+        {
+          "id": "era-karatsu-itoshima-2026-12-13",
+          "label": "2026-12-13 唐津・糸島現地踏査",
+          "range": "2026-12-13",
+          "mapLabel": "唐津・糸島 15地点実査ルート",
+          "mapLayer": "present",
+          "spotIds": [
+            "spot-karatsu-jinja",
+            "spot-karatsu-castle-outer-moat",
+            "spot-kumanohara-jinja",
+            "spot-karatsu-nishiteramachi-temples",
+            "spot-kasuga-jinja-yobuta",
+            "spot-kuri-sozui-kofun",
+            "spot-kagami-jinja-karatsu",
+            "spot-kagamiyama-jinja",
+            "spot-sayohime-jinja-kagamiyama",
+            "spot-aizenin-kagamiyama",
+            "spot-kagamiyama-dosojin",
+            "spot-tamashima-jinja",
+            "spot-taniguchi-kofun",
+            "spot-fuchikami-jinja",
+            "spot-chinkaiseki-hachimangu"
+          ],
+          "claimIds": [
+            "claim-karatsu13-karatsu-jinja-01",
+            "claim-karatsu13-karatsu-jinja-02",
+            "claim-karatsu13-karatsu-jinja-03",
+            "claim-karatsu13-outer-moat-01",
+            "claim-karatsu13-kumanohara-01",
+            "claim-karatsu13-nishiteramachi-01",
+            "claim-karatsu13-nishiteramachi-02",
+            "claim-karatsu13-kasuga-yobuta-01",
+            "claim-karatsu13-kasuga-yobuta-02",
+            "claim-karatsu13-kuri-sozui-01",
+            "claim-karatsu13-kuri-sozui-02",
+            "claim-karatsu13-kuri-sozui-03",
+            "claim-karatsu13-kagami-jinja-01",
+            "claim-karatsu13-kagami-jinja-02",
+            "claim-karatsu13-kagami-jinja-03",
+            "claim-karatsu13-kagamiyama-jinja-01",
+            "claim-karatsu13-kagamiyama-jinja-02",
+            "claim-karatsu13-sayohime-01",
+            "claim-karatsu13-aizenin-01",
+            "claim-karatsu13-dosojin-01",
+            "claim-karatsu13-tamashima-01",
+            "claim-karatsu13-tamashima-02",
+            "claim-karatsu13-taniguchi-01",
+            "claim-karatsu13-taniguchi-02",
+            "claim-karatsu13-fuchikami-01",
+            "claim-karatsu13-chinkaiseki-01",
+            "claim-karatsu13-chinkaiseki-02",
+            "claim-karatsu13-chinkaiseki-03",
+            "claim-karatsu13-synthesis-kofun",
+            "claim-karatsu13-synthesis-jingu-maritime",
+            "claim-karatsu13-synthesis-medieval-edo",
+            "claim-karatsu13-synthesis-modern-stratigraphy"
+          ]
+        }
+      ]
     }
   ],
   "suggestions": [
@@ -11245,28 +11710,6 @@
       "initialStatus": "suggested"
     },
     {
-      "id": "next-kuri-sozui-kofun",
-      "title": "久里双水古墳（末盧国期の実物前方後円墳と松浦川流域首長墓の検証）",
-      "targetName": "久里双水古墳",
-      "targetKind": "knowledge_unvisited",
-      "actionType": "field_visit",
-      "latitude": 33.396425,
-      "longitude": 129.986117,
-      "question": "全長108.5m・3世紀末〜4世紀初頭の久里双水古墳の立地は、末盧館に収蔵された主体部出土品（舶載盤龍鏡・末盧国最接年代）と松浦川水運上でどのように結びつくか？",
-      "missingInformation": "墳丘の地形立地・松浦川との位置関係・墳頂眺望の確認。",
-      "reason": "菜畑遺跡・末盧館（縄文晩期〜弥生中期）との年代差を補い、『魏志倭人伝』の末盧国に最も近接する実物遺構として比較する必要があるため。",
-      "expectedObservation": "松浦川を望む丘陵上の前方後円墳墳丘、主体部調査位置、周辺支石墓・弥生遺跡群との地形連携。",
-      "uncertainty": "末盧国首長系譜との直接継承関係は墳丘の立地実見と出土品報告（佐賀県文化財資料）を照合して検証する。",
-      "claimIds": [],
-      "anchorSpotIds": [
-        "spot-nabatake-matsurokan"
-      ],
-      "connectionIds": [],
-      "lensId": "route",
-      "topicId": "wajinden-route-comparison",
-      "initialStatus": "suggested"
-    },
-    {
       "id": "next-kakarashima-obiyaura",
       "title": "加唐島・オビヤ浦（武寧王461年出生伝承 × 神功皇后着帯伝承の交差海岸）",
       "targetName": "加唐島・オビヤ浦",
@@ -11293,22 +11736,51 @@
       "initialStatus": "suggested"
     },
     {
-      "id": "next-kagamiyama-karatsu",
-      "title": "鏡山（領巾振山・『肥前国風土記』弟日姫子伝承の原舞台）",
-      "targetName": "鏡山（領巾振山）",
+      "id": "next-tsukada-minami-fukae-ekika",
+      "title": "塚田南遺跡・万葉公園（『万葉集』・古代官道「深江駅家」推定地）",
+      "targetName": "塚田南遺跡・万葉公園",
       "targetKind": "knowledge_unvisited",
       "actionType": "field_visit",
-      "latitude": 33.429167,
-      "longitude": 130.0225,
-      "question": "『肥前国風土記』に記された鏡山山頂の池・蛇神伝承と領巾振り舞台は、田島神社・佐與姫神社の望夫石伝説や唐津湾・玄界灘海上航路の眺望とどう分節されるか？",
-      "missingInformation": "鏡山山頂の領巾振山展望台からの唐津湾・加部島視認範囲と山頂池（鏡山神社周辺）の実地確認。",
-      "reason": "呼子町観光物産館で確認した『肥前国風土記』第一層（弟日姫子・蛇神）と加部島の後世展開（佐與姫神社望夫石）を現地地形で比較分離するため。",
-      "expectedObservation": "鏡山山頂の池・鏡山神社・領巾振伝説碑・玄界灘と加部島方面を一望する眺望線。",
-      "uncertainty": "後世の佐用姫悲恋伝説と8世紀前半の風土記原話の空間的切り分けを現地構造で確認する。",
-      "claimIds": [],
+      "latitude": 33.511116,
+      "longitude": 130.137421,
+      "question": "鎮懐石八幡宮の万葉歌碑に詠まれた『深江駅家』の比定地・塚田南遺跡は、古代西海道官道と大型建物群の地形配置において八幡宮旧社地（深江字津ノ上）や唐津・博多間の海岸交通とどう接続していたか？",
+      "missingInformation": "塚田南遺跡・万葉公園の遺構表示板（官道跡・大型建物群配置）および鎮懐石八幡宮旧社地（深江字津ノ上）との比高・動線関係の確認。",
+      "reason": "鎮懐石八幡宮の安政6年万葉歌碑で確認された『深江駅家』と古代官道・海陸結節を実地で検証する必要があるため。",
+      "expectedObservation": "平成8〜9年発掘調査で検出された官道遺構・大型建物群の案内表示および深江湾・鎮懐石八幡宮方面の地形連関。",
+      "uncertainty": "文学上の深江駅家詠唱と発掘官道遺構の年代幅・津々浦々との接続経路は現地案内板と糸島市調査資料を照合して検証する。",
+      "claimIds": [
+        "claim-karatsu13-chinkaiseki-02"
+      ],
       "anchorSpotIds": [
-        "spot-tajima-jinja-kabeshima",
-        "spot-yobuko-tourism-hall"
+        "spot-chinkaiseki-hachimangu"
+      ],
+      "connectionIds": [
+        "saikaido-dazaifu-official-road"
+      ],
+      "lensId": "route",
+      "topicId": "ancient-highways-preset",
+      "initialStatus": "suggested"
+    },
+    {
+      "id": "next-kashiwajima-sumiyoshi",
+      "title": "神集島・住吉神社（鏡山・度瓊可久岩『島尻』見通し伝承と海上航路拠点）",
+      "targetName": "神集島（住吉神社）",
+      "targetPlaceId": "kashiwajima-sumiyoshi",
+      "targetKind": "knowledge_unvisited",
+      "actionType": "field_visit",
+      "latitude": 33.533333,
+      "longitude": 129.972222,
+      "question": "鏡山山頂の度瓊可久岩の由緒が伝える『この霊岩と神集島の島尻を合わせ船出せよ』という見通し伝承および『万葉集』遣新羅使寄泊地としての神集島・住吉神社は、唐津湾海上祭祀網の中でどのような地理・祭祀構造を持つか？",
+      "missingInformation": "神集島南端（島尻）と鏡山山頂間の相互視認性、島内住吉神社の立地・海向き参道配置と万葉歌碑の現地観察。",
+      "reason": "唐津神社（住吉三神）・鏡山（度瓊可久岩）と田島神社（加部島）を結ぶ玄界灘・唐津湾海上ネットワークの未踏結節点であるため。",
+      "expectedObservation": "神集島住吉神社の海浜立地・遣新羅使『万葉集』関連碑・唐津湾越しに望む鏡山の稜線。",
+      "uncertainty": "鏡山の近代宮司記伝承と奈良時代『万葉集』遣新羅使歌および住吉社創建年代の先後関係は史料区分を保って検証する。",
+      "claimIds": [
+        "claim-karatsu13-kagamiyama-jinja-01"
+      ],
+      "anchorSpotIds": [
+        "spot-karatsu-jinja",
+        "spot-kagamiyama-jinja"
       ],
       "connectionIds": [
         "marine-three-lineages-axis"

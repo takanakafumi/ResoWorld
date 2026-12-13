@@ -163,6 +163,13 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       note: "『新抄格勅符抄』（806年）神封16戸・『日本三代実録』（859〜884年）正四位上・『延喜式神名帳』肥前国唯一の名神大社、宗像三女神の個別神名表記、1593年秀吉朱印状、および関門海峡・和布刈神社との海側祭祀空間対比",
       reviewStatus: "reviewed",
     },
+    {
+      id: "karatsu-marine-shrines-field-note",
+      kind: "user-input",
+      title: "唐津神社（住吉三神）および神集島・住吉神社海上視認ネットワーク研究ノート",
+      note: "2026年12月13日唐津神社実踏記録（住吉三神・神田宗次公・水波能女神、一次史料未確認注記付）と、鏡山・度瓊可久岩の見通し対象かつ『万葉集』遣新羅使寄泊地である神集島（住吉神社）の唐津湾海上比較。",
+      reviewStatus: "reviewed",
+    },
   ],
   viewpoints: [
     {
@@ -516,6 +523,35 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
         verifiedAt: "2026-12-12",
       },
       primarySpotId: "spot-tajima-jinja-kabeshima",
+    },
+    {
+      id: "karatsu-shrine",
+      kind: "place",
+      label: "唐津神社",
+      aliases: ["唐津神社", "唐津大明神"],
+      description:
+        "佐賀県唐津市南城内。一ノ宮に住吉三神（底筒男命・中筒男命・表筒男命）、二ノ宮に神田宗次公、相殿に水波能女神を祀る旧県社（文治2年再建・慶長7年寺沢広高現在地造営伝承。奈良時代神田宗次の一次史料は未確認）。唐津湾沿岸の住吉三神祭祀拠点。",
+      coordinates: { latitude: 33.452222, longitude: 129.969556 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "Wikipedia唐津神社・佐賀県唐津市南城内3-13（唐津神社）",
+        verifiedAt: "2026-12-13",
+      },
+      primarySpotId: "spot-karatsu-jinja",
+    },
+    {
+      id: "kashiwajima-sumiyoshi",
+      kind: "place",
+      label: "神集島（住吉神社）",
+      aliases: ["神集島", "神集島住吉神社", "島尻"],
+      description:
+        "佐賀県唐津市神集島。唐津湾沖の海上要衝にあり、『万葉集』遣新羅使の寄泊地かつ鏡山・度瓊可久岩の由緒で島尻への見通し対象とされる未踏探索拠点（住吉神社鎮座）。",
+      coordinates: { latitude: 33.533333, longitude: 129.972222 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "Wikipedia神集島 北緯33度32分0秒 東経129度58分20秒（佐賀県唐津市神集島）",
+        verifiedAt: "2026-12-13",
+      },
     },
   ],
   assertions: [
@@ -1122,6 +1158,32 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "海峡・海上交通の要衝に直面する立地、海へ向かう鳥居・石段、背後の自然地形、渡海伝承の重なりにおける田島神社（加部島）と和布刈神社（関門海峡）の比較視点。",
     },
+    {
+      id: "marine-048",
+      subjectId: "sumiyoshi-three-kami",
+      predicate: "enshrined_at",
+      objectId: "karatsu-shrine",
+      relationFamily: "enshrinement",
+      nature: "reviewed-reference",
+      viewpointIds: ["sea-clans-spatial-view"],
+      sourceIds: ["karatsu-marine-shrines-field-note"],
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "唐津神社（旧県社）の一ノ宮に住吉三神（底筒男命・中筒男命・表筒男命）を祀り、博多住吉神社や加部島田島神社とともに玄界灘・唐津湾沿岸の航海守護拠点網を構成する（社伝上の天平勝宝7年・神田宗次伝承の一次史料は未確認として留保）。",
+    },
+    {
+      id: "marine-049",
+      subjectId: "sumiyoshi-three-kami",
+      predicate: "enshrined_at",
+      objectId: "kashiwajima-sumiyoshi",
+      relationFamily: "enshrinement",
+      nature: "reviewed-reference",
+      viewpointIds: ["sea-clans-spatial-view"],
+      sourceIds: ["karatsu-marine-shrines-field-note"],
+      confidence: "medium",
+      reviewStatus: "reviewed",
+      note: "唐津湾沖の神集島・住吉神社（『万葉集』遣新羅使寄泊地かつ鏡山・度瓊可久岩の島尻見通し伝承対象）。本土側の唐津神社・鏡山・加部島田島神社を結ぶ未踏海上結節点。",
+    },
   ],
   presets: [
     {
@@ -1140,6 +1202,8 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
         "hamao-shrine",
         "kashii-gu",
         "tajima-shrine",
+        "karatsu-shrine",
+        "kashiwajima-sumiyoshi",
         "itsukushima-shrine",
         "omoto-shrine-miyajima",
         "mekari-shrine",
@@ -1184,6 +1248,8 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
             "miyajidake-shrine",
             "mekari-shrine",
             "tajima-shrine",
+            "karatsu-shrine",
+            "kashiwajima-sumiyoshi",
           ],
           pointFocusEntityIds: {
             "munakata-hetsumiya": "munakata-hetsumiya",
@@ -1192,8 +1258,10 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
             "miyajidake-shrine": "miyajidake-shrine",
             "mekari-shrine": "mekari-shrine",
             "tajima-shrine": "tajima-shrine",
+            "karatsu-shrine": "karatsu-shrine",
+            "kashiwajima-sumiyoshi": "kashiwajima-sumiyoshi",
           },
-          assertionIds: ["marine-003", "marine-004", "marine-005", "marine-006", "marine-009", "marine-013", "marine-046", "marine-047"],
+          assertionIds: ["marine-003", "marine-004", "marine-005", "marine-006", "marine-009", "marine-013", "marine-046", "marine-047", "marine-048", "marine-049"],
           appearance: { color: "#5bb2d6", legendLabel: "海人族三系統" },
           explorationQuestions: {
             "shikaumi-shrine": {
@@ -1215,6 +1283,14 @@ export const marineDeitiesPack = LensKnowledgePackSchema.parse({
             "tajima-shrine": {
               question: "多紀理毘賣尊・市杵島比賣尊・市杵津姫尊を個別表記する加部島・田島神社（肥前国唯一の名神大社）は、和布刈神社と通じる海辺の祭祀空間と遣唐使航路上の国家祭祀をどう重ね合わせているか？",
               reason: "806年神封16戸・859〜884年『三代実録』正四位上・927年『延喜式』名神大社に列した玄界灘西部の海上聖地であり、宗像・和布刈・松浦海域の比較軸になるため。",
+            },
+            "karatsu-shrine": {
+              question: "住吉三神を一ノ宮に祀る唐津神社は、博多・加部島の海神祭祀拠点と地域領主神田宗次伝承・近世城下町神社をどう重層させているか？",
+              reason: "唐津湾沿岸における住吉三神の主要拠点であり、古代海人祭祀の連続性と後世伝承・藩政期造営の切り分けが重要なため。",
+            },
+            "kashiwajima-sumiyoshi": {
+              question: "『万葉集』遣新羅使の寄泊地である神集島（住吉神社）は、鏡山・度瓊可久岩の『島尻見通し』伝承と唐津湾内の航海安全祈願をどう結んでいたか？",
+              reason: "唐津神社・田島神社・鏡山を結ぶ唐津湾沖の海上結節点として、島嶼住吉社と山頂眺望の対応を実地検証するため。",
             },
           },
         },

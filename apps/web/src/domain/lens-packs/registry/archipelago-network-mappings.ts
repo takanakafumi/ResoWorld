@@ -78,6 +78,7 @@ export const archipelagoNetworkPackTopicMappings: readonly KnowledgePackTopicMap
             anchorId: "place-hirabaru",
             memberIds: [
               "place-hirabaru",
+              "place-taniguchi-kofun",
             ],
           },
         ],

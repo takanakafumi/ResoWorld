@@ -85,6 +85,13 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "古代最大の碧玉・瑪瑙採掘加工地。三種の神器の勾玉や、古墳時代の車輪石・鍬形石・管玉を大量生産して全国へ供給。",
     },
+    {
+      id: "taniguchi-kofun-karatsu-record",
+      kind: "user-input",
+      title: "国史跡 谷口古墳現地解説板・出土同笵鏡記録（唐津市浜玉町）",
+      note: "4世紀末全長約77m前方後円墳・最古段階竪穴系横口式石室2基・縄掛突起付長持形石棺・仿製三角縁神獣鏡4面（岐阜・滋賀・大阪・福岡同笵鏡）および碧玉製石釧11点。",
+      reviewStatus: "reviewed",
+    },
   ],
   viewpoints: [
     {
@@ -269,6 +276,21 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       ],
       coordinates: { latitude: 33.303265, longitude: 130.554293 },
       primarySpotId: "spot-gionyama-kofun",
+    },
+    {
+      id: "place-taniguchi-kofun",
+      kind: "place",
+      label: "谷口古墳",
+      aliases: ["谷口古墳", "浜玉町谷口古墳"],
+      description:
+        "佐賀県唐津市浜玉町谷口。4世紀末頃築造（全長約77m前方後円墳・最古段階竪穴系横口式石室2基・長持形石棺）。岐阜・滋賀・大阪・福岡と同笵の仿製三角縁神獣鏡4面や九州最多の碧玉製石釧11点を副葬した玄界灘首長墓。",
+      coordinates: { latitude: 33.452807, longitude: 130.054507 },
+      coordinateSource: {
+        provider: "heritage-db",
+        reference: "NAVITIME ゼンリン POI・国史跡 佐賀県唐津市浜玉町谷口字立中876（谷口古墳）",
+        verifiedAt: "2026-12-13",
+      },
+      primarySpotId: "spot-taniguchi-kofun",
     },
 
     // 4. 物質文化・威信財・概念 (Concept / Artifact)
@@ -625,6 +647,19 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "久留米高良山麓の祇園山古墳から出土した三角縁神獣鏡は、筑後川中流域首長が畿内ヤマト王権の広域政治ネットワークに参画し、威信財を主体的に受容した物証。",
     },
+    {
+      id: "mat-taniguchi-001",
+      subjectId: "place-taniguchi-kofun",
+      predicate: "associated_with",
+      objectId: "artifact-sankakubuchi-mirrors",
+      relationFamily: "association",
+      nature: "reviewed-reference",
+      viewpointIds: ["dohan-alliance-theory"],
+      sourceIds: ["taniguchi-kofun-karatsu-record", "higuchi-sankakubuchi-1979"],
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "唐津市浜玉町・谷口古墳（4世紀末・最古段階竪穴系横口式石室2基・長持形石棺）の東西石室から計4面の仿製三角縁神獣鏡（岐阜・滋賀・大阪・福岡同笵鏡）と九州最多の碧玉製石釧11点が出土し、玄界灘首長層と畿内広域同盟網の接続を示す（被葬者氏族の直接特定は保留）。",
+    },
 
     // --- 3. 4品目個別サプライチェーン詳細アサーション ---
     // ヒスイ
@@ -764,6 +799,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
         "place-ishizukayama",
         "place-gionyama-kofun",
         "place-hirabaru",
+        "place-taniguchi-kofun",
         "place-kyushu-national-museum",
       ],
       relationFamilies: ["association", "enshrinement"],
@@ -775,7 +811,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
           id: "sankakubuchi-alliance-corridor",
           label: "同笵鏡が結ぶ初期ヤマト王権・地域首長回廊",
           description:
-            "大和の黒塚古墳から南山城の椿井大塚山、吉備の備前車塚、豊前の石塚山、筑後川の祇園山へ至る、同笵鏡下賜・分有による政治的同盟の空間回廊。",
+            "大和の黒塚古墳から南山城の椿井大塚山、吉備の備前車塚、豊前の石塚山、筑後川の祇園山、松浦玄界灘の谷口古墳へ至る、同笵鏡下賜・分有による政治的同盟の空間回廊。",
           displayMode: "points",
           epistemicRole: "alliance_mesh",
           anchorEntityId: "place-kurozuka",
@@ -794,6 +830,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
             "place-gionyama-kofun",
             "place-hashihaka",
             "place-hirabaru",
+            "place-taniguchi-kofun",
             "place-kyushu-national-museum",
           ],
           appearance: { color: "#c084fc", dashArray: [8, 4], legendLabel: "同笵鏡首長同盟" },
@@ -810,11 +847,16 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
             "mat-010",
             "mat-dazaifu-001",
             "mat-gionyama-001",
+            "mat-taniguchi-001",
           ],
           explorationQuestions: {
             "place-gionyama-kofun": {
               question: "久留米祇園山古墳における三角縁神獣鏡出土は、畿内主導の配布論に対し、筑後川流域首長の主体的なアライアンス参画をどのように物語っているか？",
               reason: "豊前・石塚山古墳と並び九州における同笵鏡分有の重要拠点であり、玄界灘側とは異なる筑後自立首長の威信財受容を解明するため。",
+            },
+            "place-taniguchi-kofun": {
+              question: "唐津浜玉・谷口古墳（4世紀末）における仿製三角縁神獣鏡4面の同笵関係（岐阜・滋賀・大阪・福岡）と最古段階横口式石室・長持形石棺・碧玉製石釧11点は、唐津平野の首長墓変遷で何を意味するか？",
+              reason: "松浦川流域の久里双水古墳（後漢代盤龍鏡）から玉島川流域の谷口古墳へと至る、4世紀前半〜末の葬制変化と畿内広域ネットワーク接続を示す重要前方後円墳であるため。",
             },
             "place-kurozuka": {
               question: "黒塚古墳から33面もの三角縁神獣鏡が出土したことは、ヤマト王権の同盟政策においてどのような意味を持つか？",
