@@ -4,7 +4,9 @@ import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-
 import { auditLensTopicGovernance } from "@/domain/lenses/taxonomy-governance";
 import { isVerifiedCoordinateSource } from "@/domain/map/coordinate-provenance";
 import { knowledgeVisitFrontierSuggestionsForVisitedSpots } from "@/domain/map/registry";
+import { resolveSanctuaryComplexForSpot } from "@/domain/ontology/sanctuary-complex";
 import { auditDevotionGovernance } from "@/domain/review/devotion/governance";
+import { DEVOTION_LAYERS, getSpotDevotionMemberships } from "@/domain/review/devotion-types";
 import { auditStratumGovernance } from "@/domain/review/stratum-governance";
 import {
   CHRONOLOGICAL_STRATA,
@@ -269,7 +271,7 @@ describe("Karatsu & Itoshima (2026-12-13) Plan A ingestion & governance invarian
       );
     }
 
-    // Sayohime Shrine (2012 modern legend founding) & Kagamiyama Shrine: 0 matched strata, cleanly categorized without under_investigation
+    // Sayohime Shrine (2012 modern legend founding): 0 matched strata, cleanly categorized without under_investigation
     const sayohimeSpot = spotById.get("spot-sayohime-jinja-kagamiyama")!;
     expect(sayohimeSpot.siteCategory).toBe("modern_religious");
     expect(matchedStratumCodes(sayohimeSpot, claimsById).size).toBe(0);
@@ -277,9 +279,15 @@ describe("Karatsu & Itoshima (2026-12-13) Plan A ingestion & governance invarian
       "modern_conception_religious",
     );
 
+    // Kagamiyama Summit: L2 B_ANCIENT_TEXTUAL (Hizen Fudoki & Manyoshu Vol.5) + L5 (Meiji 40 Gosoku no Kutsu literary monuments) + Tier C reference, ZERO L1/L3/L4
     const kagamiyamaSpot = spotById.get("spot-kagamiyama-jinja")!;
     const kagamiyamaReport = getSpotStratumDetailReport(kagamiyamaSpot, CHRONOLOGICAL_STRATA, { claimsById });
-    expect(kagamiyamaReport.matchedCount).toBe(0);
+    expect(matchedStratumCodes(kagamiyamaSpot, claimsById)).toEqual(
+      new Set(["ancient-state", "modern-reconstruction"]),
+    );
+    expect(kagamiyamaReport.details.find((d) => d.layer.code === "ancient-state")?.groundingTier).toBe(
+      "B_ANCIENT_TEXTUAL",
+    );
     expect(kagamiyamaReport.hasTierCReference).toBe(true);
 
     const stratumAudit = auditStratumGovernance({ spots, claims });
@@ -307,5 +315,59 @@ describe("Karatsu & Itoshima (2026-12-13) Plan A ingestion & governance invarian
     expect(lensAudit.highDensityViolations).toEqual([]);
     expect(lensAudit.unregisteredPresetViolations).toEqual([]);
     expect(lensAudit.invalidScopeClusterRefs).toEqual([]);
+  });
+
+  it("illuminates orthogonal Devotion phases (P1–P5) across Mt. Kagamiyama & Karatsu-Itoshima and unites Mt. Kagamiyama in SanctuaryComplex", () => {
+    const devotionMemberships = getSpotDevotionMemberships(spots, DEVOTION_LAYERS, { claimsById });
+    const devotionCodes = (spotId: string) =>
+      devotionMemberships.get(spotId)!.layers.map((layer) => layer.code);
+
+    expect(devotionCodes("spot-kagami-jinja-karatsu")).toEqual([
+      "nature_vessel",
+      "folk_ritual",
+      "lord_sect",
+      "state_public",
+      "narrative_memory",
+    ]);
+    expect(devotionCodes("spot-kagamiyama-jinja")).toEqual(["nature_vessel", "narrative_memory"]);
+    expect(devotionCodes("spot-aizenin-kagamiyama")).toEqual(["nature_vessel", "lord_sect"]);
+    expect(devotionCodes("spot-kagamiyama-dosojin")).toEqual(["folk_ritual", "lord_sect"]);
+    expect(devotionCodes("spot-sayohime-jinja-kagamiyama")).toEqual([]);
+    expect(devotionCodes("spot-karatsu-jinja")).toEqual([
+      "folk_ritual",
+      "lord_sect",
+      "narrative_memory",
+    ]);
+    expect(devotionCodes("spot-tamashima-jinja")).toEqual([
+      "nature_vessel",
+      "folk_ritual",
+      "lord_sect",
+      "narrative_memory",
+    ]);
+    expect(devotionCodes("spot-chinkaiseki-hachimangu")).toEqual([
+      "nature_vessel",
+      "folk_ritual",
+      "narrative_memory",
+    ]);
+    expect(devotionCodes("spot-karatsu-nishiteramachi-temples")).toEqual(["lord_sect"]);
+    expect(devotionCodes("spot-fuchikami-jinja")).toEqual([]);
+
+    // Ontology Lv.3 Composite SanctuaryComplex linking Kagami Jinja (foot) with the 4 Mt. Kagamiyama summit spots
+    const kagamiFoot = resolveSanctuaryComplexForSpot("spot-kagami-jinja-karatsu");
+    expect(kagamiFoot?.complex.id).toBe("complex-kagamiyama-kagami-jinja");
+    expect(kagamiFoot?.member.role).toBe("primary_precinct");
+
+    for (const summitId of [
+      "spot-kagamiyama-jinja",
+      "spot-aizenin-kagamiyama",
+      "spot-kagamiyama-dosojin",
+      "spot-sayohime-jinja-kagamiyama",
+    ] as const) {
+      const m = resolveSanctuaryComplexForSpot(summitId);
+      expect(m?.complex.id, `Expected ${summitId} in complex-kagamiyama-kagami-jinja`).toBe(
+        "complex-kagamiyama-kagami-jinja",
+      );
+      expect(m?.member.role).not.toBe("primary_precinct");
+    }
   });
 });

@@ -238,6 +238,21 @@ export const SANCTUARY_COMPLEXES: readonly SanctuaryComplex[] = [
       { spotId: "spot-najima-castle-ruins", role: "historic_monument", roleLabel: "天正16年築城・社地移転因", shortName: "名島城跡" },
     ],
   },
+  {
+    id: "complex-kagamiyama-kagami-jinja",
+    name: "鏡山・鏡神社 聖域群",
+    region: "佐賀県・唐津市鏡",
+    primarySpotId: "spot-kagami-jinja-karatsu",
+    summary:
+      "山麓の松浦総鎮守・鏡神社（松浦廟宮）を主座とし、『肥前国風土記』『万葉集』の舞台・鏡山（褶振峯）山頂に展開する鏡山神社・度瓊可久岩、密教寺院愛染院（奥の院岩壁祠）、道祖神・日露戦勝碑、および平成24年建立の佐用姫神社を一望する山麓〜山頂複合聖域。",
+    members: [
+      { spotId: "spot-kagami-jinja-karatsu", role: "primary_precinct", roleLabel: "山麓本宮・松浦総鎮守（主座）", shortName: "鏡神社（山麓）" },
+      { spotId: "spot-kagamiyama-jinja", role: "sub_precinct", roleLabel: "山頂社・霊岩（褶振峯）", shortName: "鏡山神社・度瓊可久岩" },
+      { spotId: "spot-aizenin-kagamiyama", role: "sub_precinct", roleLabel: "山頂密教寺院・奥の院岩壁祠", shortName: "照鏡山 愛染院" },
+      { spotId: "spot-kagamiyama-dosojin", role: "ritual_site", roleLabel: "山頂道祖神・日露戦勝碑", shortName: "鏡山道祖神・戦勝碑" },
+      { spotId: "spot-sayohime-jinja-kagamiyama", role: "historic_monument", roleLabel: "平成24年建立・佐用姫顕彰社", shortName: "佐用姫神社（山頂）" },
+    ],
+  },
 ];
 
 export type SpotSanctuaryMembership = {

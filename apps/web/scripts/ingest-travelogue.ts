@@ -72,6 +72,38 @@ function main() {
     );
   }
 
+  const cr = result.completenessReport;
+  if (cr.zeroDevotionSacredSpotIds.length > 0) {
+    console.warn(
+      "[ingest:travelogue] Dual-Axis advisory (zeroDevotionSacredSpotIds): sacred/syncretic spots with 0 Devotion layers — check claim wording & DEVOTION_EVIDENCE_RULES:",
+      cr.zeroDevotionSacredSpotIds,
+    );
+  }
+  if (cr.zeroEraNonModernSpotIds.length > 0) {
+    console.warn(
+      "[ingest:travelogue] Dual-Axis advisory (zeroEraNonModernSpotIds): non-modern sacred/historic spots with 0 Era strata — check historical record or modern siteCategory:",
+      cr.zeroEraNonModernSpotIds,
+    );
+  }
+  if (cr.ancientTextSuppressedSpotIds.length > 0) {
+    console.warn(
+      "[ingest:travelogue] Dual-Axis advisory (ancientTextSuppressedSpotIds): spots mentioning Fudoki/Manyoshu/Kiki without L2 ancient-state — check C_LATER_RECONSTITUTION or calendar bounds:",
+      cr.ancientTextSuppressedSpotIds,
+    );
+  }
+  if (cr.highDevotionShrinesMissingProfileIds.length > 0) {
+    console.warn(
+      "[ingest:travelogue] Dual-Axis advisory (highDevotionShrinesMissingProfileIds): shrines with >= 3 Devotion phases lacking a 7-item stratigraphy profile:",
+      cr.highDevotionShrinesMissingProfileIds,
+    );
+  }
+  if (cr.unclusteredSpatialGroups.length > 0) {
+    console.warn(
+      "[ingest:travelogue] Ontology Lv.3 advisory (unclusteredSpatialGroups): nearby sacred/historic spots not yet linked in SANCTUARY_COMPLEXES:",
+      cr.unclusteredSpatialGroups,
+    );
+  }
+
   if (dryRun) {
     console.log(
       "[ingest:travelogue] DRY RUN PASSED (no files written):",
@@ -79,6 +111,7 @@ function main() {
         {
           summary: result.summary,
           promotionReport: result.promotionReport,
+          completenessReport: result.completenessReport,
           governanceViolations: result.governance.totalViolations,
         },
         null,
@@ -97,6 +130,7 @@ function main() {
       {
         summary: result.summary,
         promotionReport: result.promotionReport,
+        completenessReport: result.completenessReport,
         syncResult,
       },
       null,

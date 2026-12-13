@@ -10,8 +10,11 @@ import {
 import { CertaintyTierSchema } from "@/domain/knowledge/source-evaluation";
 import type { LensTopicGovernanceReport } from "@/domain/lenses/taxonomy-governance";
 import { CoordinateSourceSchema } from "@/domain/map/coordinate-provenance";
-import { SiteCategorySchema } from "@/domain/ontology/site-category";
+import { SiteCategorySchema, type SiteCategory } from "@/domain/ontology/site-category";
+import type { DevotionGovernanceReport } from "@/domain/review/devotion/governance";
+import type { DevotionLayerCode } from "@/domain/review/devotion/model";
 import type { StratumGovernanceReport } from "@/domain/review/stratum-governance";
+import type { StratumCode } from "@/domain/review/stratum/model";
 import type { ReviewAtlas, ReviewDataset } from "@/domain/review/types";
 
 const FORBIDDEN_KIND_STATUS_PATTERN = /(候補|要確認|未定|仮設|仮登録)/;
@@ -165,6 +168,32 @@ export type TraveloguePromotionReport = {
   unretiredMatchingSuggestions: Array<{ suggestionId: string; targetName: string; matchedSpotId: string }>;
 };
 
+export type IngestSpotDiagnostic = {
+  spotId: string;
+  spotName: string;
+  siteCategory: SiteCategory;
+  hasStratigraphyProfile: boolean;
+  sanctuaryComplexId: string | null;
+  eraLayers: Array<{ code: StratumCode; groundingTier?: string; matchedToken?: string }>;
+  devotionLayers: Array<{ code: DevotionLayerCode; matchedToken?: string }>;
+};
+
+export type IngestSpatialClusterAdvisory = {
+  spotIds: string[];
+  spotNames: string[];
+  maxPairwiseDistanceMeters: number;
+  reason: string;
+};
+
+export type TravelogueCompletenessReport = {
+  spotDiagnostics: IngestSpotDiagnostic[];
+  zeroDevotionSacredSpotIds: string[];
+  zeroEraNonModernSpotIds: string[];
+  ancientTextSuppressedSpotIds: string[];
+  highDevotionShrinesMissingProfileIds: string[];
+  unclusteredSpatialGroups: IngestSpatialClusterAdvisory[];
+};
+
 export type IngestTravelogueResult = {
   dataset: ReviewDataset & {
     documents: Array<Record<string, unknown>>;
@@ -183,8 +212,10 @@ export type IngestTravelogueResult = {
     totalSuggestions: number;
   };
   promotionReport: TraveloguePromotionReport;
+  completenessReport: TravelogueCompletenessReport;
   governance: {
     stratum: StratumGovernanceReport;
+    devotion: DevotionGovernanceReport;
     lens: LensTopicGovernanceReport;
     totalViolations: number;
   };

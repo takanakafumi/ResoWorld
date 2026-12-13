@@ -63,6 +63,16 @@ const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
     reason: "線刻石棺墓に誤一致する無境界の線刻石パターンが含まれています",
   },
   {
+    layerCode: "nature_vessel",
+    sample: "鎮懐石八幡宮の境内案内板",
+    reason: "社名・碑名のみの「鎮懐石」に誤一致する無境界パターンが含まれています",
+  },
+  {
+    layerCode: "folk_ritual",
+    sample: "明治42年に道祖神社ほか周辺9社を合祀",
+    reason: "被合祀社名の「道祖神社」に誤一致する無境界の道祖神パターンが含まれています",
+  },
+  {
     layerCode: "lord_sect",
     sample: "権現塚古墳（前方後円墳）",
     reason: "権現塚古墳に誤一致する無境界の権現パターンが含まれています",

@@ -164,6 +164,12 @@ describe("ingestTravelogue canonical pipeline", () => {
     });
 
     expect(first.governance.totalViolations).toBe(0);
+    expect(first.governance.devotion.conceptionLeakViolations).toEqual([]);
+    expect(first.governance.devotion.ineligibleSpotViolations).toEqual([]);
+    expect(first.governance.devotion.routineSonshaP4Violations).toEqual([]);
+    expect(first.governance.devotion.unsafeRegexViolations).toEqual([]);
+    expect(first.governance.devotion.borrowedMotifLeakViolations).toEqual([]);
+    expect(first.completenessReport.spotDiagnostics).toHaveLength(2);
     expect(first.summary.ingestedClaimCount).toBe(2);
     expect(first.summary.totalSpots).toBe(2);
     expect(first.summary.totalJourneys).toBe(1);
@@ -310,5 +316,124 @@ describe("ingestTravelogue canonical pipeline", () => {
         runGovernanceAudit: false,
       }),
     ).toThrow(/does not match/);
+  });
+
+  it("surfaces Dual-Axis completeness advisories for zero-devotion sacred sites, zero-era sites, suppressed classical mentions, and unclustered nearby spots", () => {
+    const rawText = [
+      "# テスト診断旅行記",
+      "テスト神社Aを参拝し、肥前国風土記に関わる現地案内板を読んだが建築年次情報のみ現代だった。",
+      "徒歩5分圏内のテスト末社Bを確認したが祭祀記録は未確認だった。",
+    ].join("\n");
+
+    const diagnosticManifest: TravelogueIngestManifest = {
+      schemaVersion: "0.1.0",
+      document: {
+        title: "診断テスト記録",
+        logicalPath: "旅行記/診断テスト_2026-12-13.md",
+        observedAt: "2026-12-13",
+      },
+      journey: {
+        id: "journey-diagnostic-test",
+        label: "診断テスト行程",
+      },
+      spots: [
+        {
+          id: "spot-test-sacred-a",
+          name: "テスト山麓社A",
+          region: "佐賀県 · テスト市",
+          kind: "神社",
+          siteCategory: "shrine",
+          latitude: 33.5,
+          longitude: 130.5,
+          coordinateSource: {
+            provider: "gsi-geocoder",
+            reference: "テスト座標A",
+            verifiedAt: "2026-12-13",
+          },
+        },
+        {
+          id: "spot-test-sacred-b",
+          name: "テスト山頂社B",
+          region: "佐賀県 · テスト市",
+          kind: "神社",
+          siteCategory: "shrine",
+          latitude: 33.504,
+          longitude: 130.5,
+          coordinateSource: {
+            provider: "gsi-geocoder",
+            reference: "テスト座標B",
+            verifiedAt: "2026-12-13",
+          },
+        },
+      ],
+      claims: [
+        {
+          id: "claim-diag-a",
+          spotId: "spot-test-sacred-a",
+          statement: "肥前国風土記の伝承について現代設置の案内板を確認した。",
+          predicate: "observed_modern_signage",
+          objectName: "現代案内板",
+          objectType: "Concept",
+          claimKind: "observation",
+          sourceNature: "Observation",
+          modality: "qualified",
+          certaintyTier: "A",
+          historicalTime: {
+            kind: "calendar",
+            startYear: 2000,
+            endYear: 2026,
+            approximate: false,
+            label: "現代",
+          },
+          startLine: 2,
+          endLine: 2,
+        },
+        {
+          id: "claim-diag-b",
+          spotId: "spot-test-sacred-b",
+          statement: "山頂域の無銘小祠を実認した。",
+          predicate: "observed_undocumented_shrine",
+          objectName: "無銘小祠",
+          objectType: "Place",
+          claimKind: "observation",
+          sourceNature: "Observation",
+          modality: "asserted",
+          certaintyTier: "A",
+          historicalTime: {
+            kind: "unknown",
+            label: "年代未詳",
+          },
+          startLine: 3,
+          endLine: 3,
+        },
+      ],
+      retireSuggestionIds: [],
+      addSuggestions: [],
+    };
+
+    const diagResult = ingestTravelogue({
+      dataset: makeBaseDataset(),
+      rawText,
+      manifest: diagnosticManifest,
+      runGovernanceAudit: true,
+    });
+
+    expect(diagResult.governance.totalViolations).toBe(0);
+    expect(diagResult.completenessReport.zeroDevotionSacredSpotIds).toContain("spot-test-sacred-b");
+    expect(diagResult.completenessReport.zeroEraNonModernSpotIds).toEqual([
+      "spot-test-sacred-a",
+      "spot-test-sacred-b",
+    ]);
+    expect(diagResult.completenessReport.ancientTextSuppressedSpotIds).toEqual([
+      "spot-test-sacred-a",
+    ]);
+    expect(diagResult.completenessReport.unclusteredSpatialGroups).toHaveLength(1);
+    expect(diagResult.completenessReport.unclusteredSpatialGroups[0]?.spotIds).toEqual([
+      "spot-test-sacred-a",
+      "spot-test-sacred-b",
+    ]);
+    expect(diagResult.completenessReport.unclusteredSpatialGroups[0]?.maxPairwiseDistanceMeters).toBeLessThanOrEqual(
+      1600,
+    );
   });
 });

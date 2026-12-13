@@ -10,6 +10,10 @@ import {
 import { resolvePositionStatusFromProvenance } from "@/domain/map/coordinate-provenance";
 import { inferSiteCategoryFromKindAndName } from "@/domain/ontology/site-category";
 import {
+  auditDevotionGovernance,
+  type DevotionGovernanceReport,
+} from "@/domain/review/devotion/governance";
+import {
   auditStratumGovernance,
   type StratumGovernanceReport,
 } from "@/domain/review/stratum-governance";
@@ -21,10 +25,14 @@ import type {
   ReviewExplorationSuggestion,
 } from "@/domain/review/types";
 
+import { buildTravelogueCompletenessReport } from "./ingest-completeness";
 import {
   TravelogueIngestManifestSchema,
+  type IngestSpatialClusterAdvisory,
+  type IngestSpotDiagnostic,
   type IngestTravelogueResult,
   type MatchedLensPackNode,
+  type TravelogueCompletenessReport,
   type TravelogueIngestManifest,
   type TraveloguePromotionReport,
 } from "./ingest-travelogue-schema";
@@ -33,8 +41,11 @@ import { materializeJourneyRegistration } from "./materialize-journey";
 
 export {
   TravelogueIngestManifestSchema,
+  type IngestSpatialClusterAdvisory,
+  type IngestSpotDiagnostic,
   type IngestTravelogueResult,
   type MatchedLensPackNode,
+  type TravelogueCompletenessReport,
   type TravelogueIngestManifest,
   type TraveloguePromotionReport,
 };
@@ -418,7 +429,7 @@ export function ingestTravelogue(params: {
     }
   }
 
-  // Run STRATUM & LENS governance audits (ADR-0029 & ADR-0030)
+  // Run STRATUM, DEVOTION & LENS governance audits (ADR-0029, ADR-0030 & ADR-0032)
   const stratumReport: StratumGovernanceReport =
     params.runGovernanceAudit === false
       ? {
@@ -433,6 +444,17 @@ export function ingestTravelogue(params: {
           l2LaterLegendInflationViolations: [],
         }
       : auditStratumGovernance({ spots: finalSpots, claims: nextClaims });
+
+  const devotionReport: DevotionGovernanceReport =
+    params.runGovernanceAudit === false
+      ? {
+          conceptionLeakViolations: [],
+          ineligibleSpotViolations: [],
+          routineSonshaP4Violations: [],
+          unsafeRegexViolations: [],
+          borrowedMotifLeakViolations: [],
+        }
+      : auditDevotionGovernance({ spots: finalSpots, claims: nextClaims });
 
   const lensReport: LensTopicGovernanceReport =
     params.runGovernanceAudit === false
@@ -456,12 +478,20 @@ export function ingestTravelogue(params: {
     stratumReport.categoryCClaimedOriginAncientViolations.length +
     stratumReport.l1FolkNatureInflationViolations.length +
     stratumReport.l2LaterLegendInflationViolations.length +
+    devotionReport.conceptionLeakViolations.length +
+    devotionReport.ineligibleSpotViolations.length +
+    devotionReport.routineSonshaP4Violations.length +
+    devotionReport.unsafeRegexViolations.length +
+    devotionReport.borrowedMotifLeakViolations.length +
     lensReport.missingExplicitSpatialScaleTopicIds.length +
     lensReport.unusedTopicFocusKeys.length +
     lensReport.registryDriftViolations.length +
     lensReport.highDensityViolations.length +
     lensReport.unregisteredPresetViolations.length +
     lensReport.invalidScopeClusterRefs.length;
+
+  const ingestedSpotIds = parsed.spots.map((s) => s.id);
+  const completenessReport = buildTravelogueCompletenessReport(ingestedSpotIds, finalSpots, nextClaims);
 
   return {
     dataset: {
@@ -474,7 +504,7 @@ export function ingestTravelogue(params: {
       documentId,
       documentSha256,
       journeyId: parsed.journey.id,
-      ingestedSpotIds: parsed.spots.map((s) => s.id),
+      ingestedSpotIds,
       unverifiedCoordinateSpotIds,
       ingestedClaimCount: newClaims.length,
       totalSpots: finalSpots.length,
@@ -489,8 +519,10 @@ export function ingestTravelogue(params: {
       addedSuggestionIds: [...addedSuggestionIds],
       unretiredMatchingSuggestions,
     },
+    completenessReport,
     governance: {
       stratum: stratumReport,
+      devotion: devotionReport,
       lens: lensReport,
       totalViolations,
     },
