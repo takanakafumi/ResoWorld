@@ -258,18 +258,26 @@ describe("Karatsu & Itoshima (2026-12-13) Plan A ingestion & governance invarian
       );
     }
 
-    // Early Kofun sites: L2 A_ARCHAEOLOGICAL only (no L1 leak)
-    for (const kofunId of ["spot-kuri-sozui-kofun", "spot-taniguchi-kofun"] as const) {
-      const kofunReport = getSpotStratumDetailReport(spotById.get(kofunId)!, CHRONOLOGICAL_STRATA, {
-        claimsById,
-      });
-      expect(matchedStratumCodes(spotById.get(kofunId)!, claimsById)).toEqual(
-        new Set(["ancient-state"]),
-      );
-      expect(kofunReport.details.find((d) => d.layer.code === "ancient-state")?.groundingTier).toBe(
-        "A_ARCHAEOLOGICAL",
-      );
-    }
+    // Early Kofun sites: L2 A_ARCHAEOLOGICAL grounded; Kuri Sozui additionally preserves late-Heian 経塚 (L4)
+    const kuriReport = getSpotStratumDetailReport(spotById.get("spot-kuri-sozui-kofun")!, CHRONOLOGICAL_STRATA, {
+      claimsById,
+    });
+    expect(matchedStratumCodes(spotById.get("spot-kuri-sozui-kofun")!, claimsById)).toEqual(
+      new Set(["ancient-state", "syncretism"]),
+    );
+    expect(kuriReport.details.find((d) => d.layer.code === "ancient-state")?.groundingTier).toBe(
+      "A_ARCHAEOLOGICAL",
+    );
+
+    const taniguchiReport = getSpotStratumDetailReport(spotById.get("spot-taniguchi-kofun")!, CHRONOLOGICAL_STRATA, {
+      claimsById,
+    });
+    expect(matchedStratumCodes(spotById.get("spot-taniguchi-kofun")!, claimsById)).toEqual(
+      new Set(["ancient-state"]),
+    );
+    expect(taniguchiReport.details.find((d) => d.layer.code === "ancient-state")?.groundingTier).toBe(
+      "A_ARCHAEOLOGICAL",
+    );
 
     // Sayohime Shrine (2012 modern legend founding): 0 matched strata, cleanly categorized without under_investigation
     const sayohimeSpot = spotById.get("spot-sayohime-jinja-kagamiyama")!;

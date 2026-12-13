@@ -62,16 +62,20 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
       expect(oonamuchi?.ancientBedrockOrLegend).toContain("日本最古の大三輪社");
     });
 
-    it("resolves Base Registry dictionary for non-profile shrines (美奈宜神社, 細石神社)", () => {
+    it("resolves Deep Stratigraphy profile for Minagi Shrine (美奈宜神社) after Phase 2 flat calibration promotion", () => {
       const minagi = resolveSpotDeityContext({
+        id: "spot-import-eea73b37",
         name: "美奈宜神社",
         kind: "神社",
       });
       expect(minagi).toBeDefined();
-      expect(minagi?.hasStratigraphyProfile).toBe(false);
+      expect(minagi?.hasStratigraphyProfile).toBe(true);
+      expect(minagi?.stratigraphyProfileId).toBe("stratigraphy-minagi-jinja");
       expect(minagi?.currentDeities).toContain("素戔嗚尊");
-      expect(minagi?.ancientBedrockOrLegend).toContain("延喜式内名神大社");
+      expect(minagi?.ancientBedrockOrLegend).toContain("羽白熊鷲退治");
+    });
 
+    it("resolves Base Registry dictionary for non-profile shrines (細石神社, 和白四社神社)", () => {
       const sazareishi = resolveSpotDeityContext({
         name: "細石神社",
         kind: "神社",
@@ -80,6 +84,13 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
       expect(sazareishi?.hasStratigraphyProfile).toBe(false);
       expect(sazareishi?.currentDeities).toContain("磐長姫命");
       expect(sazareishi?.ancientBedrockOrLegend).toContain("伊都国王墓");
+
+      const wajiroYonsha = resolveSpotDeityContext({
+        name: "和白四社神社・塩浜",
+        kind: "神社",
+      });
+      expect(wajiroYonsha).toBeDefined();
+      expect(wajiroYonsha?.hasStratigraphyProfile).toBe(false);
     });
 
 

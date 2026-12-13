@@ -12,6 +12,7 @@ import {
   STRATUM_EVIDENCE_RULES,
   buildClaimsByIdMap,
   getSpotStratumDetailReport,
+  isClaimEvidenceExemptOrNegated,
   resolveNonStratumReason,
 } from "./stratum-types";
 import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-profiles";
@@ -314,5 +315,65 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(reasonOf("spot-senjojiki-nagato")).toBe("scenic_landscape");
     expect(reasonOf("spot-import-08ac9840")).toBe("area_context");
     expect(reasonOf("spot-import-4f91bc94")).toBe("modern_infrastructure");
+  });
+
+  it("enforces flat chronological standards across all spots without historicalTime.label-only inflation (Phase 1 & 2 guard)", () => {
+    const claimsById = buildClaimsByIdMap(claims);
+    const matchedCodesOf = (spotId: string) => {
+      const spot = spots.find((s) => s.id === spotId);
+      expect(spot, `Expected spot ${spotId}`).toBeDefined();
+      return getSpotStratumDetailReport(spot!, CHRONOLOGICAL_STRATA, { claimsById }).matchedLayers.map(
+        (l) => l.code,
+      );
+    };
+
+    // 全246スポットで historicalTime.label のみによる claim_observation 成立が存在しないこと
+    for (const spot of spots) {
+      const report = getSpotStratumDetailReport(spot, CHRONOLOGICAL_STRATA, { claimsById });
+      for (const detail of report.details) {
+        if (!detail.matched || detail.basis?.kind !== "claim_observation") continue;
+        const claim = detail.basis.claimId ? claimsById.get(detail.basis.claimId) : undefined;
+        expect(claim, `${spot.id} ${detail.layer.code} claim_observation missing claim`).toBeDefined();
+        const rule = STRATUM_EVIDENCE_RULES[detail.layer.code];
+        const hasDirectStatementMatch = rule.claimEvidencePatterns.some((pattern) => {
+          const m = claim!.statement.match(pattern);
+          return Boolean(
+            m && !isClaimEvidenceExemptOrNegated(claim!.statement, detail.layer.code, m[0]),
+          );
+        });
+        expect(
+          hasDirectStatementMatch,
+          `${spot.id} (${spot.name}) ${detail.layer.code} matched without direct non-exempt claim.statement pattern`,
+        ).toBe(true);
+      }
+    }
+
+    expect(matchedCodesOf("spot-sumiyoshi-shiga-sha")).not.toContain("ritsuryo");
+    expect(matchedCodesOf("spot-takasugi-grave")).toEqual(["modern-reconstruction"]);
+    expect(matchedCodesOf("spot-kin-in-park")).toEqual(["ancient-state"]);
+    expect(matchedCodesOf("spot-mishima-shrine")).toEqual([]);
+    expect(matchedCodesOf("spot-gekko-jinja")).toEqual(["syncretism", "modern-reconstruction"]);
+    expect(matchedCodesOf("spot-ino-tenshoko-daijingu")).toEqual([
+      "ancient-state",
+      "ritsuryo",
+      "syncretism",
+      "modern-reconstruction",
+    ]);
+    expect(matchedCodesOf("spot-koseki-miya")).toEqual([
+      "animism",
+      "syncretism",
+      "modern-reconstruction",
+    ]);
+    expect(matchedCodesOf("spot-yodohime-jinja")).toEqual([
+      "ritsuryo",
+      "syncretism",
+      "modern-reconstruction",
+    ]);
+    expect(matchedCodesOf("spot-umi-hachimangu")).toEqual([
+      "syncretism",
+      "modern-reconstruction",
+    ]);
+    expect(matchedCodesOf("spot-kuri-sozui-kofun")).toEqual(["ancient-state", "syncretism"]);
+    expect(matchedCodesOf("spot-nabatake-matsurokan")).toEqual(["animism"]);
   });
 });

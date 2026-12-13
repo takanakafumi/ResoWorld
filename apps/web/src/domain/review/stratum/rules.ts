@@ -1,13 +1,8 @@
 import type { Claim } from "../../knowledge/schema";
-import {
-  isPrimarySiteForStratigraphy,
-  resolveSpotStratigraphyProfile,
-} from "../../knowledge/stratigraphy-profiles";
 import type { ReviewAtlasSpot } from "../types";
 import {
   BASE_STRATA_DEFINITIONS,
   type StratumCode,
-  type StratumResolutionContext,
 } from "./model";
 
 export const STRATUM_CALENDAR_YEAR_BOUNDS: Readonly<
@@ -195,11 +190,10 @@ export function isClaimEraAlignedWithStratum(
  */
 export const L1_ARCHAEOLOGICAL_PATTERNS: readonly RegExp[] = [
   /磐座/,
-  /(?:山頂|山岳|磐座|岩盤丘陵|中宮・)[^。]{0,16}(?:巨石|巨岩)|(?:巨石|巨岩)(?:群|祭祀|信仰|の周り|[0-9,]+)/,
+  /(?:山頂|山岳|磐座|岩盤丘陵|中宮・)[^。]{0,16}(?:巨石|巨岩)|(?:巨石|巨岩)(?:群|祭祀|信仰|の周り|の上|と一体化|[0-9,]+)/,
   /神体山|遥拝所/,
   /禁足地/,
-  /環濠|弥生時代|縄文|甕棺|王墓/,
-  /自然の聖地|根源層/,
+  /環濠|弥生時代|縄文|甕棺|王墓|水田稲作|水田遺構/,
   /海中の石鳥居|満潮時の渡航遮断/,
 ];
 
@@ -395,8 +389,10 @@ export const STRATUM_EVIDENCE_RULES: Record<
       /八所御霊|御霊信仰|早良親王|崇道天皇|祇園(?:社|祭|信仰|牛頭天王|御霊|宮)/,
       /室町時代|長禄\d+年|中世山城|戦国時代|落城|山城遺構|防衛拠点|(?:^|[^一-龥])山城|高祖城|武家|武士|領主|宮座|惣村|八幡大菩薩|祈祷所|要害/,
       /文永の役|弘安の役|蒙古襲来|元寇|中世戦跡/,
+      /経塚/,
+      /鎌倉(?:時代|前期|中期|後期)|南北朝|室町(?:前期|中期|後期|末期)|(?:応永|天文|弘治|永禄|元亀)\d+年|1[2-4]\d{2}年(?:再建|修復|造営|建立)/,
     ],
-    knownSpotTokens: ["大聖院", "弥山", "求聞持", "両子寺", "熊野磨崖仏", "千畳閣", "浄心院", "大寧寺", "東行庵"],
+    knownSpotTokens: ["大聖院", "弥山", "求聞持", "両子寺", "熊野磨崖仏", "千畳閣", "浄心院", "大寧寺"],
   },
   "modern-reconstruction": {
     targetKinds: [
@@ -415,17 +411,23 @@ export const STRATUM_EVIDENCE_RULES: Record<
     archetypePatterns: [/藩政/, /城下町/, /神仏分離/, /近代社格/, /維新/, /反射炉/, /造船所/, /官幣/, /国幣/, /勅祭/, /合祀/, /村社/, /対外交易/],
     claimEvidencePatterns: [
       /福岡藩|黒田光之|黒田綱政|黒田継高|黒田家|萩藩|毛利|福山城|城下町|近世城郭/,
+      /唐津藩|佐賀藩|鍋島(?:藩|氏|家|直茂|勝茂)|久留米藩|有馬藩|柳川藩|秋月藩|小倉藩|福山藩|広島藩|浅野(?:氏|家)|長州藩/,
+      /藩主[^。]{0,16}(?:再建|建立|造営|新築|奉納|寄進|庇護|崇敬|修復)/,
       /神仏分離|近代社格|官幣|国幣|護国神社|招魂|勅祭社/,
       /(?:大正|昭和)\d*年?.*合祀|合祀され|村社.*合祀|4社.*合祀|神社合祀|合祀/,
       /昭和初期.*復帰|昭和\d+年.*再編|(?:明治|大正|昭和)\d+年.*(?:移転|再編|建立)|公的社名/,
       /江戸時代.*(?:再建|勧請|創建|再興|築造|遷宮|移転|奉納)|宝永(?:年間|[元\d]+年)|延宝元年|延享\d+年.*移転|慶長/,
       /長崎奉行|出島|オランダ商館|唐絵目利|御用指物師|貿易.*資金|日露戦争|戦利兵器|近代(?:都市|公共事業|インフラ|水道)/,
-      /幕末|維新|吉田松陰|高杉晋作|木戸孝允|伊藤博文|松下村塾|明倫館|反射炉|造船所/,
+      /幕末|維新|吉田松陰|高杉晋作|木戸孝允|伊藤博文|松下村塾|明倫館|反射炉|造船所|新選組|明治\d*年[^。]{0,12}(?:県社|招魂|創建|再建|建立|移築|合併)/,
       /海運文化|潮待ち港|鍛冶職人|職人信仰|庚申塚|猿田彦大神.*石塔|石祠|農耕大歳神|供養塔建立|(?:19[0-4]\d年|近代).*供養塔/,
     ],
-    knownSpotTokens: ["白神社", "備後護国神社", "福山城", "萩城跡", "松陰神社", "松下村塾", "明倫館", "高杉晋作誕生地", "高杉晋作墓所", "木戸孝允旧宅", "伊藤博文旧宅", "吉田松陰幽囚ノ旧宅", "古賀神社", "正一位五社大明神"],
+    knownSpotTokens: ["白神社", "備後護国神社", "福山城", "萩城跡", "松陰神社", "松下村塾", "明倫館", "高杉晋作誕生地", "高杉晋作墓所", "東行庵・高杉晋作墓所", "木戸孝允旧宅", "伊藤博文旧宅", "吉田松陰幽囚ノ旧宅", "古賀神社", "正一位五社大明神"],
   },
 };
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
 
 /**
  * クレーム文または史料記述におけるコンテキスト極性（Context Polarity）および除外判定を行う。
@@ -441,21 +443,34 @@ export function isClaimEvidenceExemptOrNegated(
   stratumCode: StratumCode,
   matchedToken: string,
 ): boolean {
+  const escaped = escapeRegex(matchedToken);
+
   if (stratumCode === "animism" || stratumCode === "ancient-state" || stratumCode === "syncretism") {
     // 古代・中世地層において、「模倣」「〜と称する」「〜と表示」「演出」「新造」等の観察語脈がある場合
     const isImitationOrModernContext = new RegExp(
-      `(?:模倣|称する|と称し|と表示され|と名付け|演出|新造|後世再構成|集約・配置).*${matchedToken}|${matchedToken}.*(?:模倣|称する|と称し|と表示され|と名付け|演出|新造|後世再構成|集約・配置)`,
+      `(?:模倣|称する|と称し|と表示され|と名付け|演出|新造|後世再構成|集約・配置).*${escaped}|${escaped}.*(?:模倣|称する|と称し|と表示され|と名付け|演出|新造|後世再構成|集約・配置)`,
     ).test(statement);
     if (isImitationOrModernContext) {
       return true; // 古代・中世地層としては除外
     }
   }
 
+  if (stratumCode === "animism") {
+    const isNegatedOrNeighborPrehistoricRef =
+      new RegExp(
+        `${escaped}[^。]{0,24}(?:を証明するものではない|確認されていない|存在しない|ではない|ではなく|のすぐ近くにある)`,
+      ).test(statement) || new RegExp(`近隣の[^。]{0,16}${escaped}`).test(statement);
+    if (isNegatedOrNeighborPrehistoricRef) {
+      return true;
+    }
+  }
+
   if (stratumCode === "ancient-state") {
-    const isNegatedClassicalRef = new RegExp(
-      `${matchedToken}[^。]{0,14}(?:ではなく|ではない|と同一神とは断定しない|と同一神と確定せず)`,
-    ).test(statement);
-    if (isNegatedClassicalRef) {
+    const isNegatedOrUncertainClassicalRef =
+      new RegExp(
+        `${escaped}[^。]{0,50}(?:ではなく|ではない|(?:と)?同一神とは断定しない|(?:と)?同一神と確定せず|との比較|比較検討対象|(?:操業)?年代は未照合|未照合のため|今後の検証課題|か近世)`,
+      ).test(statement) || new RegExp(`近隣の「?[^。」]{0,16}${escaped}`).test(statement);
+    if (isNegatedOrUncertainClassicalRef) {
       return true;
     }
     if (matchedToken === "神籠石" && /(?:結界|古縁起|借宿伝承)/.test(statement)) {
@@ -480,42 +495,6 @@ export function isClaimEvidenceExemptOrNegated(
   }
 
   return false;
-}
-
-function getSpotEvidenceCorpus(
-  spot: ReviewAtlasSpot,
-  context?: StratumResolutionContext,
-): string {
-  const parts: string[] = [spot.name, spot.kind, spot.region ?? ""];
-
-  // 各スポット自身が持つ旅行記の Claim（主語の命題 statement）のみを評価対象とする
-  if (context?.claimsById && spot.claimIds?.length) {
-    for (const claimId of spot.claimIds) {
-      const claim = context.claimsById.get(claimId);
-      if (!claim || claim.temporalScope !== "historical_target") continue;
-      parts.push(claim.statement);
-      if (claim.historicalTime?.label) {
-        parts.push(claim.historicalTime.label);
-      }
-    }
-  }
-
-  // 聖地7項目プロファイルの通史記述は、主座（一次判定対象）として指定されているスポットのみに補完する。
-  // 構成・衛星スポット（斎宮跡、末社、山頂磐座等）は自身の固有物証（Claims, Kind, Tokens）で評価する。
-  const profile = resolveSpotStratigraphyProfile(spot);
-  if (profile && isPrimarySiteForStratigraphy(spot, profile)) {
-    parts.push(
-      profile.summary,
-      profile.oldestAttestedRecord.statement,
-      profile.oldestAttestedRecord.sourceTitle,
-      profile.claimedOrigin.statement,
-      profile.archaeologyAndNaturalTarget.statement,
-      ...profile.archaeologyAndNaturalTarget.features,
-      ...(profile.reorganizationHistory?.map((h) => `${h.era} ${h.description}`) ?? []),
-    );
-  }
-
-  return parts.join(" ");
 }
 
 export function isClaimExclusivelyAlignedToStratum(

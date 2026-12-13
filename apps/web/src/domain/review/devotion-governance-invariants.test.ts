@@ -12,6 +12,7 @@ import {
   buildClaimsByIdMap,
   getSpotStratumMemberships,
 } from "./stratum-types";
+import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-profiles";
 import type { ReviewAtlasSpot } from "./types";
 
 describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)", () => {
@@ -143,5 +144,33 @@ describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)"
     expect(projection.modernConceptionSignatureSpots.map((s) => s.spot.id)).toEqual([
       "spot-homan-shinguji",
     ]);
+  });
+
+  it("calibrates horizontal devotion layers (P1–P5) and honest P=0 profiles across early & western sanctuaries (Phase 2 guard)", () => {
+    const expectedDevotions: ReadonlyArray<readonly [string, readonly string[]]> = [
+      ["spot-import-eea73b37", ["folk_ritual", "lord_sect", "state_public"]],
+      ["spot-import-60a6b15a", ["folk_ritual", "lord_sect", "state_public"]],
+      ["spot-import-825b963f", ["nature_vessel", "folk_ritual", "lord_sect", "narrative_memory"]],
+      ["spot-quick-7f78b183ba010594", ["lord_sect", "narrative_memory"]],
+      ["spot-taineiji", ["lord_sect"]],
+      ["spot-import-2eb325e0", ["nature_vessel", "lord_sect"]],
+      ["spot-import-ce8f62f9", ["nature_vessel"]],
+      ["spot-yasutake-hachimangu", ["lord_sect"]],
+      ["spot-kiyose-jinja", ["folk_ritual"]],
+      ["spot-aitaka-jinja", ["folk_ritual"]],
+      ["spot-oyamatsumi-jinja-taniyama", ["folk_ritual"]],
+      ["spot-shoin-jinja", []],
+    ];
+
+    for (const [spotId, expectedLayers] of expectedDevotions) {
+      const m = devotionMemberships.get(spotId);
+      expect(m, `Expected devotion membership for ${spotId}`).toBeDefined();
+      expect(m!.devotionCount, `${spotId} devotion count`).toBe(expectedLayers.length);
+      expect(m!.layers.map((l) => l.code), `${spotId} devotion layers`).toEqual([...expectedLayers]);
+    }
+
+    const shoinSpot = spots.find((s) => s.id === "spot-shoin-jinja");
+    expect(shoinSpot).toBeDefined();
+    expect(resolveSpotStratigraphyProfile(shoinSpot!)?.id).toBe("stratigraphy-hagi-shoin-jinja");
   });
 });

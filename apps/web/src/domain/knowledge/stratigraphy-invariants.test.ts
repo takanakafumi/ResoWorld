@@ -207,15 +207,11 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
         expect(detail.basis).toBeDefined();
         expect(detail.basis?.matchedToken || detail.basis?.evidenceQuote).toBeTruthy();
       }
-      // 4. 第5層（近世・近代再編）は近世/近代の明確な観察Claimが追加されない限り、古代伝承や通史語彙だけで誤マッチしないこと
-      const hasExplicitModernBasis = report.details
-        .find((d) => d.layer.code === "modern-reconstruction")
-        ?.basis;
-      if (hasExplicitModernBasis) {
-        expect(hasExplicitModernBasis.kind).toBe("claim_observation");
-      } else {
-        expect(matchedCodes).not.toContain("modern-reconstruction");
-      }
+      // 4. 第5層（近世・近代再編）は検証済みの明治県社・大正11年天然記念物指定等の明示根拠に基づいて成立し、古代伝承のみでは水増ししないこと
+      const modernDetail = report.details.find((d) => d.layer.code === "modern-reconstruction");
+      expect(modernDetail?.matched).toBe(true);
+      expect(["historical_source", "claim_observation"]).toContain(modernDetail?.basis?.kind);
+      expect(modernDetail?.basis?.evidenceQuote).toMatch(/近代社格|大正11年|黒田/);
     });
   });
 
@@ -283,13 +279,6 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
           profileId: "stratigraphy-usa-omoto",
         },
         {
-          name: "大聖院",
-          primaryName: "厳島神社",
-          coreLayers: ["syncretism"],
-          excludedLayers: ["ritsuryo"],
-          profileId: "stratigraphy-itsukushima-misen",
-        },
-        {
           name: "弥山山頂",
           primaryName: "厳島神社",
           coreLayers: ["animism", "syncretism"],
@@ -352,6 +341,20 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
           report.matchedCount,
           `Satellite spot "${target.name}" must stay strictly decoupled from full-column saturation`,
         ).toBeLessThan(CHRONOLOGICAL_STRATA.length);
+      }
+
+      // 大聖院は厳島神社の衛星ではなく独立主座（stratigraphy-miyajima-daishoin）として E=2 のみ成立すること
+      const daishoinSpot = spots.find((s) => s.name === "大聖院");
+      expect(daishoinSpot, `Spot "大聖院" must exist in atlas`).toBeDefined();
+      const daishoinProfile = resolveSpotStratigraphyProfile(daishoinSpot!);
+      expect(daishoinProfile?.id).toBe("stratigraphy-miyajima-daishoin");
+      expect(isPrimarySiteForStratigraphy(daishoinSpot!, daishoinProfile!)).toBe(true);
+      const daishoinLayers = getSpotStratumDetailReport(daishoinSpot!, CHRONOLOGICAL_STRATA, {
+        claimsById,
+      }).matchedLayers.map((l) => l.code);
+      expect(daishoinLayers).toEqual(["syncretism", "modern-reconstruction"]);
+      for (const excluded of ["animism", "ancient-state", "ritsuryo"]) {
+        expect(daishoinLayers).not.toContain(excluded);
       }
     });
   });

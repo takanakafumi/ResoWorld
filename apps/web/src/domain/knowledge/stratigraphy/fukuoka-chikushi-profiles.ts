@@ -525,7 +525,6 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
       "spot-koseki-miya",
       "spot-koseki-oki-no-ido",
       "spot-oyamada-saigu",
-      "spot-funabaru-kofun",
     ],
     targetRegion: "福岡",
     spotNames: [
@@ -534,11 +533,10 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
       "皇石宮",
       "皇石神社 沖の井戸",
       "小山田斎宮",
-      "国史跡 船原古墳",
     ],
-    title: "皇石宮・小山田斎宮・船原古墳 祭祀景観の層構造",
+    title: "皇石宮・小山田斎宮 祭祀景観の層構造",
     summary:
-      "神功皇后が軍議を開き座したと伝える巨石「皇石」および「沖の井戸」「小山田斎宮」の伝承群（史料B）の背後に、国宝級の金銅製馬具・武具を誇る国史跡「船原古墳」（6世紀末〜7世紀初頭、史料A・確度A）や鹿部山弥生青銅器文化が広がる玄界灘・糟屋北部の重層聖域。",
+      "神功皇后が軍議を開き座したと伝える巨石「皇石」および「沖の井戸」「小山田斎宮」の伝承群（史料B）と、社殿後方からの弥生青銅器・祭祀用土器出土（1898年・1972年）および享禄3年（1530年）棟札・近世福岡藩崇敬が重なる玄界灘・糟屋北部の巨石聖域。",
     currentDeities: "息長足比売命（神功皇后）",
     claimedOrigin: {
       statement:
@@ -553,13 +551,13 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
     },
     oldestAttestedRecord: {
       statement:
-        "『筑前国続風土記』（貝原益軒、1703年）に「皇石宮 筵内村にあり、神功皇后の霊石なり」と記録される。考古学上は近隣の「船原古墳」（国史跡、6世紀末〜7世紀初頭）から国内初となる金銅製歩揺付飾金具をはじめとする豪華絢爛な馬具・武具が未盗掘遺構から出土し、ヤマト王権および朝鮮半島と直結する強力な首長層の存在を実証している。",
-      sourceTitle: "国史跡 船原古墳出土遺構・遺物群／『筑前国続風土記』",
+        "社伝・棟札では享禄3年（1530年）に「大石大明神」の棟札が確認され、江戸時代の『筑前国続風土記』（貝原益軒、1703年）に「皇石宮 筵内村にあり、神功皇后の霊石なり」と記録される。社殿後方からは1898年に甕棺から銅戈、1972年に祭祀用土器が出土しているが、神社祭祀との直接連続性は峻別される。",
+      sourceTitle: "享禄3年棟札・『筑前国続風土記』（1703年）・鹿部山周辺出土記録",
       sourceCategory: "A",
       certaintyTier: "A",
       chronology: {
-        compilationEra: "古墳時代終末期（6世紀末〜7世紀初頭）／元禄16年（1703年）",
-        targetEra: "6世紀末〜7世紀初頭（古墳時代後期〜終末期）",
+        compilationEra: "享禄3年（1530年）／元禄16年（1703年）",
+        targetEra: "中世後期〜近世（背後に弥生時代出土遺構）",
       },
     },
     oldestCurrentSiteRecord: {
@@ -569,36 +567,35 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
     },
     reorganizationHistory: [
       {
-        era: "古墳時代終末期（6〜7世紀）",
+        era: "弥生〜古代（社地背後の出土遺構）",
         description:
-          "谷山・薬王寺川流域を望む小山田の丘陵上に「船原古墳」が築造され、大陸・半島系技術を色濃く反映した最高級の金銅製馬具・武器が埋葬される。",
+          "社殿後方から甕棺・銅戈（1898年）および祭祀用土器（1972年）が出土しており、巨石周辺における古代以前からの土地利用を示す（神社創建との連続は保留）。",
         certaintyTier: "A",
       },
       {
         era: "中世（武家崇敬と立花山城前哨）",
         description:
-          "立花山城や薦野城（薦野増時）の防衛圏・水系回廊として機能し、筵内・小山田の地名とともに武士団・土豪の祈祷所として社殿が修復される。",
+          "立花山城や薦野城（薦野増時）の防衛圏・水系回廊として機能し、享禄3年（1530年）「大石大明神」棟札にみえるように武士団・土豪の祈祷所として社殿が修復される。",
         certaintyTier: "B",
       },
       {
         era: "近世（江戸時代・福岡藩）",
         description:
-          "福岡藩主黒田氏領下で筵内村の産土神として定着し、貝原益軒の『筑前国続風土記』に神功皇后伝説の霊石・沖の井戸の由緒が記録される。",
+          "福岡藩主黒田氏領下で筵内村の産土神として定着し、貝原益軒の『筑前国続風土記』に神功皇后伝説の霊石・沖の井戸の由緒が記録され、文政3年（1820年）「皇石」と改称。",
         certaintyTier: "A",
       },
       {
-        era: "明治〜現代（近代社格と国史跡指定）",
+        era: "明治〜現代（近代社格整備）",
         description:
-          "明治期に村社へ列格。平成28年（2016年）に船原古墳が国史跡に指定され、神話伝承地と古代ハイテク首長墓の重層性が学術的に解明される。",
+          "明治期に村社へ列格し、境内併設の荒波神社とともに地域の海神・産土祭祀を継承している。",
         certaintyTier: "A",
       },
     ],
     archaeologyAndNaturalTarget: {
       statement:
-        "社殿背後の露天巨石「皇石」、大根川低地・旧入海津を示す「沖の井戸」、および国史跡「船原古墳」の巨石・金銅製遺物埋納坑。",
+        "社殿背後の露天巨石「皇石」、大根川低地・旧入海津を示す「沖の井戸」、および社殿後方の甕棺銅戈・祭祀用土器出土域。",
       features: [
         "皇石（社殿背後の御座石・巨石信仰）",
-        "国史跡 船原古墳（国内唯一の歩揺付飾金具・金銅製馬具）",
         "沖の井戸（旧入海・沿岸湧水地）",
         "鹿部山甕棺墓群（弥生青銅器・銅戈）",
       ],
@@ -607,7 +604,7 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
     clanAndRouteContext: {
       clans: ["糟屋屯倉関係首長層", "薦野氏", "福岡藩黒田氏"],
       routeAndPoliticalContext:
-        "博多湾東部（香椎・立花山麓）から宗像地域へ至る唐津街道・古代官道沿いの内陸回廊。大根川水系を通じて玄界灘への舟運と内陸交通が結節する地政学的要衝。",
+        "博多湾東部（香椎・立花山麓）から宗像地域へ至る唐津街道・古代官道沿いの内陸回廊。近隣の国史跡・船原古墳（6世紀末〜7世紀初頭）と同一水系・小山田丘陵帯に位置するが、聖域群リンク経由で並列参照し皇石宮自体の時代層とは峻別する。",
       certaintyTier: "A",
     },
     historicalNature: "B_BEDROCK_CANDIDATE",
@@ -882,7 +879,7 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
       {
         era: "近代〜現代",
         description:
-          "湯蓋の森・衣掛の森の国指定天然記念物指定（昭和期）と、御胞衣ヶ浦（奥宮）を含む産育聖域の保全。",
+          "近代社格制度で旧県社に列格し、大正11年（1922年）3月に「湯蓋の森」「衣掛の森」が国指定天然記念物に指定され、御胞衣ヶ浦（奥宮）を含む産育聖域が保全されている。",
         certaintyTier: "A",
       },
     ],

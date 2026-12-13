@@ -203,9 +203,10 @@ describe("source evaluation & stratigraphy profile domain", () => {
     const koseki = resolveSpotStratigraphyProfile({ name: "皇石宮・皇石神社" });
     expect(koseki?.id).toBe("stratigraphy-koseki-miya");
     expect(koseki?.oldestAttestedRecord.sourceCategory).toBe("A");
-    expect(koseki?.oldestAttestedRecord.statement).toContain("船原古墳");
+    expect(koseki?.oldestAttestedRecord.statement).toContain("享禄3年");
     expect(koseki?.claimedOrigin.statement).toContain("皇石");
-    expect(koseki?.archaeologyAndNaturalTarget.features.some((f) => f.includes("歩揺付飾金具"))).toBe(true);
+    expect(koseki?.archaeologyAndNaturalTarget.features.some((f) => f.includes("鹿部山甕棺墓群"))).toBe(true);
+    expect(koseki?.clanAndRouteContext.routeAndPoliticalContext).toContain("船原古墳");
 
     const taiso = resolveSpotStratigraphyProfile({ name: "太祖神社 下宮（太祖宮）" });
     expect(taiso?.id).toBe("stratigraphy-taiso-jinja");

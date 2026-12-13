@@ -219,12 +219,25 @@ export function auditStratumGovernance(
         }
       }
 
-      // (5) 名称・地域アーキタイプ部分一致による近世城郭・古代山城の L4 誤流入監査
+      // (5) 名称・地域アーキタイプ部分一致による近世城郭・古代山城の L4 誤流入、および境内社 known_tradition による L3 継承監査
       if (
         detail.basis.kind === "known_tradition" &&
         detail.basis.evidenceQuote.includes("アーキタイプ") &&
         code === "syncretism" &&
         (spot.kind === "castle" || spot.kind.includes("古代山城"))
+      ) {
+        archetypeSubstringViolations.push({
+          spotId: spot.id,
+          spotName: spot.name,
+          spotKind: spot.kind,
+          stratumCode: code,
+          matchedToken: detail.basis.matchedToken,
+        });
+      }
+      if (
+        detail.basis.kind === "known_tradition" &&
+        code === "ritsuryo" &&
+        (spot.kind.includes("境内社") || spot.name.includes("境内"))
       ) {
         archetypeSubstringViolations.push({
           spotId: spot.id,
@@ -343,6 +356,14 @@ export function auditStratumGovernance(
           reason: "重みC（お潮井・神木・巨樹・帆柱石）を L1 層数成立パターンへ直接含めることは禁止されています（L1_FOLK_NATURE_REFERENCE_PATTERNS へ分離）",
         });
       }
+      if (pattern.test("自然の聖地")) {
+        unsafeRegexRuleViolations.push({
+          stratumCode: "animism",
+          field: "claimEvidencePatterns",
+          patternSource: pattern.source,
+          reason: "曖昧な散文表現「自然の聖地」を L1 成立パターンへ含めることは禁止されています",
+        });
+      }
     }
     for (const pattern of animismRule.archetypePatterns) {
       if (pattern.test("玄海海中展望塔") || pattern.test("海中公園")) {
@@ -380,6 +401,14 @@ export function auditStratumGovernance(
 
   const syncretismRule = rules.syncretism;
   if (syncretismRule) {
+    if (syncretismRule.knownSpotTokens.includes("東行庵")) {
+      unsafeRegexRuleViolations.push({
+        stratumCode: "syncretism",
+        field: "claimEvidencePatterns",
+        patternSource: "knownSpotTokens:東行庵",
+        reason: "幕末・明治創建の「東行庵」を L4（中世神仏習合）の knownSpotTokens に登録することは禁止されています",
+      });
+    }
     for (const pattern of syncretismRule.claimEvidencePatterns) {
       if (pattern.test("祇園山古墳")) {
         unsafeRegexRuleViolations.push({

@@ -64,6 +64,11 @@ const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
   },
   {
     layerCode: "nature_vessel",
+    sample: "玄界灘の海岸沿いに広がる岩礁景観",
+    reason: "一般海岸地形の裸の「岩礁」に誤一致する無境界パターンが含まれています",
+  },
+  {
+    layerCode: "nature_vessel",
     sample: "鎮懐石八幡宮の境内案内板",
     reason: "社名・碑名のみの「鎮懐石」に誤一致する無境界パターンが含まれています",
   },
@@ -73,9 +78,19 @@ const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
     reason: "被合祀社名の「道祖神社」に誤一致する無境界の道祖神パターンが含まれています",
   },
   {
+    layerCode: "folk_ritual",
+    sample: "山の神バス停から登山口へ向かう",
+    reason: "バス停・地名のみの裸の「山の神」に誤一致する無境界パターンが含まれています",
+  },
+  {
     layerCode: "lord_sect",
     sample: "権現塚古墳（前方後円墳）",
     reason: "権現塚古墳に誤一致する無境界の権現パターンが含まれています",
+  },
+  {
+    layerCode: "lord_sect",
+    sample: "一般的な寺院の本堂を参拝した",
+    reason: "一般寺院の裸の「本堂」に誤一致する無境界パターンが含まれています",
   },
   {
     layerCode: "state_public",

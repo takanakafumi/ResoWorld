@@ -512,7 +512,7 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       // 御許山・大元神社は純粋な山岳祭祀・磐座（L1）
       assertSatelliteIsolation(omoto as ReviewAtlasSpot, ["animism"]);
 
-      // --- 3. 厳島・弥山聖域群（厳島神社 vs 弥山山頂・御山神社・大聖院） ---
+      // --- 3. 厳島・弥山聖域群（厳島神社・弥山山頂・御山神社 + 独立主座の大聖院） ---
       const itsukushima = dataset.atlas.spots.find((s) => s.id === "spot-import-3048de44");
       const misenSummit = dataset.atlas.spots.find((s) => s.id === "spot-import-ce520293");
       const misenShrine = dataset.atlas.spots.find((s) => s.id === "spot-import-ce8f62f9");
@@ -527,12 +527,14 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(itsukushimaProfile?.id).toBe("stratigraphy-itsukushima-misen");
       expect(resolveSpotStratigraphyProfile(misenSummit!)?.id).toBe("stratigraphy-itsukushima-misen");
       expect(resolveSpotStratigraphyProfile(misenShrine!)?.id).toBe("stratigraphy-itsukushima-misen");
-      expect(resolveSpotStratigraphyProfile(daishoin!)?.id).toBe("stratigraphy-itsukushima-misen");
 
       expect(isPrimarySiteForStratigraphy(itsukushima!, itsukushimaProfile!)).toBe(true);
       expect(isPrimarySiteForStratigraphy(misenSummit!, itsukushimaProfile!)).toBe(false);
       expect(isPrimarySiteForStratigraphy(misenShrine!, itsukushimaProfile!)).toBe(false);
-      expect(isPrimarySiteForStratigraphy(daishoin!, itsukushimaProfile!)).toBe(false);
+
+      const daishoinProfile = resolveSpotStratigraphyProfile(daishoin!);
+      expect(daishoinProfile?.id).toBe("stratigraphy-miyajima-daishoin");
+      expect(isPrimarySiteForStratigraphy(daishoin!, daishoinProfile!)).toBe(true);
 
       // 厳島神社: L1(磐座)・L3(811年日本後紀/延喜式)・L4(平清盛/神仏習合)・L5(近代再編)の4層＋L2重みC（推古朝社伝/宗像三女神）
       const itsukushimaReport = getSpotStratumDetailReport(itsukushima as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
@@ -547,8 +549,14 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       assertSatelliteIsolation(misenSummit as ReviewAtlasSpot, ["animism", "syncretism"]);
       // 御山神社：磐座（L1）＋ 宗像三女神（L2重みC参考）
       assertSatelliteIsolation(misenShrine as ReviewAtlasSpot, ["animism"]);
-      // 大聖院：寺院・真言密教（L4）
-      assertSatelliteIsolation(daishoin as ReviewAtlasSpot, ["syncretism"]);
+
+      // 大聖院：独立7項目プロファイルにより L4（神仏習合・別当寺）＋ L5（近代再編）のみを保持し、L1/L2/L3 へ漏洩しないこと
+      const daishoinCodes = getSpotStratumDetailReport(
+        daishoin as ReviewAtlasSpot,
+        CHRONOLOGICAL_STRATA,
+        { claimsById },
+      ).matchedLayers.map((l) => l.code);
+      expect(daishoinCodes).toEqual(["syncretism", "modern-reconstruction"]);
     });
 
     it("Guard 7 (地層適格性と現代宗教景観の分離 / Stratigraphic Eligibility & Modern Landscape Non-Stratum): completely excludes modern autonomous creations lacking site continuity from the stratigraphy map", async () => {

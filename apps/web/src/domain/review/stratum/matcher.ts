@@ -186,32 +186,6 @@ export function detectSpotStratumMatch(
           }
           break;
         }
-        if (claim.historicalTime?.label) {
-          const timeMatch = claim.historicalTime.label.match(pattern);
-          if (timeMatch) {
-            if (isClaimEvidenceExemptOrNegated(claim.historicalTime.label, stratum.code, timeMatch[0])) {
-              continue;
-            }
-            if (!basis) {
-              basis = {
-                kind: "claim_observation",
-                matchedToken: timeMatch[0],
-                evidenceQuote: `${claim.statement} (${claim.historicalTime.label})`,
-                claimId: claim.id,
-              };
-            }
-            if (!seenClaimIds.has(claim.id)) {
-              seenClaimIds.add(claim.id);
-              layerClaims.push({
-                claimId: claim.id,
-                statement: claim.statement,
-                historicalTimeLabel: claim.historicalTime.label,
-                matchedToken: timeMatch[0],
-              });
-            }
-            break;
-          }
-        }
       }
     }
   }
@@ -347,15 +321,18 @@ export function detectSpotStratumMatch(
 
   // 4. 代表社・公知由緒の単体モックスポット等に対するフォールバック
   if (!basis) {
-    const matchedKnownToken = rule.knownSpotTokens.find((token) =>
-      spot.name === token || spot.name.startsWith(token),
-    );
-    if (matchedKnownToken) {
-      basis = {
-        kind: "known_tradition",
-        matchedToken: matchedKnownToken,
-        evidenceQuote: `${spot.name}の公知由緒・代表的祭祀景観`,
-      };
+    const isSubShrine = spot.kind.includes("境内社") || spot.name.includes("境内");
+    if (!(stratum.code === "ritsuryo" && isSubShrine)) {
+      const matchedKnownToken = rule.knownSpotTokens.find(
+        (token) => spot.name === token || (!isSubShrine && spot.name.startsWith(token)),
+      );
+      if (matchedKnownToken) {
+        basis = {
+          kind: "known_tradition",
+          matchedToken: matchedKnownToken,
+          evidenceQuote: `${spot.name}の公知由緒・代表的祭祀景観`,
+        };
+      }
     }
   }
 

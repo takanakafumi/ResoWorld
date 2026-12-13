@@ -12,7 +12,6 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
       "spot-import-3048de44",
       "spot-import-ce8f62f9",
       "spot-import-ce520293",
-      "spot-quick-7f78b183ba010594",
     ],
     targetRegion: "広島",
     spotNames: [
@@ -21,7 +20,6 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
       "弥山",
       "弥山原始林・磐座群",
       "御山神社",
-      "大聖院",
     ],
     title: "厳島・弥山 祭祀景観の層構造",
     summary:
@@ -761,5 +759,438 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     },
     historicalNature: "A_BEDROCK_CONTINUITY",
     formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-miyajima-daishoin",
+    primarySpotIds: ["spot-quick-7f78b183ba010594"],
+    primarySpotNames: ["大聖院", "宮島大聖院"],
+    targetSpotIds: ["spot-quick-7f78b183ba010594"],
+    targetRegion: "広島",
+    spotNames: ["大聖院", "宮島大聖院"],
+    title: "大聖院（宮島・多喜山） 厳島旧別当寺と真言密教法統",
+    summary:
+      "明治の神仏分離まで厳島神社の別当寺・座主坊として祭祀を担った真言宗御室派大本山。大同元年（806年）空海開山伝承（史料B）を掲げつつ、鳥羽天皇の勅願道場として仁和寺の法統を受け、室町・戦国期の大内氏・毛利氏・豊臣秀吉による崇敬と茶会・再興、明治20年（1887年）大火後の再建まで宮島の神仏習合史を体現する。",
+    currentDeities: "波切不動明王・三鬼大権現・十一面観世音菩薩（勅願堂・摩尼殿・観音堂・遍照窟）",
+    claimedOrigin: {
+      statement:
+        "大同元年（806年）、唐より帰朝した空海（弘法大師）が宮島に立ち寄り、弥山での求聞持修法とともに寺院を開創したと伝える寺伝。",
+      sourceTitle: "大聖院縁起",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "中世〜近世の寺院縁起",
+        targetEra: "平安時代初期（806年伝承）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "平安後期の鳥羽天皇勅願道場として仁和寺と結ばれ、厳島神社の別当寺・総本坊として祭祀と修法を統括したことが中世厳島文書および『房顕覚書』（天正期）等に記される。室町・戦国期には足利将軍家・大内氏・毛利氏や豊臣秀吉（天正15年の九州帰陣参拝・歌会）からの厚い崇敬を受けた。",
+      sourceTitle: "中世厳島関連文書・『房顕覚書』・大聖院文書記録",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "中世〜戦国期文書群",
+        targetEra: "平安後期〜戦国・近世期",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "多喜山麓に勅願堂・観音堂・摩尼殿・遍照窟（四国八十八ヶ所お砂踏み）を構える境内。明治20年（1887年）の大火で諸堂の大半を焼失したのち、順次復興再建されて現在に至る。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "平安後期〜戦国期（厳島別当寺・神仏習合の総本坊）",
+        description:
+          "鳥羽天皇の勅願道場となり、厳島神社別当寺として宮島神仏習合体制の中枢を担った。室町・戦国期には大内氏・毛利氏・豊臣秀吉の崇敬を受ける。",
+        certaintyTier: "A",
+      },
+      {
+        era: "江戸時代（広島藩浅野氏の保護と御室派法統）",
+        description:
+          "真言宗御室派の格式のもと、広島藩浅野氏の保護を受けて厳島社僧・別当坊の筆頭として堂宇を維持した。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治期〜現代（神仏分離・行在所・明治20年大火復興）",
+        description:
+          "明治の神仏分離により厳島神社から制度的に分離され、明治18年（1885年）明治天皇行在所、明治20年（1887年）大火後の再建を経て真言宗御室派大本山として法統を継承している。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "厳島西谷の渓流沿いに展開する勅願堂・観音堂・遍照窟の寺院伽藍空間。",
+      features: [
+        "勅願堂（波切不動明王）",
+        "観音堂・遍照窟（四国八十八ヶ所お砂踏み）",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["大内氏", "毛利氏", "豊臣秀吉", "広島藩浅野氏"],
+      routeAndPoliticalContext:
+        "御笠浜・厳島神社社殿群から霊峰登拝道へ接続する宮島谷奥の密教拠点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-numakuma-jinja",
+    primarySpotIds: ["spot-import-60a6b15a"],
+    primarySpotNames: ["沼名前神社"],
+    targetSpotIds: ["spot-import-60a6b15a"],
+    targetRegion: "広島",
+    spotNames: ["沼名前神社", "鞆祇園宮", "渡守神社"],
+    title: "沼名前神社（鞆の浦） 式内社・渡守/祇園並立と近世能舞台・お手火神事",
+    summary:
+      "広島県福山市鞆の浦の山麓に鎮座する『延喜式』備後国沼隈郡の式内社。海神大綿津見命を祀る渡守社と須佐之男命を祀る祇園社が並立し、豊臣秀吉ゆかりの組立式能舞台（国重要文化財）が福山藩水野氏（水野勝成・勝貞）により寄進され、明治8年（1875年）に二社合併して県社へ列格、7月のお手火神事等を通じて鞆の海上安全信仰を継承する。",
+    currentDeities: "大綿津見命・須佐之男命",
+    claimedOrigin: {
+      statement:
+        "社伝によれば神功皇后の三韓出兵に際して奉斎されたことに始まると伝えるが、後世社伝であり平安期以前の考古・文献連続は峻別する。",
+      sourceTitle: "沼名前神社由緒・社伝",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世〜近代の社伝整理",
+        targetEra: "神功皇后伝承期（史料C参考）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "延長5年（927年）『延喜式』神名帳に備後国沼隈郡「沼名前神社」として登載される確実な律令格式内社であり、中世以降には海神の渡守社と除疫神の鞆祇園社が同一社域に並立展開した。",
+      sourceTitle: "『延喜式』神名帳（927年）・福山市文化財調査記録",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "延長5年（927年）『延喜式』",
+        targetEra: "平安時代前期（10世紀・律令国家祭祀期）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "豊臣秀吉の京都伏見城ゆかりの組立式能舞台（国指定重要文化財）を福山藩初代藩主・水野勝成が拝領し、3代藩主・水野勝貞が寄進した能舞台と石鳥居が現存する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "10世紀（『延喜式』神名帳登載）",
+        description:
+          "備後国沼隈郡の式内社「沼名前神社」として律令神名帳へ登載され、瀬戸内海中央の潮待ち港・鞆津を扼する公的祭祀拠点となった。",
+        certaintyTier: "A",
+      },
+      {
+        era: "中世〜近世初期（祇園社並立と水野氏寄進）",
+        description:
+          "渡守社と祇園社が同一社域に並び立ち、近世初頭には福山藩主水野勝成・水野勝貞が豊臣秀吉ゆかりの組立式能舞台を寄進した。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治8年（1875年）以降（二社合併・旧県社）",
+        description:
+          "明治8年（1875年）に渡守社と祇園社が合併して「沼名前神社」となり、近代社格制度の県社へ列格した。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "鞆の浦港湾と仙酔島を正面に望む西方山麓の石段参道と境内社叢、国重要文化財の組立式能舞台。",
+      features: [
+        "国重要文化財・組立式能舞台",
+        "鞆津港湾・仙酔島を望む石段参道",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["豊臣秀吉（伏見城能舞台由来）", "福山藩水野氏（水野勝成・水野勝貞）"],
+      routeAndPoliticalContext:
+        "瀬戸内海中央で東流・西流の潮流が切り替わる潮待ち港・鞆の浦の守護社。",
+      certaintyTier: "A",
+    },
+    formationAnalysis: {
+      ritualPracticeOrigin:
+        "日本三大火祭りの一つである7月「お手火神事」、2月「お弓神事」、6月「茅の輪神事」、秋祭り「チョウサイ」を通じた航海安全・海上安全祈願（典拠：福山市文化財解説・沼名前神社記録）。",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-hiroshima-shirakami",
+    primarySpotIds: ["spot-import-825b963f"],
+    primarySpotNames: ["白神社"],
+    targetSpotIds: ["spot-import-825b963f"],
+    targetRegion: "広島",
+    spotNames: ["白神社"],
+    title: "白神社（広島市中区） 広島湾岩礁の海難除けと広島城下総産土神",
+    summary:
+      "かつて海だった太田川デルタ沖合の岩礁（「白神社の岩礁」：広島市指定史跡及び天然記念物）に船の衝突防止のため白い紙を立てた信仰を起源とし、天正19年（1591年）に広島城を築いた毛利輝元が社殿を建立して広島城下の総産土神とした神社。浅野氏の城下町体制、旧郷社格、昭和20年（1945年）被爆焼失後の復興を経て、海から都市への記憶を伝える。",
+    currentDeities: "菊理媛神・伊弉諾尊・伊弉冉尊（相殿：天御中主尊・高皇産霊尊・神皇産霊尊・天照大神）",
+    claimedOrigin: {
+      statement:
+        "海面から突き出た岩礁への海難を防ぐため船人らが白い紙標を立てて航海安全を祈った祠に始まり、天正19年（1591年）に毛利輝元が社殿を建立したとする社伝。",
+      sourceTitle: "白神社社伝・広島市文化財解説",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "江戸期地誌・近代社伝",
+        targetEra: "1591年（天正19年）創建期",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "天正19年（1591年）9月の広島城築城に伴い毛利輝元が社殿を建立し城下の総産土神に位置づけた記録、および三角州堆積前の海面境界を示す「白神社の岩礁」（1984年広島市指定史跡及び天然記念物）。",
+      sourceTitle: "広島市指定史跡「白神社の岩礁」指定解説・江戸期広島城下絵図",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "江戸期地誌・昭和59年（1984年）市史跡指定調書",
+        targetEra: "1591年（天正19年）〜昭和戦後復興期",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "平和大通り沿いに露頭する広島市指定史跡「白神社の岩礁」（原爆熱線変色痕跡）および被爆クスノキが現存する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "天正19年（1591年・広島城築城期）",
+        description:
+          "海浜の岩礁信仰を受け継ぎ、広島城を築城した毛利輝元が社殿を建立して広島城下町の総産土神と定めた。",
+        certaintyTier: "A",
+      },
+      {
+        era: "江戸時代（広島藩浅野氏領下の城下町鎮守）",
+        description:
+          "広島藩浅野氏の城下町において旧国泰寺と連なる広大な社地を維持し、三角州干拓とともに海辺の常夜灯から市街の鎮守へと空間を変容させた。",
+        certaintyTier: "A",
+      },
+      {
+        era: "近代〜現代（旧郷社・1945年被爆と復興）",
+        description:
+          "近代社格制度の郷社に列格。昭和20年（1945年）8月6日の原爆投下により社殿を全焼したのち復興再建され、「白神社の岩礁」と被爆樹木を保全している。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "海面時代の干満境界を証言する「白神社の岩礁」（広島市指定史跡・天然記念物）と被爆クスノキ。",
+      features: [
+        "白神社の岩礁（広島市指定史跡及び天然記念物）",
+        "被爆クスノキと戦後復興社域",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["毛利輝元（広島城築城・社殿建立）", "広島藩浅野氏"],
+      routeAndPoliticalContext:
+        "太田川河口デルタの埋立て・広島城下町建設以前の内海航路と都市化境界を示す定点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-bingo-gokoku-jinja",
+    primarySpotIds: ["spot-import-2eb325e0"],
+    primarySpotNames: ["備後護国神社"],
+    targetSpotIds: ["spot-import-2eb325e0"],
+    targetRegion: "広島",
+    spotNames: ["備後護国神社", "阿部神社"],
+    title: "備後護国神社（福山市） 福山藩祖霊社阿部神社と明治元年招魂社の統合",
+    summary:
+      "福山城北側に鎮座し、明和2年（1765年）に阿部正右が藩祖阿部正勝を祀った「阿部神社」（福山藩主歴代祖霊祭祀）と、明治元年（1868年）に福山藩第10代藩主阿部正桓が石見益田の役・箱館戦争の戦死者を祀って創立した招魂社（1939年福山護国神社）が戦後に合祀されて成立した近世藩祖崇敬・近代護国祭祀の拠点。",
+    currentDeities: "福山藩歴代祖霊・阿部正勝公・備後地方出身戦没者英霊",
+    claimedOrigin: {
+      statement:
+        "明和2年（1765年）創祀の福山藩主家祖霊社「阿部神社」と、明治元年（1868年）に福山藩主阿部正桓が戊辰戦争戦死者を祀った招魂社を起源とする社伝。",
+      sourceTitle: "備後護国神社社記・阿部神社由緒",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "近代〜戦後の神社公的明細記録",
+        targetEra: "明和2年（1765年）〜昭和戦後合祀期",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "明治元年（1868年）に福山藩主阿部正桓により吉津村へ創建された招魂社、明治26年（1893年）の阿部神社福山城北側移座、および昭和14年（1939年）の内務大臣指定護国神社指定に関する公的記録。",
+      sourceTitle: "福山市史・官祭招魂社台帳",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "明治〜昭和期公文書・福山市史",
+        targetEra: "近世後期〜昭和戦後合祀期",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "福山城跡北側の丸之内社域に鎮座し、戦災焼失後の昭和戦後に阿部神社と護国神社を統合再建した社殿。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "明和2年〜明治26年（阿部神社と招魂社の成立）",
+        description:
+          "福山藩主阿部家の祖霊社（阿部神社）と、明治元年（1868年）に福山藩主阿部正桓が石見益田の役・箱館戦争の戦死者を祀って創立した招魂社が並立展開した。",
+        certaintyTier: "A",
+      },
+      {
+        era: "昭和14年〜戦後（護国神社指定と合祀再編）",
+        description:
+          "昭和14年（1939年）の内務大臣指定護国神社を経て、空襲焼失後に阿部神社と旧招魂社・護国神社が合祀され、備後護国神社となった。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "福山城北側の城下北縁台地に設けられた近世・近代祭祀区画。",
+      features: ["福山城北側社域（阿部神社旧地・護国神社再建社殿）"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["備後福山藩阿部氏（阿部正右・阿部正桓）"],
+      routeAndPoliticalContext:
+        "福山城北面の近世藩主顕彰空間が、明治維新と近代国民国家の招魂・護国祭祀へ連続転用された事例。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "reorganized",
+  },
+  {
+    id: "stratigraphy-nagato-taineiji",
+    primarySpotIds: ["spot-taineiji"],
+    primarySpotNames: ["大寧寺"],
+    targetSpotIds: ["spot-taineiji"],
+    targetRegion: "山口",
+    spotNames: ["大寧寺", "瑞雲萬歳山大寧寺"],
+    title: "大寧寺（長門市深川） 曹洞宗中西国大僧録・大内義隆終焉と毛利氏庇護",
+    summary:
+      "山口県長門市深川湯本に所在する曹洞宗の名刹（瑞雲萬歳山大寧護国禅寺）。応永17年（1410年）に大内氏一族・鷲頭弘忠が石屋真梁禅師を招いて開創し、室町・戦国期には西日本の曹洞宗寺院法度を統括する「中西国大僧録」を務め、天文20年（1551年）大寧寺の変で大内義隆終焉の舞台となった後、毛利元就の再建と萩藩毛利家の庇護を受けて継承された。",
+    currentDeities: "釈迦牟尼仏・石屋真梁禅師（曹洞宗）・大内義隆公墓所",
+    claimedOrigin: {
+      statement:
+        "応永17年（1410年）、長門国深川城主の鷲頭弘忠が能登總持寺通幻派の禅僧・石屋真梁禅師を招き前身の康福寺（のち大寧寺）を開創したとする寺院縁起。",
+      sourceTitle: "大寧寺寺伝・曹洞宗僧録記録",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "室町〜近世寺院記録",
+        targetEra: "応永17年（1410年）開創期",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "室町時代から戦国期にかけて石屋真梁開山の法統により「中西国大僧録」として西日本の曹洞宗を統括し、天文20年（1551年）陶晴賢のクーデター（大寧寺の変）で大内義隆が自刃した歴史的舞台であり、弘治年間に毛利元就が本堂を再建した中世確実記録が残る。",
+      sourceTitle: "大寧寺古文書・中世長門関係史料・萩藩寺社記録",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "15〜17世紀文書群",
+        targetEra: "室町・戦国期〜江戸時代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "大寧寺川沿いの山峡境内に盤石の苔むす石橋・大内義隆墓所・歴代住職無縫塔・経蔵等が維持されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "室町〜戦国期（応永17年開創・中西国大僧録・天文20年大寧寺の変）",
+        description:
+          "曹洞宗「中西国大僧録」として高い宗門上の権威を持ち、天文20年（1551年）大寧寺の変で大内義隆が最期を迎えたのち、毛利元就により本堂が再建された。",
+        certaintyTier: "A",
+      },
+      {
+        era: "江戸時代（萩藩・長州藩毛利家の庇護）",
+        description:
+          "萩藩（長州藩）毛利家の庇護を受け、毛利藩内の特例として徳川家康（東照大権現）位牌の奉安所を置くなど高い政治的格式を保持した。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "深川湯本温泉上流の渓谷と石橋、大内義隆墓所・経蔵を擁する曹洞宗山間伽藍。",
+      features: ["大内義隆公墓所（大寧寺の変史跡）", "盤石の石橋・経蔵"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["大内氏（鷲頭氏・大内義隆）", "毛利氏（毛利元就・萩藩毛利家）"],
+      routeAndPoliticalContext:
+        "長門国北部（深川湯本・仙崎）と周防山口・萩を結ぶ山陰道〜内陸河川交通の古刹。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-hagi-shoin-jinja",
+    primarySpotIds: ["spot-shoin-jinja"],
+    primarySpotNames: ["松陰神社"],
+    targetSpotIds: ["spot-shoin-jinja"],
+    targetRegion: "山口",
+    spotNames: ["松陰神社"],
+    title: "松陰神社（萩市椿東） 松下村塾継承と明治40年県社創建",
+    summary:
+      "山口県萩市椿東（明治維新胎動之地）に鎮座し、幕末の思想家・教育者吉田松陰を祀る近代創建神社。明治23年（1890年）の松下村塾改修と杉家私祀に続き、門下の伊藤博文・野村靖らの尽力により明治40年（1907年）10月に近代社格制度の県社として創建が認可された。",
+    currentDeities: "吉田寅次郎藤原矩方命（吉田松陰）",
+    claimedOrigin: {
+      statement:
+        "安政6年（1859年）刑死後の遺髪埋葬および明治23年（1890年）の松下村塾改修・杉家私祀を経て、明治40年（1907年）10月に松下村塾出身者の尽力により県社として創建された由緒。",
+      sourceTitle: "松陰神社由緒記",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "明治40年（1907年）以降社記",
+        targetEra: "明治後期創建期",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "明治40年（1907年）10月認可の県社創建公文書および松陰神社伝来「吉田松陰関係資料」によって立証される明治期創建神社（昭和30年／1955年現社殿造営）。",
+      sourceTitle: "明治40年県社創建認可文書・文化庁「吉田松陰関係資料」解説",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "明治40年（1907年）公文書",
+        targetEra: "明治後期〜昭和戦後期",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "萩市椿東の杉家旧宅地内に現存する幕末期木造「松下村塾」（世界遺産）と、昭和30年（1955年）造営の本殿・拝殿。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "明治23年〜明治40年（1890〜1907年・近代社格創建）",
+        description:
+          "松下村塾門下の伊藤博文・野村靖らの尽力により、明治40年（1907年）10月に県社として正式創建された。",
+        certaintyTier: "A",
+      },
+      {
+        era: "昭和30年〜現代（社殿整備と近代人物顕彰空間）",
+        description:
+          "昭和30年（1955年）に現本殿が造営され、松下村塾・至誠館とともに近代維新思想史の顕彰拠点として維持されている。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "松本川対岸の椿東台地に配された近代社殿と松下村塾旧宅区画。",
+      features: ["松下村塾隣接境内", "明治40年創建社域"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["杉家", "伊藤博文・野村靖ら松下村塾門下生"],
+      routeAndPoliticalContext:
+        "近世萩城下外縁の椿東から近代国家指導者を輩出した教育空間の近代顕彰神社化。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "reorganized",
   },
 ];

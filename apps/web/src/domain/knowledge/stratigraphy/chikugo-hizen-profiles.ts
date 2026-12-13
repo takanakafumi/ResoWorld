@@ -497,7 +497,7 @@ export const CHIKUGO_HIZEN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
     },
     reorganizationHistory: [
       {
-        era: "古代律令期（8世紀『肥前国風土記』比較〜927年『延喜式』・肥前国一宮）",
+        era: "古代律令期（927年『延喜式』・肥前国一宮）",
         description:
           "佐嘉川上流の水神・石神信仰圏を背景に式内社・肥前国一宮として制度化。1261年に正一位。",
         certaintyTier: "A",
@@ -1467,6 +1467,87 @@ export const CHIKUGO_HIZEN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
     historicalNature: "C_LATER_RECONSTITUTION",
     formationModel: "reorganized",
   },
+  {
+    id: "stratigraphy-minagi-jinja",
+    primarySpotIds: ["spot-import-eea73b37"],
+    primarySpotNames: ["美奈宜神社"],
+    targetSpotIds: ["spot-import-eea73b37"],
+    targetRegion: "福岡",
+    spotNames: ["美奈宜神社", "林田美奈宜神社"],
+    title: "美奈宜神社（朝倉市林田） 律令期名神大社と蜷城の獅子舞",
+    summary:
+      "福岡県朝倉市林田に鎮座する筑前国下座郡の『延喜式』名神大社。9世紀後半の『日本三代実録』貞観元年（859年）条に確実な文献初見を持ち、近世の福岡藩主黒田長政による社殿造営・下座郡総社指定、明治の県社昇格を経て、秋祭「おくんち」の県指定無形民俗文化財「蜷城の獅子舞」を今に継承する。",
+    currentDeities: "素戔嗚尊・大己貴命・事代主命",
+    claimedOrigin: {
+      statement:
+        "社伝によれば神功皇后摂政2年（202年）、羽白熊鷲退治に際して奉斎されたことに始まると伝えるが、後世社伝であり平安期以前の考古・文献連続は峻別する。",
+      sourceTitle: "美奈宜神社社伝・『福岡県神社誌』",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世〜近代の社伝整理",
+        targetEra: "神功皇后伝承期（史料C参考）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "『日本三代実録』貞観元年（859年）1月27日条に筑前国「美奈宜神」へ従五位上を授与した記事が見え、延長5年（927年）『延喜式』神名帳では筑前国下座郡「美奈宜神社三座 並名神大」として登載される確実な古代律令格式内大社である。",
+      sourceTitle: "『日本三代実録』（859年）・『延喜式』神名帳（927年）",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "延喜元年（901年）『日本三代実録』／延長5年（927年）『延喜式』",
+        targetEra: "平安時代前期（9〜10世紀・律令国家祭祀期）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "慶長6年（1601年）に福岡藩初代藩主・黒田長政が社殿を造営して下座郡総社と定め、元禄15年（1702年）に現在の神門が建築された近世社域を維持する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "9〜10世紀（律令期・筑前国名神大社）",
+        description:
+          "『日本三代実録』（859年）の神階授与を経て『延喜式』神名帳（927年）の名神大社三座に列格し、朝廷の名神祭に預かる筑前国内有数の大社として制度化された。",
+        certaintyTier: "A",
+      },
+      {
+        era: "近世（1601年黒田長政造営・1702年神門建築）",
+        description:
+          "慶長6年（1601年）に福岡藩主・黒田長政により社殿が造営されて下座郡総社と定められ、元禄15年（1702年）に神門が建立。江戸時代には地域共同体による「蜷城の獅子舞」が定着した。",
+        certaintyTier: "A",
+      },
+      {
+        era: "近代〜現代（明治30年県社昇格・無形民俗文化財継承）",
+        description:
+          "明治30年（1897年）に近代社格制度の県社へ昇格し、10月21日の例祭「おくんち」と「蜷城の獅子舞」（福岡県指定無形民俗文化財）が現在へ継承されている。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "筑後川中流域の朝倉平野（林田・蜷城地区）の平野水利要衝に開けた鎮守の森と近世神門・社殿景観。",
+      features: [
+        "元禄15年（1702年）建築の神門",
+        "筑後川中流域の鎮守の森と例祭「おくんち」神事空間",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["朝倉・下座郡在地氏族", "福岡藩黒田氏（黒田長政）"],
+      routeAndPoliticalContext:
+        "筑後川水運と秋月街道・大宰府〜日田方面内陸路が交わる朝倉平野の治水・交通要衝。",
+      certaintyTier: "A",
+    },
+    formationAnalysis: {
+      ritualPracticeOrigin:
+        "10月21日例祭「おくんち」および江戸時代から継承される福岡県指定無形民俗文化財「蜷城の獅子舞」（典拠：『福岡県神社誌』・朝倉市文化財記録）。",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
 ];
+
 
 
