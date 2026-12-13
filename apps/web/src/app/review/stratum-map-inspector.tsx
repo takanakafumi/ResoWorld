@@ -8,6 +8,7 @@ import { resolveCrossTopicPortals } from "@/domain/lens-packs/cross-topic-portal
 import { resolveSpotArtifactOverlays, type ArtifactOverlayId } from "@/domain/archaeology/artifact-overlay-types";
 import {
   formatStratumDepthSummary,
+  isTierCReferenceGrounding,
   type SpotStratumMembership,
   type StratumResolutionContext,
 } from "@/domain/review/stratum-types";
@@ -84,6 +85,9 @@ export function StratumMapInspector({
     [selectedSpot],
   );
   const layerCount = membership?.strataCount ?? 0;
+  const hasTierCReference = Boolean(
+    membership?.details?.some((d) => !d.matched && isTierCReferenceGrounding(d.groundingTier)),
+  );
 
   return (
     <aside
@@ -156,9 +160,9 @@ export function StratumMapInspector({
         </div>
 
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
-          {layerCount > 0 ? (
+          {layerCount > 0 || hasTierCReference ? (
             <span className={stratumStyles.stratumMultiBadge}>
-              {formatStratumDepthSummary(layerCount, selectedSpot.claimIds?.length)}
+              {formatStratumDepthSummary(layerCount, selectedSpot.claimIds?.length, hasTierCReference)}
             </span>
           ) : null}
           {membership?.details ? (

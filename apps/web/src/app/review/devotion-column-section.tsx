@@ -7,6 +7,7 @@ import {
   type SpotDevotionLayerDetail,
   type SpotDevotionMembership,
 } from "@/domain/review/devotion-types";
+import { resolveSiteCategory } from "@/domain/ontology/site-category";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
 import localStyles from "./devotion-column-section.module.css";
 
@@ -56,10 +57,16 @@ export const DevotionColumnSection = memo(function DevotionColumnSection({
   membership: SpotDevotionMembership;
   compact?: boolean;
 }) {
+  const siteCategory = resolveSiteCategory(spot);
+  const isSanctuaryCategory = siteCategory === "shrine" || siteCategory === "temple";
   const summaryLabel = formatDevotionDepthSummary(membership.devotionCount, {
     isModernConceptionSignature: membership.isModernConceptionSignature,
     eligible: membership.eligible,
+    siteCategory,
   });
+  const zeroDevotionNote = isSanctuaryCategory
+    ? "現役の社寺ですが、現在の記録は訪問メモ・祭神名中心のため、固有の祈り相（P1〜P5）の根拠が未採取です。"
+    : "古墳・史跡・自然景勝等のため、固有の祈り相（P1〜P5）の痕跡は現在確認されていません。";
 
   // 垂直柱状図の慣例に従い P5（物語）〜 P1（自然依代）の昇降順で表示
   const orderedDetails = [...membership.details].sort((a, b) => b.layer.order - a.layer.order);
@@ -104,6 +111,13 @@ export const DevotionColumnSection = memo(function DevotionColumnSection({
         </div>
       ) : null}
 
+      {membership.eligible &&
+      membership.devotionCount === 0 &&
+      !membership.isModernConceptionSignature &&
+      visibleDetails.length > 0 ? (
+        <p className={localStyles.devotionUnmatchedNote}>{zeroDevotionNote}</p>
+      ) : null}
+
       {!membership.eligible ? (
         <p className={localStyles.devotionUnmatchedNote}>
           展示施設・交通インフラ・広域地域のため、祈り層の判定対象外です。
@@ -138,9 +152,7 @@ export const DevotionColumnSection = memo(function DevotionColumnSection({
           ))}
         </div>
       ) : !membership.isModernConceptionSignature ? (
-        <p className={localStyles.devotionUnmatchedNote}>
-          現在の記録では固有の祈り相（P1〜P5）の証拠は未登録です。
-        </p>
+        <p className={localStyles.devotionUnmatchedNote}>{zeroDevotionNote}</p>
       ) : null}
 
       {compact && membership.eligible && unmatchedCount > 0 && visibleDetails.length > 0 ? (

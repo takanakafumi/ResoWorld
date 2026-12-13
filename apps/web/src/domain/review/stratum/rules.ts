@@ -51,7 +51,7 @@ export function isCalendarTimeWithinStratumBounds(
 
 /**
  * ADR-0030 基準2: 広域まとめ・複数地点横断 Claim 判定。
- * 1. `claimKind` を問わず 6地点以上を横断する広域総括 Claim は、代表主語への誤波及を含め常に隔離する。
+ * 1. `claimKind` を問わず 4地点以上を横断する広域総括・対比 Claim は、代表主語への他地点語彙逆流を含め常に隔離する。
  * 2. 3地点以上（または synthesis かつ 2地点以上）を横断し、主語（Place）が評価対象スポットと異なる場合 true。
  */
 export function isUmbrellaCrossSpotClaimForSpot(
@@ -59,7 +59,7 @@ export function isUmbrellaCrossSpotClaimForSpot(
   spot: Pick<ReviewAtlasSpot, "id" | "name">,
 ): boolean {
   const placeCount = claim.places?.length ?? 0;
-  if (placeCount >= 6) return true;
+  if (placeCount >= 4) return true;
   const isCrossSpotScope =
     placeCount >= 3 || (claim.claimKind === "synthesis" && placeCount >= 2);
   if (!isCrossSpotScope) return false;
@@ -259,7 +259,7 @@ export function classifyAnimismGroundingTier(
 export const L2_ARCHAEOLOGICAL_PATTERNS: readonly RegExp[] = [
   /古墳|前方後円墳|前方後方墳|竪穴式石室|横穴式石室|首長墓|王墓|墳丘墓/,
   /古代山城|怡土城|水城|大野城|基肄城|神籠石/,
-  /銅鏡|内行花文鏡|三角縁神獣鏡|副葬品|金印|大型高床式倉庫|大型倉庫群|那津官家|奈良三彩|皇朝十二銭|墨書土器/,
+  /銅鏡|内行花文鏡|三角縁神獣鏡|副葬品|金印|大型高床式倉庫|大型倉庫群|那津官家|大宰府客館|鴻臚館|奈良三彩|皇朝十二銭|墨書土器/,
 ];
 
 /**
@@ -364,8 +364,9 @@ export const STRATUM_EVIDENCE_RULES: Record<
     claimEvidencePatterns: [
       /延喜式神名帳|式内社|名神大社|式内大社/,
       /一宮/,
-      /六国史|日本三代実録|続日本紀|日本後紀|続日本後紀|文徳実録/,
+      /六国史|日本三代実録|続日本紀|日本後紀|続日本後紀|文徳実録|日本紀略/,
       /伊勢幣使/,
+      /大宰府(?:客館|政庁|条坊)|鴻臚館|府の南館/,
     ],
     knownSpotTokens: ["厳島神社", "博多住吉神社", "住吉大社", "宗像大社", "志賀海神社", "筥崎宮", "宇佐神宮", "大己貴神社", "美奈宜神社", "筑紫神社", "高祖神社", "沼名前神社"],
   },
@@ -390,7 +391,7 @@ export const STRATUM_EVIDENCE_RULES: Record<
       /室町時代|長禄\d+年|中世山城|戦国時代|落城|山城遺構|防衛拠点|(?:^|[^一-龥])山城|高祖城|武家|武士|領主|宮座|惣村|八幡大菩薩|祈祷所|要害/,
       /文永の役|弘安の役|蒙古襲来|元寇|中世戦跡/,
       /経塚/,
-      /鎌倉(?:時代|前期|中期|後期)|南北朝|室町(?:前期|中期|後期|末期)|(?:応永|天文|弘治|永禄|元亀)\d+年|1[2-4]\d{2}年(?:再建|修復|造営|建立)/,
+      /鎌倉(?:時代|前期|中期|後期|末期)|南北朝|室町(?:初期|前期|中期|後期|末期)|(?:応永|文安|長禄|大永|享禄|天文|弘治|永禄|元亀)\d+年|1[2-4]\d{2}年(?:再建|修復|造営|建立)|15[0-6]\d年(?:再建|修復|造営|建立)/,
     ],
     knownSpotTokens: ["大聖院", "弥山", "求聞持", "両子寺", "熊野磨崖仏", "千畳閣", "浄心院", "大寧寺"],
   },
@@ -413,10 +414,10 @@ export const STRATUM_EVIDENCE_RULES: Record<
       /福岡藩|黒田光之|黒田綱政|黒田継高|黒田家|萩藩|毛利|福山城|城下町|近世城郭/,
       /唐津藩|佐賀藩|鍋島(?:藩|氏|家|直茂|勝茂)|久留米藩|有馬藩|柳川藩|秋月藩|小倉藩|福山藩|広島藩|浅野(?:氏|家)|長州藩/,
       /藩主[^。]{0,16}(?:再建|建立|造営|新築|奉納|寄進|庇護|崇敬|修復)/,
-      /神仏分離|近代社格|官幣|国幣|護国神社|招魂|勅祭社/,
+      /神仏分離|近代社格|官幣|国幣|護国神社|招魂|勅祭社|村社列格|村社指定/,
       /(?:大正|昭和)\d*年?.*合祀|合祀され|村社.*合祀|4社.*合祀|神社合祀|合祀/,
       /昭和初期.*復帰|昭和\d+年.*再編|(?:明治|大正|昭和)\d+年.*(?:移転|再編|建立)|公的社名/,
-      /江戸時代.*(?:再建|勧請|創建|再興|築造|遷宮|移転|奉納)|宝永(?:年間|[元\d]+年)|延宝元年|延享\d+年.*移転|慶長/,
+      /江戸時代.*(?:再建|勧請|創建|再興|築造|遷宮|移転|奉納)|宝永(?:年間|[元\d]+年)|延宝元年|延享\d+年.*移転|慶長|福岡県神社誌/,
       /長崎奉行|出島|オランダ商館|唐絵目利|御用指物師|貿易.*資金|日露戦争|戦利兵器|近代(?:都市|公共事業|インフラ|水道)/,
       /幕末|維新|吉田松陰|高杉晋作|木戸孝允|伊藤博文|松下村塾|明倫館|反射炉|造船所|新選組|明治\d*年[^。]{0,12}(?:県社|招魂|創建|再建|建立|移築|合併)/,
       /海運文化|潮待ち港|鍛冶職人|職人信仰|庚申塚|猿田彦大神.*石塔|石祠|農耕大歳神|供養塔建立|(?:19[0-4]\d年|近代).*供養塔/,
@@ -448,7 +449,7 @@ export function isClaimEvidenceExemptOrNegated(
   if (stratumCode === "animism" || stratumCode === "ancient-state" || stratumCode === "syncretism") {
     // 古代・中世地層において、「模倣」「〜と称する」「〜と表示」「演出」「新造」等の観察語脈がある場合
     const isImitationOrModernContext = new RegExp(
-      `(?:模倣|称する|と称し|と表示され|と名付け|演出|新造|後世再構成|集約・配置).*${escaped}|${escaped}.*(?:模倣|称する|と称し|と表示され|と名付け|演出|新造|後世再構成|集約・配置)`,
+      `(?:模倣|称する|と称し|と表示され|と名付け|演出|新造|後世再構成|集約・配置)[^。]{0,24}${escaped}|${escaped}[^。]{0,24}(?:模倣|称する|と称し|と表示され|と名付け|演出|新造|後世再構成|集約・配置)`,
     ).test(statement);
     if (isImitationOrModernContext) {
       return true; // 古代・中世地層としては除外
@@ -474,6 +475,15 @@ export function isClaimEvidenceExemptOrNegated(
       return true;
     }
     if (matchedToken === "神籠石" && /(?:結界|古縁起|借宿伝承)/.test(statement)) {
+      return true;
+    }
+  }
+
+  if (stratumCode === "syncretism") {
+    const isContrastiveExclusion = new RegExp(
+      `${escaped}[^。]{0,12}(?:よりも|とは?一線を画し|ではなく|ではない)`,
+    ).test(statement);
+    if (isContrastiveExclusion) {
       return true;
     }
   }

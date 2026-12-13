@@ -146,4 +146,43 @@ describe("Surface Horizon (4象限・表層動態 / Issue #44)", () => {
       expect(stationRes.exclusionReason).toBe("transit_utility");
     }
   });
+
+  it("resolves visited active sanctuaries lacking field_observation claims while keeping observationClaims strictly field_observation only", () => {
+    const dazaifu = spots.find((s) => s.id === "spot-dazaifu-tenmangu")!;
+    const nata = spots.find((s) => s.id === "spot-nata-shikishiki")!;
+    const fuchikami = spots.find((s) => s.id === "spot-fuchikami-jinja")!;
+    const honboAto = spots.find((s) => s.id === "spot-kora-san-honbo-ato")!;
+
+    const dazaifuSurface = index.bySpotId.get(dazaifu.id);
+    expect(dazaifuSurface?.status).toBe("resolved");
+    if (dazaifuSurface?.status === "resolved") {
+      expect(dazaifuSurface.kind).toBe("tourism_world_heritage");
+      expect(dazaifuSurface.observationClaims.every((c) => c.temporalScope === "field_observation")).toBe(true);
+    }
+
+    for (const activeShrine of [nata, fuchikami]) {
+      const res = index.bySpotId.get(activeShrine.id);
+      expect(res?.status, `${activeShrine.name} must resolve in Surface Horizon`).toBe("resolved");
+      if (res?.status === "resolved") {
+        expect(res.kind).toBe("quiet_living_tradition");
+        expect(res.observationClaims).toEqual([]);
+      }
+    }
+
+    // Ruins with a real field_observation still resolve normally; synthetic unobserved ruin stays excluded
+    expect(index.bySpotId.get(honboAto.id)?.status).toBe("resolved");
+    const syntheticRuin: ReviewAtlasSpot = {
+      id: "spot-synthetic-ruin",
+      name: "テスト廃寺跡",
+      region: "福岡",
+      kind: "寺院跡",
+      siteCategory: "temple",
+      latitude: 33.5,
+      longitude: 130.5,
+      claimIds: [],
+      mapRole: "visited-place",
+    };
+    const ruinRes = resolveSpotSurfaceHorizon(syntheticRuin, { claimsById });
+    expect(ruinRes.status).toBe("excluded");
+  });
 });

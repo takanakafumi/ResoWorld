@@ -131,13 +131,27 @@ export function detectSpotDevotionMembership(
         !isUmbrellaCrossSpotClaimForSpot(c, spot),
     );
 
-  const profileSections: Array<{ statement: string; sourceTitle?: string }> = [];
+  const profileSections: Array<{
+    statement: string;
+    sourceTitle?: string;
+    includeSourceTitleInSearch?: boolean;
+  }> = [];
   if (isPrimary && profile) {
     profileSections.push(
       { statement: profile.archaeologyAndNaturalTarget.statement, sourceTitle: "考古・自然祭祀景観" },
-      { statement: profile.oldestAttestedRecord.statement, sourceTitle: profile.oldestAttestedRecord.sourceTitle },
+      {
+        statement: profile.oldestAttestedRecord.statement,
+        sourceTitle: profile.oldestAttestedRecord.sourceTitle,
+        includeSourceTitleInSearch: true,
+      },
       ...(profile.claimedOrigin.sourceCategory !== "C"
-        ? [{ statement: profile.claimedOrigin.statement, sourceTitle: profile.claimedOrigin.sourceTitle ?? "由緒・社伝" }]
+        ? [
+            {
+              statement: profile.claimedOrigin.statement,
+              sourceTitle: profile.claimedOrigin.sourceTitle ?? "由緒・社伝",
+              includeSourceTitleInSearch: Boolean(profile.claimedOrigin.sourceTitle),
+            },
+          ]
         : []),
       { statement: profile.summary, sourceTitle: "祭祀史要約" },
       ...(profile.reorganizationHistory?.map((h) => ({
@@ -177,9 +191,10 @@ export function detectSpotDevotionMembership(
 
     if (!basis && profileSections.length > 0) {
       for (const sec of profileSections) {
-        const searchCorpus = sec.sourceTitle
-          ? `${sec.statement} ${sec.sourceTitle}`
-          : sec.statement;
+        const searchCorpus =
+          sec.includeSourceTitleInSearch && sec.sourceTitle
+            ? `${sec.statement} ${sec.sourceTitle}`
+            : sec.statement;
         for (const pattern of patterns) {
           const match = searchCorpus.match(pattern);
           if (match && !isDevotionEvidenceExempt(searchCorpus, layer.code, match[0])) {
@@ -196,7 +211,15 @@ export function detectSpotDevotionMembership(
       }
     }
 
-    if (!basis && layer.code === "nature_vessel" && /磐座|島嶼|神体山/.test(spot.kind)) {
+    if (!basis && layer.code === "nature_vessel" && /磐座|島嶼|神体山|海上祭祀/.test(spot.kind)) {
+      basis = {
+        kind: "spot_kind",
+        matchedToken: spot.kind,
+        evidenceQuote: `遺構・施設種別「${spot.kind}」に合致`,
+      };
+    }
+
+    if (!basis && layer.code === "folk_ritual" && /御旅所/.test(spot.kind)) {
       basis = {
         kind: "spot_kind",
         matchedToken: spot.kind,

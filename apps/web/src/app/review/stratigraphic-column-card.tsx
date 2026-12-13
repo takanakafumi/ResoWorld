@@ -17,6 +17,7 @@ import {
   resolveSpotSurfaceHorizon,
   type SurfaceHorizonResolution,
 } from "@/domain/knowledge/surface-horizon";
+import { resolveSiteCategory } from "@/domain/ontology/site-category";
 import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-profiles";
 import styles from "./stratum-shared.module.css";
 import localStyles from "./stratigraphic-column-card.module.css";
@@ -307,15 +308,23 @@ export function StratigraphicColumnCard({
         </div>
       );
     } else {
+      const siteCategory = resolveSiteCategory(spot);
+      const isSanctuaryCategory = siteCategory === "shrine" || siteCategory === "temple";
       bannerNode = (
         <div
           className={styles.nonStratumNoticeBanner}
           data-reason="under-investigation"
           style={{ margin: compact ? "4px 0" : "8px 0" }}
         >
-          <strong>ℹ️ [時代地層の直接物証なし / 判定保留]</strong>
+          <strong>
+            {isSanctuaryCategory
+              ? "⛩️ [現役社寺 / 時代根拠未登録]"
+              : "ℹ️ [時代地層の直接物証なし / 判定保留]"}
+          </strong>
           <p>
-            本地点において直接確認できる古代〜近世の祭祀・生活地層（STRATUM）の物証データが現在登録されていません。
+            {isSanctuaryCategory
+              ? "現在まで祀られ維持されている現役の社寺ですが、古代〜近世の時代特定につながる年代記録・史料がまだ登録されていません。現在の様子は直下の「現在の地表面（Surface Horizon）」で確認できます。"
+              : "本地点において直接確認できる古代〜近世の祭祀・生活地層（STRATUM）の物証データが現在登録されていません。"}
           </p>
         </div>
       );

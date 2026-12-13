@@ -341,10 +341,11 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
         expect(detail.basis?.kind).not.toBe("historical_source");
       }
 
-      // 2. 広島・宮島の大元神社 must not match 宇佐神宮・御許山大元神社
+      // 2. 広島・宮島の大元神社 resolves to its own Miyajima profile and must not match 宇佐神宮・御許山大元神社
       const miyajimaOmoto = dataset.atlas.spots.find((s) => s.id === "spot-import-93854014");
       expect(miyajimaOmoto).toBeDefined();
       const miyajimaOmotoProfile = resolveSpotStratigraphyProfile(miyajimaOmoto!);
+      expect(miyajimaOmotoProfile?.id).toBe("stratigraphy-miyajima-omoto-jinja");
       expect(miyajimaOmotoProfile?.id).not.toBe("stratigraphy-usa-omoto");
 
       // 3. 志賀島・勝馬の沖津宮 must not match 宗像大社・沖ノ島 沖津宮
@@ -638,15 +639,15 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(hirabaruReport.matchedCount).toBeGreaterThanOrEqual(1);
       expect(hirabaruReport.matchedLayers.map((l) => l.code)).toContain("ancient-state");
 
-      // 5. 太宰府天満宮（903年道真薨去・平安創建）: L4中世御霊神仏習合、L5近世近代再編（L3式外非該当、L1飛梅・L2志賀社綿津見は重みC参考）
+      // 5. 太宰府天満宮（903年道真薨去・919年勅命造営）: L3平安（日本紀略）、L4中世御霊神仏習合、L5近世近代再編（L1飛梅・L2志賀社綿津見は重みC参考）
       const dazaifu = dataset.atlas.spots.find((s) => s.id === "spot-dazaifu-tenmangu");
       expect(dazaifu).toBeDefined();
       const dazaifuReport = getSpotStratumDetailReport(dazaifu as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
-      expect(dazaifuReport.matchedCount).toBeGreaterThanOrEqual(2);
+      expect(dazaifuReport.matchedCount).toBeGreaterThanOrEqual(3);
       expect(dazaifuReport.matchedLayers.map((l) => l.code)).toEqual(
-        expect.arrayContaining(["syncretism", "modern-reconstruction"]),
+        expect.arrayContaining(["ritsuryo", "syncretism", "modern-reconstruction"]),
       );
-      expect(dazaifuReport.details.find((d) => d.layer.code === "ritsuryo")?.matched).toBe(false);
+      expect(dazaifuReport.details.find((d) => d.layer.code === "ritsuryo")?.matched).toBe(true);
       expect(dazaifuReport.details.find((d) => d.layer.code === "animism")?.groundingTier).toBe(
         "C_FOLK_NATURE_TRADITION",
       );

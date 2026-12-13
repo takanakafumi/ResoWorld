@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { SiteCategory } from "../../ontology/site-category";
 
 export const DevotionLayerCodeSchema = z.enum([
   "nature_vessel",
@@ -135,7 +136,11 @@ export type SpotDevotionMembership = {
  */
 export function formatDevotionDepthSummary(
   devotionCount: number,
-  options?: { isModernConceptionSignature?: boolean; eligible?: boolean },
+  options?: {
+    isModernConceptionSignature?: boolean;
+    eligible?: boolean;
+    siteCategory?: SiteCategory;
+  },
 ): string {
   if (options?.eligible === false) {
     return "祈り層対象外（施設/地域）";
@@ -144,6 +149,16 @@ export function formatDevotionDepthSummary(
     return "現代構想先行（引用モチーフ）";
   }
   if (devotionCount <= 0) {
+    if (options?.siteCategory === "shrine" || options?.siteCategory === "temple") {
+      return "祭祀相・未調査";
+    }
+    if (
+      options?.siteCategory === "archaeological_site" ||
+      options?.siteCategory === "historic_site" ||
+      options?.siteCategory === "natural_landmark"
+    ) {
+      return "非祭祀遺構・痕跡なし";
+    }
     return "祈り証拠未登録";
   }
   if (devotionCount >= DEVOTION_LAYERS.length) {

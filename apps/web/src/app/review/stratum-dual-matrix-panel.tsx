@@ -77,6 +77,9 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
       <strong>{entry.spot.name}</strong>
       <span className={localStyles.dualCoordBadge} data-quadrant={entry.quadrantId}>
         時{entry.eraCount}·祈{entry.devotionCount}
+        {entry.eraCount <= 2 && (entry.spot.claimIds?.length ?? 0) >= 3
+          ? `·記${entry.spot.claimIds!.length}`
+          : ""}
       </span>
       {entry.devotionMembership.isModernConceptionSignature ? (
         <span className={localStyles.conceptionBadge}>

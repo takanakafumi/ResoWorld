@@ -79,6 +79,16 @@ const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
   },
   {
     layerCode: "folk_ritual",
+    sample: "香椎宮頓宮境内の万葉歌碑",
+    reason: "万葉歌碑のロケーション参照「頓宮」に誤一致する無境界パターンが含まれています",
+  },
+  {
+    layerCode: "folk_ritual",
+    sample: "境内の神楽殿を見学した",
+    reason: "建物名称のみの「神楽殿」に誤一致する無境界の神楽パターンが含まれています",
+  },
+  {
+    layerCode: "folk_ritual",
     sample: "山の神バス停から登山口へ向かう",
     reason: "バス停・地名のみの裸の「山の神」に誤一致する無境界パターンが含まれています",
   },
@@ -91,6 +101,11 @@ const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
     layerCode: "lord_sect",
     sample: "一般的な寺院の本堂を参拝した",
     reason: "一般寺院の裸の「本堂」に誤一致する無境界パターンが含まれています",
+  },
+  {
+    layerCode: "lord_sect",
+    sample: "建武3年の足利尊氏と菊池武敏の合戦",
+    reason: "合戦史跡記述のみの「足利尊氏」に誤一致する無境界パターンが含まれています",
   },
   {
     layerCode: "state_public",
@@ -106,6 +121,11 @@ const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
     layerCode: "narrative_memory",
     sample: "日本書紀に筑紫に大堤を築き水城を築造した",
     reason: "水城の筑紫築堤記事に誤一致する無境界の筑紫パターンが含まれています",
+  },
+  {
+    layerCode: "narrative_memory",
+    sample: "吉田松陰幽囚ノ旧宅を訪問した",
+    reason: "旧宅訪問記のみの「吉田松陰」に誤一致する無境界パターンが含まれています",
   },
 ];
 

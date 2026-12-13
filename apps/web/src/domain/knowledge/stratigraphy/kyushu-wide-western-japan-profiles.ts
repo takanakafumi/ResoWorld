@@ -1193,4 +1193,79 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     historicalNature: "C_LATER_RECONSTITUTION",
     formationModel: "reorganized",
   },
+  {
+    id: "stratigraphy-miyajima-omoto-jinja",
+    primarySpotIds: ["spot-import-93854014"],
+    primarySpotNames: ["宮島 大元神社", "厳島神社 摂社 大元神社"],
+    targetSpotIds: ["spot-import-93854014"],
+    targetRegion: "広島",
+    spotNames: ["宮島 大元神社", "厳島神社 摂社 大元神社"],
+    title: "宮島 大元神社（大元浦） 大永3年国重文本殿と『房顕覚書』百手祭",
+    summary:
+      "厳島神社本殿西方の大元公園・弥山大元ルート登山口に鎮座する厳島神社の摂社。社伝では厳島神社創建以前からの地主神・根源神を祀ると伝えるが、確実な物証・一次文献は大永3年（1523年）に棚守房顕が再建した現本殿（六枚重板葺・国指定重要文化財）および室町期『房顕覚書』に見える毎年1月20日の奉射神事「百手祭」に始まる。",
+    currentDeities: "国常立尊・大山祇神・保食神（厳島神社摂社・大元浦鎮座）",
+    claimedOrigin: {
+      statement:
+        "厳島神社よりも古くからの地主神・根源神を祀ると伝える社伝を持つが、平安期以前の文献・先史考古遺構の直接的連続は未確認であり、後世伝承（重みC）として峻別する。",
+      sourceTitle: "厳島・大元神社社伝",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世社記・現地解説伝承",
+        targetEra: "創建以前（伝承）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "大永3年（1523年）に厳島神社神主・棚守房顕が再建した現存本殿（三間社流造・六枚重板葺・国指定重要文化財）および室町期『房顕覚書』に記された奉射神事「百手祭」が確認される最古の確実な記録・建築遺構である。",
+      sourceTitle: "『房顕覚書』・国指定重要文化財 大元神社本殿解説（1523年）",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "16世紀（大永3年／『房顕覚書』）",
+        targetEra: "室町後期（16世紀）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "大永3年（1523年）再建の現本殿（全国でも珍しい六枚重板葺屋根・国指定重要文化財）が現位置に現存する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "室町後期（大永3年・1523年）",
+        description:
+          "棚守房顕による現本殿（六枚重板葺・国指定重要文化財）の再建および『房顕覚書』に見える奉射神事「百手祭」の確立。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治期〜現代（明治33年・1900年重文指定）",
+        description:
+          "厳島神社摂社としての近代再編を経て、明治33年（1900年）に古社寺保存法による特別保護建造物（現・国指定重要文化財）へ指定され、現在も百手祭が継承されている。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "大元公園奥・弥山大元ルート登山口の森林帯に鎮座する厳島神社摂社。先史考古遺構は未確認であり、古層判定は慎重に保留する。",
+      features: ["国重文本殿（六枚重板葺・1523年）", "大元浦森の祭祀空間"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["棚守氏（棚守房顕）", "佐伯氏（厳島神社祭祀氏族）"],
+      routeAndPoliticalContext:
+        "厳島神社西方・弥山大元登山口の結節点に位置し、海辺の本殿と山頂（御山神社）を繋ぐ摂社。",
+      certaintyTier: "A",
+    },
+    formationAnalysis: {
+      elementsIntroduction:
+        "大永3年（1523年）棚守房顕再建の六枚重板葺本殿（国指定重要文化財）と『房顕覚書』の百手祭。",
+      historicalRelation:
+        "厳島神社創建以前伝承（重みC）と、16世紀以降の確かな建築・神事史料（重みA）を峻別して位置づけ。",
+      ritualPracticeOrigin:
+        "『房顕覚書』以来継承される毎年1月20日の奉射神事「百手祭」（的射・神饌・氏子参加の年頭神事）。",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
 ];

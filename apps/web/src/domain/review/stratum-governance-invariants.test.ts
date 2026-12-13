@@ -376,4 +376,35 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(matchedCodesOf("spot-kuri-sozui-kofun")).toEqual(["ancient-state", "syncretism"]);
     expect(matchedCodesOf("spot-nabatake-matsurokan")).toEqual(["animism"]);
   });
+
+  it("isolates 4+ place umbrella claims including subject reverse bleed and recovers Heian/Medieval/Modern evidence accurately", () => {
+    const claimsById = buildClaimsByIdMap(claims);
+    const reportOf = (spotId: string) => {
+      const spot = spots.find((s) => s.id === spotId);
+      expect(spot, `Expected spot ${spotId}`).toBeDefined();
+      return getSpotStratumDetailReport(spot!, CHRONOLOGICAL_STRATA, { claimsById });
+    };
+    const matchedCodesOf = (spotId: string) => reportOf(spotId).matchedLayers.map((l) => l.code);
+
+    const claimMoji019 = claimsById.get("claim-moji-019");
+    const claimDazaifu024 = claimsById.get("claim-dazaifu-024");
+    expect(claimMoji019).toBeDefined();
+    expect(claimDazaifu024).toBeDefined();
+    expect(isUmbrellaCrossSpotClaimForSpot(claimMoji019!, { id: "spot-awashima-jinja-moji", name: "淡島神社（門司）" })).toBe(true);
+    expect(isUmbrellaCrossSpotClaimForSpot(claimDazaifu024!, { id: "spot-dazaifu-kyakukan", name: "大宰府客館跡" })).toBe(true);
+
+    expect(matchedCodesOf("spot-dazaifu-kyakukan")).toEqual(["ancient-state", "ritsuryo"]);
+    expect(matchedCodesOf("spot-enoki-sha")).toEqual(["ritsuryo", "syncretism"]);
+    expect(matchedCodesOf("spot-dazaifu-tenmangu")).toEqual(["ritsuryo", "syncretism", "modern-reconstruction"]);
+    expect(matchedCodesOf("spot-ojo-jinja-tonokoga")).toEqual(["ancient-state", "syncretism", "modern-reconstruction"]);
+    expect(matchedCodesOf("spot-koseki-oki-no-ido")).toEqual(["modern-reconstruction"]);
+    expect(matchedCodesOf("spot-awashima-jinja-moji")).toEqual(["modern-reconstruction"]);
+
+    const miyajimaOmotoReport = reportOf("spot-import-93854014");
+    expect(miyajimaOmotoReport.matchedLayers.map((l) => l.code)).toEqual([
+      "syncretism",
+      "modern-reconstruction",
+    ]);
+    expect(miyajimaOmotoReport.details.find((d) => d.layer.code === "animism")?.matched).toBe(false);
+  });
 });

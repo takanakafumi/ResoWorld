@@ -47,4 +47,24 @@ describe("DevotionColumnSection (祈り層 P1–P5 UI Section)", () => {
     expect(html).toContain("香椎宮綾杉木片");
     expect(html).toContain('data-devotion-count="0"');
   });
+
+  it("distinguishes uninvestigated active shrines (祭祀相・未調査) from non-devotional archaeological burials (非祭祀遺構・痕跡なし)", () => {
+    const fuchikami = spotById.get("spot-fuchikami-jinja")!;
+    const fuchikamiMem = detectSpotDevotionMembership(fuchikami, { claimsById }, 1);
+    const fuchikamiHtml = renderToStaticMarkup(
+      createElement(DevotionColumnSection, { spot: fuchikami, membership: fuchikamiMem }),
+    );
+    expect(fuchikamiMem.devotionCount).toBe(0);
+    expect(fuchikamiHtml).toContain("祭祀相・未調査");
+    expect(fuchikamiHtml).toContain("固有の祈り相（P1〜P5）の根拠が未採取です");
+
+    const iwatoyama = spotById.get("spot-iwatoyama-kofun")!;
+    const iwatoyamaMem = detectSpotDevotionMembership(iwatoyama, { claimsById }, 1);
+    const iwatoyamaHtml = renderToStaticMarkup(
+      createElement(DevotionColumnSection, { spot: iwatoyama, membership: iwatoyamaMem }),
+    );
+    expect(iwatoyamaMem.devotionCount).toBe(0);
+    expect(iwatoyamaHtml).toContain("非祭祀遺構・痕跡なし");
+    expect(iwatoyamaHtml).toContain("固有の祈り相（P1〜P5）の痕跡は現在確認されていません");
+  });
 });
