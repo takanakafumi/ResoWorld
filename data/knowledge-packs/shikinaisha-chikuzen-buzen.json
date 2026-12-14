@@ -186,6 +186,37 @@
       "description": "宇佐神宮の主祭神"
     },
     {
+      "id": "place-tajima-jinja",
+      "kind": "place",
+      "label": "田島神社",
+      "aliases": [
+        "田島神社",
+        "肥前国松浦郡 田島神社",
+        "田嶋坐神社"
+      ],
+      "description": "肥前国松浦郡座。名神大（肥前国唯一の名神大社）。呼子・加部島に鎮座し、『延喜式』および『日本三代実録』にみえる玄界灘・朝鮮海峡航路の古代国家祭祀拠点。",
+      "coordinates": {
+        "latitude": 33.555833,
+        "longitude": 129.890556
+      },
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "Wikipedia田島神社・GSI逆ジオコード確認 41202 佐賀県唐津市呼子町加部島",
+        "verifiedAt": "2026-12-12"
+      },
+      "primarySpotId": "spot-tajima-jinja-kabeshima"
+    },
+    {
+      "id": "deity-tajima-jinja",
+      "kind": "deity",
+      "label": "田心姫命・市杵島姫命・湍津姫命（田島三女神）",
+      "aliases": [
+        "宗像三女神",
+        "田心姫命・市杵島姫命・湍津姫命"
+      ],
+      "description": "田島神社の主祭神（宗像三女神）"
+    },
+    {
       "id": "place-itsukushima-jinja",
       "kind": "place",
       "label": "厳島神社",
@@ -430,6 +461,26 @@
       "note": "延喜式神名帳記載：豊前国 宇佐神宮（名神大）"
     },
     {
+      "id": "enshrine-tajima-jinja",
+      "subjectId": "deity-tajima-jinja",
+      "predicate": "enshrined_at",
+      "objectId": "place-tajima-jinja",
+      "relationFamily": "enshrinement",
+      "nature": "reviewed-reference",
+      "viewpointIds": [
+        "shikinaisha-maritime-rites"
+      ],
+      "sourceIds": [
+        "engishiki-jimmyocho"
+      ],
+      "historicalTime": null,
+      "sourceTime": null,
+      "evidenceBasis": "unspecified",
+      "confidence": "high",
+      "reviewStatus": "reviewed",
+      "note": "延喜式神名帳記載：肥前国松浦郡 田島神社（名神大・肥前国唯一の名神大社）"
+    },
+    {
       "id": "enshrine-itsukushima-jinja",
       "subjectId": "deity-itsukushima-jinja",
       "predicate": "enshrined_at",
@@ -497,6 +548,7 @@
       "lensType": "relationship",
       "description": "延喜式神名帳に記された名神大社と祭神の関係および古代交通回廊の配置。",
       "rootEntityIds": [
+        "place-tajima-jinja",
         "place-shikaga-jinja",
         "place-munakata-taisha",
         "place-kamado-jinja",
@@ -515,9 +567,10 @@
         {
           "id": "chikuzen-buzen-maritime-network",
           "label": "玄界灘・大宰府圏・周防灘 式内名神大社網",
-          "description": "玄界灘・博多湾の志賀海神社・宗像大社・住吉神社、大宰府東北鬼門の竈門神社と南門の筑紫神社（御笠郡二大名神大社）、筑後国一宮の高良玉垂命神社、周防灘西岸の宇佐神宮を結ぶ北部九州の名神大社配置。",
+          "description": "肥前国唯一の名神大社・田島神社（呼子・加部島）から、玄界灘・博多湾の志賀海神社・宗像大社・住吉神社、大宰府東北鬼門の竈門神社と南門の筑紫神社（御笠郡二大名神大社）、筑後国一宮の高良玉垂命神社、周防灘西岸の宇佐神宮を結ぶ北部九州の名神大社配置。",
           "displayMode": "focus-only",
           "contextEntityIds": [
+            "deity-tajima-jinja",
             "deity-shikaga-jinja",
             "deity-munakata-taisha",
             "deity-sumiyoshi-jinja-chikuzen",
@@ -527,6 +580,7 @@
             "deity-usa-jingu"
           ],
           "placeEntityIds": [
+            "place-tajima-jinja",
             "place-shikaga-jinja",
             "place-munakata-taisha",
             "place-sumiyoshi-jinja-chikuzen",
@@ -537,6 +591,7 @@
           ],
           "pointFocusEntityIds": {},
           "assertionIds": [
+            "enshrine-tajima-jinja",
             "enshrine-shikaga-jinja",
             "enshrine-munakata-taisha",
             "enshrine-sumiyoshi-jinja-chikuzen",
@@ -554,6 +609,10 @@
             "legendLabel": "式内名神大社・海路ネットワーク"
           },
           "explorationQuestions": {
+            "place-tajima-jinja": {
+              "question": "肥前国唯一の名神大社・田島神社（呼子・加部島）は、宗像大社・志賀海神社とともに玄界灘〜朝鮮海峡の律令国家祭祀線をどう形成したか？",
+              "reason": "『延喜式神名帳』肥前国松浦郡の名神大社として宗像三女神を祀り、博多湾以西の松浦航路・遣唐使渡海線の西端を画す要衝であるため。"
+            },
             "place-shikaga-jinja": {
               "question": "志賀海神社（祭神: 綿津見三神）の鎮座地において、玄界灘・周防灘海上守護回廊に関連する地形的特徴や古代祭祀の痕跡をどのように確認できるか？",
               "reason": "筑前国糟屋郡座。名神大。博多湾の入口・志賀島に鎮座する海人族阿曇氏の総本宮。古代海上交通の守護神。であり、玄界灘・周防灘海上守護回廊の空間配置を検証する上で欠かせない結節点であるため。"

@@ -121,6 +121,7 @@ export const hagiBakumatsuPack = LensKnowledgePackSchema.parse({
           id: "hagi-education-geography",
           label: "明倫館から松下村塾へ：幕末の人材形成",
           description: "明倫館と松下村塾を、吉田松陰の教授・主宰と高杉晋作の学びを介する二つの教育拠点として示します。単純な移動経路を示す線ではありません。",
+          displayMode: "focus-only",
           contextEntityIds: ["yoshida-shoin", "takasugi-shinsaku"],
           placeEntityIds: ["meirinkan", "shokasonjuku"],
           assertionIds: ["bakumatsu-001", "bakumatsu-002", "bakumatsu-003", "bakumatsu-004"],

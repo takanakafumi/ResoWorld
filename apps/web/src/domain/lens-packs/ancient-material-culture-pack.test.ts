@@ -182,6 +182,7 @@ describe("Ancient Material Culture Pack (古代物質文化・威信財同盟網
       expect(iron.places.map((p) => p.id)).toEqual([
         "place-gaya-iron",
         "shrine-munakata-taisha",
+        "place-funabaru-kofun",
         "place-dazaifu-tenmangu",
         "place-kyushu-national-museum",
         "place-kurozuka",

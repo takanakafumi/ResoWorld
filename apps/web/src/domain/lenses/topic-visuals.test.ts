@@ -197,7 +197,7 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77
         perspectiveId: "mythology" as const,
         topicId: "jinmu-yamato-conquest-preset",
         lensLabel: "神・系譜",
-        expectedCount: 7,
+        minCount: 7,
         expectedIds: [
           "jinmu-yamato-conquest-preset",
           "hyuga-umiyamasachi-route",
@@ -208,28 +208,32 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77
         perspectiveId: "politics" as const,
         topicId: "matsuroi-kyushu-comparison-preset",
         lensLabel: "政治・社会",
-        expectedCount: 10,
-        expectedIds: ["dazaifu-defense-preset", "matsuroi-kyushu-comparison-preset"],
+        minCount: 11,
+        expectedIds: [
+          "dazaifu-defense-preset",
+          "matsuroi-kyushu-comparison-preset",
+          "nagoya-genkai-castle-network-preset",
+        ],
       },
       {
         perspectiveId: "religion" as const,
         topicId: "usa-rokugo-syncretism-preset",
         lensLabel: "宗教",
-        expectedCount: 9,
+        minCount: 9,
         expectedIds: ["usa-rokugo-syncretism-preset"],
       },
       {
         perspectiveId: "people" as const,
         topicId: "genpei-dannoura-network",
         lensLabel: "人物",
-        expectedCount: 3,
+        minCount: 3,
         expectedIds: ["ancient-chieftains-network", "ishin-figures-network", "genpei-dannoura-network"],
       },
       {
         perspectiveId: "route" as const,
         topicId: "ancient-highways-preset",
         lensLabel: "ルート",
-        expectedCount: 5,
+        minCount: 5,
         expectedIds: ["ancient-highways-preset"],
       },
     ];
@@ -243,7 +247,11 @@ describe("LENS Topic Symbolic Visuals Invariants & UI Integration (Issue #75/#77
           claims: dataset.claims,
           spots: allSpots,
         });
-        expect(topics).toHaveLength(c.expectedCount);
+        const registeredCount = registeredLensTopics.filter(
+          (t) => t.perspectiveId === c.perspectiveId,
+        ).length;
+        expect(topics.length).toBe(registeredCount);
+        expect(topics.length).toBeGreaterThanOrEqual(c.minCount);
         const sidebarHtml = renderToStaticMarkup(
           createElement(LensTopicSidebar, {
             topics,

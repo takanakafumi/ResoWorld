@@ -391,6 +391,17 @@ const TOPIC_VISUALS_BY_ID: Readonly<Record<string, LensTopicVisual>> = {
     sourceKind: "symbolic-ai",
     disclaimer: TOPIC_VISUAL_DISCLAIMER,
   },
+  "nagoya-genkai-castle-network-preset": {
+    topicId: "nagoya-genkai-castle-network-preset",
+    imageUrl: "/maps/topic-visuals/nagoya-genkai-castle-network-preset.webp",
+    bytes: 127392,
+    alt: "朝日の玄界灘海峡と島々を見下ろす名護屋城風の野面積み石垣と、入江奥に広がる近世城下町・外堀・寺町と海城天守の象徴イメージ",
+    caption:
+      "玄界灘の朝鮮海峡を見据える名護屋城・名島城の海峡動員拠点から、慶長初頭の破城・資材転用を経て唐津城（外堀・西寺町・唐津神社）と福岡城（名島引け）へ転換した近世城下町再編網。",
+    eraTag: "戦国末〜江戸初期（1588〜1608年）",
+    sourceKind: "symbolic-ai",
+    disclaimer: TOPIC_VISUAL_DISCLAIMER,
+  },
 };
 
 export function resolveTopicVisual(topicId: string): LensTopicVisual | null {

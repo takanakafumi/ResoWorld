@@ -2,6 +2,7 @@ import { hagiBakumatsuPack } from "../bakumatsu-pack";
 import { earlyModernPortNetworkPack } from "../early-modern-port-network-pack";
 import { fukuokaNakaHiePack } from "../fukuoka-naka-hie-pack";
 import { matsuroiKyushuPack } from "../matsuroi-kyushu-pack";
+import { nagoyaGenkaiCastleNetworkPack } from "../nagoya-genkai-castle-network-pack";
 import {
   ancientDefenseNetworkPack,
   ancientHighwaysNetworkPack,
@@ -243,6 +244,40 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
         archetype: "matrix",
         features: ["structural", "narrative"],
         spatialScale: "national",
+      },
+    ],
+  },
+  // 16c. 豊臣政権・名護屋城と玄界灘城下町再編網（名島城・名護屋城・唐津城・西寺町・福岡城）
+  {
+    pack: nagoyaGenkaiCastleNetworkPack,
+    packCategory: "regional-pack",
+    topics: [
+      {
+        id: "nagoya-genkai-castle-network-preset",
+        presetId: "nagoya-genkai-castle-network-preset",
+        perspectiveId: "politics",
+        label: "豊臣政権・名護屋城と玄界灘城下町再編網",
+        description:
+          "天正末の朝鮮出兵海峡動員拠点（名島城・名護屋城・加部島・波戸岬）から、慶長初頭の破城・資材転用を経て近世城下町（唐津城・西寺町・唐津神社／福岡城）へ転換した構造を辿る",
+        focus: "domain-reform",
+        archetype: "matrix",
+        features: ["narrative", "structural"],
+        spatialScale: "regional",
+        scopeClusters: [
+          {
+            id: "toyotomi-genkai-mobilization",
+            label: "戦国末・朝鮮出兵の玄界灘海峡動員網",
+            description: "名島城（九州補給中継）〜名護屋城本営（130余大名陣屋）・名護屋城博物館・加部島田島神社・波戸岬の海峡動員構造",
+            connectionIds: ["toyotomi-genkai-mobilization-axis"],
+            default: true,
+          },
+          {
+            id: "keicho-castle-town-reorganization",
+            label: "慶長破城・資材転用と近世城下町再編",
+            description: "名護屋城→唐津城（外堀肥後堀・西寺町防衛帯・唐津神社）と名島城→福岡城（名島引け）の双子再編網",
+            connectionIds: ["keicho-castle-town-reorganization-axis"],
+          },
+        ],
       },
     ],
   },

@@ -153,6 +153,16 @@ export const earlyModernPortNetworkPack = LensKnowledgePackSchema.parse({
       coordinates: { latitude: 34.383618, longitude: 133.380942 },
       primarySpotId: "spot-import-ce08302d",
     },
+    {
+      id: "fukuyama-castle",
+      kind: "place",
+      label: "福山城（備後福山藩中枢）",
+      aliases: ["福山城", "福山城跡"],
+      description: "元和5〜8年（1619〜1622年）に初代藩主・水野勝成が西国鎮衛の譜代拠点として築いた近世城郭。瀬戸内海要港・鞆の浦と一体で備後沿岸の海運・藩政を管轄した。",
+      coordinates: { latitude: 34.491428, longitude: 133.361138 },
+      coordinateSource: { provider: "gsi-geocoder", reference: "GSI逆ジオコード確認 34207 広島県福山市 丸之内一丁目", verifiedAt: "2026-12-05" },
+      primarySpotId: "spot-import-cb883a9c",
+    },
 
     // Non-place institutions, concepts & events (Plan A safe: no coordinates / no primarySpotId)
     {
@@ -373,6 +383,21 @@ export const earlyModernPortNetworkPack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "長崎の唐絵目利（石崎融思）や交易積立「五釐金」が、奉行所・出島と都市神社の双方を繋ぐ。",
     },
+    {
+      id: "port-013",
+      subjectId: "fukuyama-castle",
+      predicate: "ruled",
+      objectId: "tomonoura-port",
+      relationFamily: "historical-context",
+      nature: "reviewed-reference",
+      viewpointIds: ["early-modern-maritime-governance"],
+      sourceIds: ["tomonoura-port-archive"],
+      historicalTime: { kind: "calendar", label: "1619〜1873年", startYear: 1619, endYear: 1873, approximate: false },
+      evidenceBasis: "modern-documentation",
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "元和5〜8年（1619〜1622年）水野勝成築城の福山城（西国鎮衛の譜代藩庁）が、瀬戸内潮待ち港・鞆の浦と一体で備後沿岸を管轄した。",
+    },
   ],
   presets: [
     {
@@ -380,7 +405,7 @@ export const earlyModernPortNetworkPack = LensKnowledgePackSchema.parse({
       label: "近世港湾都市の対外管理と都市神社アーカイブ",
       lensType: "relationship",
       description:
-        "平戸〜出島〜奉行所〜鞆の浦の近世対外管理・海港網と、諏訪神社・松森天満宮に刻まれた職人・交易資金・近代公共記憶を対比する。",
+        "平戸〜出島〜奉行所〜鞆の浦・福山城の近世対外管理・海港網と、諏訪神社・松森天満宮に刻まれた職人・交易資金・近代公共記憶を対比する。",
       rootEntityIds: [
         "dejima-nagasaki",
         "nagasaki-museum",
@@ -388,6 +413,7 @@ export const earlyModernPortNetworkPack = LensKnowledgePackSchema.parse({
         "matsumori-tenmangu",
         "tomonoura-port",
         "tomonoura-museum",
+        "fukuyama-castle",
         "hirado-trading-post",
       ],
       relationFamilies: ["historical-context", "association", "influence"],
@@ -396,9 +422,9 @@ export const earlyModernPortNetworkPack = LensKnowledgePackSchema.parse({
       mapConnections: [
         {
           id: "maritime-trade-diplomacy-axis",
-          label: "近世対外管理・港湾交易網（平戸・出島・奉行所・鞆の浦）",
+          label: "近世対外管理・港湾交易網（平戸・出島・奉行所・鞆の浦・福山城）",
           description:
-            "平戸オランダ商館から出島和蘭商館・長崎奉行所、さらに瀬戸内潮待ちの要港・鞆の浦へ広がる近世港湾都市の対外管理と文化交流軸。",
+            "平戸オランダ商館から出島和蘭商館・長崎奉行所、さらに瀬戸内潮待ちの要港・鞆の浦と備後福山藩中枢・福山城へ広がる近世港湾都市の対外管理と文化交流軸。",
           displayMode: "focus-only",
           epistemicRole: "evidence_cluster",
           contextEntityIds: ["tokugawa-maritime-control", "rangaku-knowledge-network", "kakure-kirishitan-memory"],
@@ -408,6 +434,7 @@ export const earlyModernPortNetworkPack = LensKnowledgePackSchema.parse({
             "nagasaki-museum",
             "tomonoura-port",
             "tomonoura-museum",
+            "fukuyama-castle",
           ],
           pointFocusEntityIds: {
             "hirado-trading-post": "hirado-trading-post",
@@ -415,8 +442,9 @@ export const earlyModernPortNetworkPack = LensKnowledgePackSchema.parse({
             "nagasaki-museum": "nagasaki-museum",
             "tomonoura-port": "tomonoura-port",
             "tomonoura-museum": "tomonoura-museum",
+            "fukuyama-castle": "fukuyama-castle",
           },
-          assertionIds: ["port-001", "port-002", "port-003", "port-004", "port-005", "port-006", "port-007"],
+          assertionIds: ["port-001", "port-002", "port-003", "port-004", "port-005", "port-006", "port-007", "port-013"],
           appearance: { color: "#38bdf8", dashArray: [6, 4], legendLabel: "近世対外交易・海港網" },
           explorationQuestions: {
             "hirado-trading-post": {

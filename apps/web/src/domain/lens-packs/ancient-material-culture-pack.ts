@@ -92,6 +92,14 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       note: "4世紀末全長約77m前方後円墳・最古段階竪穴系横口式石室2基・縄掛突起付長持形石棺・仿製三角縁神獣鏡4面（岐阜・滋賀・大阪・福岡同笵鏡）および碧玉製石釧11点。",
       reviewStatus: "reviewed",
     },
+    {
+      id: "koga-funabaru-kofun-report",
+      kind: "modern-reference",
+      title: "古賀市教育委員会『国指定史跡 船原古墳発掘調査報告（土坑一括埋納遺構）』",
+      publisher: "古賀市教育委員会・文化庁",
+      note: "6世紀末〜7世紀初頭の前方後円墳および土坑一括埋納遺構から出土した朝鮮半島系玉虫羽装飾金銅製馬具・鉄製武具・ガラス製品群。",
+      reviewStatus: "reviewed",
+    },
   ],
   viewpoints: [
     {
@@ -291,6 +299,36 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
         verifiedAt: "2026-12-13",
       },
       primarySpotId: "spot-taniguchi-kofun",
+    },
+    {
+      id: "place-kuri-sozui-kofun",
+      kind: "place",
+      label: "久里双水古墳",
+      aliases: ["久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）", "久里双水古墳"],
+      description:
+        "佐賀県唐津市双水。3世紀末〜4世紀前半築造（全長約108.5m・佐賀県最古級大型前方後円墳・竪穴式石室）。後漢代盤龍鏡を副葬した出現期松浦川流域首長墓であり、4世紀末・仿製三角縁神獣鏡4面の谷口古墳へ至る前段階を示す。",
+      coordinates: { latitude: 33.396425, longitude: 129.986117 },
+      coordinateSource: {
+        provider: "heritage-db",
+        reference: "佐賀県史跡 久里双水古墳（唐津市双水・既存アトラス登録座標）",
+        verifiedAt: "2026-12-13",
+      },
+      primarySpotId: "spot-kuri-sozui-kofun",
+    },
+    {
+      id: "place-funabaru-kofun",
+      kind: "place",
+      label: "国史跡 船原古墳",
+      aliases: ["船原古墳", "古賀市船原古墳"],
+      description:
+        "福岡県古賀市谷山。6世紀末〜7世紀初頭の前方後円墳と土坑一括埋納遺構。玉虫羽装飾金銅製馬具・朝鮮半島（伽耶・百済）系鉄製武具・ガラス製品等が出土し、玄界灘沿岸首長層への半島金属・威信財流入を実証する。",
+      coordinates: { latitude: 33.7147, longitude: 130.5025 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "GSI逆ジオコード確認 40223 福岡県古賀市 谷山",
+        verifiedAt: "2026-12-05",
+      },
+      primarySpotId: "spot-funabaru-kofun",
     },
 
     // 4. 物質文化・威信財・概念 (Concept / Artifact)
@@ -660,6 +698,32 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "唐津市浜玉町・谷口古墳（4世紀末・最古段階竪穴系横口式石室2基・長持形石棺）の東西石室から計4面の仿製三角縁神獣鏡（岐阜・滋賀・大阪・福岡同笵鏡）と九州最多の碧玉製石釧11点が出土し、玄界灘首長層と畿内広域同盟網の接続を示す（被葬者氏族の直接特定は保留）。",
     },
+    {
+      id: "mat-kuri-sozui-001",
+      subjectId: "place-kuri-sozui-kofun",
+      predicate: "contrasted_with",
+      objectId: "place-taniguchi-kofun",
+      relationFamily: "association",
+      nature: "reviewed-reference",
+      viewpointIds: ["dohan-alliance-theory"],
+      sourceIds: ["taniguchi-kofun-karatsu-record"],
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "松浦川流域の出現期大型前方後円墳・久里双水古墳（3世紀末〜4世紀前半・全長108.5m・後漢代盤龍鏡）から、玉島川流域の谷口古墳（4世紀末・仿製三角縁神獣鏡4面）への葬制・威信財変遷を対比する。",
+    },
+    {
+      id: "mat-funabaru-001",
+      subjectId: "place-gaya-iron",
+      predicate: "distributed_to",
+      objectId: "place-funabaru-kofun",
+      relationFamily: "association",
+      nature: "reviewed-reference",
+      viewpointIds: ["resource-circulation-network"],
+      sourceIds: ["koga-funabaru-kofun-report"],
+      confidence: "high",
+      reviewStatus: "reviewed",
+      note: "古賀市・国史跡船原古墳（6世紀末〜7世紀初頭）の土坑一括埋納遺構から出土した朝鮮半島系金銅製玉虫装飾馬具・鉄製武具群は、伽耶・百済〜玄界灘沿岸首長層への金属・威信財供給網の到達点を実証する。",
+    },
 
     // --- 3. 4品目個別サプライチェーン詳細アサーション ---
     // ヒスイ
@@ -799,6 +863,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
         "place-ishizukayama",
         "place-gionyama-kofun",
         "place-hirabaru",
+        "place-kuri-sozui-kofun",
         "place-taniguchi-kofun",
         "place-kyushu-national-museum",
       ],
@@ -811,7 +876,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
           id: "sankakubuchi-alliance-corridor",
           label: "同笵鏡が結ぶ初期ヤマト王権・地域首長回廊",
           description:
-            "大和の黒塚古墳から南山城の椿井大塚山、吉備の備前車塚、豊前の石塚山、筑後川の祇園山、松浦玄界灘の谷口古墳へ至る、同笵鏡下賜・分有による政治的同盟の空間回廊。",
+            "大和の黒塚古墳から南山城の椿井大塚山、吉備の備前車塚、豊前の石塚山、筑後川の祇園山、松浦玄界灘の久里双水古墳・谷口古墳へ至る、同笵鏡下賜・分有と出現期首長墓変遷の空間回廊。",
           displayMode: "points",
           epistemicRole: "alliance_mesh",
           anchorEntityId: "place-kurozuka",
@@ -830,6 +895,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
             "place-gionyama-kofun",
             "place-hashihaka",
             "place-hirabaru",
+            "place-kuri-sozui-kofun",
             "place-taniguchi-kofun",
             "place-kyushu-national-museum",
           ],
@@ -848,11 +914,16 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
             "mat-dazaifu-001",
             "mat-gionyama-001",
             "mat-taniguchi-001",
+            "mat-kuri-sozui-001",
           ],
           explorationQuestions: {
             "place-gionyama-kofun": {
               question: "久留米祇園山古墳における三角縁神獣鏡出土は、畿内主導の配布論に対し、筑後川流域首長の主体的なアライアンス参画をどのように物語っているか？",
               reason: "豊前・石塚山古墳と並び九州における同笵鏡分有の重要拠点であり、玄界灘側とは異なる筑後自立首長の威信財受容を解明するため。",
+            },
+            "place-kuri-sozui-kofun": {
+              question: "唐津最古級・全長108.5mの久里双水古墳（3世紀末〜4世紀前半・後漢代盤龍鏡）から4世紀末の谷口古墳（仿製三角縁神獣鏡4面）への移行は、松浦首長層の王権接続をどう示すか？",
+              reason: "松浦川流域の出現期大型前方後円墳であり、三角縁神獣鏡受容前後の葬制・威信財変化を谷口古墳と並べて比較検証できるため。",
             },
             "place-taniguchi-kofun": {
               question: "唐津浜玉・谷口古墳（4世紀末）における仿製三角縁神獣鏡4面の同笵関係（岐阜・滋賀・大阪・福岡）と最古段階横口式石室・長持形石棺・碧玉製石釧11点は、唐津平野の首長墓変遷で何を意味するか？",
@@ -892,6 +963,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
         "place-wakasugiyama",
         "place-kasenyama-jasper",
         "place-gaya-iron",
+        "place-funabaru-kofun",
         "polity-munakata",
         "polity-azumi",
         "place-dazaifu-tenmangu",
@@ -972,12 +1044,12 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
             },
           },
         },
-        // 3. 伽耶鉄資源サプライチェーン（朝鮮半島伽耶 ➔ 玄界灘・太宰府 ➔ ヤマト王権）
+        // 3. 伽耶鉄資源サプライチェーン（朝鮮半島伽耶 ➔ 玄界灘・船原古墳・太宰府 ➔ ヤマト王権）
         {
           id: "prehistoric-supply-chain-iron",
           label: "朝鮮半島伽耶・玄界灘海人族鉄資源サプライチェーン",
           description:
-            "朝鮮半島弁韓・伽耶鉄産地から宗像海人族の玄界灘海路、太宰府・九州国立博物館を経てヤマト王権へ至る板状鉄塊（鉄鋌）の流通回廊。",
+            "朝鮮半島弁韓・伽耶鉄産地から宗像海人族の玄界灘海路、金銅製玉虫装飾馬具・半島系鉄製武具の船原古墳、太宰府・九州国立博物館を経てヤマト王権へ至る鉄資源・半島威信財の流通回廊。",
           displayMode: "line",
           epistemicRole: "supply_chain",
           anchorEntityId: "place-kurozuka",
@@ -989,6 +1061,7 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
           placeEntityIds: [
             "place-gaya-iron",
             "shrine-munakata-taisha",
+            "place-funabaru-kofun",
             "place-dazaifu-tenmangu",
             "place-kyushu-national-museum",
             "place-kurozuka",
@@ -1002,8 +1075,13 @@ export const ancientMaterialCulturePack = LensKnowledgePackSchema.parse({
             "mat-iron-003",
             "mat-iron-004",
             "mat-iron-005",
+            "mat-funabaru-001",
           ],
           explorationQuestions: {
+            "place-funabaru-kofun": {
+              question: "古賀市・国史跡船原古墳（6世紀末〜7世紀初頭）の土坑に一括埋納された玉虫装飾金銅製馬具や半島系鉄製武具は、玄界灘首長層の対外交渉力をどう物語るか？",
+              reason: "宗像と博多湾の中間丘陵で朝鮮半島系最先端金属工芸がまとまって確認された希少な実地証拠であり、半島鉄・威信財流入の到達点を体感できるため。",
+            },
             "place-dazaifu-tenmangu": {
               question: "内陸の太宰府天満宮境内に、玄界灘の海神（志賀社）が最古社殿として鎮座しているのはなぜか？",
               reason: "大宰府が対外外交・国防の中枢であると同時に、阿曇海人族の航海・鉱物輸送ルートと深く結びついていた歴史の地層を証言するため。",
