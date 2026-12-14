@@ -1230,12 +1230,10 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
     primarySpotNames: ["太宰府天満宮"],
     targetSpotIds: [
       "spot-dazaifu-tenmangu",
-      "spot-dazaifu-shiga-sha",
     ],
     targetRegion: "太宰府",
     spotNames: [
       "太宰府天満宮",
-      "太宰府天満宮 志賀社",
     ],
     title: "太宰府天満宮・志賀社・天開稲荷 祭祀景観の層構造",
     summary:

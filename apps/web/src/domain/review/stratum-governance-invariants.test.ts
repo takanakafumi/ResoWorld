@@ -351,7 +351,7 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     expect(matchedCodesOf("spot-sumiyoshi-shiga-sha")).not.toContain("ritsuryo");
     expect(matchedCodesOf("spot-takasugi-grave")).toEqual(["modern-reconstruction"]);
     expect(matchedCodesOf("spot-kin-in-park")).toEqual(["ancient-state"]);
-    expect(matchedCodesOf("spot-mishima-shrine")).toEqual(["animism"]);
+    expect(matchedCodesOf("spot-mishima-shrine")).toEqual(["animism", "modern-reconstruction"]);
     expect(
       getSpotStratumDetailReport(spots.find((s) => s.id === "spot-mishima-shrine")!, CHRONOLOGICAL_STRATA, { claimsById })
         .details.find((d) => d.layer.code === "animism")?.groundingTier,
@@ -452,6 +452,37 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
       const rep = reportOf(unattestedId);
       expect(rep.matchedCount, `${unattestedId} must remain honestly E=0 (時?)`).toBe(0);
       expect(rep.hasTierCReference).toBe(true);
+    }
+  });
+
+  it("enforces Issue #78 Wave 1: independent Layer-2 profiles for 12 okumiya/important-cultural-property/major shrines without cross-era false positives", () => {
+    const claimsById = buildClaimsByIdMap(claims);
+    const matchedCodesOf = (spotId: string) => {
+      const spot = spots.find((s) => s.id === spotId);
+      expect(spot, `Expected spot ${spotId}`).toBeDefined();
+      return getSpotStratumDetailReport(spot!, CHRONOLOGICAL_STRATA, { claimsById }).matchedLayers.map((l) => l.code);
+    };
+
+    // 4 former sharedRef sanctuaries now resolve independently
+    const independentChecks: ReadonlyArray<readonly [string, string, readonly string[]]> = [
+      ["spot-import-ce8f62f9", "stratigraphy-miyajima-miyama-jinja", ["animism", "syncretism", "modern-reconstruction"]],
+      ["spot-dazaifu-shiga-sha", "stratigraphy-dazaifu-shiga-sha", ["syncretism", "modern-reconstruction"]],
+      ["omoto-jinja", "stratigraphy-usa-omoto-jinja", ["animism", "syncretism", "modern-reconstruction"]],
+      ["kumano-magaibutsu", "stratigraphy-kumano-magaibutsu", ["syncretism", "modern-reconstruction"]],
+      ["spot-kashii-furumiya-shrine", "stratigraphy-kashii-furumiya-shrine", ["ancient-state", "modern-reconstruction"]],
+      ["spot-nata-shikishiki", "stratigraphy-nata-shikishiki-jinja", ["modern-reconstruction"]],
+      ["spot-entity-0c392070234e783c7103", "stratigraphy-sazareishi-jinja", ["animism", "modern-reconstruction"]],
+      ["spot-entity-a53cfb5c6869c4a342d4", "stratigraphy-kasuga-kumano-jinja", ["animism", "syncretism", "modern-reconstruction"]],
+      ["spot-mishima-shrine", "stratigraphy-mishima-shrine", ["animism", "modern-reconstruction"]],
+      ["spot-kashii-tongu", "stratigraphy-kashii-tongu", ["ancient-state", "modern-reconstruction"]],
+      ["spot-kashii-makioto-shrine", "stratigraphy-kashii-makioto-shrine", ["syncretism", "modern-reconstruction"]],
+      ["spot-sumiyoshi-shiga-sha", "stratigraphy-hakata-sumiyoshi-shiga-sha", ["ancient-state", "modern-reconstruction"]],
+    ];
+
+    for (const [spotId, expectedProfileId, expectedCodes] of independentChecks) {
+      const spot = spots.find((s) => s.id === spotId)!;
+      expect(resolveSpotStratigraphyProfile(spot)?.id, `${spotId} profile id`).toBe(expectedProfileId);
+      expect(matchedCodesOf(spotId), `${spotId} strata`).toEqual([...expectedCodes]);
     }
   });
 });

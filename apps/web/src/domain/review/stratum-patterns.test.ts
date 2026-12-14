@@ -103,16 +103,17 @@ describe("stratum pattern projection (static materialization)", () => {
     const complexOf = (profileId: string) =>
       projection.complexes.find((complex) => complex.profileId === profileId);
 
-    const usa = complexOf("stratigraphy-usa-omoto");
-    expect(usa).toBeDefined();
-    const usaDepth = new Map(usa!.members.map((m) => [m.spot.id, m.membership.strataCount]));
-    const usaJinguDepth = usaDepth.get("usa-jingu") ?? 0;
-    const omotoDepth = usaDepth.get("omoto-jinja") ?? 0;
-    expect(usaJinguDepth).toBeGreaterThanOrEqual(SANCTUARY_COMPLEX_MIN_ANCHOR_DEPTH);
-    expect(omotoDepth).toBeGreaterThanOrEqual(1);
-    expect(omotoDepth).toBeLessThan(usaJinguDepth);
+    const itsukushima = complexOf("stratigraphy-itsukushima-misen");
+    expect(itsukushima).toBeDefined();
+    const itsukushimaDepth = new Map(
+      itsukushima!.members.map((m) => [m.spot.id, m.membership.strataCount]),
+    );
+    const mainDepth = itsukushimaDepth.get("spot-import-3048de44") ?? 0;
+    const summitDepth = itsukushimaDepth.get("spot-import-ce520293") ?? 0;
+    expect(mainDepth).toBeGreaterThanOrEqual(SANCTUARY_COMPLEX_MIN_ANCHOR_DEPTH);
+    expect(summitDepth).toBeGreaterThanOrEqual(1);
+    expect(summitDepth).toBeLessThan(mainDepth);
 
-    expect(complexOf("stratigraphy-itsukushima-misen")).toBeDefined();
     expect(complexOf("stratigraphy-ino-yamada-saigu")).toBeDefined();
   });
 

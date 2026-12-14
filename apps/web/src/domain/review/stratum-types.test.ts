@@ -493,27 +493,33 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       // 六所宮跡：慶長年間移転・黒田藩（L5）
       assertSatelliteIsolation(rokusho as ReviewAtlasSpot, ["modern-reconstruction"]);
 
-      // --- 2. 宇佐・御許山信仰圏（宇佐神宮 vs 御許山・大元神社） ---
+      // --- 2. 宇佐・御許山信仰圏（宇佐神宮 vs 独立奥宮の御許山・大元神社） ---
       const usa = dataset.atlas.spots.find((s) => s.id === "usa-jingu");
       const omoto = dataset.atlas.spots.find((s) => s.id === "omoto-jinja");
       expect(usa).toBeDefined();
       expect(omoto).toBeDefined();
 
       const usaProfile = resolveSpotStratigraphyProfile(usa!);
+      const omotoProfile = resolveSpotStratigraphyProfile(omoto!);
       expect(usaProfile?.id).toBe("stratigraphy-usa-omoto");
-      expect(resolveSpotStratigraphyProfile(omoto!)?.id).toBe("stratigraphy-usa-omoto");
+      expect(omotoProfile?.id).toBe("stratigraphy-usa-omoto-jinja");
 
       expect(isPrimarySiteForStratigraphy(usa!, usaProfile!)).toBe(true);
-      expect(isPrimarySiteForStratigraphy(omoto!, usaProfile!)).toBe(false);
+      expect(isPrimarySiteForStratigraphy(omoto!, omotoProfile!)).toBe(true);
 
       // 宇佐神宮は全層充足
       const usaReport = getSpotStratumDetailReport(usa as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
       expect(usaReport.details.every((d) => d.matched)).toBe(true);
 
-      // 御許山・大元神社は純粋な山岳祭祀・磐座（L1）
-      assertSatelliteIsolation(omoto as ReviewAtlasSpot, ["animism"]);
+      // 御許山・大元神社は独立奥宮プロファイルにより L1(磐座)・L4(大元六坊/神仏習合)・L5(明治維新)を保持し、本宮のL2/L3は継承しないこと
+      const omotoCodes = getSpotStratumDetailReport(
+        omoto as ReviewAtlasSpot,
+        CHRONOLOGICAL_STRATA,
+        { claimsById },
+      ).matchedLayers.map((l) => l.code);
+      expect(omotoCodes).toEqual(["animism", "syncretism", "modern-reconstruction"]);
 
-      // --- 3. 厳島・弥山聖域群（厳島神社・弥山山頂・御山神社 + 独立主座の大聖院） ---
+      // --- 3. 厳島・弥山聖域群（厳島神社・弥山山頂 + 独立奥宮の御山神社・独立主座の大聖院） ---
       const itsukushima = dataset.atlas.spots.find((s) => s.id === "spot-import-3048de44");
       const misenSummit = dataset.atlas.spots.find((s) => s.id === "spot-import-ce520293");
       const misenShrine = dataset.atlas.spots.find((s) => s.id === "spot-import-ce8f62f9");
@@ -525,13 +531,14 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(daishoin).toBeDefined();
 
       const itsukushimaProfile = resolveSpotStratigraphyProfile(itsukushima!);
+      const misenShrineProfile = resolveSpotStratigraphyProfile(misenShrine!);
       expect(itsukushimaProfile?.id).toBe("stratigraphy-itsukushima-misen");
       expect(resolveSpotStratigraphyProfile(misenSummit!)?.id).toBe("stratigraphy-itsukushima-misen");
-      expect(resolveSpotStratigraphyProfile(misenShrine!)?.id).toBe("stratigraphy-itsukushima-misen");
+      expect(misenShrineProfile?.id).toBe("stratigraphy-miyajima-miyama-jinja");
 
       expect(isPrimarySiteForStratigraphy(itsukushima!, itsukushimaProfile!)).toBe(true);
       expect(isPrimarySiteForStratigraphy(misenSummit!, itsukushimaProfile!)).toBe(false);
-      expect(isPrimarySiteForStratigraphy(misenShrine!, itsukushimaProfile!)).toBe(false);
+      expect(isPrimarySiteForStratigraphy(misenShrine!, misenShrineProfile!)).toBe(true);
 
       const daishoinProfile = resolveSpotStratigraphyProfile(daishoin!);
       expect(daishoinProfile?.id).toBe("stratigraphy-miyajima-daishoin");
@@ -548,8 +555,13 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
 
       // 弥山山頂：自然山岳（L1）＋ 空海・修験霊場（L4）
       assertSatelliteIsolation(misenSummit as ReviewAtlasSpot, ["animism", "syncretism"]);
-      // 御山神社：磐座（L1）＋ 宗像三女神（L2重みC参考）
-      assertSatelliteIsolation(misenShrine as ReviewAtlasSpot, ["animism"]);
+      // 御山神社：独立奥宮プロファイルにより L1(巨岩磐座)・L4(旧三鬼堂神仏習合)・L5(明治神仏分離)を保持し、本宮のL3は継承しないこと
+      const misenShrineCodes = getSpotStratumDetailReport(
+        misenShrine as ReviewAtlasSpot,
+        CHRONOLOGICAL_STRATA,
+        { claimsById },
+      ).matchedLayers.map((l) => l.code);
+      expect(misenShrineCodes).toEqual(["animism", "syncretism", "modern-reconstruction"]);
 
       // 大聖院：独立7項目プロファイルにより L4（神仏習合・別当寺）＋ L5（近代再編）のみを保持し、L1/L2/L3 へ漏洩しないこと
       const daishoinCodes = getSpotStratumDetailReport(

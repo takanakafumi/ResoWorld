@@ -10,7 +10,6 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     primarySpotNames: ["厳島神社", "嚴島神社"],
     targetSpotIds: [
       "spot-import-3048de44",
-      "spot-import-ce8f62f9",
       "spot-import-ce520293",
     ],
     targetRegion: "広島",
@@ -19,7 +18,6 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
       "嚴島神社",
       "弥山",
       "弥山原始林・磐座群",
-      "御山神社",
     ],
     title: "厳島・弥山 祭祀景観の層構造",
     summary:
@@ -103,14 +101,10 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     id: "stratigraphy-usa-omoto",
     primarySpotIds: ["usa-jingu"],
     primarySpotNames: ["宇佐神宮", "宇佐八幡宮"],
-    targetSpotIds: ["usa-jingu", "omoto-jinja"],
+    targetSpotIds: ["usa-jingu"],
     targetRegion: "宇佐",
     spotNames: [
       "宇佐神宮",
-      "御許山",
-      "御許山・大元神社",
-      "御許山 大元神社",
-      "宇佐神宮 大元神社",
     ],
     title: "宇佐神宮・御許山 祭祀景観の層構造",
     summary:
@@ -350,7 +344,6 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     primarySpotIds: ["futagoji"],
     primarySpotNames: ["両子寺"],
     targetSpotIds: [
-      "kumano-magaibutsu",
       "futagoji",
       "spot-fukiji",
       "spot-makioodo",
@@ -359,7 +352,6 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     spotNames: [
       "両子寺",
       "文殊仙寺",
-      "熊野磨崖仏",
       "富貴寺",
       "真木大堂",
       "国東半島・六郷満山",

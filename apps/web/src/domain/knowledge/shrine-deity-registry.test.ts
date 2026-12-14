@@ -75,15 +75,16 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
       expect(minagi?.ancientBedrockOrLegend).toContain("羽白熊鷲退治");
     });
 
-    it("resolves Base Registry dictionary for non-profile shrines (細石神社, 奈多志式神社) and Deep Stratigraphy for Wajiro Yonsha", () => {
+    it("resolves Deep Stratigraphy profiles for Issue #78 promoted shrines (細石神社, 奈多志式神社, 和白四社神社) and Base Registry for non-profile shrines", () => {
       const sazareishi = resolveSpotDeityContext({
+        id: "spot-entity-0c392070234e783c7103",
         name: "細石神社",
         kind: "神社",
       });
       expect(sazareishi).toBeDefined();
-      expect(sazareishi?.hasStratigraphyProfile).toBe(false);
+      expect(sazareishi?.hasStratigraphyProfile).toBe(true);
+      expect(sazareishi?.stratigraphyProfileId).toBe("stratigraphy-sazareishi-jinja");
       expect(sazareishi?.currentDeities).toContain("磐長姫命");
-      expect(sazareishi?.ancientBedrockOrLegend).toContain("伊都国王墓");
 
       const nata = resolveSpotDeityContext({
         id: "spot-nata-shikishiki",
@@ -91,7 +92,8 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
         kind: "神社",
       });
       expect(nata).toBeDefined();
-      expect(nata?.hasStratigraphyProfile).toBe(false);
+      expect(nata?.hasStratigraphyProfile).toBe(true);
+      expect(nata?.stratigraphyProfileId).toBe("stratigraphy-nata-shikishiki-jinja");
 
       const wajiroYonsha = resolveSpotDeityContext({
         id: "spot-wajiro-yonsha",
@@ -101,6 +103,14 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
       expect(wajiroYonsha).toBeDefined();
       expect(wajiroYonsha?.hasStratigraphyProfile).toBe(true);
       expect(wajiroYonsha?.stratigraphyProfileId).toBe("stratigraphy-wajiro-yonsha-jinja");
+
+      const wada = resolveSpotDeityContext({
+        id: "spot-wada-hachimangu",
+        name: "和田八幡宮（刻線の石）",
+        kind: "神社・神仏習合",
+      });
+      expect(wada).toBeDefined();
+      expect(wada?.hasStratigraphyProfile).toBe(false);
     });
 
 

@@ -6,6 +6,7 @@ import { FUKUOKA_HAKATA_BAY_STRATIGRAPHY_PROFILES } from "./stratigraphy/fukuoka
 import { ITOSHIMA_STRATIGRAPHY_PROFILES } from "./stratigraphy/itoshima-profiles";
 import { KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES } from "./stratigraphy/kyushu-wide-western-japan-profiles";
 import { MUNAKATA_KANMON_CHIKUHO_STRATIGRAPHY_PROFILES } from "./stratigraphy/munakata-kanmon-chikuho-profiles";
+import { WESTERN_JAPAN_OKUMIYA_STRATIGRAPHY_PROFILES } from "./stratigraphy/western-japan-okumiya-profiles";
 
 export {
   REGIONAL_COMPARISON_ENTRIES,
@@ -25,6 +26,7 @@ export const SACRED_SITE_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraphyP
   ...ITOSHIMA_STRATIGRAPHY_PROFILES,
   ...CHIKUGO_HIZEN_STRATIGRAPHY_PROFILES,
   ...KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES,
+  ...WESTERN_JAPAN_OKUMIYA_STRATIGRAPHY_PROFILES,
 ];
 
 function normalizeNameForMatch(value: string): string {

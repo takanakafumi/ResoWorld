@@ -573,4 +573,499 @@ export const FUKUOKA_HAKATA_BAY_STRATIGRAPHY_PROFILES: readonly SacredSiteStrati
     historicalNature: "C_LATER_RECONSTITUTION",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-kashii-furumiya-shrine",
+    primarySpotIds: ["spot-kashii-furumiya-shrine"],
+    primarySpotNames: ["古宮大明神社・訶志比宮址（沙庭斎場・棺掛椎）", "古宮大明神社・訶志比宮址"],
+    targetSpotIds: ["spot-kashii-furumiya-shrine"],
+    targetRegion: "香椎",
+    spotNames: [
+      "古宮大明神社・訶志比宮址（沙庭斎場・棺掛椎）",
+      "古宮大明神社・訶志比宮址",
+      "香椎宮 古宮",
+    ],
+    title: "香椎宮起源の地 古宮（訶志比宮址） 記紀の橿日宮と大正4年本宮合祀の層構造",
+    summary:
+      "香椎宮本殿東方約100mに鎮座する香椎宮起源の地。『古事記』『日本書紀』に仲哀天皇の行宮「訶志比宮（橿日宮）」として記される伝承地であり、棺掛椎の神木伝承と沙庭斎場を伝える。仲哀天皇の神霊は長らく古宮に祀られ、香椎宮奉納獅子楽も本宮・古宮・弁財天の3所で舞われていたが、大正4年（1915年）に本殿へ遷座・合祀された。",
+    currentDeities: "仲哀天皇（大正4年に本殿へ遷座合祀／古宮旧蹟・棺掛椎）",
+    claimedOrigin: {
+      statement:
+        "仲哀天皇が熊襲征伐の行宮（橿日宮）を営み崩御した際、神功皇后が御棺を椎の木に掛けて香椎の地名が生じたと伝える香椎宮起源伝承。",
+      sourceTitle: "香椎宮公式『境内案内（古宮）』・『古事記』『日本書紀』",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "8世紀初頭『古事記』『日本書紀』・近世『筑前国続風土記』",
+        targetEra: "古代（橿日宮伝承）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "『古事記』『日本書紀』に仲哀天皇の「訶志比宮（橿日宮）」が記され、江戸時代の貝原益軒『筑前国続風土記』にも社家伝承の古宮跡として記録される。大正4年（1915年）に摂社古宮から仲哀天皇の神霊が香椎宮本殿へ遷座・合祀された。",
+      sourceTitle: "『古事記』『日本書紀』・『筑前国続風土記』・香椎宮公式・福岡市東区歴史ガイド",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "8世紀『記紀』・江戸期『筑前国続風土記』・大正4年（1915年）遷座合祀",
+        targetEra: "古代伝承〜近世・近代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "現在も香椎宮東方の森に古宮址・石段・神木「棺掛椎」および「仲哀天皇大本営御旧蹟」碑が保存され、香椎宮起源の空間を可視化している。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "古代（8世紀『古事記』『日本書紀』）",
+        description:
+          "仲哀天皇の行宮「訶志比宮（橿日宮）」および神託の沙庭伝承が記紀に記録される。",
+        certaintyTier: "A",
+      },
+      {
+        era: "近世〜大正4年（1915年）",
+        description:
+          "江戸時代の貝原益軒『筑前国続風土記』に古宮伝承が記され、大正4年（1915年）に仲哀天皇の神霊が古宮から本殿へ遷座・合祀された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "香椎宮本殿東方丘陵上の古宮址・棺掛椎（神木）。先史考古遺構は未確認であり、記紀の橿日宮伝承と近世・大正4年合祀再編を確実な層とする。",
+      features: [
+        "仲哀天皇橿日宮址（古宮石壇・記念碑）",
+        "神木「棺掛椎」（香椎地名起源伝承）",
+        "旧香椎宮奉納獅子楽奉納地（本宮・古宮・弁財天）",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["香椎宮社家", "仲哀天皇・神功皇后王権祭祀圏"],
+      routeAndPoliticalContext:
+        "香椎宮本宮（724年伝・728年万葉初見）の起源聖地であり、大正4年の合祀まで仲哀天皇を独立奉斎していた核心区画。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "reorganized",
+  },
+  {
+    id: "stratigraphy-nata-shikishiki-jinja",
+    primarySpotIds: ["spot-nata-shikishiki"],
+    primarySpotNames: ["奈多・志式神社", "志式神社"],
+    targetSpotIds: ["spot-nata-shikishiki"],
+    targetRegion: "奈多",
+    spotNames: ["奈多・志式神社", "志式神社", "奈多志式神社"],
+    title: "奈多・志式神社 早魚神事・農村舞台「志式座」と元禄〜明治の海辺祭祀層",
+    summary:
+      "福岡市東区奈多の松林砂丘上に鎮座する農漁業守護社（旧称・志々岐三郎天神、明治に志式神社へ改称）。元禄16年（1703年）大野貞勝による御供米寄進、天明4年（1784年）の疫病・飢饉退散祈願成就に始まる「万年願」奉納芝居、明治28年（1895年）久山町猪野神社から移築した福岡市指定有形民俗文化財「志式座」、昭和36年福岡県指定無形民俗文化財「早魚（はやま）行事」が継承されている。",
+    currentDeities: "火明神・火酢芹神・豊玉姫神・十城別神・稚武王・葉山姫神（例祭11月19日）",
+    claimedOrigin: {
+      statement:
+        "神功皇后の奈多浜軍議所伝承や千余年前の創立伝承（早魚神事由来）、および志々岐論社としての伝承を持つが、『福岡県神社誌』に「年月を徴すべきものなし」とある通り創建年代は未確定であり、後世伝承（重みC）として峻別する。",
+      sourceTitle: "『福岡県神社誌』［A00-0072］・境内由緒碑",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "正徳5年（1715年）写書・昭和期『福岡県神社誌』",
+        targetEra: "創建年代不詳（重みC）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "『福岡県神社誌』［A00-0072］および福岡市文化財情報によれば、元禄16年（1703年）に大野貞勝が御供米を寄進、天明4年（1784年）に疫病・飢饉退散の礼として奉納芝居「万年願」が始まり、天保年間に福岡藩主（松平美濃守）の盗難除祈祷が行われた。明治5年（1872年）村社列格、明治28年（1895年）に農村舞台「志式座」（福岡市指定有形民俗文化財）を移築、昭和36年（1961年）に秋季大祭の「早魚行事」が福岡県無形民俗文化財に指定された。",
+      sourceTitle: "福岡市教育委員会『福岡市の文化財（志式座・志式神社）』・『福岡県神社誌』［A00-0072］",
+      sourceCategory: "B",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "元禄16年（1703年）〜昭和36年（1961年）公的文化財・神社誌記録",
+        targetEra: "江戸中期〜近代・現代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "奈多浜の松林砂丘に鎮座し、福岡市内唯一の現存農村舞台「志式座」（明治28年移築・市指定有形民俗文化財）、お潮井（奈多浜真砂）の習俗、および11月19日の県指定無形民俗文化財「早魚行事」が現役で継承されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "江戸時代（元禄16年・1703年〜天保年間）",
+        description:
+          "元禄16年に大野貞勝が御供米を寄進。天明4年（1784年）に疫病・飢饉退散の「万年願」奉納芝居が始まり、天保年間には福岡藩主より盗難除祈祷が行われた。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治5年（1872年）〜明治28年（1895年）",
+        description:
+          "明治期に「志式神社」へ改称・村社列格（明治5年）。明治28年に久山町猪野神社境内より常設農村舞台「志式座」を移築し、初老賀祭・夏季大祭（7月19日・20日）で現在も使用。",
+        certaintyTier: "A",
+      },
+      {
+        era: "昭和36年（1961年）",
+        description:
+          "秋季大祭の献魚包丁式「早魚（はやま）行事」が福岡県無形民俗文化財に指定された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "玄界灘に面する奈多砂丘の松林に鎮座し、奈多浜の真砂を用いるお潮井習俗（重みC）を継承。先史考古遺構は未確認であり、18世紀初頭以降の公的・民俗記録を確実な層とする。",
+      features: [
+        "福岡市指定有形民俗文化財「志式座」（明治28年移築・市内唯一現存の農村舞台）",
+        "福岡県指定無形民俗文化財「早魚（はやま）行事」（毎年11月19日）",
+        "奈多浜お潮井（真砂）の清め習俗",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["福岡藩（松平美濃守・大野貞勝）", "和白村大字奈多氏子共同体（約300戸）"],
+      routeAndPoliticalContext:
+        "海の中道・奈多浜の漁業・農業共同体が育んだ海辺の民俗祭祀と農村舞台文化の拠点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-kasuga-kumano-jinja",
+    primarySpotIds: ["spot-entity-a53cfb5c6869c4a342d4"],
+    primarySpotNames: ["熊野神社"],
+    targetSpotIds: ["spot-entity-a53cfb5c6869c4a342d4"],
+    targetRegion: "春日",
+    spotNames: ["熊野神社", "岡本 熊野神社", "須玖岡本 熊野神社"],
+    title: "春日市岡本 熊野神社 須玖岡本遺跡・国重文銅矛鎔笵と宝徳〜近世権現社の層構造",
+    summary:
+      "奴国の中枢・須玖岡本遺跡の丘陵上に鎮座する岡本地区の産神（旧称・熊野権現社、境内仏堂併存）。弥生時代の青銅器鋳造遺物である国指定重要文化財「銅矛鎔笵（銅矛の鋳型）」を所蔵（寛政年間出土・『筑前国続風土記拾遺』記録）し、吉村家古文書には室町中期の宝徳年間（1449〜1451年）祖神奉祀・元和年間（1615〜1623年）本殿建立・正徳2年（1712年）再建が伝わる。",
+    currentDeities: "伊弉諾尊・伊弉冉尊（旧称・熊野権現社／秋祭10月17日）",
+    claimedOrigin: {
+      statement:
+        "正徳2年（1712年）社殿再建時の萬歳棟記録（吉村家古文書）に、宝徳年間（1449〜1451年）に岡本の先人がこの地を選び祖神を奉祀し、元和年間（1615〜1623年）に本殿を建立したと伝える。",
+      sourceTitle: "吉村家古文書（正徳2年萬歳棟記録）・境内由緒碑",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "正徳2年（1712年）棟木記録",
+        targetEra: "室町中期（1449〜1451年）〜江戸初期",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "春日市公式文化財ガイドおよび『筑前国続風土記拾遺』『筑陽記』によれば、須玖岡本遺跡の弥生時代青銅器鋳造を示す「銅矛鎔笵」（寛政年間・1789〜1801年出土、国指定重要文化財・熊野神社所蔵／春日市奴国の丘歴史資料館寄託）が伝世し、中世末〜近世には旧称「熊野権現社」（境内仏堂併存）として岡本・野添・新村の産神とされ、貞享・元禄・宝永・天明・文化年間の奉納物および明治5〜10年『福岡県地理全誌』の「熊野神社」改称が記録される。",
+      sourceTitle: "春日市公式文化財ガイド・『筑陽記』・『筑前国続風土記付録/拾遺』・『福岡県地理全誌』",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "弥生時代遺物（寛政出土）・18〜19世紀筑前地誌・明治『福岡県地理全誌』",
+        targetEra: "弥生時代遺跡立地・室町〜近世権現社・近代改称",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "須玖岡本遺跡の丘陵上に社殿・境内仏堂・注連掛石を維持し、国指定重要文化財「銅矛鎔笵」を神社所蔵文化財（資料館寄託）として伝え、年7回の祭礼（七夕ドンカン祭・秋祭等）を継続している。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "弥生時代（須玖岡本遺跡立地）",
+        description:
+          "奴国中枢の弥生時代墳墓・青銅器鋳造遺跡上に位置し、寛政年間に境内付近から弥生時代の銅矛鎔笵（国指定重要文化財）が出土した。",
+        certaintyTier: "A",
+      },
+      {
+        era: "室町中期（宝徳年間・1449〜1451年）〜近世（旧熊野権現社）",
+        description:
+          "宝徳年間の祖神奉祀伝承と元和年間本殿建立・正徳2年再建（吉村家古文書）を経て、江戸時代には「熊野権現社」（境内仏堂併存）として岡本の産神となった（『筑陽記』『筑前国続風土記付録/拾遺』）。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治期（神仏分離・改称）",
+        description:
+          "明治5〜10年『福岡県地理全誌』において「熊野権現」から「熊野神社」への改称が確認される。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "弥生時代の奴国墳墓・青銅器生産拠点である須玖岡本遺跡の丘陵上に鎮座し、国指定重要文化財の銅矛鎔笵を所蔵する考古・信仰重層地点（弥生祭祀と中近世神社の直接連続は断定せず空間的積層として評価）。",
+      features: [
+        "国指定重要文化財「銅矛鎔笵（銅矛の鋳型）」（熊野神社所蔵・寛政年間出土）",
+        "須玖岡本遺跡丘陵上の鎮座地（弥生墳墓上石伝承）",
+        "境内仏堂を残す旧熊野権現社の空間構成",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["春日市岡本・須玖氏子共同体", "博多天野氏（近世奉祀）"],
+      routeAndPoliticalContext:
+        "奴国中枢の弥生考古層の上に、室町〜近世の熊野権現社・村落産神信仰と明治の社号改称が重なる象徴的地点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-mishima-shrine",
+    primarySpotIds: ["spot-mishima-shrine"],
+    primarySpotNames: ["御島神社（香椎浜海上の鳥居）", "御島神社"],
+    targetSpotIds: ["spot-mishima-shrine"],
+    targetRegion: "香椎浜",
+    spotNames: ["御島神社（香椎浜海上の鳥居）", "御島神社"],
+    title: "香椎浜 御島神社 海上岩礁の孤島祭祀と『八幡本紀』近世記録の層構造",
+    summary:
+      "香椎浜沖合の海上に浮かぶ岩島（御島）に鳥居と小祠を構える香椎宮の境外末社（祭神：綿津見神、例祭は陰暦8月15日）。海上孤島への自然祭祀を基底とし、江戸時代の貝原益軒『八幡本紀』に「岩島にて其の上に御島神社の社あり」と社殿の存在が明記されている。",
+    currentDeities: "綿津見神（香椎宮境外末社・陰暦8月15日例祭）",
+    claimedOrigin: {
+      statement:
+        "『日本書紀』神功皇后紀に記された橿日浦で皇后が髪を海水に滌いだ故事に因む聖地と伝えられる（後世の特定比定は重みCとして峻別）。",
+      sourceTitle: "香椎宮公式『境内案内』・『日本書紀』引用由緒",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世社記（『八幡本紀』）所引の『日本書紀』伝承",
+        targetEra: "神話・伝承（重みC）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "江戸時代の貝原益軒『八幡本紀』に「香椎宮の西、浜男と云ふ所の浜、是即ち橿日浦なり。ここより八、九町ばかり沖に大岩あり。是を御島と云ふ…岩島にて其の上に御島神社の社あり」と記され、近世には海上の岩島上に社祠を置く香椎宮末社として確立していたことが確認できる。",
+      sourceTitle: "貝原益軒『八幡本紀』・香椎宮公式『境内案内』",
+      sourceCategory: "B",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "江戸時代前期（貝原益軒『八幡本紀』）",
+        targetEra: "海上孤島祭祀・江戸時代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "埋立・都市化が進んだ現在も博多湾香椎浜の海上に岩礁・鳥居・小祠が残り、陸側の濱男神社と対を成す海上祭祀拠点として香椎宮が管理・例祭を継続している。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "原初〜古代（海上岩礁立地）",
+        description:
+          "香椎潟沖合の海上孤島・岩礁を海神（綿津見神）の依代とする海上祭祀空間。",
+        certaintyTier: "A",
+      },
+      {
+        era: "江戸時代（貝原益軒『八幡本紀』）",
+        description:
+          "江戸時代の貝原益軒『八幡本紀』に浜男沖八九町の岩島上の「御島神社」として明記され、香椎宮境外末社・海上祭祀点として定着。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "香椎浜沖合に浮かぶ海上の岩島（孤島）そのものを鎮座地とする海上祭祀景観。発掘遺構は未確認だが、物理的孤島祭祀立地（重みA）と近世地誌『八幡本紀』の確実な記録を併せ持つ。",
+      features: [
+        "博多湾香椎浜海上の岩島（孤島）と鳥居・小祠",
+        "陸側遥拝拠点・濱男神社との相互補完関係",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["香椎宮社家", "博多湾海人・綿津見信仰圏"],
+      routeAndPoliticalContext:
+        "志賀海神社・博多住吉神社と連なる博多湾海上祭祀網の一角を成し、香椎宮の海側結節点を担う境外末社。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-kashii-tongu",
+    primarySpotIds: ["spot-kashii-tongu"],
+    primarySpotNames: ["香椎宮 頓宮"],
+    targetSpotIds: ["spot-kashii-tongu"],
+    targetRegion: "香椎",
+    spotNames: ["香椎宮 頓宮", "香椎宮頓宮"],
+    title: "香椎宮 頓宮 勅使道・明治万葉歌碑と隔年神幸式御旅所の層構造",
+    summary:
+      "香椎宮本宮から西へ約1km延びる勅使道の海側起点に位置する御旅所。2年に1度の春季氏子大祭（神幸式・お下り／お上り）で三基の御神輿が一泊する祭祀拠点であり、境内には明治21年（1888年）三条実美筆の香椎潟万葉歌碑が建ち、大正14年（1925年）の勅祭10年毎化に伴う勅使道大改修と大正15年（1926年）の楠165本献木を経て現在の並木参道景観が形成された。",
+    currentDeities: "香椎宮御旅所（隔年春季氏子大祭・御神幸式駐輦地）",
+    claimedOrigin: {
+      statement:
+        "香椎宮の旧海岸線（香椎潟）に面する御旅所として神幸式のお下り・お上りの舞台を担うが、頓宮社殿自体の古代創建年代は未詳。",
+      sourceTitle: "香椎宮公式『境内案内』『神事・行事』・福岡市東区役所解説板",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "香椎宮公式・福岡市東区役所解説板",
+        targetEra: "近世〜近代整備",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "福岡市東区役所解説板および香椎宮公式記録によれば、明治21年（1888年）に三条実美筆の「香椎潟万葉歌碑」（福岡市文化財）が頓宮境内に建立され、大正14年（1925年）の10年毎勅祭開始を機に頓宮〜本宮間の参道が大改修されて「勅使道」と命名、大正15年（1926年）に福岡県各団体により楠165本が献木された。",
+      sourceTitle: "福岡市東区役所『香椎宮参道（勅使道）説明板』・福岡市文化財・香椎宮公式",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "明治21年（1888年）歌碑・大正14〜15年（1925〜1926年）勅使道整備",
+        targetEra: "近代（明治・大正）〜現代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "勅使道の起点に頓宮社殿と香椎潟万葉歌碑を擁し、現在も2年に1度の春季氏子大祭で三基の御神輿行列・踏歌・獅子楽が往復する神幸式の要衝となっている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "明治21年（1888年）",
+        description:
+          "頓宮境内に三条実美筆の「香椎潟万葉歌碑」が建立され、神亀5年（728年）香椎浦詠歌の顕彰拠点となった。",
+        certaintyTier: "A",
+      },
+      {
+        era: "大正14年〜大正15年（1925〜1926年）",
+        description:
+          "大正14年の10年毎勅祭制度化を機に本宮〜頓宮間参道が大改修されて「勅使道」と命名され、大正15年に楠165本の献木祭が行われた。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "昭和初期まで丘麓へ波が打ち寄せた旧香椎潟海岸線上の御旅所。頓宮自体の古代遺構は未確認であり、明治21年歌碑・大正14〜15年勅使道整備と隔年神幸式の近代〜現代層を誠実に評価する。",
+      features: [
+        "香椎宮神幸式御旅所（2年に1度のお下り・お上り神事）",
+        "明治21年（1888年）建立「香椎潟万葉歌碑」",
+        "大正14〜15年整備「勅使道」楠並木起点",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["香椎宮社家・氏子", "勅使参向・福岡県各献木団体"],
+      routeAndPoliticalContext:
+        "旧香椎潟の浜辺と香椎宮本宮を約1kmの直線参道「勅使道」で繋ぐ近代勅祭・神幸式の海側結節点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "reorganized",
+  },
+  {
+    id: "stratigraphy-kashii-makioto-shrine",
+    primarySpotIds: ["spot-kashii-makioto-shrine"],
+    primarySpotNames: ["巻尾神社"],
+    targetSpotIds: ["spot-kashii-makioto-shrine"],
+    targetRegion: "香椎",
+    spotNames: ["巻尾神社", "香椎宮 摂社 巻尾神社"],
+    title: "香椎宮 摂社 巻尾神社 中臣烏賊津大連奉斎と明治11年摂社列格の層構造",
+    summary:
+      "香椎宮本殿東方玉垣外に鎮座する摂社（例祭7月8日）。祭神は仲哀天皇・神功皇后に仕えた中臣烏賊津大連命と伝え、社家の祖先神伝承を保持する。『福岡県神社誌』の香椎宮摂社欄に記載され、明治11年（1878年）に摂社へ列格した。",
+    currentDeities: "中臣烏賊津大連命（香椎宮摂社・例祭7月8日）",
+    claimedOrigin: {
+      statement:
+        "仲哀天皇・神功皇后に仕えて香椎守護を命じられた中臣烏賊津大連命を祀り、宮司家・古代中臣氏の祖先神伝承を伝えるが、独立した古代創建年代の一次史料は未確認であり重みCとして峻別する。",
+      sourceTitle: "香椎宮公式『境内案内（巻尾神社）』・社家伝承",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世〜近代香椎宮由緒",
+        targetEra: "古代伝承（重みC）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "『福岡県神社誌』［A00-0001］香椎宮項および香椎宮公式記録において本殿右側垣外の摂社として記載され、明治11年（1878年）に香椎宮の境内摂社に列格されたことが確認できる。",
+      sourceTitle: "『福岡県神社誌』［A00-0001］・香椎宮公式『境内案内』",
+      sourceCategory: "B",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "明治11年（1878年）摂社列格・昭和期『福岡県神社誌』",
+        targetEra: "近代（明治11年）〜現代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "香椎宮本殿東方玉垣外に鎮座し、武内神社と並ぶ香椎宮の二大境内摂社として毎年7月8日の例祭が維持されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "明治11年（1878年）",
+        description:
+          "近代の香椎宮境内整備に伴い摂社に列格され、本殿東方玉垣外の摂社として『福岡県神社誌』に登載された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "香椎宮本殿東方玉垣外の境内摂社区画。独立した考古遺構は未確認であり、明治11年摂社列格と『福岡県神社誌』登載を確実な時代層とする。",
+      features: ["香椎宮本殿東方玉垣外の摂社社殿", "中臣烏賊津大連・社家祖先神伝承"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["香椎宮社家（木家・中臣氏系伝承）"],
+      routeAndPoliticalContext:
+        "本宮本殿を挟み武内神社（西）と巻尾神社（東）が対置される香椎宮境内の祭祀職掌空間。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-hakata-sumiyoshi-shiga-sha",
+    primarySpotIds: ["spot-sumiyoshi-shiga-sha"],
+    primarySpotNames: ["博多住吉神社 境内 志賀神社", "住吉神社 摂社 志賀神社"],
+    targetSpotIds: ["spot-sumiyoshi-shiga-sha"],
+    targetRegion: "博多",
+    spotNames: ["博多住吉神社 境内 志賀神社", "志賀神社（住吉神社境内）"],
+    title: "博多住吉神社 摂社 志賀神社 綿津見三神並祀と志賀氏奉納文化の層構造",
+    summary:
+      "博多住吉神社本殿左手前に船玉・人丸・菅原社と並んで鎮座する境内摂社（祭神：綿津見三神＝志賀大神、例祭6月1日）。『古事記』禊段で住吉三神と並行誕生した海神・綿津見三神を本宮境内へ並祀する構造を示し、豊後国久住の志賀氏が報恩感謝で奉納建立した「志賀神社福分小判」が知られる。独立した古代創建史料は未確認のため、本宮の古代〜中世通史とは分離して境内摂社としての近世〜現代層を独立評価する。",
+    currentDeities: "綿津見三神（志賀大神）（博多住吉神社境内摂社・例祭6月1日）",
+    claimedOrigin: {
+      statement:
+        "伊邪那岐命の禊で住吉三神と並行誕生した海洋守護神・綿津見三神を祀る境内摂社。摂社単独の創建年代は不詳であり、本宮の古代史料と峻別する。",
+      sourceTitle: "博多住吉神社公式『境内のご案内』",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "博多住吉神社公式境内案内",
+        targetEra: "創建年代不詳（境内摂社）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "博多住吉神社公式記録および『福岡県神社誌』所収の住吉神社境内社構成において、船玉・人丸・菅原社と並ぶ境内摂社「志賀神社」（綿津見三神・例祭6月1日）として維持され、豊後国久住の志賀氏による「志賀神社福分小判」奉納など近世〜現代の開運・海上安全信仰を伝えている。",
+      sourceTitle: "博多住吉神社公式『境内のご案内』・『福岡県神社誌』",
+      sourceCategory: "B",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "近代神社誌・博多住吉神社公式境内案内",
+        targetEra: "近世〜現代（境内摂社）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "博多住吉神社本殿左手前の四社並列区画に鎮座し、志賀神社福分小判の奉納碑とともに毎年6月1日の例祭が行われている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "近世〜現代（博多住吉神社境内摂社体制）",
+        description:
+          "博多住吉神社境内において、船玉・人丸・菅原社と並ぶ摂社として海洋守護・開運信仰を担い、豊後久住の志賀氏による「志賀神社福分小判」奉納など現代まで崇敬が継承されている。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "博多住吉神社本殿左手前の境内摂社区画。独立した考古遺構は未確認であり、本宮の古代〜中世地層をコピーせず境内摂社の近世〜現代層として誠実に位置づける。",
+      features: [
+        "住吉三神と綿津見三神の境内並祀構造",
+        "豊後国久住・志賀氏奉納「志賀神社福分小判」",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["博多住吉神社社家", "豊後国久住・志賀氏（志賀大神氏子）"],
+      routeAndPoliticalContext:
+        "博多湾の二大海洋神格（住吉神・志賀綿津見神）が本宮境内で交差する複合聖域の摂社。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "accumulated",
+  },
 ];

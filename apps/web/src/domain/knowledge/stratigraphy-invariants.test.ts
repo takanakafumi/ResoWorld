@@ -272,32 +272,11 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
           profileId: "stratigraphy-ino-yamada-saigu",
         },
         {
-          name: "御許山・大元神社",
-          primaryName: "宇佐神宮",
-          coreLayers: ["animism"],
-          excludedLayers: ["ritsuryo"],
-          profileId: "stratigraphy-usa-omoto",
-        },
-        {
           name: "弥山山頂",
           primaryName: "厳島神社",
           coreLayers: ["animism", "syncretism"],
           excludedLayers: ["ritsuryo"],
           profileId: "stratigraphy-itsukushima-misen",
-        },
-        {
-          name: "御山神社",
-          primaryName: "厳島神社",
-          coreLayers: ["animism"],
-          excludedLayers: ["ritsuryo"],
-          profileId: "stratigraphy-itsukushima-misen",
-        },
-        {
-          name: "熊野磨崖仏",
-          primaryName: "両子寺",
-          coreLayers: ["syncretism"],
-          excludedLayers: ["ritsuryo"],
-          profileId: "stratigraphy-kunisaki-rokugo",
         },
       ] as const;
 

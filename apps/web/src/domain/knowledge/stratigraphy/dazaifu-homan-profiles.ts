@@ -267,4 +267,74 @@ export const DAZAIFU_HOMAN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
     historicalNature: "B_BEDROCK_CANDIDATE",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-dazaifu-shiga-sha",
+    primarySpotIds: ["spot-dazaifu-shiga-sha"],
+    primarySpotNames: ["太宰府天満宮 志賀社"],
+    targetSpotIds: ["spot-dazaifu-shiga-sha"],
+    targetRegion: "太宰府",
+    spotNames: ["太宰府天満宮 志賀社", "志賀社"],
+    title: "太宰府天満宮 志賀社 長禄2年（1458年）国重文本殿・県内最古神社建築の層構造",
+    summary:
+      "太宰府天満宮の心字池を渡る太鼓橋横に鎮座する末社（祭神：綿津見三神）。社伝では長禄2年（1458年・室町時代）建立とされる境内現存最古・福岡県内最古の神社建築であり、近世の修理・改造を経つつ明治40年（1907年）5月27日に国指定重要文化財へ指定された。",
+    currentDeities: "綿津見三神（太宰府天満宮末社）",
+    claimedOrigin: {
+      statement:
+        "海の神である綿津見三神を安楽寺天満宮境内の心字池畔に祀る末社で、社伝では長禄2年（1458年）建立と伝える。",
+      sourceTitle: "福岡県文化財データベース（ID:159）・太宰府市公式文化財一覧",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "長禄2年（1458年）社伝・明治40年国重文指定",
+        targetEra: "室町時代中期（15世紀）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "福岡県文化財データベースおよび太宰府市公式によれば、心字池太鼓橋横に建つ一間社入母屋造（正面千鳥破風・軒唐破風・跳勾欄・彩色痕跡）の本殿は長禄2年（1458年・室町時代）建立と伝えられる福岡県内最古の神社建築で、明治40年（1907年）5月27日に国指定重要文化財（旧特別保護建造物）に指定された。",
+      sourceTitle: "福岡県教育庁『福岡県文化財データベース（太宰府天満宮末社志賀社本殿）』・太宰府市公式",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "長禄2年（1458年）本殿建築・明治40年（1907年）重文指定",
+        targetEra: "室町時代（15世紀）〜近世修理・近代指定",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "太宰府天満宮境内の現存最古建造物として心字池太鼓橋横に保存され、近世の修理・改造の痕跡を留めつつ常時公開されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "室町時代（長禄2年・1458年）",
+        description:
+          "中世安楽寺天満宮境内の心字池畔に一間社入母屋造の現本殿が建立されたと伝わる（福岡県内最古の神社建築）。",
+        certaintyTier: "A",
+      },
+      {
+        era: "江戸時代〜明治40年（1907年）",
+        description:
+          "江戸時代に修理・改造を受けながら継承され、明治初年の神仏分離・太宰府天満宮の近代再編を経て、明治40年5月27日に国指定重要文化財（旧特別保護建造物）へ指定された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "太宰府天満宮の心字池・太鼓橋に臨む水辺の末社区画。先史・古代の発掘遺構は未確認であり、15世紀の室町建築実物と近世〜近代の修理・重文指定を確実な層とする。",
+      features: [
+        "国指定重要文化財本殿（長禄2年・1458年建立伝・県内最古神社建築）",
+        "心字池太鼓橋畔の水辺海神祭祀区画",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["太宰府天満宮社家（旧安楽寺）", "博多湾・志賀海神信仰圏"],
+      routeAndPoliticalContext:
+        "内陸の大宰府・天満宮参道（心字池）に博多湾の海神・綿津見三神が組み込まれた中世末社建築の基準点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
 ];
