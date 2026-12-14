@@ -59,7 +59,7 @@
 .matrixGrid {
   display: grid;
   gap: 4px;
-  grid-template-columns: 44px repeat(6, minmax(0, 1fr));
+  grid-template-columns: 52px repeat(6, minmax(0, 1fr));
   min-width: 0;
   width: 100%;
 }
@@ -107,8 +107,9 @@
 .colHeader small,
 .rowHeader small {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .emptyCell {
@@ -392,6 +393,12 @@
   color: #e9d5ff;
 }
 
+.dualCoordBadge[data-era-unattested="true"] {
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px dashed rgba(226, 232, 240, 0.52);
+  color: #e2e8f0;
+}
+
 .conceptionBadge {
   background: rgba(232, 168, 124, 0.2);
   border: 1px solid rgba(232, 168, 124, 0.5);
@@ -433,6 +440,6 @@
 
   .matrixGrid {
     gap: 3px;
-    grid-template-columns: 38px repeat(6, minmax(0, 1fr));
+    grid-template-columns: 48px repeat(6, minmax(0, 1fr));
   }
 }

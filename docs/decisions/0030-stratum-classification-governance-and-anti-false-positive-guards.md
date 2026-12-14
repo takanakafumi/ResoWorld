@@ -99,6 +99,15 @@ L1 と同一の根拠認識論を L2（`ancient-state`：古墳〜飛鳥・奈�
 - **重み B（`B_ANCIENT_TEXTUAL`・L2 層数カウント対象）**: 8 世紀以前の基礎文献（古事記・日本書紀・`(?<!続)風土記`［江戸期の『筑前国続風土記』を境界除外］・万葉集・続日本紀・香椎廟等）による同時代裏付け（否定文脈「〜ではなく」「同一神と確定せず」は除外）。
 - **重み C（`C_LATER_LEGEND_TRADITION`・L2 層数カウント外・参考枠表示）**: 神功皇后・応神天皇・仲哀天皇等の後世社伝や現行祭神名列挙（宗像三女神・綿津見・素戔嗚等）のみの地点。`matched: false` として層数から分離し、[`buildStratumPatternProjection`](../../apps/web/src/domain/review/stratum-patterns.ts) の事前実体化 `tierCReferenceGroups` および [`StratumPatternPanel`](../../apps/web/src/app/review/stratum-pattern-panel.tsx) の「④ 民俗・後世伝承の参考要素（重みC・層数外）」で L1/L2 の重み C 地点を横断比較可能にする。
 
+### 基準 9: 文献補完ガバナンス 4 原則と「時0（非歴史・現代）」vs「時?（現役社寺・年代未比定）」の UI 識別
+
+現地フィールドワークで出会った現役社寺に時代根拠が不足している場合、一律の下駄履かせ（仮ポイント付与）も無制限のネット検索依存も排除し、以下 4 原則に従って Layer 2 のみで補完・保留を判断する：
+
+1. **① 歩行・問い起点**: 調査対象は `visited-place`（現地歩行済み地点）またはフィールドワークから生じた具体的疑問に限定し、未訪社寺の網羅的スクレイピングを行わない。
+2. **② 正本レイヤ厳格分離**: 文献補完で得た知見は Layer 2（`SacredSiteStratigraphyProfile`）にのみ記述し、Layer 1（旅行記 `Claim`・`published-review-dataset.json`）へ混入させない。
+3. **③ 公的・書誌史料批判と 3 年代分離**: 時代層（L1〜L5）の根拠として採用できるのは、自治体文化財DB・神社公式・発掘調査報告・公的神社誌（『福岡県神社誌』等）および検証可能な古典・近世地誌（『延喜式』『筑前国続風土記』『高倉院厳島御幸記』等）による具体的な造営・参詣・制度画期記録に限る。神功皇后等の後世社伝は `sourceCategory: "C"`（重み C）として層数外へ厳格分離し、個人ブログ由来情報や「由緒不詳の村社列格」のみで安易に層数を加算しない。
+4. **④ 未確認は余白（`時?`）として誠実に残す**: 確かな時代根拠が確認できない現役社寺は、内部値 `eraCount === 0`（仮ポイント 0）のまま保持しつつ、UI（[`StratumDualMatrixPanel`](../../apps/web/src/app/review/stratum-dual-matrix-panel.tsx)・[`StratumMapInspector`](../../apps/web/src/app/review/stratum-map-inspector.tsx)・[`StratigraphicColumnCard`](../../apps/web/src/app/review/stratigraphic-column-card.tsx)）において非歴史的施設（`modern_religious` / `natural_landmark` の **`時0`**）と現役伝統社寺（`shrine` / `temple` の **`時?`［年代未比定］**）を明瞭に識別表示する（[`isUnattestedTraditionalSanctuary`](../../apps/web/src/domain/review/stratum/model.ts)）。
+
 ---
 
 ## 3. Verification & Rollout (検証と段階適用)
@@ -112,3 +121,4 @@ L1 と同一の根拠認識論を L2（`ancient-state`：古墳〜飛鳥・奈�
   - `2026-12-05`（L1 根拠重み付け改修）: 基準 7（L1 の重み A［考古・祭祀場］／重み B［古典文献］／重み C［民俗・自然祭祀の層数外参考分離］）を導入し、8 項目 CI 自動監査および `StratigraphicColumnCard` での重み表示を確立
   - `2026-12-05`（L2 水平展開・全223地点監査）: 基準 8（L2 への重み A/B/C 水平展開、`(?<!続)風土記` 境界保護、9 項目 CI 自動監査、`StratumPatternPanel` での重み C 比較ビュー）、および 6 地点以上広域総括 Claim 隔離・宮島大元神社同名誤紐付け修正を完遂
   - `2026-12-06`（ADR-0032 制定）: 時代軸 L1 重み B を 8 世紀以前基礎文献へ純化し、中近世自然祭祀・綾杉等を直交軸「祈り層 P1」へ分離接続
+  - `2026-12-14`（文献補完ガバナンス & `時0`/`時?` 分離）: 基準 9（文献補完 4 原則および `時0`［現代・景勝］vs `時?`［現役社寺・年代未比定］UI 識別）を制定し、既存 `E=0` 現役 9 社に対する実証パイロット（公的・書誌史料検証済み 7 社の独立 Layer 2 プロファイル化、および由緒不詳 2 社の誠実な `時?` 保持）を完遂

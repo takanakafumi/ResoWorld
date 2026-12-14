@@ -1268,4 +1268,277 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     historicalNature: "B_BEDROCK_CANDIDATE",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-miyajima-araebisu-jinja",
+    primarySpotIds: ["spot-import-fec07e77"],
+    primarySpotNames: ["荒胡子神社"],
+    targetSpotIds: ["spot-import-fec07e77"],
+    targetRegion: "広島",
+    spotNames: ["荒胡子神社", "厳島神社 境外末社 荒胡子神社"],
+    title: "宮島 荒胡子神社 嘉吉元年（1441年）国重文本殿と神仏分離の層構造",
+    summary:
+      "厳島神社境外末社。鎮座年月は不詳ながら、現存する一間社流造・檜皮葺の本殿は嘉吉元年（1441年・室町時代）造立（附棟札1枚）の国指定重要文化財である。旧大願寺子院・金剛院の鎮守として神仏習合体制下に祀られ、明治初年の神仏分離令後に厳島神社末社へ編入された。",
+    currentDeities: "素戔嗚尊・事代主神（厳島神社境外末社・例祭11月20日）",
+    claimedOrigin: {
+      statement:
+        "鎮座年月は不詳であり、素戔嗚尊・事代主神を祀る厳島神社境外末社として伝えられる。",
+      sourceTitle: "嚴島神社公式『摂社・末社』",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "嚴島神社公式由緒",
+        targetEra: "鎮座年月不詳",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "現存本殿（一間社流造・檜皮葺・附棟札1枚）は嘉吉元年（1441年・室町時代）造立の国指定重要文化財であり、旧大願寺子院・金剛院の鎮守として中世神仏習合体制下に営まれたことが確実である。",
+      sourceTitle: "嚴島神社公式・広島県文化財一覧・廿日市市文化財保存活用地域計画",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "嘉吉元年（1441年）本殿棟札・明治37年国重文指定",
+        targetEra: "室町時代（15世紀）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "嘉吉元年（1441年）造立の本殿（国指定重要文化財・明治37年2月18日指定）が現位置に保存されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "室町時代（嘉吉元年・1441年）",
+        description:
+          "現本殿（一間社流造・檜皮葺・棟札付）造立。旧大願寺子院・金剛院の鎮守として神仏習合体制下に祀られた。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治初期〜明治37年（1904年）",
+        description:
+          "明治初年の神仏分離令により大願寺子院から分離して厳島神社境外末社に編入され、明治37年に本殿が国指定重要文化財（旧特別保護建造物）に指定された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "厳島神社東方の門前町域に鎮座。先史・古代の考古遺構は未確認であり、15世紀の室町建築遺構を最古の実物根拠とする。",
+      features: ["国重文本殿（1441年造立・一間社流造檜皮葺）", "旧大願寺金剛院鎮守の立地"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["大願寺（旧子院・金剛院）", "厳島神社社家"],
+      routeAndPoliticalContext:
+        "厳島神社門前の社寺複合空間において大願寺子院鎮守から厳島神社末社へ再編された節点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-miyajima-takimiya-jinja",
+    primarySpotIds: ["spot-import-d053db18"],
+    primarySpotNames: ["滝宮神社"],
+    targetSpotIds: ["spot-import-d053db18"],
+    targetRegion: "広島",
+    spotNames: ["滝宮神社", "厳島神社 境外末社 滝宮神社"],
+    title: "宮島 滝宮神社 治承4年（1180年）『高倉院厳島御幸記』参詣記録の層構造",
+    summary:
+      "背後の懸崖「白糸の滝」に鎮座する厳島神社境外末社。鎮座年月は不詳ながら、治承4年（1180年）3月に高倉上皇が平清盛ら武家一門を伴う厳島詣の翌日に参詣したことが同時代日記『高倉院厳島御幸記』に明記されている。",
+    currentDeities: "湍津姫命・素戔嗚尊（現地観察に大歳神併記／厳島神社境外末社・例祭2月1日）",
+    claimedOrigin: {
+      statement:
+        "鎮座年月は不詳。背後の「白糸の滝」の水辺祭祀と結びつく厳島神社境外末社として伝えられる。",
+      sourceTitle: "嚴島神社公式『摂社・末社』",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "嚴島神社公式由緒",
+        targetEra: "鎮座年月不詳",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "治承4年（1180年）3月、高倉上皇が平清盛ら武家一門とともに厳島へ参詣した翌日、滝宮神社へ赴いたことが同時代日記『高倉院厳島御幸記』に記録されている。",
+      sourceTitle: "『高倉院厳島御幸記』（治承4年・1180年）・嚴島神社公式",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "治承4年（1180年）",
+        targetEra: "平安末期・中世初頭（12世紀末）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "近世には宮島八景「滝宮水蛍」として知られ、平成17年（2005年）の土石流で社殿が流失した後、平成24年（2012年）に現在地へ再建された。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "治承4年（1180年）3月",
+        description:
+          "高倉上皇・平清盛ら武家一門の厳島御幸に伴う参詣が『高倉院厳島御幸記』に明記される。",
+        certaintyTier: "A",
+      },
+      {
+        era: "平成17年〜平成24年（2005〜2012年）",
+        description:
+          "土石流による社殿流失を経て平成24年に再建され、厳島神社境外末社として例祭が継承されている。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "弥山山麓の懸崖「白糸の滝」直下に位置する水辺の小社。先史考古遺構は未確認であり、1180年の同時代日記記録を最古の確実な根拠とする。",
+      features: ["背後の懸崖「白糸の滝」", "弥山山麓の渓谷参道"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["平氏（平清盛）", "厳島神社社家"],
+      routeAndPoliticalContext:
+        "弥山山麓の渓流と厳島神社本殿を結ぶ山裾の巡礼動線上に位置する境外末社。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-miyajima-awashima-jinja",
+    primarySpotIds: ["spot-import-d739d15a"],
+    primarySpotNames: ["粟島神社"],
+    targetSpotIds: ["spot-import-d739d15a"],
+    targetRegion: "広島",
+    spotNames: ["粟島神社", "厳島神社 境外末社 粟島神社"],
+    title: "宮島 粟島神社 旧大聖院社僧・東泉坊鎮守から明治移転再編の層構造",
+    summary:
+      "少彦名神を祀る厳島神社境外末社。鎮座年月は不詳ながら、もと島内寺院・大聖院の旧社僧である東泉坊の鎮守として神仏習合体制下に祀られ、明治維新後の神仏分離に伴って現在地へ移転し厳島神社末社へ編入された。",
+    currentDeities: "少彦名神（厳島神社境外末社・例祭5月3日）",
+    claimedOrigin: {
+      statement:
+        "鎮座年月は不詳。医薬・婦人守護に関わる少彦名神を祀る厳島神社境外末社として伝えられる。",
+      sourceTitle: "嚴島神社公式『摂社・末社』",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "嚴島神社公式由緒",
+        targetEra: "鎮座年月不詳",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "嚴島神社公式記録に、島内別当寺院・大聖院の旧社僧・東泉坊の鎮守（神仏習合体制下）であったこと、および明治維新後に現在地へ移転した経緯が記されている。",
+      sourceTitle: "嚴島神社公式『摂社・末社』",
+      sourceCategory: "B",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "嚴島神社公式由緒記録",
+        targetEra: "中近世（神仏習合期）〜明治期",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "明治維新後の移転を経て、現在も厳島神社西方・弥山山麓の参道沿いに境外末社として維持されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "中世〜近世（神仏習合期）",
+        description:
+          "島内別当寺院・大聖院の旧社僧である東泉坊の鎮守として神仏習合体制下で祀られた。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治維新後（神仏分離・移転）",
+        description:
+          "神仏分離に伴い東泉坊から分離して現在地へ移転し、厳島神社境外末社へ編入された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "厳島神社西方・大聖院参道周辺に鎮座する境外末社。先史・古代の考古遺構は未確認であり、大聖院社僧鎮守と明治移転を確実な層とする。",
+      features: ["旧大聖院東泉坊鎮守の系譜", "明治期移転後の現在地社殿"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["大聖院（旧社僧・東泉坊）", "厳島神社社家"],
+      routeAndPoliticalContext:
+        "大聖院の社僧坊舎群と厳島神社境内を結ぶ山麓域で神仏分離の制度転換を体現する小社。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "reorganized",
+  },
+  {
+    id: "stratigraphy-miyajima-sanno-jinja",
+    primarySpotIds: ["spot-import-368d8f47"],
+    primarySpotNames: ["三翁神社"],
+    targetSpotIds: ["spot-import-368d8f47"],
+    targetRegion: "広島",
+    spotNames: ["三翁神社", "厳島神社 境外摂社 三翁神社"],
+    title: "宮島 三翁神社 旧山王社（平清盛勧請）から明治改称・合祀の層構造",
+    summary:
+      "厳島神社本殿背後の高台（旧称「坂本」）に鎮座する境外摂社。平清盛が近江の日吉山王を勧請した旧「山王社」に由来すると伝えられ、明治維新後の神仏分離に伴い「三翁神社」へ改称・島内諸末社を合祀して摂社に編入された。",
+    currentDeities: "大綿津見神・大己貴神・猿田彦神ほか諸神（厳島神社境外摂社・例祭10月23日）",
+    claimedOrigin: {
+      statement:
+        "鎮座年月は不詳ながら、平清盛が近江の日吉山王を勧請した旧称「山王社」に由来すると伝えられる。",
+      sourceTitle: "嚴島神社公式『摂社・末社』",
+      sourceCategory: "C",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "嚴島神社公式由緒",
+        targetEra: "平安末期（平清盛勧請伝承）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "嚴島神社公式記録に、平清盛ら武家崇敬による日吉山王勧請（旧「山王社」・神仏習合の鎮守、周辺地名「坂本」）と、明治維新後の「三翁神社」改称・島内末社合祀および昭和29年（1954年）の清盛神社分祀が記されている。",
+      sourceTitle: "嚴島神社公式『摂社・末社』",
+      sourceCategory: "B",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "嚴島神社公式由緒記録",
+        targetEra: "中世（山王社）〜明治・昭和",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "厳島神社背後の旧「坂本」地区に鎮座し、毎年10月23日の例祭では舞楽奉奏が行われている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "平安末期〜中世（神仏習合期）",
+        description:
+          "平清盛の武家崇敬により近江の日吉山王が勧請され、旧称「山王社」（周辺地名「坂本」）として神仏習合信仰の拠点となった。",
+        certaintyTier: "B",
+      },
+      {
+        era: "明治維新後（神仏分離・改称合祀）",
+        description:
+          "神仏分離により「山王社」から「三翁神社」へ改称し、島内諸末社を合祀のうえ厳島神社境外摂社に編入された。",
+        certaintyTier: "A",
+      },
+      {
+        era: "昭和29年（1954年）",
+        description: "当社より清盛神社を分祀。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "厳島神社背後の高台（旧「坂本」）に鎮座する摂社。先史考古遺構は未確認であり、中世山王信仰と明治期改称合祀を確実な層とする。",
+      features: ["旧「坂本」地区の鎮座地", "例祭舞楽奉奏の継承"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["平氏（平清盛）", "厳島神社社家"],
+      routeAndPoliticalContext:
+        "近江・日吉山王信仰の西国勧請と、明治神仏分離による改称・末社合祀を併せ示す摂社。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "reorganized",
+  },
 ];

@@ -75,7 +75,7 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
       expect(minagi?.ancientBedrockOrLegend).toContain("羽白熊鷲退治");
     });
 
-    it("resolves Base Registry dictionary for non-profile shrines (細石神社, 和白四社神社)", () => {
+    it("resolves Base Registry dictionary for non-profile shrines (細石神社, 奈多志式神社) and Deep Stratigraphy for Wajiro Yonsha", () => {
       const sazareishi = resolveSpotDeityContext({
         name: "細石神社",
         kind: "神社",
@@ -85,12 +85,22 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
       expect(sazareishi?.currentDeities).toContain("磐長姫命");
       expect(sazareishi?.ancientBedrockOrLegend).toContain("伊都国王墓");
 
+      const nata = resolveSpotDeityContext({
+        id: "spot-nata-shikishiki",
+        name: "志式神社（奈多）",
+        kind: "神社",
+      });
+      expect(nata).toBeDefined();
+      expect(nata?.hasStratigraphyProfile).toBe(false);
+
       const wajiroYonsha = resolveSpotDeityContext({
+        id: "spot-wajiro-yonsha",
         name: "和白四社神社・塩浜",
         kind: "神社",
       });
       expect(wajiroYonsha).toBeDefined();
-      expect(wajiroYonsha?.hasStratigraphyProfile).toBe(false);
+      expect(wajiroYonsha?.hasStratigraphyProfile).toBe(true);
+      expect(wajiroYonsha?.stratigraphyProfileId).toBe("stratigraphy-wajiro-yonsha-jinja");
     });
 
 

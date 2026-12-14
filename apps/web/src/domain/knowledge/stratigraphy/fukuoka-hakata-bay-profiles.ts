@@ -367,4 +367,210 @@ export const FUKUOKA_HAKATA_BAY_STRATIGRAPHY_PROFILES: readonly SacredSiteStrati
     historicalNature: "A_BEDROCK_CONTINUITY",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-wajiro-yonsha-jinja",
+    primarySpotIds: ["spot-wajiro-yonsha"],
+    primarySpotNames: ["和白四社神社・塩浜"],
+    targetSpotIds: ["spot-wajiro-yonsha"],
+    targetRegion: "和白・塩浜",
+    spotNames: ["和白四社神社・塩浜", "塩浜四社神社", "和白四社神社"],
+    title: "和白四社神社・塩浜 元禄16年（1703年）黒田藩塩田開墾と製塩守護の層構造",
+    summary:
+      "博多湾東岸・塩浜地区に鎮座する製塩守護社。元禄16年（1703年）、福岡藩4代藩主・黒田綱政の命により家臣・大野忠右衛門貞勝が和白・奈多海岸に塩田30町歩を開墾した際、塩土翁神を祀ったことに始まり、明治5年（1872年）に村社列格された。",
+    currentDeities: "塩土翁神・志賀三神・住吉三神・神功皇后",
+    claimedOrigin: {
+      statement:
+        "神功皇后や志賀・住吉の海人祭祀と結びつく伝承を併せ持つが、古代文献・先史考古遺構の直接的連続は未確認であり、後世伝承（重みC）として峻別する。",
+      sourceTitle: "地域伝承・境内由緒",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世〜近代地域伝承",
+        targetEra: "古代伝承（重みC）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "福岡市東区公式歴史ガイドマップおよび『福岡県神社誌』によれば、元禄16年（1703年）に福岡藩4代藩主・黒田綱政の命により大野忠右衛門貞勝が塩浜塩田30町歩を開墾した際に塩土翁神を祀ったと伝えられ、明治5年（1872年）11月3日に村社列格された。",
+      sourceTitle: "福岡市公式『東区和白地区 歴史ガイドマップ』・『福岡県神社誌』",
+      sourceCategory: "B",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "『福岡県神社誌』・福岡市公式ガイド",
+        targetEra: "江戸中期（1703年）〜近代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "明治43年（1910年）の塩専売制による塩田廃止後も、「塩浜」の地名と製塩守護の鎮守社として現在地に祀られ続けている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "江戸中期（元禄16年・1703年）",
+        description:
+          "福岡藩4代藩主・黒田綱政の命を受けた大野忠右衛門貞勝による和白・奈多海岸塩田30町歩開墾に伴い、製塩の守護神として創建。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治5年（1872年）〜明治43年（1910年）",
+        description:
+          "明治5年11月3日に村社列格。明治43年の塩専売制による塩田廃止まで「和白塩」製塩地の鎮守を担った。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "博多湾東岸の旧塩田干拓地（塩浜地区）に鎮座。先史考古遺構は未確認であり、18世紀初頭の藩営塩田開墾を起点とする近世〜近代の産業祭祀層を確実とする。",
+      features: ["元禄16年開墾の旧塩浜塩田立地", "製塩守護神・塩土翁神の祭祀"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["福岡藩（黒田綱政・大野忠右衛門貞勝）", "和白・塩浜製塩共同体"],
+      routeAndPoliticalContext:
+        "福岡藩の近世殖産政策（和白塩田開発）と博多湾東岸の海人・製塩文化が交差する地域鎮守。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-umi-obiegaura-okumiya",
+    primarySpotIds: ["spot-umi-obiegaura-okumiya"],
+    primarySpotNames: ["宇美八幡宮 奥宮（御胞衣ヶ浦）"],
+    targetSpotIds: ["spot-umi-obiegaura-okumiya"],
+    targetRegion: "宇美",
+    spotNames: ["宇美八幡宮 奥宮（御胞衣ヶ浦）", "御胞衣ヶ浦", "胞衣が浦"],
+    title: "宇美八幡宮 奥宮（御胞衣ヶ浦） 産育民俗と福岡県指定文化財の独立層構造",
+    summary:
+      "宇美川対岸の丘陵上に位置する宇美八幡宮の奥宮。応神天皇誕生時の胞衣を宇美川ですすぎ筥に納め奉安した伝承地（重みC）であり、本宮の平安期『石清水文書』通史とは分離して独立評価する。江戸時代の貝原益軒『筑前国続風土記』に産育信仰の聖地として記録され、昭和30年（1955年）9月に福岡県指定文化財（民俗資料）に指定された。",
+    currentDeities: "応神天皇御胞衣（宇美八幡宮奥宮）",
+    claimedOrigin: {
+      statement:
+        "神功皇后が宇美で応神天皇を出産した際、胞衣を宇美川ですすぎ筥に納め奉安したとする産育伝承地（重みC）。古代文献・考古遺構の直接的連続は未確認であり、本宮の平安期通史と峻別して扱う。",
+      sourceTitle: "宇美八幡宮公式由緒（応神天皇胞衣伝承）",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世社伝・宇美八幡宮公式案内",
+        targetEra: "神話・伝承（重みC）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "江戸時代の貝原益軒『筑前国続風土記』に宇美宮の産育信仰空間として記録され、昭和30年（1955年）9月に「子安の木」「子安の石」「産湯の水」とともに「胞衣が浦」が福岡県指定文化財（民俗資料）に一括指定された。",
+      sourceTitle: "宇美八幡宮公式『由緒』・『筑前国続風土記』・福岡県指定民俗文化財（1955年）",
+      sourceCategory: "B",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "江戸時代『筑前国続風土記』・昭和30年（1955年）県指定",
+        targetEra: "近世〜現代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "宇美川を隔てた丘陵上の静謐な奥宮聖域として整備・保存され、本宮と一体の産育信仰圏の核心区画を成している。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "近世（江戸時代）",
+        description:
+          "江戸時代の貝原益軒『筑前国続風土記』等で宇美宮の産育・安産信仰を象徴する聖地として記録された。",
+        certaintyTier: "A",
+      },
+      {
+        era: "昭和30年（1955年）9月",
+        description:
+          "「胞衣が浦」が福岡県指定文化財（民俗資料）に指定され、産育民俗聖域として公的保全が確立した。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "宇美川対岸の微高地・丘陵上に設けられた胞衣奉安の奥宮区画。先史・古代の発掘遺構は未確認であり、近世以降の産育民俗記録と県指定文化財を確実な層とする。",
+      features: ["宇美川対岸丘陵上の奥宮聖域", "福岡県指定文化財（民俗資料・1955年）"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["宇美八幡宮社家", "筑前・糟屋郡の産育信仰圏"],
+      routeAndPoliticalContext:
+        "宇美八幡宮本宮（巨樹群・子安の石・産湯の水）と宇美川を挟んで呼応する複合聖域の奥宮核。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-taniyama-hachimangu",
+    primarySpotIds: ["spot-taniyama-hachimangu"],
+    primarySpotNames: ["谷山八幡宮"],
+    targetSpotIds: ["spot-taniyama-hachimangu"],
+    targetRegion: "古賀・谷山",
+    spotNames: ["谷山八幡宮", "八幡宮（古賀市谷山）"],
+    title: "谷山八幡宮 文化13年（1816年）大絵馬奉納と近代村社再編の層構造",
+    summary:
+      "古賀市谷山（旧糟屋郡小野村大字谷山）の産神。創建年代は不詳（16世紀中葉創立との社伝あり）ながら、『筑前国続風土記拾遺』および『福岡県神社誌』に文化13年（1816年）の郡中による「異国退治の大絵馬」奉納や明治5年（1872年）村社列格、大正15年（1926年）の境内天神社移転合併が記録されている。",
+    currentDeities: "息長足姫命（神功皇后）・品陀別天皇（応神天皇）・玉依姫命",
+    claimedOrigin: {
+      statement:
+        "社説に16世紀中葉の創立と伝え、境内天神社に神功皇后神供土器旧跡の社伝を持つが、由緒不詳（『福岡県神社誌』）のため後世社伝（重みC）として峻別する。",
+      sourceTitle: "『福岡県神社誌』所引社説・『筑前国続風土記拾遺』",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世地誌・近代神社誌所引社説",
+        targetEra: "不詳（社伝・重みC）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "『福岡県神社誌』（糟屋郡小野村大字谷山）所引『筑前国続風土記拾遺』に谷山の産神として記載され、文化13年（1816年）に郡中より本朝三部本書および「異国退治の大絵馬」が奉納され遠方からも社殿寄進を集めた記録と宝物が確認できる。",
+      sourceTitle: "『福岡県神社誌』［A00-0089］・『筑前国続風土記拾遺』",
+      sourceCategory: "B",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "19世紀（『筑前国続風土記拾遺』）・昭和期『福岡県神社誌』",
+        targetEra: "江戸後期（1816年）〜近代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "現在も古賀市谷山の集落鎮守として公民館・境内と共存し、奉納絵馬・扁額文化を伝えている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "江戸後期（文化13年・1816年）",
+        description:
+          "郡中より本朝三部本書・異国退治の大絵馬が奉納され、遠方からも建物の寄進を受ける地域産神として繁栄した（『筑前国続風土記拾遺』）。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治5年（1872年）11月3日",
+        description: "近代社格制度において村社に列格（『福岡県神社誌』）。",
+        certaintyTier: "A",
+      },
+      {
+        era: "大正15年（1926年）",
+        description:
+          "境内末社・天神社（享保年間に菅原神を合祀）を字裏の山より現在地へ移転合併。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "古賀市谷山集落の鎮守杜。先史・古代の考古遺構は未確認であり、19世紀初頭の絵馬奉納記録および明治・大正期の制度再編を確実な層とする。",
+      features: ["文化13年（1816年）奉納絵馬の伝承・宝物", "集落公民館と共存する鎮守境内"],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["旧糟屋郡小野村谷山氏子共同体（60戸）"],
+      routeAndPoliticalContext:
+        "糟屋郡北部の谷筋集落における産神鎮守であり、享保・文化・大正期の地域奉納と合祀再編を伝える。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "accumulated",
+  },
 ];

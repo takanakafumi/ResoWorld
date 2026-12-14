@@ -424,4 +424,34 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     ]);
     expect(miyajimaOmotoReport.details.find((d) => d.layer.code === "animism")?.matched).toBe(false);
   });
+
+  it("enforces ADR-0030 Criterion 9: grounds 7 verified Layer-2 profiles without ancient inflation and preserves 2 unattested shrines honestly as 時? (E=0)", () => {
+    const claimsById = buildClaimsByIdMap(claims);
+    const reportOf = (spotId: string) => {
+      const spot = spots.find((s) => s.id === spotId);
+      expect(spot, `Expected spot ${spotId}`).toBeDefined();
+      return getSpotStratumDetailReport(spot!, CHRONOLOGICAL_STRATA, { claimsById });
+    };
+    const matchedCodesOf = (spotId: string) => reportOf(spotId).matchedLayers.map((l) => l.code);
+
+    // 7 shrines grounded via official/authoritative/gazetteer Layer 2 profiles (strictly L4/L5, zero L1-L3 inflation)
+    expect(matchedCodesOf("spot-import-fec07e77")).toEqual(["syncretism", "modern-reconstruction"]);
+    expect(matchedCodesOf("spot-import-d053db18")).toEqual(["syncretism"]);
+    expect(matchedCodesOf("spot-import-d739d15a")).toEqual(["syncretism", "modern-reconstruction"]);
+    expect(matchedCodesOf("spot-import-368d8f47")).toEqual(["syncretism", "modern-reconstruction"]);
+    expect(matchedCodesOf("spot-wajiro-yonsha")).toEqual(["modern-reconstruction"]);
+    expect(matchedCodesOf("spot-umi-obiegaura-okumiya")).toEqual(["modern-reconstruction"]);
+    expect(matchedCodesOf("spot-taniyama-hachimangu")).toEqual(["modern-reconstruction"]);
+
+    // Umi Okumiya resolves to its own independent profile, never copying main shrine's Heian/medieval history
+    const umiOkumiya = spots.find((s) => s.id === "spot-umi-obiegaura-okumiya")!;
+    expect(resolveSpotStratigraphyProfile(umiOkumiya)?.id).toBe("stratigraphy-umi-obiegaura-okumiya");
+
+    // Rule ④: Genuinely unattested traditional shrines remain honestly E=0 (時?) with Tier C references only
+    for (const unattestedId of ["spot-hamao-shrine", "spot-yakuoji-shirahige"]) {
+      const rep = reportOf(unattestedId);
+      expect(rep.matchedCount, `${unattestedId} must remain honestly E=0 (時?)`).toBe(0);
+      expect(rep.hasTierCReference).toBe(true);
+    }
+  });
 });

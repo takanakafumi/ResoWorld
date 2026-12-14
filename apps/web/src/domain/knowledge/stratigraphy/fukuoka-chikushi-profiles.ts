@@ -814,13 +814,10 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
     primarySpotNames: ["宇美八幡宮"],
     targetSpotIds: [
       "spot-umi-hachimangu",
-      "spot-umi-obiegaura-okumiya",
     ],
     targetRegion: "宇美",
     spotNames: [
       "宇美八幡宮",
-      "宇美八幡宮 奥宮（御胞衣ヶ浦）",
-      "御胞衣ヶ浦",
       "宇美八幡",
     ],
     title: "宇美八幡宮・御胞衣ヶ浦 産育聖域の重層構造",

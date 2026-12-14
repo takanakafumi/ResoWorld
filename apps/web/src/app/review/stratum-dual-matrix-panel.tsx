@@ -1,6 +1,8 @@
 "use client";
 
 import { memo, useState, type CSSProperties } from "react";
+import { resolveSiteCategory } from "@/domain/ontology/site-category";
+import { isUnattestedTraditionalSanctuary } from "@/domain/review/stratum-types";
 import type {
   DualMatrixFilter,
   DualMatrixQuadrantId,
@@ -54,60 +56,77 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
     setExpandedQuadrants((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const renderSpotChip = (entry: DualMatrixSpotEntry) => (
-    <button
-      key={entry.spot.id}
-      type="button"
-      className={sharedStyles.stratumSpotChip}
-      data-active={entry.spot.id === selectedSpotId ? "true" : undefined}
-      data-hovered={hoveredSpotId === entry.spot.id ? "true" : undefined}
-      data-multilayer={entry.eraCount >= 2 || entry.devotionCount >= 2 ? "true" : undefined}
-      onClick={() => onPickSpot(entry.spot.id)}
-      onPointerEnter={(event) => {
-        if (event.pointerType && event.pointerType !== "mouse") return;
-        onHoverSpotIds?.([entry.spot.id]);
-      }}
-      onPointerLeave={(event) => {
-        if (event.pointerType && event.pointerType !== "mouse") return;
-        onHoverSpotIds?.([]);
-      }}
-      title={`${entry.spot.name} (時代${entry.eraCount}層 / 祈り${entry.devotionCount}相 · ${entry.spot.region})`}
-    >
-      <span className={sharedStyles.spotKindBadge}>{entry.spot.kind}</span>
-      <strong>{entry.spot.name}</strong>
-      <span className={localStyles.dualCoordBadge} data-quadrant={entry.quadrantId}>
-        時{entry.eraCount}·祈{entry.devotionCount}
-        {entry.eraCount <= 2 && (entry.spot.claimIds?.length ?? 0) >= 3
-          ? `·記${entry.spot.claimIds!.length}`
-          : ""}
-      </span>
-      {entry.devotionMembership.isModernConceptionSignature ? (
-        <span className={localStyles.conceptionBadge}>
-          構想先行·引用{entry.devotionMembership.borrowedMotifs.length}
+  const renderSpotChip = (entry: DualMatrixSpotEntry) => {
+    const isUnattestedEra = isUnattestedTraditionalSanctuary(
+      entry.eraCount,
+      resolveSiteCategory(entry.spot),
+    );
+    const eraCoordText = isUnattestedEra ? "時?" : `時${entry.eraCount}`;
+    const eraTitleText = isUnattestedEra
+      ? "時代: 年代未比定（伝統社寺）"
+      : entry.eraCount === 0
+        ? "時代0層（現代/景観）"
+        : `時代${entry.eraCount}層`;
+
+    return (
+      <button
+        key={entry.spot.id}
+        type="button"
+        className={sharedStyles.stratumSpotChip}
+        data-active={entry.spot.id === selectedSpotId ? "true" : undefined}
+        data-hovered={hoveredSpotId === entry.spot.id ? "true" : undefined}
+        data-multilayer={entry.eraCount >= 2 || entry.devotionCount >= 2 ? "true" : undefined}
+        onClick={() => onPickSpot(entry.spot.id)}
+        onPointerEnter={(event) => {
+          if (event.pointerType && event.pointerType !== "mouse") return;
+          onHoverSpotIds?.([entry.spot.id]);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType && event.pointerType !== "mouse") return;
+          onHoverSpotIds?.([]);
+        }}
+        title={`${entry.spot.name} (${eraTitleText} / 祈り${entry.devotionCount}相 · ${entry.spot.region})`}
+      >
+        <span className={sharedStyles.spotKindBadge}>{entry.spot.kind}</span>
+        <strong>{entry.spot.name}</strong>
+        <span
+          className={localStyles.dualCoordBadge}
+          data-quadrant={entry.quadrantId}
+          data-era-unattested={isUnattestedEra ? "true" : undefined}
+        >
+          {eraCoordText}·祈{entry.devotionCount}
+          {entry.eraCount <= 2 && (entry.spot.claimIds?.length ?? 0) >= 3
+            ? `·記${entry.spot.claimIds!.length}`
+            : ""}
         </span>
-      ) : null}
-      {entry.devotionMembership.isDevotionalArchaeologicalSite ? (
-        <span className={localStyles.archDevotionBadge}>祈りの遺跡</span>
-      ) : null}
-      {entry.sanctuaryResonance?.isInnerCore ? (
-        <span className={localStyles.sanctuaryCoreBadge}>
-          🏔️ 奥宮核·{entry.sanctuaryResonance.complex.primarySpotName}
-        </span>
-      ) : entry.sanctuaryResonance?.isFunctionalShrine ? (
-        <span className={localStyles.sanctuarySubBadge}>
-          ⛩️ 小宮·{entry.sanctuaryResonance.complex.primarySpotName}
-        </span>
-      ) : entry.sanctuaryResonance?.isPrimaryHub &&
-        entry.sanctuaryResonance.complex.innerCoreCount +
-          entry.sanctuaryResonance.complex.functionalShrineCount >=
-          1 ? (
-        <span className={localStyles.sanctuaryHubBadge}>
-          聖域{entry.sanctuaryResonance.complex.totalMemberCount}区画
-        </span>
-      ) : null}
-      <small>{entry.spot.region}</small>
-    </button>
-  );
+        {entry.devotionMembership.isModernConceptionSignature ? (
+          <span className={localStyles.conceptionBadge}>
+            構想先行·引用{entry.devotionMembership.borrowedMotifs.length}
+          </span>
+        ) : null}
+        {entry.devotionMembership.isDevotionalArchaeologicalSite ? (
+          <span className={localStyles.archDevotionBadge}>祈りの遺跡</span>
+        ) : null}
+        {entry.sanctuaryResonance?.isInnerCore ? (
+          <span className={localStyles.sanctuaryCoreBadge}>
+            🏔️ 奥宮核·{entry.sanctuaryResonance.complex.primarySpotName}
+          </span>
+        ) : entry.sanctuaryResonance?.isFunctionalShrine ? (
+          <span className={localStyles.sanctuarySubBadge}>
+            ⛩️ 小宮·{entry.sanctuaryResonance.complex.primarySpotName}
+          </span>
+        ) : entry.sanctuaryResonance?.isPrimaryHub &&
+          entry.sanctuaryResonance.complex.innerCoreCount +
+            entry.sanctuaryResonance.complex.functionalShrineCount >=
+            1 ? (
+          <span className={localStyles.sanctuaryHubBadge}>
+            聖域{entry.sanctuaryResonance.complex.totalMemberCount}区画
+          </span>
+        ) : null}
+        <small>{entry.spot.region}</small>
+      </button>
+    );
+  };
 
   return (
     <div className={localStyles.matrixPanel}>
@@ -119,7 +138,7 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
           </strong>
         </div>
         <p className={localStyles.introDesc}>
-          縦軸「⏳ 時代層（L0〜L5）」と横軸「🕯️ 祈り層（P0〜P5）」の直交座標で全聖域・史跡の厚みを同時俯瞰します。セルまたは象限をタップすると該当スポットを地図へリアルタイム連動抽出・自動フィットします。
+          縦軸「⏳ 時代層（L0〜L5）」と横軸「🕯️ 祈り層（P0〜P5）」の直交座標で全聖域・史跡の厚みを同時俯瞰します。L0行では現代新造・景勝地を「時0」、時代根拠が未確認の現役社寺を「時?（年代未比定）」として区別表示します。
         </p>
       </section>
 
@@ -141,7 +160,7 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
               <div key={row.eraCount} className={localStyles.gridRow} role="row">
                 <div className={localStyles.rowHeader} role="rowheader">
                   L{row.eraCount}
-                  <small>{row.eraCount}層</small>
+                  <small>{row.eraCount === 0 ? "現代/未比定" : `${row.eraCount}層`}</small>
                 </div>
                 {row.cells.map((cell) => {
                   const count = cell.members.length;
@@ -165,6 +184,11 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
                     );
                   }
 
+                  const cellEraAria =
+                    cell.eraCount === 0 ? "時代L0（現代/未比定）" : `時代L${cell.eraCount}層`;
+                  const cellEraTitle =
+                    cell.eraCount === 0 ? "時代0層（現代/未比定）" : `時代${cell.eraCount}層`;
+
                   return (
                     <button
                       key={cell.key}
@@ -175,7 +199,7 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
                       data-cell-key={cell.key}
                       data-active={isActive ? "true" : undefined}
                       aria-pressed={isActive}
-                      aria-label={`時代L${cell.eraCount}層 × 祈りP${cell.devotionCount}相（${count}地点）`}
+                      aria-label={`${cellEraAria} × 祈りP${cell.devotionCount}相（${count}地点）`}
                       style={{ "--cell-heat": heatRatio.toFixed(2) } as CSSProperties}
                       onClick={() =>
                         applyFilter(
@@ -192,7 +216,7 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
                         if (event.pointerType && event.pointerType !== "mouse") return;
                         onHoverSpotIds?.([]);
                       }}
-                      title={`時代${cell.eraCount}層 × 祈り${cell.devotionCount}相: ${count}地点`}
+                      title={`${cellEraTitle} × 祈り${cell.devotionCount}相: ${count}地点`}
                     >
                       {count}
                     </button>
@@ -251,7 +275,11 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
           <div className={localStyles.resultHeader}>
             <div>
               <strong>
-                座標フィルター: 時代L{selectedCell.eraCount}層 × 祈りP{selectedCell.devotionCount}相（
+                座標フィルター:{" "}
+                {selectedCell.eraCount === 0
+                  ? "時代L0（現代/未比定）"
+                  : `時代L${selectedCell.eraCount}層`}{" "}
+                × 祈りP{selectedCell.devotionCount}相（
                 {selectedCell.members.length}地点）
               </strong>
               <small>{projection.quadrantById[selectedCell.quadrantId].title}</small>

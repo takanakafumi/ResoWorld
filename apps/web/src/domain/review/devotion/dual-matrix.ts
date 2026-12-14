@@ -296,9 +296,11 @@ export function resolveDualMatrixFilterMeta(
     if (!cell || cell.members.length === 0) return undefined;
     const quadrant = projection.quadrantById[cell.quadrantId];
     const spotIds = cell.members.map((entry) => entry.spot.id);
+    const eraLabel =
+      cell.eraCount === 0 ? "時代L0（現代/未比定）" : `時代L${cell.eraCount}層`;
     return {
       filterKey: `cell:${cell.key}`,
-      label: `時代L${cell.eraCount}層 × 祈りP${cell.devotionCount}相`,
+      label: `${eraLabel} × 祈りP${cell.devotionCount}相`,
       sublabel: quadrant.title,
       quadrantId: cell.quadrantId,
       icon: quadrant.icon,

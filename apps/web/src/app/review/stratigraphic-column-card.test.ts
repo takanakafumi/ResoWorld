@@ -79,7 +79,18 @@ describe("StratigraphicColumnCard — L1/L2 3-Tier Epistemic Grounding UI (ADR-0
     expect(najimaCompactHtml).toContain('data-grounding-tier="C_LATER_LEGEND_TRADITION"');
   });
 
-  it("renders stratigraphic column with dashed Tier C cards (not 判定保留) when a shrine has only Tier C references", () => {
+  it("renders stratigraphic column with dashed Tier C cards and 年代未比定 (not 判定保留) when an unattested shrine has only Tier C references", () => {
+    const hamao = spotById.get("spot-hamao-shrine")!;
+    const hamaoHtml = renderToStaticMarkup(
+      createElement(StratigraphicColumnCard, {
+        spot: hamao,
+        stratumContext: { claimsById },
+      }),
+    );
+    expect(hamaoHtml).toContain("年代未比定 · 参考要素あり（層数外）");
+    expect(hamaoHtml).toContain("参考検出語: 神功皇后");
+    expect(hamaoHtml).not.toContain("判定保留");
+
     const wajiro = spotById.get("spot-wajiro-yonsha")!;
     const wajiroHtml = renderToStaticMarkup(
       createElement(StratigraphicColumnCard, {
@@ -87,7 +98,7 @@ describe("StratigraphicColumnCard — L1/L2 3-Tier Epistemic Grounding UI (ADR-0
         stratumContext: { claimsById },
       }),
     );
-    expect(wajiroHtml).toContain("参考要素あり（層数外）");
+    expect(wajiroHtml).toContain("単層");
     expect(wajiroHtml).toContain("参考検出語: 神功皇后");
     expect(wajiroHtml).not.toContain("判定保留");
 

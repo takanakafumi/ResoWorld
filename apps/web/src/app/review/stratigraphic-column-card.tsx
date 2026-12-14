@@ -338,6 +338,9 @@ export function StratigraphicColumnCard({
     );
   }
 
+  const siteCategory = resolveSiteCategory(spot);
+  const isTraditionalSanctuary = siteCategory === "shrine" || siteCategory === "temple";
+
   return (
     <section
       className={localStyles.stratigraphicColumnCard}
@@ -353,6 +356,7 @@ export function StratigraphicColumnCard({
                 report.matchedCount,
                 spot.claimIds?.length,
                 report.hasTierCReference,
+                isTraditionalSanctuary,
               )}
             </span>
           </div>

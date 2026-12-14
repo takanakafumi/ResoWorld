@@ -6,6 +6,7 @@ import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-
 import { resolveSpotDeityContext } from "@/domain/knowledge/shrine-deity-registry";
 import { resolveCrossTopicPortals } from "@/domain/lens-packs/cross-topic-portals";
 import { resolveSpotArtifactOverlays, type ArtifactOverlayId } from "@/domain/archaeology/artifact-overlay-types";
+import { resolveSiteCategory } from "@/domain/ontology/site-category";
 import {
   formatStratumDepthSummary,
   isTierCReferenceGrounding,
@@ -166,11 +167,24 @@ export function StratumMapInspector({
         </div>
 
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
-          {layerCount > 0 || hasTierCReference ? (
-            <span className={stratumStyles.stratumMultiBadge}>
-              {formatStratumDepthSummary(layerCount, selectedSpot.claimIds?.length, hasTierCReference)}
-            </span>
-          ) : null}
+          {(() => {
+            const siteCategory = resolveSiteCategory(selectedSpot);
+            const isTraditionalSanctuary =
+              siteCategory === "shrine" || siteCategory === "temple";
+            if (layerCount > 0 || hasTierCReference || isTraditionalSanctuary) {
+              return (
+                <span className={stratumStyles.stratumMultiBadge}>
+                  {formatStratumDepthSummary(
+                    layerCount,
+                    selectedSpot.claimIds?.length,
+                    hasTierCReference,
+                    isTraditionalSanctuary,
+                  )}
+                </span>
+              );
+            }
+            return null;
+          })()}
           {membership?.details ? (
             <StratumIndicatorDots details={membership.details} />
           ) : null}

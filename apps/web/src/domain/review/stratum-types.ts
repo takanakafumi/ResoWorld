@@ -4,6 +4,7 @@ export {
   buildClaimsByIdMap,
   formatStratumDepthSummary,
   isTierCReferenceGrounding,
+  isUnattestedTraditionalSanctuary,
   type SpotStratumDetailReport,
   type SpotStratumLayerDetail,
   type SpotStratumMembership,

@@ -127,6 +127,17 @@ export type SpotStratumDetailReport = {
 };
 
 /**
+ * 内部の時代層数（0）を歪めることなく、「現代新造・景勝地（時0）」と
+ * 「年代根拠が未確認の現役伝統社寺（時?・年代未比定）」をUI上で誠実に区別する純粋判定（ADR-0030 基準9）。
+ */
+export function isUnattestedTraditionalSanctuary(
+  eraCount: number,
+  siteCategory?: string,
+): boolean {
+  return eraCount <= 0 && (siteCategory === "shrine" || siteCategory === "temple");
+}
+
+/**
  * 地層充足数と観察Claim件数から、直感的かつ矛盾のない深度ラベルを生成する。
  * 単層（1層）を「1層累重」と誤表記しないための単一SSOT。
  */
@@ -134,8 +145,12 @@ export function formatStratumDepthSummary(
   layerCount: number,
   claimCount?: number,
   hasTierCReference?: boolean,
+  isTraditionalSanctuary?: boolean,
 ): string {
   if (layerCount <= 0) {
+    if (isTraditionalSanctuary) {
+      return hasTierCReference ? "年代未比定 · 参考要素あり（層数外）" : "年代未比定（伝統社寺）";
+    }
     return hasTierCReference ? "参考要素あり（層数外）" : "根拠未登録";
   }
   if (layerCount >= BASE_STRATA_DEFINITIONS.length) return "5層フル累重";
