@@ -434,7 +434,9 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(l4?.basis?.matchedToken).toMatch(/阿弥陀堂|神仏習合/);
 
       const l5 = wadaReport.details.find((d) => d.layer.order === 5);
-      expect(l5?.matched).toBe(false); // Suppressed by Guard 5!
+      expect(l5?.matched).toBe(true);
+      expect(l5?.basis?.kind).toBe("historical_source");
+      expect(l5?.basis?.matchedToken).not.toMatch(/神仏分離|廃仏毀釈/);
     });
 
     it("Guard 6 (主座・衛星スポットの地層二層分離 / Primary vs Satellite Stratum Decoupling): calculates spot strata strictly on spot evidence while preserving context profile reading", async () => {

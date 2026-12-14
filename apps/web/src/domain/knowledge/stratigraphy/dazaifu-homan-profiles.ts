@@ -337,4 +337,214 @@ export const DAZAIFU_HOMAN_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraph
     historicalNature: "B_BEDROCK_CANDIDATE",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-homan-chugu-ato",
+    primarySpotIds: ["spot-homan-chugu-ato"],
+    primarySpotNames: ["宝満山 中宮跡"],
+    targetSpotIds: ["spot-homan-chugu-ato"],
+    targetRegion: "太宰府・宝満山",
+    spotNames: ["宝満山 中宮跡", "中宮跡"],
+    title: "宝満山 中宮跡（大講堂跡）修験中枢区画と神仏分離廃絶の層構造",
+    summary:
+      "国指定史跡「宝満山」の標高約725m八合目平坦地に展開した宝満山修験の中枢伽藍区画。大講堂・宝塔・中宮諸堂の遺構が残り、近世には福岡藩（黒田光之ら）の寄進・再興を受けたのち、明治初年の神仏分離により中宮の仏教堂宇が廃絶した。",
+    currentDeities: "（神仏習合伽藍跡／旧宝満大菩薩・大講堂区画）",
+    claimedOrigin: {
+      statement:
+        "『扶桑略記』等に延暦22年（803年）最澄が入唐に際し竈門山寺で薬師仏を造立したとする開創伝承が語られるが、中宮跡の現行平場遺構の成立とは史料批判上分離される。",
+      sourceTitle: "『扶桑略記』・太宰府市教育委員会解説",
+      sourceCategory: "C",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "平安後期編纂伝承〜近世縁起",
+        targetEra: "9世紀初頭開創伝承（重みC分離）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "文化庁『国指定文化財等データベース（史跡「宝満山」401/00003822）』および太宰府市・筑紫野市教育委員会の史跡調査によれば、中宮跡は中世〜近世の宝満山修験における大講堂・講堂院中枢の平坦地遺構であり、近世には福岡藩主黒田光之らの保護・堂宇再興を経て、明治神仏分離で堂社が廃絶した。",
+      sourceTitle: "文化庁『国指定文化財等データベース（史跡 宝満山）』・太宰府市教育委員会",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "中世〜近世修験遺構・平成25年（2013年）国史跡指定",
+        targetEra: "中世修験〜近世福岡藩再興・明治神仏分離",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "八合目の石垣・平坦地遺構と解説板が現存し、平成25年（2013年）10月に国指定史跡「宝満山」の中核構成要素として保護されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "中世（鎌倉〜戦国期）",
+        description:
+          "天台系宝満山修験の講堂・宝塔・中宮伽藍が八合目平坦地に整備され、山内法会と峯入修行の中枢を担った。",
+        certaintyTier: "A",
+      },
+      {
+        era: "近世（福岡藩期）〜明治初年",
+        description:
+          "福岡藩主黒田光之らによる堂宇再興・保護を経て、明治初年の神仏分離令により中宮諸堂が廃絶・解体された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "宝満山八合目の造成平坦地・石垣遺構群。中世修験伽藍と近世再興・明治廃絶の変遷を現地地形と国史跡調査で確認できる。",
+      features: [
+        "国指定史跡「宝満山」中宮・大講堂跡平坦地および石垣遺構",
+        "明治神仏分離による仏教伽藍廃絶の痕跡",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["宝満山修験二十五坊", "福岡藩黒田家"],
+      routeAndPoliticalContext:
+        "竈門神社下宮と山頂上宮を結ぶ正面登山道の要衝に位置した、宝満山神仏習合体制の宗教行政・法会中枢。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-homan-saiindani-kameishibo",
+    primarySpotIds: ["spot-homan-kameishibo-rock-hotel"],
+    primarySpotNames: ["西院谷・亀石坊跡（岩窟ホテル跡）"],
+    targetSpotIds: ["spot-homan-kameishibo-rock-hotel"],
+    targetRegion: "太宰府・宝満山",
+    spotNames: ["西院谷・亀石坊跡（岩窟ホテル跡）", "西院谷・亀石坊跡", "亀石坊跡"],
+    title: "宝満山 西院谷・亀石坊跡（岩窟ホテル跡）修験僧坊と近代石造遺構の層構造",
+    summary:
+      "国指定史跡「宝満山」西院谷地区に展開した中世〜近世の修験僧坊群（亀石坊ほか）の石垣平坦地遺構と、昭和15年（1940年）の紀元2600年記念事業として地元登山者らが築いた近代石造宿泊所「岩窟ホテル」跡が重なる複合史跡区画。",
+    currentDeities: "（修験僧坊跡・近代石造遺構）",
+    claimedOrigin: {
+      statement:
+        "宝満山修験の最盛期には西院谷を中心に多数の僧坊（山伏の坊舎群）が軒を連ねたとする山内伝承を背景に持つ。",
+      sourceTitle: "太宰府市・筑紫野市史跡案内",
+      sourceCategory: "C",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "近世〜現代史跡案内",
+        targetEra: "中世〜近世修験坊舎群",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "国指定史跡「宝満山」（文化庁DB・筑紫野市教育委員会資料）の遺構確認調査により、西院谷一帯に中世〜近世の修験僧坊跡の石垣・屋敷壇が確認されている。さらに昭和15年（1940年）に紀元2600年記念事業として石造登山宿「岩窟ホテル」が築造された記録が残る。",
+      sourceTitle: "文化庁『国指定文化財等データベース（史跡 宝満山）』・筑紫野市教育委員会資料",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "中世〜近世僧坊遺構・昭和15年（1940年）築造",
+        targetEra: "中世〜近世修験僧坊および近代登山文化",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "西院谷の坊舎石垣遺構および石造「岩窟ホテル」跡の建築遺構が登山道沿いに現存し、国指定史跡「宝満山」の構成地区として保存されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "中世〜近世",
+        description:
+          "宝満山修験の坊舎群が西院谷の谷筋に段状に造成され、山伏の居住・修行拠点として機能した。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治初年〜昭和15年（1940年）",
+        description:
+          "明治神仏分離で修験僧坊が廃絶したのち、昭和15年の紀元2600年記念事業として登山宿「岩窟ホテル」が築造され、近代登山史の遺構となった。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "宝満山西院谷の段状石垣平坦地群と昭和期石造建築遺構。先史遺構ではなく、中世修験坊舎と近代登山建築の二層で把握される。",
+      features: [
+        "西院谷の修験僧坊跡石垣・平坦地遺構",
+        "昭和15年（1940年）築造の近代石造「岩窟ホテル」跡",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["宝満山修験山伏衆", "近代福岡登山者集団"],
+      routeAndPoliticalContext:
+        "山岳信仰の僧坊集落が明治に廃絶し、近代には大衆登山の宿泊拠点へと転用された宝満山の空間変容を示す遺構。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-kinukake-tenmangu",
+    primarySpotIds: ["spot-sugatamii-kinukake-tenmangu"],
+    primarySpotNames: ["姿見井・衣掛天満宮"],
+    targetSpotIds: ["spot-sugatamii-kinukake-tenmangu"],
+    targetRegion: "太宰府",
+    spotNames: ["姿見井・衣掛天満宮", "衣掛天満宮", "姿見井"],
+    title: "姿見井・衣掛天満宮 近世宝永期の神祠造立と道真配流伝承の層構造",
+    summary:
+      "福岡県太宰府市国分に鎮座する無格社（『福岡県神社誌 [A00-3012]』「天満宮」）。『筑前国続風土記附録』に宝永年間（1704〜1710年）に村民花田某らが神祠を造立して祀ったと記され、隣接する「姿見井」とともに菅原道真配流の物語景観を伝える近世〜近代の鎮守社。",
+    currentDeities: "菅原大神（菅原道真公）",
+    claimedOrigin: {
+      statement:
+        "菅原道真が配流されて来た際、装束を改めるため衣を松または石に掛け、近くの「姿見井」に自らの姿を映して涙した故事を起源とする伝承（重みC分離）。",
+      sourceTitle: "衣掛天満宮社頭由緒・地域伝承",
+      sourceCategory: "C",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "近世地誌・社頭由緒",
+        targetEra: "10世紀初頭道真配流伝承（重みC分離）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "江戸時代の『筑前国続風土記附録』に「宝永の年（1704〜1710年）、村民花田某、民衆と力をあはせ、此地に神祠を造立し祭れり」と記され、『福岡県神社誌 [A00-3012]』に筑紫郡水城村大字国分字衣掛の天満宮（祭神・菅原大神）として登載される。",
+      sourceTitle: "『筑前国続風土記附録』・『福岡県神社誌 [A00-3012]』",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "宝永年間（1704〜1710年）造立記録・昭和期『福岡県神社誌』",
+        targetEra: "江戸時代中期〜近現代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "太宰府市国分2丁目の丘上に社殿が鎮座し、拝殿内には昭和28年（1953年）に枯死した御神木松を加工した扁額・絵馬を伝えるほか、近傍に姿見井が現存する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "江戸時代中期（宝永年間・1704〜1710年）",
+        description:
+          "村民花田某らが民衆と力を合わせて神祠を造立し、衣掛の地に菅原道真を祀った（『筑前国続風土記附録』）。",
+        certaintyTier: "A",
+      },
+      {
+        era: "近代〜昭和28年（1953年）",
+        description:
+          "『福岡県神社誌 [A00-3012]』に国分字衣掛の天満宮として記録され、昭和28年の御神木松枯死後も扁額・絵馬として地域記憶を継承している。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "水城大堤の南側・旧官道近傍の小丘と湧水井（姿見井）。古代防衛土塁の直近に位置するが、神社自体の確実な成立は近世宝永年間（1704〜1710年）であり、水城の664年築造層とは独立して評価する。",
+      features: [
+        "宝永年間（1704〜1710年）造立記録（『筑前国続風土記附録』）",
+        "姿見井および昭和28年枯死御神木松の扁額",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["国分村氏子（花田氏ほか）"],
+      routeAndPoliticalContext:
+        "旧博多〜太宰府往還の関門脇で、近世村民が菅原道真配流伝承を地域聖地として結晶化させた天神信仰社。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "reorganized",
+  },
 ];

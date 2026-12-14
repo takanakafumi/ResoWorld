@@ -110,7 +110,16 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
         kind: "神社・神仏習合",
       });
       expect(wada).toBeDefined();
-      expect(wada?.hasStratigraphyProfile).toBe(false);
+      expect(wada?.hasStratigraphyProfile).toBe(true);
+      expect(wada?.stratigraphyProfileId).toBe("stratigraphy-wada-hachimangu");
+
+      const hebi = resolveSpotDeityContext({
+        id: "spot-hebi-hachiman",
+        name: "部木八幡神社",
+        kind: "神社",
+      });
+      expect(hebi).toBeDefined();
+      expect(hebi?.hasStratigraphyProfile).toBe(false);
     });
 
 

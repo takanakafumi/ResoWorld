@@ -111,7 +111,7 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
       const layerCodes = report.matchedLayers.map((l) => l.code);
       expect(layerCodes).toContain("syncretism");
       expect(layerCodes).not.toContain("ritsuryo");
-      expect(layerCodes).not.toContain("modern-reconstruction");
+      expect(layerCodes).toContain("modern-reconstruction");
 
       // 和田八幡宮: 年代未詳の「刻線の石」は L1 重みC、現行祭神名「応神天皇」は L2 重みC（層数外・参考）へ分離
       const l1 = report.details.find((d) => d.layer.code === "animism");
@@ -122,9 +122,11 @@ describe("Stratigraphy Invariants & Horizontal Rollout Guard (不変原則CIガ�
       expect(l2?.matched).toBe(false);
       expect(l2?.groundingTier).toBe("C_LATER_LEGEND_TRADITION");
 
-      // 「神仏分離以前」を根拠とする L5 偽陽性が発生していないことを意味的に保証
+      // L5 は「神仏分離以前」の否定文脈ではなく、Layer 2 公的史料（寛延3年黒田継高棟札・明治5年村社）を根拠とすることを保証
       const l5 = report.details.find((d) => d.layer.code === "modern-reconstruction");
-      expect(l5?.matched).toBe(false);
+      expect(l5?.matched).toBe(true);
+      expect(l5?.basis?.kind).toBe("historical_source");
+      expect(l5?.basis?.matchedToken).not.toMatch(/神仏分離|廃仏毀釈/);
       for (const detail of report.details.filter((d) => d.matched)) {
         expect(detail.basis?.matchedToken || detail.basis?.evidenceQuote).toBeTruthy();
       }

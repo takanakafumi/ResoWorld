@@ -524,7 +524,6 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
     targetSpotIds: [
       "spot-koseki-miya",
       "spot-koseki-oki-no-ido",
-      "spot-oyamada-saigu",
     ],
     targetRegion: "福岡",
     spotNames: [
@@ -532,9 +531,8 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
       "皇石神社",
       "皇石宮",
       "皇石神社 沖の井戸",
-      "小山田斎宮",
     ],
-    title: "皇石宮・小山田斎宮 祭祀景観の層構造",
+    title: "皇石宮 祭祀景観の層構造",
     summary:
       "神功皇后が軍議を開き座したと伝える巨石「皇石」および「沖の井戸」「小山田斎宮」の伝承群（史料B）と、社殿後方からの弥生青銅器・祭祀用土器出土（1898年・1972年）および享禄3年（1530年）棟札・近世福岡藩崇敬が重なる玄界灘・糟屋北部の巨石聖域。",
     currentDeities: "息長足比売命（神功皇后）",
@@ -923,21 +921,17 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
     primarySpotNames: ["水城（水城跡・東門官道・水城館）", "水城"],
     targetSpotIds: [
       "spot-mizuki-fortification",
-      "spot-sugatamii-kinukake-tenmangu",
     ],
     targetRegion: "太宰府",
     spotNames: [
       "水城（水城跡・東門官道・水城館）",
       "水城",
       "水城跡",
-      "姿見井・衣掛天満宮",
-      "姿見井",
-      "衣掛天満宮",
     ],
     title: "水城・古代官道 防衛と交通管理関門の層構造",
     summary:
-      "白村江の戦い（663年）翌年の天智3年（664年）に築造された長さ1.2km・高さ10mの版築土塁。外濠・内濠・敷粗朶（百済扶余羅城技術）を備えた防衛施設であると同時に、中央を貫通する幅10mの古代官道（側溝・759年勅令による街路樹植栽）を通じ、博多港と大宰府を結ぶ人・物・情報の往来を管理・統御した古代国家インフラ（周辺には後代に姿見井・衣掛天満宮が付加）。",
-    currentDeities: "（防衛施設・古代官道／衣掛天満宮：菅原道真公）",
+      "白村江の戦い（663年）翌年の天智3年（664年）に築造された長さ1.2km・高さ10mの版築土塁。外濠・内濠・敷粗朶（百済扶余羅城技術）を備えた防衛施設であると同時に、中央を貫通する幅10mの古代官道（側溝・759年勅令による街路樹植栽）を通じ、博多港と大宰府を結ぶ人・物・情報の往来を管理・統御した古代国家インフラ。",
+    currentDeities: "（防衛施設・古代官道）",
     claimedOrigin: {
       statement:
         "『日本書紀』天智天皇3年（664年）条に「筑紫に大堤を築き水を貯へしむ。名づけて水城といふ」と記される白村江敗戦後の国防施設。",

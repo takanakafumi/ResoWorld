@@ -485,4 +485,58 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
       expect(matchedCodesOf(spotId), `${spotId} strata`).toEqual([...expectedCodes]);
     }
   });
+
+  it("enforces Issue #79 Wave 2: authoritative Layer-2 audit for remaining 29 sanctuaries (26 independent profiles + 2 canonical Hisayama satellites + 1 honest minimal guard)", () => {
+    const claimsById = buildClaimsByIdMap(claims);
+    const matchedCodesOf = (spotId: string) => {
+      const spot = spots.find((s) => s.id === spotId);
+      expect(spot, `Expected spot ${spotId}`).toBeDefined();
+      return getSpotStratumDetailReport(spot!, CHRONOLOGICAL_STRATA, { claimsById }).matchedLayers.map((l) => l.code);
+    };
+
+    const independentWave2: ReadonlyArray<readonly [string, string, readonly string[]]> = [
+      ["spot-homan-chugu-ato", "stratigraphy-homan-chugu-ato", ["syncretism", "modern-reconstruction"]],
+      ["spot-homan-kameishibo-rock-hotel", "stratigraphy-homan-saiindani-kameishibo", ["syncretism", "modern-reconstruction"]],
+      ["spot-kora-san-honbo-ato", "stratigraphy-korasan-honbo-ato", ["syncretism", "modern-reconstruction"]],
+      ["spot-sugatamii-kinukake-tenmangu", "stratigraphy-kinukake-tenmangu", ["modern-reconstruction"]],
+      ["spot-oyamada-saigu", "stratigraphy-oyamada-saigu", ["ancient-state", "modern-reconstruction"]],
+      ["spot-import-43d9c22c", "stratigraphy-asakura-joshinin", ["syncretism"]],
+      ["spot-okitsumiya", "stratigraphy-shika-katsuma-okitsumiya", ["animism"]],
+      ["spot-mitoma-watatsumi", "stratigraphy-mitoma-watatsumi", ["syncretism", "modern-reconstruction"]],
+      ["spot-hatta-tenma-kifune", "stratigraphy-hatta-tenma-kifune", ["modern-reconstruction"]],
+      ["spot-shita-hara-otoshigami", "stratigraphy-shitahara-otoshi", ["modern-reconstruction"]],
+      ["spot-washio-daigongen", "stratigraphy-shitahara-washio-daigongen", ["syncretism"]],
+      ["spot-morooka-hachimangu", "stratigraphy-morooka-hachimangu", ["modern-reconstruction"]],
+      ["spot-kanenokuma-homan-gu", "stratigraphy-kanenokuma-homan-gu", ["modern-reconstruction"]],
+      ["spot-ekoin-torodo", "stratigraphy-ekoin-torodo", ["syncretism", "modern-reconstruction"]],
+      ["spot-soei-ji-najima-benzaiten", "stratigraphy-soei-ji-najima", ["syncretism", "modern-reconstruction"]],
+      ["spot-koga-jinja", "stratigraphy-koga-jinja", ["modern-reconstruction"]],
+      ["spot-aitaka-jinja", "stratigraphy-aitaka-jinja", ["syncretism", "modern-reconstruction"]],
+      ["spot-oyamatsumi-jinja-taniyama", "stratigraphy-taniyama-oyamatsumi", ["modern-reconstruction"]],
+      ["spot-kiyose-jinja", "stratigraphy-kiyose-jinja", ["modern-reconstruction"]],
+      ["spot-tsubakuro-goryo", "stratigraphy-tsubakuro-goryo", ["modern-reconstruction"]],
+      ["spot-wada-hachimangu", "stratigraphy-wada-hachimangu", ["syncretism", "modern-reconstruction"]],
+      ["spot-okuma-goryo", "stratigraphy-okuma-goryo", ["syncretism", "modern-reconstruction"]],
+      ["spot-kumanohara-jinja", "stratigraphy-karatsu-kumanohara-jinja", ["syncretism", "modern-reconstruction"]],
+      ["spot-karatsu-nishiteramachi-temples", "stratigraphy-karatsu-nishiteramachi", ["syncretism", "modern-reconstruction"]],
+      ["spot-aizenin-kagamiyama", "stratigraphy-kagamiyama-aizenin", ["syncretism", "modern-reconstruction"]],
+      ["spot-import-25b5bc32", "stratigraphy-tomonoura-kogarasu-jinja", ["modern-reconstruction"]],
+    ];
+
+    for (const [spotId, expectedProfileId, expectedCodes] of independentWave2) {
+      const spot = spots.find((s) => s.id === spotId)!;
+      expect(resolveSpotStratigraphyProfile(spot)?.id, `${spotId} profile id`).toBe(expectedProfileId);
+      expect(matchedCodesOf(spotId), `${spotId} strata`).toEqual([...expectedCodes]);
+    }
+
+    // 2 canonical Hisayama satellites intentionally remain on stratigraphy-ino-yamada-saigu
+    for (const satId of ["spot-yamada-saigu", "spot-saniwa-jinja"]) {
+      const spot = spots.find((s) => s.id === satId)!;
+      expect(resolveSpotStratigraphyProfile(spot)?.id).toBe("stratigraphy-ino-yamada-saigu");
+    }
+
+    // 1 genuinely undocumented neighborhood shrine remains honestly unprofiled (Rule ④)
+    const gosha = spots.find((s) => s.id === "spot-import-166598d0")!;
+    expect(resolveSpotStratigraphyProfile(gosha)).toBeUndefined();
+  });
 });
