@@ -1068,4 +1068,138 @@ export const FUKUOKA_HAKATA_BAY_STRATIGRAPHY_PROFILES: readonly SacredSiteStrati
     historicalNature: "C_LATER_RECONSTITUTION",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-itatuke-ruins",
+    primarySpotIds: ["spot-itatuke-ruins"],
+    primarySpotNames: ["板付遺跡弥生館"],
+    targetSpotIds: ["spot-itatuke-ruins"],
+    targetRegion: "福岡市博多区",
+    spotNames: ["板付遺跡弥生館", "板付遺跡"],
+    title: "板付遺跡 縄文晩期〜弥生前期の初期水田稲作と環濠集落の層構造",
+    summary:
+      "福岡市博多区板付の低台地および沖積低地に広がる国指定史跡（昭和51年・1976年指定）。縄文時代晩期終末から弥生時代前期にかけての灌漑水路・井堰・畦畔を備えた本格的水田遺構と、台地上の卵形環濠集落・貯蔵穴が一体に発掘され、列島初期農耕社会の成立を示す基準遺跡である。",
+    currentDeities: "（縄文晩期〜弥生前期 環濠集落・水田遺跡）",
+    claimedOrigin: {
+      statement:
+        "1951年（昭和26年）以降の学術発掘調査で縄文晩期土器（夜臼式）と弥生前期土器（板付I式）の共伴および水田跡が確認され、日本稲作農耕黎明期の指標遺跡として位置づけられた。",
+      sourceTitle: "福岡市教育委員会発掘調査報告書・文化庁『国指定文化財等データベース（板付遺跡）』",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "1951年〜1978年発掘調査・1976年国史跡指定",
+        targetEra: "縄文時代晩期〜弥生時代前期",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "文化庁『国指定文化財等データベース（史跡 板付遺跡）』および福岡市教育委員会の発掘調査により、縄文時代晩期後半の水田跡（畦畔・水路・井堰・足跡・石包丁・炭化米）および弥生時代前期の卵形環濠集落（南北約110m・東西約80m）が実証されている。",
+      sourceTitle: "文化庁『国指定文化財等データベース』・福岡市教育委員会",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "縄文時代晩期〜弥生時代前期遺構（1976年国史跡指定）",
+        targetEra: "縄文時代晩期〜弥生時代前期",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "福岡市博多区板付の史跡公園として環濠・竪穴住居・水田遺構が復元整備され、併設の板付遺跡弥生館で発掘断面と出土資料を公開している。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "縄文時代晩期〜弥生時代前期",
+        description:
+          "低湿地に灌漑水路・井堰を備えた水田が開かれ、隣接低台地に環濠集落と貯蔵穴群が営まれた。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "御笠川・諸岡川流域の低台地と後背湿地に展開した初期農耕集落・水田遺構。純粋な先史・弥生基盤層（L1）として位置づけ、隣接する諸岡八幡宮の近代村社層とは厳格に分離する。",
+      features: [
+        "縄文時代晩期〜弥生時代前期の水田跡（畦畔・水路・井堰・石包丁）",
+        "弥生時代前期の卵形環濠集落および貯蔵穴群（国指定史跡）",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["福岡平野初期水田農耕集団"],
+      routeAndPoliticalContext:
+        "玄界灘沿岸（菜畑遺跡等）から博多湾奥・福岡平野へ本格展開した初期稲作社会の基準拠点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-najima-castle-ruins",
+    primarySpotIds: ["spot-najima-castle-ruins"],
+    primarySpotNames: ["名島城跡"],
+    targetSpotIds: ["spot-najima-castle-ruins"],
+    targetRegion: "福岡市東区",
+    spotNames: ["名島城跡", "名島城"],
+    title: "名島城跡 天正小早川隆景修築と慶長福岡城転用（「名島引け」）の層構造",
+    summary:
+      "福岡市東区名島の博多湾突出半島丘陵に築かれた戦国末〜近世初頭の海城跡。天文年間（1532〜1555年）の立花城出城に始まり、天正15〜16年（1587〜1588年）に豊臣秀吉の命を受けた小早川隆景が筑前居城として大規模修築し九州監察・文禄慶長の中継拠点となった。慶長5年（1600年）黒田長政が入城後、福岡城築城に伴い慶長7年（1602年）頃に廃城（「名島引け」）となった。",
+    currentDeities: "（海城跡・史跡／現在城跡丘上に名島神社が鎮座）",
+    claimedOrigin: {
+      statement:
+        "天文年間に立花氏の出城として築かれ、天正15年の九州平定後に筑前国を与えられた小早川隆景が博多湾を制する海城として修築した経緯を伝える。",
+      sourceTitle: "福岡市博物館アーカイブズ・福岡市教育委員会案内板",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "近世古図・自治体解説",
+        targetEra: "天文年間〜天正16年（1588年）修築",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "福岡市博物館所蔵史料（『小早川秀秋替地宛行状』慶長5年・『名島城古図』）および福岡市教育委員会の発掘調査により、天正16年（1588年）以降の小早川隆景・秀秋期の本丸・二の丸・三の丸・石垣遺構、および慶長5年（1600年）黒田長政入城から慶長7年（1602年）頃の福岡城移転廃城（市指定有形文化財「名島門」現存）が確認されている。",
+      sourceTitle: "福岡市博物館アーカイブズ『小早川氏と筑前国・博多』・福岡市教育委員会発掘調査",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "天正16年（1588年）修築・慶長5〜7年（1600〜1602年）廃城・発掘遺構",
+        targetEra: "戦国末（天正・文禄）〜近世初頭（慶長廃城・近代公共転用）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "福岡市東区名島の丘陵に本丸・二の丸跡の地形・石碑・解説板が残り、城門の一部は福岡城下へ移築され福岡市指定有形文化財「名島門」として現存する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "戦国時代〜文禄・慶長期（1588年〜1600年）",
+        description:
+          "小早川隆景・秀秋の筑前居城として博多湾の水運を掌握する海城へ修築され、朝鮮出兵時の九州中継拠点として機能した。",
+        certaintyTier: "A",
+      },
+      {
+        era: "慶長5〜7年（1600〜1602年）〜近代",
+        description:
+          "関ヶ原後に黒田長政が入城したのち福岡城築城に伴い廃城・資材転用（「名島引け」）され、近代には周辺海浜へ名島火力発電所・名島水上飛行場等が整備された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "多々良川河口と博多湾に突き出す三方海の半島丘陵。戦国末〜安土桃山期の海城遺構（L4）と慶長廃城・福岡藩転用・近代都市インフラ（L5）の二層で確認される。",
+      features: [
+        "天正16年（1588年）小早川隆景修築の博多湾海城遺構（発掘確認）",
+        "慶長7年（1602年）頃「名島引け」による福岡城への資材転用（名島門現存）",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["小早川隆景・秀秋", "福岡藩黒田長政"],
+      routeAndPoliticalContext:
+        "多々良浜古戦場と博多湾航路を扼する要衝に築かれ、中世戦国城郭から近世福岡城下町への権力移行を画した海城跡。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "reorganized",
+  },
 ];

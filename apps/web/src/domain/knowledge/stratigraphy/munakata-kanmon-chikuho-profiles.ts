@@ -702,4 +702,202 @@ export const MUNAKATA_KANMON_CHIKUHO_STRATIGRAPHY_PROFILES: readonly SacredSiteS
     historicalNature: "A_BEDROCK_CONTINUITY",
     formationModel: "composite",
   },
+  {
+    id: "stratigraphy-shinbaru-nuyama-kofun",
+    primarySpotIds: ["shinbaru-nuyama"],
+    primarySpotNames: ["新原・奴山古墳群"],
+    targetSpotIds: ["shinbaru-nuyama"],
+    targetRegion: "宗像",
+    spotNames: ["新原・奴山古墳群"],
+    title: "新原・奴山古墳群 宗像君一族の5〜6世紀墳墓群と世界遺産景観の層構造",
+    summary:
+      "福岡県福津市勝浦の丘陵上に営まれた5〜6世紀の古墳群（国指定史跡・2017年UNESCO世界遺産「『神宿る島』宗像・沖ノ島と関連遺産群」構成資産）。前方後円墳5基・方墳1基・円墳35基の計41基がまとまって現存し、沖ノ島祭祀を担った古代豪族・宗像君一族の墳墓群として評価される。",
+    currentDeities: "（古墳群・世界遺産構成資産／被葬者：5〜6世紀の宗像君一族）",
+    claimedOrigin: {
+      statement:
+        "沖ノ島祭祀を司った古代豪族・宗像君の首長および一族が5世紀から6世紀にかけて築造した墳墓群。",
+      sourceTitle: "文化庁・福津市教育委員会・世界遺産推薦書",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "発掘調査報告・世界遺産推薦書",
+        targetEra: "古墳時代中期〜後期（5〜6世紀）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "国指定史跡（津屋崎古墳群）およびUNESCO世界遺産「『神宿る島』宗像・沖ノ島と関連遺産群」（2017年登録）の構成資産として、前方後円墳5基・方墳1基・円墳35基の計41基（5〜6世紀築造）が考古学的に確認されている。",
+      sourceTitle: "文化庁『国指定文化財等データベース（津屋崎古墳群）』・世界遺産登録資料",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "5〜6世紀古墳群実物・2017年世界遺産登録",
+        targetEra: "古墳時代中期〜後期（5〜6世紀）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "福津市勝浦の台地上に41基の墳丘群が当時の地形・古入海眺望とともに保存公開されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "古墳時代中期〜後期（5〜6世紀）",
+        description:
+          "玄界灘・古津屋崎入海を望む台地上に、前方後円墳5基を含む計41基の宗像君一族墳墓群が連続築造された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "かつて玄界灘へ開いた古入海を望む低丘陵上の大型古墳群。純粋な古墳時代首長墓層（L2）として位置づけ、他時代層の混入を排する。",
+      features: [
+        "前方後円墳5基・方墳1基・円墳35基（計41基）の連群保存",
+        "沖ノ島・大島・田島（宗像三宮）と対応する宗像君一族の墳墓域",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["宗像君一族"],
+      routeAndPoliticalContext:
+        "玄界灘航路と沖ノ島国家祭祀を担った海人豪族・宗像氏の政治的実力を示す墳墓群。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-funabaru-kofun",
+    primarySpotIds: ["spot-funabaru-kofun"],
+    primarySpotNames: ["国史跡 船原古墳"],
+    targetSpotIds: ["spot-funabaru-kofun"],
+    targetRegion: "古賀市",
+    spotNames: ["国史跡 船原古墳", "船原古墳"],
+    title: "国史跡 船原古墳 6世紀末〜7世紀初頭の玉虫装飾金銅製馬具と大陸交流首長墓の層構造",
+    summary:
+      "福岡県古賀市谷山に築造された6世紀末〜7世紀初頭の前方後円墳（全長約45m・国指定史跡）。2013年の発掘調査で古墳西側土坑から玉虫翅装飾金銅製馬具（鞍金具・杏葉・雲珠・辻金具）や蛇行状鉄器など朝鮮半島・百済・新羅系と連なる超一級の威信財群が出土した。",
+    currentDeities: "（前方後円墳・国指定史跡／6世紀末〜7世紀初頭）",
+    claimedOrigin: {
+      statement:
+        "糟屋地域（古賀・新宮・玄界灘沿岸）を統括し、朝鮮半島との対外交渉に深く関わった6世紀末〜7世紀初頭の有力首長墓。",
+      sourceTitle: "古賀市教育委員会発掘調査報告書・文化庁『国指定文化財等データベース（船原古墳）』",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "2013年以降発掘調査・2016年国史跡指定",
+        targetEra: "古墳時代後期終末（6世紀末〜7世紀初頭）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "古賀市教育委員会の発掘調査および国指定史跡（2016年指定）資料により、全長約45mの前方後円墳・横穴式石室と、西側土坑から一括出土した玉虫装飾金銅製馬具・歩揺付装飾金具・蛇行状鉄器・武具類が実証されている。",
+      sourceTitle: "古賀市教育委員会・文化庁『国指定文化財等データベース（船原古墳）』",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "6世紀末〜7世紀初頭遺構・副葬土坑実物",
+        targetEra: "古墳時代後期終末（6世紀末〜7世紀初頭）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "古賀市谷山に墳丘および史跡整備区画が現存し、出土した玉虫装飾馬具等の国重要文化財級遺物が古賀市立歴史資料館等で公開されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "古墳時代後期終末（6世紀末〜7世紀初頭）",
+        description:
+          "玄界灘沿岸の糟屋北部に全長約45mの前方後円墳が築造され、玉虫装飾金銅製馬具を一括埋納する大規模な葬送儀礼が行われた。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "古賀市谷山の丘陵裾部に立地する前方後円墳と副葬土坑。純粋な古墳時代終末期首長墓層（L2）として位置づける。",
+      features: [
+        "玉虫翅装飾金銅製馬具（鞍・杏葉・雲珠・辻金具）および蛇行状鉄器の一括出土土坑",
+        "全長約45m前方後円墳・横穴式石室（国指定史跡）",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["糟屋北部・玄界灘沿岸有力首長層"],
+      routeAndPoliticalContext:
+        "宗像と博多湾の中間・糟屋北部に位置し、朝鮮半島諸国および大和王権との対外交渉力を示す古墳終末期の頂点遺構。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-hagi-castle-ruins",
+    primarySpotIds: ["spot-hagi-castle"],
+    primarySpotNames: ["萩城跡・指月公園"],
+    targetSpotIds: ["spot-hagi-castle"],
+    targetRegion: "萩市",
+    spotNames: ["萩城跡・指月公園", "萩城跡", "萩城"],
+    title: "萩城跡・指月公園 慶長毛利輝元築城・長州藩庁と明治廃城の層構造",
+    summary:
+      "山口県萩市堀内（指月山麓および三角州西端）に築かれた長州藩毛利氏の本城跡（国指定史跡・2015年UNESCO世界遺産「明治日本の産業革命遺産」萩城下町構成資産）。関ヶ原後の防長転封に伴い慶長9〜13年（1604〜1608年）に毛利輝元が築城し、文久3年（1863年）山口移鎮を経て明治7年（1874年）に天守・殿舎が解体された。",
+    currentDeities: "（近世城跡・国指定史跡・世界遺産構成資産）",
+    claimedOrigin: {
+      statement:
+        "慶長5年（1600年）関ヶ原の戦い後に防長二国へ減封された毛利輝元が、日本海に面した指月山麓を選定して慶長9年（1604年）に着工、慶長13年（1608年）に完成させた長州藩の政庁城郭。",
+      sourceTitle: "萩市教育委員会・文化庁『国指定文化財等データベース（萩城跡）』",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "慶長9〜13年（1604〜1608年）築城・国史跡資料",
+        targetEra: "江戸時代初期〜明治廃城",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "文化庁『国指定文化財等データベース（史跡 萩城跡）』および世界遺産登録資料によれば、慶長9〜13年（1604〜1608年）に毛利輝元により本丸・二の丸・三の丸・指月山詰丸と城下町が一体築造され、幕末の文久3年（1863年）山口移鎮、明治7年（1874年）の天守等解体、昭和26年（1951年）国史跡指定を経て現存する。",
+      sourceTitle: "文化庁『国指定文化財等データベース（萩城跡）』・萩市公式",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "慶長9〜13年（1604〜1608年）築城・明治7年（1874年）解体",
+        targetEra: "江戸時代〜明治廃城・現代史跡公園",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "指月山麓の本丸天守台石垣・潮入門・内堀・旧厚狭毛利家萩屋敷長屋等が指月公園として保存公開されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "慶長9〜13年（1604〜1608年）",
+        description:
+          "毛利輝元により長州藩本城として指月山麓に築城され、阿武川デルタ上に重臣屋敷・町人町を配する近世城下町が形成された。",
+        certaintyTier: "A",
+      },
+      {
+        era: "文久3年（1863年）〜明治7年（1874年）",
+        description:
+          "幕末海防・政局転換に伴い文久3年に藩庁を山口へ移鎮、明治7年に天守等の主要建造物が解体され石垣・堀遺構が残された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "日本海に突き出す指月山麓の平城・石垣・内堀遺構。近世毛利藩政の成立から幕末移鎮・明治廃城へ至る近世〜近代層（L5）として位置づける。",
+      features: [
+        "慶長9〜13年（1604〜1608年）築造の天守台石垣・内堀・潮入門遺構",
+        "UNESCO世界遺産「明治日本の産業革命遺産」萩城下町構成資産",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["長州藩毛利氏"],
+      routeAndPoliticalContext:
+        "近世長州藩260年の政治中枢であり、松下村塾・明倫館・萩反射炉・恵美須ヶ鼻造船所跡と結ぶ幕末維新の起点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "reorganized",
+  },
 ];

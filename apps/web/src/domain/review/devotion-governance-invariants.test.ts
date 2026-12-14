@@ -203,4 +203,32 @@ describe("ADR-0032 Devotion Stratum Governance & Invariants (祈り層 P1–P5)"
     expect(shoinSpot).toBeDefined();
     expect(resolveSpotStratigraphyProfile(shoinSpot!)?.id).toBe("stratigraphy-hagi-shoin-jinja");
   });
+
+  it("enforces Issue #82: isolates purely secular historic_site facilities (castles, harbors, trade posts) from Devotion P1-P5 while keeping devotional historic sites evaluated", () => {
+    for (const secularId of [
+      "spot-hagi-castle",
+      "spot-import-cb883a9c",
+      "spot-import-dcb38264",
+      "spot-najima-castle-ruins",
+      "spot-nagoya-castle-ruins",
+      "spot-dejima-nagasaki",
+    ]) {
+      const m = devotionMemberships.get(secularId);
+      expect(m, `Expected membership for ${secularId}`).toBeDefined();
+      expect(m!.eligible, `${secularId} must be ineligible for Devotion P1-P5`).toBe(false);
+      expect(m!.devotionCount, `${secularId} must remain P=0`).toBe(0);
+    }
+
+    for (const devotionalHistoricId of [
+      "spot-rokushogu-ato",
+      "spot-sarutahiko-koshinzuka-kashii",
+      "spot-koseki-oki-no-ido",
+      "spot-kagamiyama-dosojin",
+    ]) {
+      const m = devotionMemberships.get(devotionalHistoricId);
+      expect(m, `Expected membership for ${devotionalHistoricId}`).toBeDefined();
+      expect(m!.eligible, `${devotionalHistoricId} must remain eligible for Devotion P1-P5`).toBe(true);
+      expect(m!.devotionCount, `${devotionalHistoricId} should preserve real devotion phases`).toBeGreaterThanOrEqual(1);
+    }
+  });
 });

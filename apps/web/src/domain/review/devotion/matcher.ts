@@ -24,13 +24,34 @@ import {
   isDevotionEvidenceExempt,
 } from "./rules";
 
+const DEVOTIONAL_HISTORIC_MARKER_PATTERN =
+  /(?:神社|神宮|宮跡|寺|仏|観音|不動|権現|道祖神|庚申|猿田彦|石塔|祭祀|御饌水|墓所|供養|塚)/;
+
+const SECULAR_CIVIC_HISTORIC_KIND_PATTERN =
+  /(?:城跡|castle|城郭|historic_harbor|対外交易|旧宅|武家屋敷|商家|私塾|藩校|造船所|産業遺構|記念公園|記念碑|文学遺跡)/i;
+
 /**
- * 祈り層（P1〜P5）の適格性判定。
- * 博物館・交通商業インフラ・広域行政点は除外するが、古墳・遺跡・現代宗教景観は門前払いせず根拠実態で評価する。
+ * 祈り層（P1〜P5）の適格性判定（ADR-0032 / Issue #82）。
+ * - 博物館・交通商業インフラ・広域行政点は除外。
+ * - `historic_site` のうち社寺・民間信仰・供養墓所を併設しない純粋な世俗史跡（城跡・港湾・交易拠点・旧宅・藩校・産業遺構・文学碑等）は、
+ *   領主名や絵図の記述が「領主・教団庇護相（P3）」「物語・記憶相（P5）」へ誤流入しないよう非対象とする。
+ * - 古墳・遺跡・自然霊山・現代宗教景観、および社寺跡・道祖神・庚申塚・御饌水井戸・供養墓所等は門前払いせず根拠実態で評価する。
  */
 export function isSpotDevotionEligible(spot: ReviewAtlasSpot): boolean {
   const category = resolveSiteCategory(spot);
-  return category !== "museum" && category !== "infrastructure" && category !== "area_region";
+  if (category === "museum" || category === "infrastructure" || category === "area_region") {
+    return false;
+  }
+  if (category === "historic_site") {
+    const label = `${spot.name} ${spot.kind}`;
+    if (
+      !DEVOTIONAL_HISTORIC_MARKER_PATTERN.test(label) &&
+      SECULAR_CIVIC_HISTORIC_KIND_PATTERN.test(spot.kind)
+    ) {
+      return false;
+    }
+  }
+  return true;
 }
 
 function resolveClaimDeityAnchor(statements: readonly string[]): string | undefined {

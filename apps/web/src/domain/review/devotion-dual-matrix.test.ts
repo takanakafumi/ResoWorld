@@ -101,10 +101,13 @@ describe("Issue #66/#67/#68 Dual-Axis Era × Devotion 2D Matrix, Live Filter Met
     for (const id of [
       "spot-yoshinogari-site",
       "spot-mizuki-fortification",
-      "spot-zenichida-kofun-cluster",
+      "spot-entity-872826ac2b5728aa7095",
+      "spot-kuri-sozui-kofun",
     ]) {
       expect(q3Ids, `Expected ${id} in Q3 deep_era_quiet_devotion`).toContain(id);
     }
+    // Issue #82: Zenichida Kofun (pure L2 after 鍛冶職人(?!集団) fix) must no longer falsely enter Q3 (E>=2)
+    expect(q3Ids.has("spot-zenichida-kofun-cluster")).toBe(false);
 
     const q4 = matrix.quadrantById.surface_or_conception.members;
     expect(q4.length).toBeGreaterThan(0);

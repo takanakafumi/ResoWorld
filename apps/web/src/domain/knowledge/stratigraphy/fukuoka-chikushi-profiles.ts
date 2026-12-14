@@ -975,15 +975,9 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
         certaintyTier: "A",
       },
       {
-        era: "10世紀〜近世",
-        description:
-          "軍事機能喪失後、延喜元年（901年）の道真公通行故事に因み、宝永年間（1704〜1710年）に衣掛天満宮建立、姿見井石積み整備が行われた（防衛土塁本体とは別系統の付帯景観）。",
-        certaintyTier: "A",
-      },
-      {
         era: "近代〜現代",
         description:
-          "大正10年国史跡指定、昭和28年国特別史跡指定、水城館整備。",
+          "大正10年（1921年）国史跡指定、昭和28年（1953年）国特別史跡指定、水城館による保存公開整備。",
         certaintyTier: "A",
       },
     ],
@@ -995,7 +989,6 @@ export const FUKUOKA_CHIKUSHI_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigr
         "敷粗朶工法遺構",
         "古代官道東門・西門跡",
         "官道側溝・花粉層",
-        "姿見井石積み",
       ],
       certaintyTier: "A",
     },

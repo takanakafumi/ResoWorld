@@ -170,4 +170,68 @@ export const ITOSHIMA_STRATIGRAPHY_PROFILES: readonly SacredSiteStratigraphyProf
     historicalNature: "B_BEDROCK_CANDIDATE",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-mikumo-ihara-site",
+    primarySpotIds: ["spot-entity-872826ac2b5728aa7095"],
+    primarySpotNames: ["三雲・井原遺跡"],
+    targetSpotIds: ["spot-entity-872826ac2b5728aa7095"],
+    targetRegion: "糸島市",
+    spotNames: ["三雲・井原遺跡"],
+    title: "三雲・井原遺跡 弥生時代伊都国王墓群と漢鏡副葬の層構造",
+    summary:
+      "福岡県糸島市三雲・井原（川原川と瑞梅寺川に挟まれた微高地）に展開する国指定史跡。弥生時代中期前半の三雲南小路王墓（前漢鏡35面以上・銅剣・銅矛・銅戈・ガラス璧）から弥生時代後期の井原鑓溝王墓（後漢鏡21面以上・巴形銅器）および集落遺構まで連なり、『魏志倭人伝』伊都国の中枢域を実証する。",
+    currentDeities: "（弥生時代遺跡・伊都国王墓群）",
+    claimedOrigin: {
+      statement:
+        "『魏志倭人伝』に記される伊都国（世有王・一大率駐在）の中枢王都および歴代王墓に比定される考古遺跡群。",
+      sourceTitle: "『魏志倭人伝』・福岡県教育委員会発掘調査報告書",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "3世紀末文献・発掘調査報告",
+        targetEra: "弥生時代中期〜後期（紀元前1世紀〜2世紀）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "文政5年（1822年）の三雲南小路1号甕棺発見（青柳種信『柳園古器略考』）および1974年以降の福岡県教育委員会・糸島市教育委員会の発掘調査により、一辺約30mの周溝墓（三雲南小路1・2号甕棺、前漢鏡35面以上）と井原鑓溝遺跡（後漢鏡21面以上）を含む弥生時代中期〜後期の伊都国王墓群・集落域が実証されている。",
+      sourceTitle: "福岡県文化財調査報告書第69集・文化庁『国指定文化財等データベース（三雲・井原遺跡）』",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "弥生時代中期〜後期遺構（1974年以降発掘調査・国史跡指定）",
+        targetEra: "弥生時代中期前半〜後期",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "糸島市三雲・井原の史跡地が現存し、出土した漢鏡・青銅武器・ガラス璧等の重要文化財資料は近隣の伊都国歴史博物館で保存公開されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "弥生時代中期前半〜後期",
+        description:
+          "三雲南小路王墓（前漢鏡群）から井原鑓溝王墓（後漢鏡群）へと連続する伊都国王墓と周辺集落・祭祀溝が営まれた。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "糸島平野南部の扇状地・微高地（川原川〜瑞梅寺川間）に立地する弥生時代集落・甕棺墓・伊都国王墓群。L1（弥生集落・甕棺）とL2（伊都国王墓・漢鏡威信財）の二層を考古実物で実証する。",
+      features: [
+        "三雲南小路王墓（一辺約30m周溝墓・前漢鏡35面以上・有柄細形銅剣・ガラス璧）",
+        "井原鑓溝王墓（後漢鏡21面以上・巴形銅器）および弥生集落域",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["伊都国歴代王族・糸島平野弥生首長層"],
+      routeAndPoliticalContext:
+        "楽浪郡・朝鮮半島と列島内陸を結ぶ対外交渉の関門「伊都国」の政治・葬送中枢（三雲南小路・平原遺跡と一体で把握される）。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
 ];

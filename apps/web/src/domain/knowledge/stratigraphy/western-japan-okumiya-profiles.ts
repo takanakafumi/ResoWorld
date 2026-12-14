@@ -639,4 +639,489 @@ export const WESTERN_JAPAN_OKUMIYA_STRATIGRAPHY_PROFILES: readonly SacredSiteStr
     historicalNature: "C_LATER_RECONSTITUTION",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-nabatake-site",
+    primarySpotIds: ["spot-nabatake-matsurokan"],
+    primarySpotNames: ["菜畑遺跡・末盧館"],
+    targetSpotIds: ["spot-nabatake-matsurokan"],
+    targetRegion: "唐津",
+    spotNames: ["菜畑遺跡・末盧館", "菜畑遺跡"],
+    title: "菜畑遺跡 縄文晩期〜弥生前期の日本最古級水田稲作遺跡の層構造",
+    summary:
+      "佐賀県唐津市菜畑に所在する国指定史跡（1983年指定）。1980〜1981年の発掘調査により縄文時代晩期後半（山ノ寺式期）から弥生時代前期にかけての畦畔・水路・取水口・炭化米・木製農具・石包丁が出土し、日本列島における最初期水田稲作の実態を実証した基準遺跡。",
+    currentDeities: "（縄文晩期〜弥生前期 水田稲作遺跡・末盧館）",
+    claimedOrigin: {
+      statement:
+        "1980〜1981年の唐津市教育委員会による発掘調査で縄文時代晩期後半の水田跡・炭化米・磨製石器群が確認され、朝鮮半島から北部九州への初期稲作伝来の最古級証拠として認定された。",
+      sourceTitle: "唐津市教育委員会発掘調査報告書・文化庁『国指定文化財等データベース（菜畑遺跡）』",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "1980〜1981年発掘調査・1983年国史跡指定",
+        targetEra: "縄文時代晩期後半〜弥生時代前期",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "文化庁『国指定文化財等データベース（史跡 菜畑遺跡）』および唐津市教育委員会の発掘調査により、縄文時代晩期後半から弥生時代前期にかけての水田跡（矢板列・水路・畦畔）・炭化米・諸手鍬・石包丁・大陸系磨製石器が確認されている。",
+      sourceTitle: "文化庁『国指定文化財等データベース（菜畑遺跡）』・唐津市教育委員会",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "縄文時代晩期〜弥生時代前期遺構（1983年国史跡指定）",
+        targetEra: "縄文時代晩期後半〜弥生時代前期",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "唐津市菜畑の史跡地に復元水田・竪穴住居およびガイダンス施設「末盧館」が整備され、出土農具・炭化米・土器が公開されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "縄文時代晩期後半〜弥生時代前期",
+        description:
+          "松浦川西岸の谷水田適地に矢板・水路を伴う初期水田が開かれ、大陸系農耕技術と在来縄文文化の接触・定着が展開した。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "唐津市街西方の谷地形に広がる縄文晩期〜弥生前期の水田跡。純粋な先史農耕基盤層（L1）として位置づける。",
+      features: [
+        "縄文時代晩期後半〜弥生時代前期の水田跡（畦畔・矢板・水路）",
+        "炭化米・木製農具（諸手鍬等）・石包丁・大陸系磨製石器（国指定史跡）",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["唐津湾岸・末盧地域の初期水田農耕集団"],
+      routeAndPoliticalContext:
+        "朝鮮海峡に面した唐津湾岸において、列島最初期の水田稲作受容を実証する先史考古の原点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-nagoya-castle-ruins",
+    primarySpotIds: ["spot-nagoya-castle-ruins"],
+    primarySpotNames: ["名護屋城跡・天守台"],
+    targetSpotIds: ["spot-nagoya-castle-ruins"],
+    targetRegion: "唐津・鎮西",
+    spotNames: ["名護屋城跡・天守台", "名護屋城跡", "名護屋城"],
+    title: "特別史跡 名護屋城跡 天正19年築城・文禄慶長本営と慶長廃城転用の層構造",
+    summary:
+      "佐賀県唐津市鎮西町名護屋の玄界灘突出丘陵に築かれた国特別史跡「名護屋城跡並陣跡」（大正15年国史跡・昭和30年特別史跡指定）。天正19年（1591年）豊臣秀吉が諸大名の割普請により数か月で築城し、文禄・慶長の役（1592〜1598年）の出兵本営として半径約3km内に130余の陣屋が並んだ。慶長7年（1602年）以降は寺沢広高による唐津城築城へ資材が転用され、破城石垣遺構が現存する。",
+    currentDeities: "（特別史跡・城跡／天正19年築城・文禄慶長の役本営）",
+    claimedOrigin: {
+      statement:
+        "天正19年（1591年）豊臣秀吉の命により加藤清正・黒田孝高らの縄張り・諸大名割普請で築城され、翌文禄元年（1592年）からの朝鮮出兵における全国大名集結本営となった。",
+      sourceTitle: "佐賀県立名護屋城博物館・文化庁『国指定文化財等データベース（名護屋城跡並陣跡）』",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "天正19年（1591年）〜慶長3年（1598年）・発掘調査",
+        targetEra: "戦国末・安土桃山時代（文禄・慶長の役）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "佐賀県立名護屋城博物館および文化庁『国指定文化財等データベース（特別史跡 名護屋城跡並陣跡）』によれば、天正19年（1591年）築城から文禄・慶長の役（1592〜1598年）の在陣を経て、慶長7年（1602年）からの唐津城築城に際し建物資材が移築転用（『松浦要略記』）された。大正15年（1926年）国史跡、昭和30年（1955年）8月22日に国特別史跡へ指定された。",
+      sourceTitle: "文化庁『国指定文化財等データベース』・佐賀県立名護屋城博物館・『松浦要略記』",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "天正19年（1591年）築城・慶長7年（1602年）資材転用・1955年特別史跡",
+        targetEra: "安土桃山時代（1591〜1598年）〜近世初頭廃城・近代特別史跡",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "唐津市鎮西町に本丸天守台・大手口・遊撃丸・三の丸の野面積み石垣・破城痕跡が広大に現存し、隣接地に佐賀県立名護屋城博物館が併設されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "戦国時代末・安土桃山期（天正19年・1591年〜慶長3年・1598年）",
+        description:
+          "豊臣秀吉の朝鮮出兵本営として築城され、周囲に全国諸大名の130余の陣屋と巨大な城下都市が一時的に出現した。",
+        certaintyTier: "A",
+      },
+      {
+        era: "慶長7年（1602年）〜昭和30年（1955年）",
+        description:
+          "唐津藩主寺沢広高による唐津城築城に資材が移され廃城・破城となったのち、大正15年国史跡・昭和30年特別史跡に指定された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "壱岐・対馬を望む玄界灘東松浦半島の丘陵城郭遺構。戦国末〜安土桃山期の出兵本営（L4）と慶長唐津城転用・近代特別史跡保存（L5）の二層で確認される。",
+      features: [
+        "本丸天守台・野面積み石垣および破城痕跡（国特別史跡）",
+        "半径3kmに展開した130余の大名陣跡群と慶長唐津城への資材転用",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["豊臣政権・全国諸大名", "唐津藩寺沢広高"],
+      routeAndPoliticalContext:
+        "朝鮮海峡渡海の最前線拠点として戦国期最大の動員が行われ、その廃城資材が近世唐津城下町を生んだ歴史的転換点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "reorganized",
+  },
+  {
+    id: "stratigraphy-kuri-sozui-kofun",
+    primarySpotIds: ["spot-kuri-sozui-kofun"],
+    primarySpotNames: ["久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）"],
+    targetSpotIds: ["spot-kuri-sozui-kofun"],
+    targetRegion: "唐津・久里",
+    spotNames: ["久里双水古墳・周辺遺跡群（双水迫・双水柴山古墳群・双水迫経塚）", "久里双水古墳"],
+    title: "久里双水古墳・双水迫経塚 3世紀末〜4世紀前半の唐津最古級前方後円墳と中世経塚の層構造",
+    summary:
+      "佐賀県唐津市双水の松浦川右岸丘陵上に築造された唐津最古級・最大級の前方後円墳（全長約108.5m、3世紀末〜4世紀前半、2016年4月唐津市指定史跡）および周辺古墳群・中世経塚群（双水迫経塚）。古墳時代前期の松浦川流域大首長墓と中世仏教埋経遺構が同一丘陵に重層する。",
+    currentDeities: "（前方後円墳・古墳群・中世経塚）",
+    claimedOrigin: {
+      statement:
+        "唐津平野・松浦川流域を統括した3世紀末〜4世紀前半の出現期大型前方後円墳（佐賀県内最古級・全長約108.5m）と、同丘陵上に後代営まれた中世経塚群。",
+      sourceTitle: "唐津市教育委員会『唐津市の文化財（久里双水古墳）』",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "発掘調査・平成28年（2016年）4月28日市史跡指定",
+        targetEra: "古墳時代前期（3世紀末〜4世紀前半）および中世経塚期",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "唐津市教育委員会の調査・指定記録（平成28年4月28日市指定史跡）によれば、久里双水古墳は全長約108.5m・3世紀末〜4世紀前半の竪穴式石室前方後円墳であり、周辺に双水迫・双水柴山古墳群および中世の双水迫経塚（埋経遺構）が分布する。",
+      sourceTitle: "唐津市生涯学習文化財課『史跡（久里双水古墳）』",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "3世紀末〜4世紀前半古墳・中世経塚実物",
+        targetEra: "古墳時代前期（L2）および中世経塚（L4）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "唐津市双水の丘陵上に前方後円墳墳丘と竪穴式石室復元・案内施設が整備保存されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "古墳時代前期（3世紀末〜4世紀前半）",
+        description:
+          "松浦川右岸の独立丘陵に全長約108.5mの大型前方後円墳が築造され、前期首長圏の記念碑となった。",
+        certaintyTier: "A",
+      },
+      {
+        era: "中世（経塚造営期）",
+        description:
+          "同丘陵域に双水迫経塚が営まれ、古代首長墳丘の丘陵が中世末法思想・埋経の場として再利用された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "松浦川中流域右岸の展望丘陵。古墳時代前期の前方後円墳（L2）と中世双水迫経塚（L4）の二層が発掘実物で確認される。",
+      features: [
+        "全長約108.5mの3世紀末〜4世紀前半前方後円墳・竪穴式石室（唐津市指定史跡）",
+        "同一丘陵上に分布する中世「双水迫経塚」",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["松浦川流域・旧末盧圏の古墳前期大首長層"],
+      routeAndPoliticalContext:
+        "鏡山・松浦川水運を見下ろす要衝に築かれ、弥生末盧国から古墳前期首長連合への転換を示す中核墳丘。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-taniguchi-kofun",
+    primarySpotIds: ["spot-taniguchi-kofun"],
+    primarySpotNames: ["谷口古墳"],
+    targetSpotIds: ["spot-taniguchi-kofun"],
+    targetRegion: "唐津・浜玉",
+    spotNames: ["谷口古墳"],
+    title: "国史跡 谷口古墳 4世紀末〜5世紀初頭の長持形石棺・二石室前方後円墳の層構造",
+    summary:
+      "佐賀県唐津市浜玉町谷口の城山山麓に築造された国指定史跡の前方後円墳（昭和16年・1941年12月13日指定、文化庁DB 401/2716）。4世紀末〜5世紀初頭の築造とされ、後円部に砂岩製長持形石棺を納めた東西2基の竪穴式石室、前方部に舟形石棺を備える北部九州有数の前期末〜中期初頭首長墓。",
+    currentDeities: "（前方後円墳・国指定史跡／4世紀末〜5世紀初頭）",
+    claimedOrigin: {
+      statement:
+        "唐津湾東岸（浜玉・玉島川流域）を掌握した4世紀末〜5世紀初頭の有力首長墓（国指定史跡）。",
+      sourceTitle: "文化庁『国指定文化財等データベース（401/2716）』・唐津市教育委員会",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "昭和16年（1941年）国史跡指定・発掘調査",
+        targetEra: "古墳時代前期末〜中期初頭（4世紀末〜5世紀初頭）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "文化庁『国指定文化財等データベース（史跡 谷口古墳 401/2716）』および唐津市教育委員会資料によれば、山麓丘陵を利用した前方後円墳の後円部に砂岩製長持形石棺を安置した東西2石室、前方部に舟形石棺が埋納され、三角縁神獣鏡・玉類・鉄製武器等が出土している（昭和16年12月13日国史跡指定）。",
+      sourceTitle: "文化庁『国指定文化財等データベース（401/2716）』・唐津市教育委員会",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "4世紀末〜5世紀初頭古墳実物・昭和16年（1941年）国史跡指定",
+        targetEra: "古墳時代前期末〜中期初頭",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "唐津市浜玉町谷口に墳丘および西石室・長持形石棺覆屋が国指定史跡として保存公開されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "古墳時代前期末〜中期初頭（4世紀末〜5世紀初頭）",
+        description:
+          "唐津湾東岸の丘陵斜面に前方後円墳が築造され、後円部東西2石室に長持形石棺、前方部に舟形石棺が埋納された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "唐津湾・虹の松原東端の城山山麓に立地する前方後円墳。純粋な古墳時代首長墓層（L2）として位置づける。",
+      features: [
+        "後円部東西2基の竪穴式石室と砂岩製長持形石棺（国指定史跡）",
+        "前方部舟形石棺および副葬鏡・玉類・武器群",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["唐津湾東岸・玉島川流域首長層"],
+      routeAndPoliticalContext:
+        "久里双水古墳に続き鏡山東方の唐津湾口を扼した、ヤマト王権系長持形石棺受容の首長拠点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "A_BEDROCK_CONTINUITY",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-tomonoura-harbor",
+    primarySpotIds: ["spot-import-dcb38264"],
+    primarySpotNames: ["鞆の浦"],
+    targetSpotIds: ["spot-import-dcb38264"],
+    targetRegion: "広島県",
+    spotNames: ["鞆の浦", "鞆港"],
+    title: "鞆の浦 『万葉集』古代寄港地・中世鞆幕府と近世瀬戸内潮待ち港の層構造",
+    summary:
+      "広島県福山市鞆町に位置する瀬戸内海中央の潮待ち港（国の名勝・重要伝統的建造物群保存地区・日本遺産）。天平2年（730年）大伴旅人の『万葉集』詠歌に始まる古代寄港地であり、戦国末には追放された15代将軍足利義昭が「鞆幕府」（1576年〜）を構え、江戸期には安政6年（1859年）常夜燈・雁木・波止・朝鮮通信使迎賓館（福禅寺対潮楼）や幕末いろは丸事件の舞台となった重層海港。",
+    currentDeities: "（歴史的港湾・潮待ち港／重要伝統的建造物群保存地区）",
+    claimedOrigin: {
+      statement:
+        "瀬戸内海の東西潮流がぶつかる地理的特性から古来「潮待ちの港」として機能し、『万葉集』に大伴旅人らによる詠歌が収められている。",
+      sourceTitle: "『万葉集』巻三（大伴旅人・天平2年）・福山市公式",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "8世紀『万葉集』",
+        targetEra: "奈良時代（天平2年・730年）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "『万葉集』巻三に天平2年（730年）大伴旅人が大宰帥任期を終えて帰京する途次に詠んだ「吾妹子が見し鞆の浦の室の木は常世にあれど見し人そなき」等の歌群が確かな古代初見として残る。中世には南北朝期の鞆合戦や天正4年（1576年）以降の足利義昭「鞆幕府」の舞台となり、近世には慶長鞆城下整備、朝鮮通信使寄港、安政6年（1859年）常夜燈・雁木・波止・焚場・船番所の五港湾施設が整備された。",
+      sourceTitle: "『万葉集』・福山市歴史資料・文化庁（鞆町重要伝統的建造物群保存地区）",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "天平2年（730年）万葉集・天正4年（1576年）鞆幕府・安政6年（1859年）常夜燈",
+        targetEra: "奈良時代〜中世室町・戦国〜近世潮待ち港・幕末",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "安政6年（1859年）建造の常夜燈をはじめ、雁木・波止・焚場・船番所跡の近世港湾5施設と伝統的町家群が現存している。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "奈良時代（天平2年・730年）",
+        description:
+          "瀬戸内海官道航路の主要寄港地として大伴旅人らが寄港し、『万葉集』に鞆の浦の室の木が詠まれた。",
+        certaintyTier: "A",
+      },
+      {
+        era: "南北朝〜戦国時代（14世紀〜1576年）",
+        description:
+          "瀬戸内制海権の要衝として南北朝戦乱や足利尊氏院宣受領の舞台となり、天正4年（1576年）には足利義昭が毛利氏の庇護下に「鞆幕府」を開いた。",
+        certaintyTier: "A",
+      },
+      {
+        era: "慶長年間〜安政6年（1859年）・幕末",
+        description:
+          "福島正則・福山藩のもとで鍛冶屋町・保命酒商家・朝鮮通信使客館・常夜燈（1859年）など近世港湾都市が完成し、慶応3年（1867年）いろは丸事件の交渉地ともなった。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "瀬戸内海東西潮流の分水嶺に位置する天然良港。古代万葉集寄港地（L2重みB）、中世鞆幕府・南北朝要衝（L4）、近世常夜燈・潮待ち港湾都市（L5）の三層が連続確認される。",
+      features: [
+        "『万葉集』天平2年（730年）大伴旅人詠歌の古代航路寄港地",
+        "天正4年（1576年）足利義昭「鞆幕府」の戦国政治拠点",
+        "安政6年（1859年）常夜燈・雁木・波止・焚場・船番所の近世港湾施設群",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["足利義昭・毛利氏", "福山藩（水野・阿部氏）・鞆商人・鍛冶職人"],
+      routeAndPoliticalContext:
+        "大宰府・博多と畿内を結ぶ瀬戸内海中央の潮待ち結節点であり、古代官道航路から近世北前船・朝鮮通信使まで貫通する歴史港。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-fukuyama-castle",
+    primarySpotIds: ["spot-import-cb883a9c"],
+    primarySpotNames: ["福山城"],
+    targetSpotIds: ["spot-import-cb883a9c"],
+    targetRegion: "広島県",
+    spotNames: ["福山城", "福山城跡"],
+    title: "国史跡 福山城 元和5〜8年水野勝成築城の西国鎮衛譜代城郭と現代再編の層構造",
+    summary:
+      "広島県福山市丸之内に築かれた近世譜代大名の平城（国指定史跡）。元和5年（1619年）備後10万石に入封した初代藩主・水野勝成が西国大名への押さえとして着工し元和8年（1622年）に完成、以後水野・松平・阿部氏が治めた。明治6年（1873年）廃城、昭和20年（1945年）戦災焼失を経て、重要文化財の伏見櫓・筋鉄御門が現存し昭和41年（1966年）に天守が復興された。",
+    currentDeities: "（近世城郭・国指定史跡／元和8年完成）",
+    claimedOrigin: {
+      statement:
+        "一国一城令後に幕府の特命を受けて元和5年（1619年）から元和8年（1622年）にかけて水野勝成が築いた近世最後期の本格的平城。",
+      sourceTitle: "福山市公式（福山城築城400年）・文化庁『国指定文化財等データベース（福山城跡）』",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "元和5〜8年（1619〜1622年）築城・国史跡資料",
+        targetEra: "江戸時代初期〜近代廃城・戦後復興",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "福山市文化財資料および文化庁『国指定文化財等データベース（史跡 福山城跡）』によれば、元和5年（1619年）着工・元和8年（1622年）8月28日完成（初代藩主水野勝成）、伏見城から移築された伏見櫓・筋鉄御門（国指定重要文化財）が現存する。明治6年（1873年）廃城、昭和20年（1945年）8月空襲焼失を経て、昭和41年（1966年）に天守が復興、令和4年（2022年）に築城400年改修が行われた。",
+      sourceTitle: "福山市文化財アーカイブズ・文化庁『国指定文化財等データベース（福山城跡）』",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "元和5〜8年（1619〜1622年）築城・昭和41年（1966年）復興",
+        targetEra: "江戸時代（福山藩政）〜近代廃城・戦後天守復興",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "JR福山駅北側に国重要文化財の伏見櫓・筋鉄御門・石垣・復興天守（福山城博物館）が現存し、近世城郭の体験展示拠点として公開されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "元和5〜8年（1619〜1622年）〜江戸時代",
+        description:
+          "初代藩主水野勝成が西国鎮衛の拠点として福山城と城下町を築き、水野氏・松平氏・阿部氏（老中阿部正弘ら）が明治まで藩政を担った。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治6年（1873年）〜令和4年（2022年）",
+        description:
+          "明治廃城・昭和20年戦災焼失を経て、昭和41年に天守復興、令和4年の築城400年事業で北側鉄板張り復元とデジタル展示刷新が行われた。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "芦田川デルタ北縁の独立丘陵（常興寺山）に築かれた近世城郭。一国一城令後に幕府の特命で新設された譜代大名の拠点として、江戸初期から近代廃城・戦後天守復興に至る近世〜現代層（L5）を構成する。",
+      features: [
+        "元和8年（1622年）水野勝成完成の近世城郭（国指定史跡）",
+        "国指定重要文化財「伏見櫓」「筋鉄御門」および北面鉄板張り復興天守",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["福山藩水野氏・松平氏・阿部氏"],
+      routeAndPoliticalContext:
+        "江戸幕府の西国大名統制の要衝として新設された譜代城下町であり、鞆の浦と連動して備後沿岸を支配した拠点。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "reorganized",
+  },
+  {
+    id: "stratigraphy-dejima-nagasaki",
+    primarySpotIds: ["spot-dejima-nagasaki"],
+    primarySpotNames: ["出島（出島和蘭商館跡）"],
+    targetSpotIds: ["spot-dejima-nagasaki"],
+    targetRegion: "長崎市",
+    spotNames: ["出島（出島和蘭商館跡）", "出島和蘭商館跡", "出島"],
+    title: "国史跡 出島和蘭商館跡 寛永13年築造の対外交易人工島と現代復元整備の層構造",
+    summary:
+      "長崎県長崎市出島町に所在する国指定史跡（大正11年・1922年指定）。江戸幕府の命により寛永13年（1636年）に扇形の人工島として築造され、寛永18年（1641年）に平戸からオランダ商館が移転、安政の開国まで約220年間日本の西洋交易・蘭学の唯一窓口となった。明治期の港湾改良で陸地化されたのち、1951年以降の復元整備により近世商館街並みが再構成されている。",
+    currentDeities: "（国指定史跡・対外交易人工島跡）",
+    claimedOrigin: {
+      statement:
+        "寛永13年（1636年）に江戸幕府の海禁政策のもと長崎町人25人の出資で築造された扇形人工島であり、寛永18年（1641年）にオランダ商館が移設された。",
+      sourceTitle: "長崎市公式（出島）・文化庁『国指定文化財等データベース（出島和蘭商館跡）』",
+      sourceCategory: "A",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "寛永13年（1636年）築造・寛永18年（1641年）商館移転",
+        targetEra: "江戸時代（鎖国期対外交易）〜近代埋立・戦後復元",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "文化庁『国指定文化財等データベース（史跡 出島和蘭商館跡）』および長崎市発掘・復元事業記録によれば、寛永13年（1636年）築造、寛永18年（1641年）〜安政6年（1859年）のオランダ商館運用、明治37年（1904年）完了の港湾改良埋立、大正11年（1922年）国史跡指定、1951年以降の段階的復元整備が確認される。",
+      sourceTitle: "文化庁『国指定文化財等データベース』・長崎市出島復元整備室",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "寛永13年（1636年）〜安政6年（1859年）・1922年国史跡・1951年〜復元",
+        targetEra: "江戸時代〜近代埋立・戦後復元",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "長崎市出島町に護岸石垣遺構・カピタン部屋・旧石倉等の復元建造物および表門橋が整備公開されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "寛永13年（1636年）〜安政6年（1859年）",
+        description:
+          "江戸幕府管理下のオランダ東インド会社商館として約220年間、欧州貿易・蘭学・文化流入の唯一窓口を担った。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治期〜現代（1951年〜）",
+        description:
+          "明治期の港湾改良で周囲が埋め立てられて陸地化したのち、大正11年国史跡指定・1951年以降の復元事業で江戸後期の商館景観が段階的に再現されている。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "長崎港内（中島川河口）に造成された扇形人工島の護岸石垣・商館遺構。純粋な近世〜現代層（L5）として位置づける。",
+      features: [
+        "寛永13年（1636年）築造の扇形人工島護岸石垣（国指定史跡）",
+        "約220年間のオランダ商館遺構および1951年以降の段階的復元街並み",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["江戸幕府長崎奉行所", "オランダ東インド会社・長崎町人"],
+      routeAndPoliticalContext:
+        "鎖国下の日本と世界を繋いだ長崎対外交易網の核心拠点（諏訪神社・松森天満宮と連動する近世長崎空間）。",
+      certaintyTier: "A",
+    },
+    historicalNature: "C_LATER_RECONSTITUTION",
+    formationModel: "reorganized",
+  },
 ];

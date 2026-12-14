@@ -539,4 +539,44 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     const gosha = spots.find((s) => s.id === "spot-import-166598d0")!;
     expect(resolveSpotStratigraphyProfile(gosha)).toBeUndefined();
   });
+
+  it("enforces Issue #82: non-shrine STRATUM vertical balance, Kofun/Mizuki L5 leak guards, and 13 authoritative Layer-2 non-shrine profiles", () => {
+    const claimsById = buildClaimsByIdMap(claims);
+    const matchedCodesOf = (spotId: string) => {
+      const spot = spots.find((s) => s.id === spotId);
+      expect(spot, `Expected spot ${spotId}`).toBeDefined();
+      return getSpotStratumDetailReport(spot!, CHRONOLOGICAL_STRATA, { claimsById }).matchedLayers.map((l) => l.code);
+    };
+
+    // 1. Cross-era leak fixes (鍛冶職人集団 L5 leak on Zenichida; detached Kinukake Tenmangu residual L5 leak on Mizuki)
+    expect(matchedCodesOf("spot-zenichida-kofun-cluster")).toEqual(["ancient-state"]);
+    expect(matchedCodesOf("spot-mizuki-fortification")).toEqual(["ancient-state", "ritsuryo"]);
+
+    // 2. 13 authoritative non-shrine Layer-2 profiles (early-vs-late flat balance across Yayoi, Kofun, castles, harbors, trade posts)
+    const nonShrineChecks: ReadonlyArray<readonly [string, string, readonly string[]]> = [
+      ["spot-entity-872826ac2b5728aa7095", "stratigraphy-mikumo-ihara-site", ["animism", "ancient-state"]],
+      ["spot-itatuke-ruins", "stratigraphy-itatuke-ruins", ["animism"]],
+      ["spot-nabatake-matsurokan", "stratigraphy-nabatake-site", ["animism"]],
+      ["shinbaru-nuyama", "stratigraphy-shinbaru-nuyama-kofun", ["ancient-state"]],
+      ["spot-funabaru-kofun", "stratigraphy-funabaru-kofun", ["ancient-state"]],
+      ["spot-taniguchi-kofun", "stratigraphy-taniguchi-kofun", ["ancient-state"]],
+      ["spot-kuri-sozui-kofun", "stratigraphy-kuri-sozui-kofun", ["ancient-state", "syncretism"]],
+      ["spot-najima-castle-ruins", "stratigraphy-najima-castle-ruins", ["syncretism", "modern-reconstruction"]],
+      ["spot-nagoya-castle-ruins", "stratigraphy-nagoya-castle-ruins", ["syncretism", "modern-reconstruction"]],
+      ["spot-hagi-castle", "stratigraphy-hagi-castle-ruins", ["modern-reconstruction"]],
+      ["spot-import-cb883a9c", "stratigraphy-fukuyama-castle", ["modern-reconstruction"]],
+      ["spot-dejima-nagasaki", "stratigraphy-dejima-nagasaki", ["modern-reconstruction"]],
+      ["spot-import-dcb38264", "stratigraphy-tomonoura-harbor", ["ancient-state", "syncretism", "modern-reconstruction"]],
+    ];
+
+    for (const [spotId, expectedProfileId, expectedCodes] of nonShrineChecks) {
+      const spot = spots.find((s) => s.id === spotId)!;
+      expect(resolveSpotStratigraphyProfile(spot)?.id, `${spotId} profile id`).toBe(expectedProfileId);
+      expect(matchedCodesOf(spotId), `${spotId} strata`).toEqual([...expectedCodes]);
+    }
+
+    // 3. Modern peace memorials remain honestly outside STRATUM (handled by Surface Horizon / museum & infrastructure)
+    expect(matchedCodesOf("spot-import-726e7d67")).toEqual([]);
+    expect(matchedCodesOf("spot-import-0f006893")).toEqual([]);
+  });
 });
