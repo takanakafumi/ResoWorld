@@ -99,6 +99,31 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
           expect(stat.size, `Empty WebP asset: ${absAssetPath}`).toBeGreaterThan(0);
         }
       }
+
+      if (spot.paleoConcept) {
+        const conceptUrl = spot.paleoConcept.dioramaUrl;
+        expect(conceptUrl.startsWith("/maps/viewshed/"), `Concept URL must be site-relative: ${conceptUrl}`).toBe(true);
+        expect(conceptUrl.endsWith(".webp"), `Concept URL must reference .webp: ${conceptUrl}`).toBe(true);
+        const absConceptPath = path.join(publicRoot, conceptUrl.replace(/^\//, ""));
+        expect(fs.existsSync(absConceptPath), `Missing concept WebP asset: ${absConceptPath}`).toBe(true);
+        const stat = fs.statSync(absConceptPath);
+        expect(stat.size, `Empty concept WebP asset: ${absConceptPath}`).toBeGreaterThan(0);
+        if (spot.paleoConcept.dioramaBytes !== undefined) {
+          expect(spot.paleoConcept.dioramaBytes, `Concept byte mismatch: ${conceptUrl}`).toBe(stat.size);
+        }
+      }
+    }
+
+    // Issue #80: Karatsu/Kagamiyama, Nagoya Castle, and Tomonoura must all be registered with geometry-locked paleoConcept
+    for (const newSpotId of [
+      "spot-kagamiyama-jinja",
+      "spot-nagoya-castle-ruins",
+      "spot-import-dcb38264",
+    ]) {
+      const entry = resolveViewshedForSpot(newSpotId);
+      expect(entry, `Expected Issue #80 viewshed for ${newSpotId}`).not.toBeNull();
+      expect(entry?.paleoConcept?.dioramaUrl).toBe(`/maps/viewshed/${newSpotId}/concept-5m.webp`);
+      expect(entry?.observer.dioramaProj.inFrame).toBe(true);
     }
   });
 

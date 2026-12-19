@@ -85,4 +85,62 @@ describe("StratumDualMatrixPanel — ADR-0030 Criterion 9 (時0 vs 時? separati
     expect(cell02Meta?.label).toBe("時代L0（現代/未比定） × 祈りP2相");
     expect(cell02Meta?.spotIdSet.has("spot-hamao-shrine")).toBe(true);
   });
+
+  it("supports MECE 6-region cross-comparison and composite sanctuary / shinbutsu-bunri pair comparison with map filter metadata (Issue #80)", () => {
+    expect(projection.regions).toHaveLength(6);
+    const totalRegionalSpots = projection.regions.reduce((acc, r) => acc + r.spotCount, 0);
+    expect(totalRegionalSpots).toBe(projection.totalEligibleSpots);
+
+    const karatsuMeta = resolveDualMatrixFilterMeta(projection, {
+      kind: "region",
+      id: "karatsu_itoshima",
+    });
+    expect(karatsuMeta).toBeDefined();
+    expect(karatsuMeta?.filterKey).toBe("region:karatsu_itoshima");
+    expect(karatsuMeta?.spotIdSet.has("spot-kagami-jinja-karatsu")).toBe(true);
+    expect(karatsuMeta?.spotIdSet.has("spot-tajima-jinja-kabeshima")).toBe(true);
+
+    const regionHtml = renderToStaticMarkup(
+      createElement(StratumDualMatrixPanel, {
+        projection,
+        activeFilter: { kind: "region", id: "karatsu_itoshima" },
+        onPickSpot: () => {},
+      }),
+    );
+    expect(regionHtml).toContain("地域横断比較 · 6エリア");
+    expect(regionHtml).toContain("糸島・唐津・松浦・長崎");
+    expect(regionHtml).toContain("鏡神社");
+
+    // Shinbutsu-bunri pairs surface cleanly with hasShinbutsuPair = true
+    for (const shinbutsuComplexId of [
+      "complex-hakozaki-gu",
+      "complex-najima-jinja",
+      "complex-kora-taisha",
+      "complex-kagamiyama-kagami-jinja",
+      "complex-itsukushima-misen",
+    ]) {
+      const c = projection.complexById.get(shinbutsuComplexId);
+      expect(c, `Expected complex ${shinbutsuComplexId}`).toBeDefined();
+      expect(c!.hasShinbutsuPair, `${shinbutsuComplexId} should be tagged as shinbutsu pair`).toBe(true);
+    }
+
+    const kagamiComplexMeta = resolveDualMatrixFilterMeta(projection, {
+      kind: "complex",
+      id: "complex-kagamiyama-kagami-jinja",
+    });
+    expect(kagamiComplexMeta?.filterKey).toBe("complex:complex-kagamiyama-kagami-jinja");
+    expect(kagamiComplexMeta?.spotIdSet.has("spot-kagami-jinja-karatsu")).toBe(true);
+    expect(kagamiComplexMeta?.spotIdSet.has("spot-aizenin-kagamiyama")).toBe(true);
+
+    const complexHtml = renderToStaticMarkup(
+      createElement(StratumDualMatrixPanel, {
+        projection,
+        activeFilter: { kind: "complex", id: "complex-hakozaki-gu" },
+        onPickSpot: () => {},
+      }),
+    );
+    expect(complexHtml).toContain("筥崎宮・恵光院 聖域群");
+    expect(complexHtml).toContain("恵光院燈籠堂");
+    expect(complexHtml).toContain("神仏分離・習合");
+  });
 });

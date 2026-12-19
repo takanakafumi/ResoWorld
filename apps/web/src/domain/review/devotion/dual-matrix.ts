@@ -1,3 +1,7 @@
+import {
+  SANCTUARY_COMPLEXES,
+  type SanctuaryMemberSpec,
+} from "../../ontology/sanctuary-complex";
 import type { SpotStratumMembership } from "../stratum/model";
 import type { ReviewAtlasSpot } from "../types";
 import {
@@ -13,6 +17,14 @@ export type DualMatrixQuadrantId =
   | "deep_era_quiet_devotion"
   | "surface_or_conception";
 
+export type DualMatrixRegionId =
+  | "hakata_bay"
+  | "kasuya_chikushi"
+  | "chikugo_asakura"
+  | "karatsu_itoshima"
+  | "munakata_usa_kanmon"
+  | "setouchi_sanyo";
+
 export type DualMatrixSpotEntry = {
   spot: ReviewAtlasSpot;
   eraCount: number;
@@ -21,7 +33,42 @@ export type DualMatrixSpotEntry = {
   devotionMembership: SpotDevotionMembership;
   sanctuaryResonance?: SpotSanctuaryResonance;
   quadrantId: DualMatrixQuadrantId;
+  regionId: DualMatrixRegionId;
   cellKey: string;
+};
+
+export type DualMatrixRegionSummary = {
+  id: DualMatrixRegionId;
+  icon: string;
+  label: string;
+  shortLabel: string;
+  members: readonly DualMatrixSpotEntry[];
+  spotCount: number;
+  avgEraCount: number;
+  avgDevotionCount: number;
+  multiLayeredCount: number;
+};
+
+export type DualMatrixComplexMember = {
+  spec: SanctuaryMemberSpec;
+  spot: ReviewAtlasSpot;
+  eraCount: number;
+  devotionCount: number;
+  devotionEligible: boolean;
+  entry?: DualMatrixSpotEntry;
+};
+
+export type DualMatrixComplexComparison = {
+  id: string;
+  name: string;
+  region: string;
+  summary: string;
+  primarySpotId: string;
+  hasShinbutsuPair: boolean;
+  members: readonly DualMatrixComplexMember[];
+  spotIds: readonly string[];
+  maxEraCount: number;
+  maxDevotionCount: number;
 };
 
 export type DualMatrixCell = {
@@ -55,6 +102,10 @@ export type DualStratumMatrixProjection = {
   sanctuaryResonanceBySpotId: ReadonlyMap<string, SpotSanctuaryResonance>;
   quadrants: readonly DualMatrixQuadrant[];
   quadrantById: Readonly<Record<DualMatrixQuadrantId, DualMatrixQuadrant>>;
+  regions: readonly DualMatrixRegionSummary[];
+  regionById: Readonly<Record<DualMatrixRegionId, DualMatrixRegionSummary>>;
+  complexes: readonly DualMatrixComplexComparison[];
+  complexById: ReadonlyMap<string, DualMatrixComplexComparison>;
   cellsByKey: ReadonlyMap<string, DualMatrixCell>;
   rows: readonly DualMatrixRow[];
 };
@@ -62,7 +113,9 @@ export type DualStratumMatrixProjection = {
 export type DualMatrixFilter =
   | { kind: "all" }
   | { kind: "quadrant"; id: DualMatrixQuadrantId }
-  | { kind: "cell"; key: string };
+  | { kind: "cell"; key: string }
+  | { kind: "region"; id: DualMatrixRegionId }
+  | { kind: "complex"; id: string };
 
 export type DualMatrixFilterMeta = {
   filterKey: string;
@@ -81,6 +134,74 @@ export const DUAL_MATRIX_QUADRANT_ACCENT_COLORS: Readonly<Record<DualMatrixQuadr
   deep_era_quiet_devotion: "#68c7bd",
   surface_or_conception: "#f5b971",
 };
+
+const REGION_DEFINITIONS: readonly {
+  id: DualMatrixRegionId;
+  icon: string;
+  label: string;
+  shortLabel: string;
+  pattern: RegExp;
+}[] = [
+  {
+    id: "hakata_bay",
+    icon: "🌊",
+    label: "博多湾・福岡東区",
+    shortLabel: "博多湾・東区",
+    pattern: /福岡市東区|福岡市博多区|香椎|志賀島/,
+  },
+  {
+    id: "kasuya_chikushi",
+    icon: "⛰️",
+    label: "糟屋・筑紫・太宰府",
+    shortLabel: "糟屋・太宰府",
+    pattern: /糟屋|古賀|太宰府|大野城|春日|筑紫野|宇美|須恵|篠栗|久山|飯塚|嘉穂|宝満山/,
+  },
+  {
+    id: "chikugo_asakura",
+    icon: "🏞️",
+    label: "筑後・朝倉・佐賀平野",
+    shortLabel: "筑後・高良",
+    pattern: /久留米|八女|朝倉|佐賀市|吉野ヶ里|神埼/,
+  },
+  {
+    id: "karatsu_itoshima",
+    icon: "⚓",
+    label: "糸島・唐津・松浦・長崎",
+    shortLabel: "糸島・唐津",
+    pattern: /唐津|糸島|鏡山|呼子|鎮西|浜玉|久里|養母田|長崎/,
+  },
+  {
+    id: "munakata_usa_kanmon",
+    icon: "⛩️",
+    label: "宗像・関門・宇佐・国東",
+    shortLabel: "宗像・宇佐・関門",
+    pattern: /宗像|宇佐|国東|門司|下関|萩|長門/,
+  },
+  {
+    id: "setouchi_sanyo",
+    icon: "🌅",
+    label: "瀬戸内・宮島・鞆の浦",
+    shortLabel: "瀬戸内・宮島",
+    pattern: /広島|鞆|福山|宮島|厳島/,
+  },
+];
+
+const SHINBUTSU_PAIR_MARKER = /別当|仏堂|移築|本坊|寺院|弁財天|愛染院|僧坊|磨崖仏|両子寺/;
+
+function classifyDualMatrixRegion(spot: ReviewAtlasSpot): DualMatrixRegionId {
+  const regionText = spot.region ?? "";
+  for (const def of REGION_DEFINITIONS) {
+    if (def.pattern.test(regionText)) {
+      return def.id;
+    }
+  }
+  // 座標フォールバック（行政名「福岡県」等の広域表記を地理帯で決定論的に分類）
+  if (spot.longitude >= 132.0) return "setouchi_sanyo";
+  if (spot.longitude >= 130.8) return "munakata_usa_kanmon";
+  if (spot.longitude < 130.3) return "karatsu_itoshima";
+  if (spot.latitude < 33.48 && spot.longitude >= 130.58) return "chikugo_asakura";
+  return "kasuya_chikushi";
+}
 
 const QUADRANT_DEFINITIONS: readonly Omit<DualMatrixQuadrant, "members">[] = [
   {
@@ -190,10 +311,22 @@ export function buildDualStratumMatrixProjection(
     surface_or_conception: [],
   };
 
+  const regionBuckets: Record<DualMatrixRegionId, DualMatrixSpotEntry[]> = {
+    hakata_bay: [],
+    kasuya_chikushi: [],
+    chikugo_asakura: [],
+    karatsu_itoshima: [],
+    munakata_usa_kanmon: [],
+    setouchi_sanyo: [],
+  };
+
+  const spotById = new Map<string, ReviewAtlasSpot>();
+  const entryBySpotId = new Map<string, DualMatrixSpotEntry>();
   let totalEligibleSpots = 0;
   let excludedCount = 0;
 
   for (const spot of spots) {
+    spotById.set(spot.id, spot);
     if (!isSpotDevotionEligible(spot)) {
       excludedCount += 1;
       continue;
@@ -207,6 +340,7 @@ export function buildDualStratumMatrixProjection(
     const eraCount = clampLayerCount(eraMembership?.strataCount ?? 0);
     const devotionCount = clampLayerCount(devotionMembership.devotionCount);
     const quadrantId = classifyDualMatrixQuadrant(eraCount, devotionCount);
+    const regionId = classifyDualMatrixRegion(spot);
     const cellKey = `${eraCount}:${devotionCount}`;
     const sanctuaryResonance = resonanceIndex.bySpotId.get(spot.id);
 
@@ -218,12 +352,15 @@ export function buildDualStratumMatrixProjection(
       devotionMembership,
       ...(sanctuaryResonance ? { sanctuaryResonance } : {}),
       quadrantId,
+      regionId,
       cellKey,
     };
 
     totalEligibleSpots += 1;
+    entryBySpotId.set(spot.id, entry);
     cellBuckets.get(cellKey)?.push(entry);
     quadrantBuckets[quadrantId].push(entry);
+    regionBuckets[regionId].push(entry);
   }
 
   let maxCellCount = 0;
@@ -269,6 +406,84 @@ export function buildDualStratumMatrixProjection(
     surface_or_conception: quadrants[3]!,
   } satisfies Readonly<Record<DualMatrixQuadrantId, DualMatrixQuadrant>>;
 
+  const regions: DualMatrixRegionSummary[] = REGION_DEFINITIONS.map((def) => {
+    const members = [...regionBuckets[def.id]].sort(compareDefaultEntry);
+    const spotCount = members.length;
+    const sumEra = members.reduce((acc, m) => acc + m.eraCount, 0);
+    const sumDev = members.reduce((acc, m) => acc + m.devotionCount, 0);
+    const multiLayeredCount = members.filter(
+      (m) => m.eraCount >= 2 || m.devotionCount >= 2,
+    ).length;
+    return {
+      id: def.id,
+      icon: def.icon,
+      label: def.label,
+      shortLabel: def.shortLabel,
+      members,
+      spotCount,
+      avgEraCount: spotCount > 0 ? Math.round((sumEra / spotCount) * 10) / 10 : 0,
+      avgDevotionCount: spotCount > 0 ? Math.round((sumDev / spotCount) * 10) / 10 : 0,
+      multiLayeredCount,
+    };
+  });
+
+  const regionById = {
+    hakata_bay: regions[0]!,
+    kasuya_chikushi: regions[1]!,
+    chikugo_asakura: regions[2]!,
+    karatsu_itoshima: regions[3]!,
+    munakata_usa_kanmon: regions[4]!,
+    setouchi_sanyo: regions[5]!,
+  } satisfies Readonly<Record<DualMatrixRegionId, DualMatrixRegionSummary>>;
+
+  const complexes: DualMatrixComplexComparison[] = [];
+  const complexById = new Map<string, DualMatrixComplexComparison>();
+  for (const complex of SANCTUARY_COMPLEXES) {
+    const members: DualMatrixComplexMember[] = [];
+    for (const spec of complex.members) {
+      const spot = spotById.get(spec.spotId);
+      if (!spot) continue;
+      const entry = entryBySpotId.get(spot.id);
+      const eraCount = entry?.eraCount ?? clampLayerCount(fullEraMemberships.get(spot.id)?.strataCount ?? 0);
+      const devotionCount = entry?.devotionCount ?? 0;
+      members.push({
+        spec,
+        spot,
+        eraCount,
+        devotionCount,
+        devotionEligible: Boolean(entry),
+        ...(entry ? { entry } : {}),
+      });
+    }
+    if (members.length < 2) continue;
+    const hasShinbutsuPair = members.some(
+      (m) =>
+        m.spot.siteCategory === "temple" ||
+        SHINBUTSU_PAIR_MARKER.test(`${m.spec.roleLabel} ${m.spec.shortName} ${m.spot.kind}`),
+    );
+    const comparison: DualMatrixComplexComparison = {
+      id: complex.id,
+      name: complex.name,
+      region: complex.region,
+      summary: complex.summary,
+      primarySpotId: complex.primarySpotId,
+      hasShinbutsuPair,
+      members,
+      spotIds: members.map((m) => m.spot.id),
+      maxEraCount: Math.max(...members.map((m) => m.eraCount)),
+      maxDevotionCount: Math.max(...members.map((m) => m.devotionCount)),
+    };
+    complexes.push(comparison);
+    complexById.set(comparison.id, comparison);
+  }
+  // 神仏分離・習合ペアを先頭に並べて対比しやすくする
+  complexes.sort(
+    (a, b) =>
+      (b.hasShinbutsuPair ? 1 : 0) - (a.hasShinbutsuPair ? 1 : 0) ||
+      b.members.length - a.members.length ||
+      a.name.localeCompare(b.name, "ja"),
+  );
+
   return {
     totalEligibleSpots,
     excludedCount,
@@ -276,13 +491,17 @@ export function buildDualStratumMatrixProjection(
     sanctuaryResonanceBySpotId: resonanceIndex.bySpotId,
     quadrants,
     quadrantById,
+    regions,
+    regionById,
+    complexes,
+    complexById,
     cellsByKey,
     rows,
   };
 }
 
 /**
- * アクティブな2軸マトリクスフィルター（セルまたは4象限）を地図連動メタデータへ解決する純粋関数。
+ * アクティブな2軸マトリクスフィルター（セル・4象限・地域・複合聖域）を地図連動メタデータへ解決する純粋関数。
  */
 export function resolveDualMatrixFilterMeta(
   projection: DualStratumMatrixProjection | undefined,
@@ -307,6 +526,37 @@ export function resolveDualMatrixFilterMeta(
       accentColor: DUAL_MATRIX_QUADRANT_ACCENT_COLORS[cell.quadrantId],
       spotIds,
       spotIdSet: new Set(spotIds),
+    };
+  }
+  if (filter.kind === "region") {
+    const region = projection.regionById[filter.id];
+    if (!region || region.members.length === 0) return undefined;
+    const spotIds = region.members.map((entry) => entry.spot.id);
+    return {
+      filterKey: `region:${region.id}`,
+      label: `地域比較: ${region.label}`,
+      sublabel: `平均 時${region.avgEraCount.toFixed(1)} · 祈${region.avgDevotionCount.toFixed(1)}（重層 ${region.multiLayeredCount}/${region.spotCount}）`,
+      quadrantId: "deep_era_quiet_devotion",
+      icon: region.icon,
+      accentColor: "#38bdf8",
+      spotIds,
+      spotIdSet: new Set(spotIds),
+    };
+  }
+  if (filter.kind === "complex") {
+    const complex = projection.complexById.get(filter.id);
+    if (!complex || complex.spotIds.length === 0) return undefined;
+    return {
+      filterKey: `complex:${complex.id}`,
+      label: complex.name,
+      sublabel: complex.hasShinbutsuPair
+        ? `神仏分離・習合ペア対比（${complex.members.length}区画）`
+        : `複合聖域対比（${complex.members.length}区画）`,
+      quadrantId: "bedrock_rich_devotion",
+      icon: complex.hasShinbutsuPair ? "⚖️" : "🏛️",
+      accentColor: "#f0cf80",
+      spotIds: complex.spotIds,
+      spotIdSet: new Set(complex.spotIds),
     };
   }
   const quadrant = projection.quadrantById[filter.id];

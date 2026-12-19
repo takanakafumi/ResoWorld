@@ -1,0 +1,241 @@
+.compareCard,
+.complexCard {
+  background: rgba(10, 18, 22, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 8px;
+  min-width: 0;
+  padding: 9px 10px;
+}
+
+.complexCard {
+  border-color: rgba(213, 180, 109, 0.32);
+}
+
+.compareHeader {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.compareHeader span {
+  color: #bae6fd;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.compareHeader small {
+  color: var(--muted);
+  font-size: 9.5px;
+}
+
+.regionGrid {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.regionChip {
+  background: rgba(15, 27, 34, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 42px;
+  min-width: 0;
+  padding: 6px 8px;
+  text-align: left;
+  touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.regionChip:hover {
+  border-color: rgba(125, 211, 252, 0.7);
+}
+
+.regionChip[data-active="true"] {
+  background: rgba(14, 52, 74, 0.9);
+  border-color: #7dd3fc;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.28);
+}
+
+.regionTop {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.regionTop strong {
+  color: #f8fafc;
+  font-size: 10.5px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.regionTop em {
+  color: #7dd3fc;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.regionStats {
+  color: rgba(255, 255, 255, 0.68);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9.5px;
+}
+
+.complexSummary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+  list-style: none;
+}
+
+.complexSummary::-webkit-details-marker {
+  display: none;
+}
+
+.complexSummary span {
+  color: #f8e3ae;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.complexSummary small {
+  color: var(--muted);
+  font-size: 9.5px;
+}
+
+.complexChipGrid {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 8px;
+}
+
+.complexChip {
+  background: rgba(18, 22, 26, 0.9);
+  border: 1px solid rgba(213, 180, 109, 0.26);
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 8px;
+  text-align: left;
+  touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.complexChip:hover {
+  border-color: rgba(240, 207, 128, 0.72);
+}
+
+.complexChip[data-active="true"] {
+  background: rgba(44, 34, 18, 0.92);
+  border-color: #f0cf80;
+  box-shadow: 0 0 10px rgba(240, 207, 128, 0.25);
+}
+
+.complexChip strong {
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.complexMetaRow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.complexMetaRow small {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9.5px;
+}
+
+.shinbutsuBadge {
+  background: rgba(192, 132, 252, 0.18);
+  border: 1px solid rgba(192, 132, 252, 0.48);
+  border-radius: 3px;
+  color: #e9d5ff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+}
+
+.complexMemberList {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.complexMemberCard {
+  background: rgba(15, 24, 28, 0.92);
+  border: 1px solid rgba(213, 180, 109, 0.26);
+  border-left-width: 3px;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 7px 9px;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.complexMemberCard[data-role="primary_precinct"] {
+  border-left-color: #f0cf80;
+}
+
+.complexMemberCard[data-role="sub_precinct"] {
+  border-left-color: #c084fc;
+}
+
+.complexMemberCard[data-active="true"] {
+  background: rgba(34, 26, 46, 0.94);
+  border-color: #fff;
+}
+
+.complexMemberCard strong {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.complexMemberRole {
+  color: #d8b4fe;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .complexChipGrid,
+  .complexMemberList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .regionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

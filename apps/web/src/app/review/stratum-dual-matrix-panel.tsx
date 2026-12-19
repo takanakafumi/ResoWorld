@@ -11,6 +11,7 @@ import type {
 } from "@/domain/review/devotion-types";
 import sharedStyles from "./stratum-shared.module.css";
 import localStyles from "./stratum-dual-matrix-panel.module.css";
+import compareStyles from "./stratum-dual-matrix-compare.module.css";
 
 const DEVOTION_AXIS_LABELS = ["0相", "1相", "2相", "3相", "4相", "5相"] as const;
 const COLLAPSED_LIST_LIMIT = 12;
@@ -51,6 +52,10 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
     activeFilter.kind === "cell" ? projection.cellsByKey.get(activeFilter.key) : undefined;
   const selectedQuadrant =
     activeFilter.kind === "quadrant" ? projection.quadrantById[activeFilter.id] : undefined;
+  const selectedRegion =
+    activeFilter.kind === "region" ? projection.regionById[activeFilter.id] : undefined;
+  const selectedComplex =
+    activeFilter.kind === "complex" ? projection.complexById.get(activeFilter.id) : undefined;
 
   const toggleExpandQuadrant = (id: DualMatrixQuadrantId) => {
     setExpandedQuadrants((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -228,7 +233,105 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
         </div>
       </section>
 
-      {/* ② 4象限サマリカード */}
+      {/* ② 地域横断比較フィルタ（6エリアの時代層×祈り層バランス対比） */}
+      <section className={compareStyles.compareCard} aria-label="地域横断比較">
+        <div className={compareStyles.compareHeader}>
+          <span>地域横断比較 · 6エリア</span>
+          <small>各エリアの平均深度を1クリックで地図連動比較</small>
+        </div>
+        <div className={compareStyles.regionGrid} role="group" aria-label="地域横断比較フィルタ">
+          {projection.regions.map((region) => {
+            const isActive = activeFilter.kind === "region" && activeFilter.id === region.id;
+            return (
+              <button
+                key={region.id}
+                type="button"
+                className={compareStyles.regionChip}
+                data-region-id={region.id}
+                data-active={isActive ? "true" : undefined}
+                aria-pressed={isActive}
+                onClick={() =>
+                  applyFilter(
+                    isActive ? { kind: "all" } : { kind: "region", id: region.id },
+                  )
+                }
+                onPointerEnter={(event) => {
+                  if (event.pointerType && event.pointerType !== "mouse") return;
+                  onHoverSpotIds?.(region.members.map((m) => m.spot.id));
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType && event.pointerType !== "mouse") return;
+                  onHoverSpotIds?.([]);
+                }}
+                title={`${region.label}: ${region.spotCount}地点（平均 時${region.avgEraCount.toFixed(1)} · 祈${region.avgDevotionCount.toFixed(1)} / 重層${region.multiLayeredCount}）`}
+              >
+                <span className={compareStyles.regionTop}>
+                  <strong>
+                    {region.icon} {region.shortLabel}
+                  </strong>
+                  <em>{region.spotCount}</em>
+                </span>
+                <small className={compareStyles.regionStats}>
+                  平均 時{region.avgEraCount.toFixed(1)} · 祈{region.avgDevotionCount.toFixed(1)}
+                </small>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ③ 複合聖域・神仏分離ペア対比 */}
+      {projection.complexes.length > 0 ? (
+        <details
+          className={compareStyles.complexCard}
+          open={activeFilter.kind === "complex"}
+        >
+          <summary className={compareStyles.complexSummary}>
+            <span>⚖️ 複合聖域・神仏分離ペア対比（{projection.complexes.length}群）</span>
+            <small>本宮 ⇄ 奥宮・旧別当・移築仏堂を1クリック比較</small>
+          </summary>
+          <div className={compareStyles.complexChipGrid} role="group" aria-label="複合聖域・神仏分離ペア選択">
+            {projection.complexes.map((complex) => {
+              const isActive =
+                activeFilter.kind === "complex" && activeFilter.id === complex.id;
+              return (
+                <button
+                  key={complex.id}
+                  type="button"
+                  className={compareStyles.complexChip}
+                  data-complex-id={complex.id}
+                  data-shinbutsu={complex.hasShinbutsuPair ? "true" : undefined}
+                  data-active={isActive ? "true" : undefined}
+                  aria-pressed={isActive}
+                  onClick={() =>
+                    applyFilter(
+                      isActive ? { kind: "all" } : { kind: "complex", id: complex.id },
+                    )
+                  }
+                  onPointerEnter={(event) => {
+                    if (event.pointerType && event.pointerType !== "mouse") return;
+                    onHoverSpotIds?.(complex.spotIds);
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType && event.pointerType !== "mouse") return;
+                    onHoverSpotIds?.([]);
+                  }}
+                >
+                  <strong>{complex.name}</strong>
+                  <span className={compareStyles.complexMetaRow}>
+                    {complex.hasShinbutsuPair ? (
+                      <span className={compareStyles.shinbutsuBadge}>神仏分離・習合</span>
+                    ) : null}
+                    <small>{complex.members.length}区画</small>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </details>
+      ) : null}
+
+      {/* ④ 4象限サマリカード */}
       <div className={localStyles.quadrantGrid} role="group" aria-label="4象限フィルタ">
         {projection.quadrants.map((q) => {
           const isActive = activeFilter.kind === "quadrant" && activeFilter.id === q.id;
@@ -269,8 +372,112 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
         })}
       </div>
 
-      {/* ③ 抽出地点一覧 */}
-      {selectedCell ? (
+      {/* ⑤ 抽出地点一覧 */}
+      {selectedComplex ? (
+        <section className={localStyles.resultSection} aria-label="複合聖域・神仏分離ペア対比詳細">
+          <div className={localStyles.resultHeader}>
+            <div>
+              <strong>
+                {selectedComplex.hasShinbutsuPair ? "⚖️" : "🏛️"} {selectedComplex.name}（
+                {selectedComplex.members.length}区画）
+              </strong>
+              <small>{selectedComplex.summary}</small>
+            </div>
+            <div className={localStyles.resultActions}>
+              {onViewOnMap ? (
+                <button
+                  type="button"
+                  className={localStyles.mapJumpBtn}
+                  onClick={onViewOnMap}
+                >
+                  🗺️ 地図で聖域群を見る
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className={localStyles.resetBtn}
+                onClick={() => applyFilter({ kind: "all" })}
+              >
+                全象限へ戻す
+              </button>
+            </div>
+          </div>
+          <div className={compareStyles.complexMemberList}>
+            {selectedComplex.members.map((member) => {
+              const isUnattested = isUnattestedTraditionalSanctuary(
+                member.eraCount,
+                resolveSiteCategory(member.spot),
+              );
+              const eraText = isUnattested ? "時?" : `時${member.eraCount}`;
+              return (
+                <button
+                  key={member.spot.id}
+                  type="button"
+                  className={compareStyles.complexMemberCard}
+                  data-role={member.spec.role}
+                  data-active={member.spot.id === selectedSpotId ? "true" : undefined}
+                  onClick={() => onPickSpot(member.spot.id)}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType && event.pointerType !== "mouse") return;
+                    onHoverSpotIds?.([member.spot.id]);
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType && event.pointerType !== "mouse") return;
+                    onHoverSpotIds?.([]);
+                  }}
+                >
+                  <span className={compareStyles.complexMemberRole}>{member.spec.roleLabel}</span>
+                  <strong>{member.spot.name}</strong>
+                  <span
+                    className={localStyles.dualCoordBadge}
+                    data-era-unattested={isUnattested ? "true" : undefined}
+                  >
+                    {member.devotionEligible
+                      ? `${eraText}·祈${member.devotionCount}`
+                      : `${eraText}·史跡`}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : selectedRegion ? (
+        <section className={localStyles.resultSection} aria-label="地域横断比較の地点一覧">
+          <div className={localStyles.resultHeader}>
+            <div>
+              <strong>
+                {selectedRegion.icon} {selectedRegion.label}（{selectedRegion.spotCount}地点）
+              </strong>
+              <small>
+                平均 時代L{selectedRegion.avgEraCount.toFixed(1)}層 × 祈りP
+                {selectedRegion.avgDevotionCount.toFixed(1)}相 · 重層拠点{" "}
+                {selectedRegion.multiLayeredCount}/{selectedRegion.spotCount}
+              </small>
+            </div>
+            <div className={localStyles.resultActions}>
+              {onViewOnMap ? (
+                <button
+                  type="button"
+                  className={localStyles.mapJumpBtn}
+                  onClick={onViewOnMap}
+                >
+                  🗺️ 地図で分布を見る
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className={localStyles.resetBtn}
+                onClick={() => applyFilter({ kind: "all" })}
+              >
+                全エリアへ戻す
+              </button>
+            </div>
+          </div>
+          <div className={sharedStyles.stratumSpotChips}>
+            {selectedRegion.members.map(renderSpotChip)}
+          </div>
+        </section>
+      ) : selectedCell ? (
         <section className={localStyles.resultSection} aria-label="選択座標の地点一覧">
           <div className={localStyles.resultHeader}>
             <div>

@@ -930,6 +930,221 @@
           "targetSpotId": "spot-sumiyoshi-hakata"
         }
       ]
+    },
+    {
+      "spotId": "spot-kagamiyama-jinja",
+      "title": "鏡山山頂からの古代視界",
+      "subtitle": "唐津湾・虹の松原（古砂州）・末盧国（菜畑遺跡）・久里双水古墳・玉島川のパノラマ",
+      "observer": {
+        "name": "鏡山山頂（鏡山神社・褶振峯）",
+        "lat": 33.429432,
+        "lon": 130.023358,
+        "eyeOffsetM": 12.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 305.0,
+        "pitchDeg": -4.5,
+        "fovDeg": 88.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": 5200.0,
+        "offsetNorthM": -5200.0,
+        "altitudeM": 3600.0,
+        "targetEastM": -2400.0,
+        "targetNorthM": 2200.0,
+        "targetZM": 80.0,
+        "fovDeg": 54.0,
+        "zExag": 2.3
+      },
+      "landmarks": [
+        {
+          "name": "鏡神社（山麓本宮）",
+          "lat": 33.432222,
+          "lon": 130.008611,
+          "targetSpotId": "spot-kagami-jinja-karatsu"
+        },
+        {
+          "name": "菜畑遺跡・末盧館（縄文晩期水田）",
+          "lat": 33.448556,
+          "lon": 129.957931,
+          "targetSpotId": "spot-nabatake-matsurokan"
+        },
+        {
+          "name": "唐津神社・唐津城下",
+          "lat": 33.452222,
+          "lon": 129.969556,
+          "targetSpotId": "spot-karatsu-jinja"
+        },
+        {
+          "name": "久里双水古墳（松浦川首長墓）",
+          "lat": 33.396425,
+          "lon": 129.986117,
+          "targetSpotId": "spot-kuri-sozui-kofun"
+        },
+        {
+          "name": "玉島神社（玉島川口）",
+          "lat": 33.441548,
+          "lon": 130.063576,
+          "targetSpotId": "spot-tamashima-jinja"
+        },
+        {
+          "name": "谷口古墳（浜玉）",
+          "lat": 33.452807,
+          "lon": 130.054507,
+          "targetSpotId": "spot-taniguchi-kofun"
+        },
+        {
+          "name": "高島（唐津湾沖）",
+          "lat": 33.4750,
+          "lon": 129.9920,
+          "peakSearchM": 600
+        },
+        {
+          "name": "虹の松原（古砂州・松浦潟）",
+          "lat": 33.4425,
+          "lon": 130.0150
+        }
+      ]
+    },
+    {
+      "spotId": "spot-nagoya-castle-ruins",
+      "title": "名護屋城跡からの古代・戦国視界",
+      "subtitle": "名護屋浦・加部島（田島神社・瓢塚古墳）・波戸岬と玄界灘海峡の遠望",
+      "observer": {
+        "name": "名護屋城跡・天守台",
+        "lat": 33.530033,
+        "lon": 129.869375,
+        "eyeOffsetM": 14.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 18.0,
+        "pitchDeg": -2.0,
+        "fovDeg": 88.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": -4200.0,
+        "offsetNorthM": -5600.0,
+        "altitudeM": 3200.0,
+        "targetEastM": 800.0,
+        "targetNorthM": 2800.0,
+        "targetZM": 60.0,
+        "fovDeg": 54.0,
+        "zExag": 2.4
+      },
+      "landmarks": [
+        {
+          "name": "佐賀県立名護屋城博物館",
+          "lat": 33.527694,
+          "lon": 129.870392,
+          "targetSpotId": "spot-nagoya-castle-museum"
+        },
+        {
+          "name": "田島神社（呼子・加部島）",
+          "lat": 33.555833,
+          "lon": 129.890556,
+          "targetSpotId": "spot-tajima-jinja-kabeshima"
+        },
+        {
+          "name": "瓢塚古墳（加部島海人首長墓）",
+          "lat": 33.565893,
+          "lon": 129.879992,
+          "targetSpotId": "spot-hyotanzuka-kofun-kabeshima"
+        },
+        {
+          "name": "波戸岬（東松浦半島北端）",
+          "lat": 33.555974,
+          "lon": 129.852225,
+          "targetSpotId": "spot-hadomisaki-undersea-tower"
+        },
+        {
+          "name": "加唐島（玄界灘渡海航路）",
+          "lat": 33.5975,
+          "lon": 129.8775,
+          "peakSearchM": 900
+        },
+        {
+          "name": "馬渡島（朝鮮海峡方面）",
+          "lat": 33.5715,
+          "lon": 129.7565,
+          "peakSearchM": 900
+        }
+      ]
+    },
+    {
+      "spotId": "spot-import-dcb38264",
+      "title": "鞆の浦からの古代・近世視界",
+      "subtitle": "瀬戸内潮待ち海峡・仙酔島・沼名前神社・福山城方面の海陸結節",
+      "observer": {
+        "name": "鞆の浦（潮待ち港・常夜燈）",
+        "lat": 34.382833,
+        "lon": 133.38312,
+        "eyeOffsetM": 24.0
+      },
+      "defaultSeaLevelM": 5.0,
+      "scenarios": [0.0, 5.0],
+      "tileZoom": 12,
+      "tileRadius": 3,
+      "eyeCamera": {
+        "azimuthDeg": 72.0,
+        "pitchDeg": -1.0,
+        "fovDeg": 86.0
+      },
+      "dioramaCamera": {
+        "offsetEastM": -5200.0,
+        "offsetNorthM": -4600.0,
+        "altitudeM": 3200.0,
+        "targetEastM": 2200.0,
+        "targetNorthM": 1600.0,
+        "targetZM": 80.0,
+        "fovDeg": 54.0,
+        "zExag": 2.3
+      },
+      "landmarks": [
+        {
+          "name": "沼名前神社（鞆祇園宮・式内社）",
+          "lat": 34.383515,
+          "lon": 133.37684,
+          "targetSpotId": "spot-import-60a6b15a"
+        },
+        {
+          "name": "小烏神社（鞆港鎮守）",
+          "lat": 34.38421,
+          "lon": 133.382215,
+          "targetSpotId": "spot-import-25b5bc32"
+        },
+        {
+          "name": "鞆の浦歴史民俗資料館",
+          "lat": 34.383618,
+          "lon": 133.380942,
+          "targetSpotId": "spot-import-ce08302d"
+        },
+        {
+          "name": "仙酔島（瀬戸内潮待ち要衝）",
+          "lat": 34.3845,
+          "lon": 133.4005,
+          "peakSearchM": 700
+        },
+        {
+          "name": "走島（燧灘・備後灘境）",
+          "lat": 34.3375,
+          "lon": 133.4375,
+          "peakSearchM": 900
+        },
+        {
+          "name": "福山城（備後福山藩中枢）",
+          "lat": 34.491428,
+          "lon": 133.361138,
+          "targetSpotId": "spot-import-cb883a9c"
+        }
+      ]
     }
   ]
 }
