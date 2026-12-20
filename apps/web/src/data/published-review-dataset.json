@@ -66841,7 +66841,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40220 福岡県宗像市 田島",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・三宮祭祀"
       },
       {
         "id": "shinbaru-nuyama",
@@ -66863,7 +66864,8 @@
           "provider": "heritage-db",
           "reference": "世界遺産・国指定史跡 新原・奴山古墳群 福岡県福津市奴山1382（NAVITIME/福岡県観光連盟・GSI 40224 奴山確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・海上首長墓"
       },
       {
         "id": "oita-history-museum",
@@ -66883,7 +66885,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 大分県立歴史博物館（大分県宇佐市大字高森字京塚・GSI 44211 大字高森確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・六郷満山"
       },
       {
         "id": "usa-jingu",
@@ -66909,7 +66912,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 44211 大分県宇佐市 大字南宇佐",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・八幡発祥"
       },
       {
         "id": "ajimu-onsen",
@@ -66950,7 +66954,8 @@
           "provider": "official-poi",
           "reference": "宇佐神宮奥宮 御許山・大元神社 大分県宇佐市大字正覚寺（標高647m山頂・GSI 44211 大字正覚寺・標高645.1m確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "三つの磐座"
       },
       {
         "id": "kumano-magaibutsu",
@@ -66973,7 +66978,8 @@
           "provider": "heritage-db",
           "reference": "国指定史跡・重要文化財 熊野磨崖仏 大分県豊後高田市田染平野2546-3（GSI逆ジオコード 44209 田染平野確認）",
           "verifiedAt": "2026-12-04"
-        }
+        },
+        "lensCue": "中世・神仏同居"
       },
       {
         "id": "futagoji",
@@ -67001,7 +67007,8 @@
           "provider": "official-poi",
           "reference": "NAVITIME/Zenrin 大分県国東市安岐町両子1548（GSI逆ジオコード 44214 安岐町両子確認）",
           "verifiedAt": "2026-12-04"
-        }
+        },
+        "lensCue": "中世・六郷満山"
       },
       {
         "id": "spot-geocode-888466064767",
@@ -67212,7 +67219,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 恵美須ヶ鼻造船所跡（35204 山口県萩市 大字椿東確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・洋式造船所"
       },
       {
         "id": "spot-geocode-8dce4c37f870",
@@ -67232,7 +67240,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 35201 山口県下関市 大字吉田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・高杉晋作"
       },
       {
         "id": "spot-geocode-a8f51c2bbf0f",
@@ -67251,7 +67260,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 萩反射炉（35204 山口県萩市 大字椿東確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・反射炉遺構"
       },
       {
         "id": "spot-geocode-13a0f27fd0e2",
@@ -67271,7 +67281,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 旧萩藩校明倫館（35204 山口県萩市 大字江向確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・長州藩校"
       },
       {
         "id": "spot-hagi-castle",
@@ -67290,7 +67301,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字堀内",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・指月城跡"
       },
       {
         "id": "spot-shokasonjuku",
@@ -67309,7 +67321,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 松下村塾（35204 山口県萩市 大字椿東確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・松下村塾"
       },
       {
         "id": "spot-yoshida-shoin-house",
@@ -67347,7 +67360,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 伊藤博文旧宅（35204 山口県萩市 大字椿東確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・伊藤博文宅"
       },
       {
         "id": "spot-kido-takayoshi-house",
@@ -67366,7 +67380,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 木戸孝允旧宅（35204 山口県萩市 大字呉服町二丁目確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・木戸孝允宅"
       },
       {
         "id": "spot-takasugi-shinsaku-birthplace",
@@ -67385,7 +67400,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字南古萩町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・晋作誕生地"
       },
       {
         "id": "spot-entity-79dbfb4c50ff70f5fe8e",
@@ -67411,7 +67427,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 伊都国歴史博物館（40230 福岡県糸島市 井原確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・伊都国資料"
       },
       {
         "id": "spot-entity-c7a88993fa1035fe5cf1",
@@ -67441,7 +67458,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 高祖神社（40230 福岡県糸島市 高祖確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・高祖山背後"
       },
       {
         "id": "spot-entity-a53cfb5c6869c4a342d4",
@@ -67465,7 +67483,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40218 福岡県春日市 弥生一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・弥生祭祀"
       },
       {
         "id": "spot-entity-2fda2d47da754ebf2516",
@@ -67488,7 +67507,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 光正寺古墳（40341 福岡県宇美町 光正寺三丁目確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・前期墳丘"
       },
       {
         "id": "spot-entity-8d06af58cd3c1b063460",
@@ -67512,7 +67532,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40230 福岡県糸島市 三雲",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・伊都国王墓"
       },
       {
         "id": "spot-entity-d38bce00cec0036effc7",
@@ -67543,7 +67564,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40230 福岡県糸島市 有田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・平原1号墓"
       },
       {
         "id": "spot-entity-0c392070234e783c7103",
@@ -67568,7 +67590,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40230 福岡県糸島市 三雲",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・伊都国聖地"
       },
       {
         "id": "spot-entity-4719c69900eeecde2958",
@@ -67588,7 +67611,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40218 福岡県春日市 岡本六丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・青銅器工房"
       },
       {
         "id": "spot-entity-20c6c6a47c1356d70583",
@@ -67627,7 +67651,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40217 福岡県筑紫野市 大字原田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・荒ぶる神"
       },
       {
         "id": "spot-entity-02bd71c773354951d919",
@@ -67646,7 +67671,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40218 福岡県春日市 岡本三丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・王墓上石"
       },
       {
         "id": "spot-entity-872826ac2b5728aa7095",
@@ -67665,7 +67691,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40230 福岡県糸島市 三雲",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・伊都国墓域"
       },
       {
         "id": "spot-import-ff7ade7e",
@@ -67689,7 +67716,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 高祖山（40230 福岡県糸島市 高祖確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・怡土城跡"
       },
       {
         "id": "spot-import-08ac9840",
@@ -67818,7 +67846,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 松陰神社（35204 山口県萩市 大字椿東確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・松陰奉斎"
       },
       {
         "id": "spot-yukawa-residence",
@@ -67970,7 +67999,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 大寧寺（35211 山口県長門市 深川湯本確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・大内氏終焉"
       },
       {
         "id": "spot-toyota-firefly-museum",
@@ -68027,7 +68057,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 35201 山口県下関市 大字吉田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・晋作墓所"
       },
       {
         "id": "spot-yamamura-bekkan",
@@ -68069,7 +68100,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40218 福岡県春日市 岡本三丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・奴国資料"
       },
       {
         "id": "spot-kyushu-history-museum",
@@ -68097,7 +68129,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 九州歴史資料館（40216 福岡県小郡市 三沢確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・広域考古"
       },
       {
         "id": "spot-chikushino-history-museum",
@@ -68117,7 +68150,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40217 福岡県筑紫野市 二日市南一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・隈西小田"
       },
       {
         "id": "spot-umi-history-folklore-museum",
@@ -68222,7 +68256,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 平塚川添遺跡（40228 福岡県朝倉市 平塚確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・多重環濠"
       },
       {
         "id": "spot-import-43d9c22c",
@@ -68243,7 +68278,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40228 福岡県朝倉市 平塚",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・神仏習合層"
       },
       {
         "id": "spot-import-eea73b37",
@@ -68290,7 +68326,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40228 福岡県朝倉市 甘木",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・朝倉出土品"
       },
       {
         "id": "spot-import-bb33a786",
@@ -68359,7 +68396,8 @@
           "provider": "heritage-db",
           "reference": "国宝・世界遺産 厳島神社 広島県廿日市市宮島町1-1（潮間帯社殿）",
           "verifiedAt": "2026-12-04"
-        }
+        },
+        "lensCue": "古代・海上鳥居軸"
       },
       {
         "id": "spot-import-fec07e77",
@@ -68445,7 +68483,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "巨岩磐座"
       },
       {
         "id": "spot-import-ce520293",
@@ -68567,7 +68606,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 神戸市立博物館（28110 兵庫県神戸市中央区 海岸通確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・日明交易路"
       },
       {
         "id": "spot-import-a59d95db",
@@ -68648,7 +68688,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 広島県立歴史博物館（34207 広島県福山市 三之丸町確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・備後海運"
       },
       {
         "id": "spot-import-2eb325e0",
@@ -68668,7 +68709,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 34207 広島県福山市 丸之内一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・旧藩主合祀"
       },
       {
         "id": "spot-import-03315fdd",
@@ -68688,7 +68730,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 34207 広島県福山市 城見町二丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・戦争と人権"
       },
       {
         "id": "spot-import-cb883a9c",
@@ -68753,7 +68796,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町鞆",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・いろは丸"
       },
       {
         "id": "spot-import-ce08302d",
@@ -68773,7 +68817,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町鞆",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・潮待ち港"
       },
       {
         "id": "spot-import-60a6b15a",
@@ -68813,7 +68858,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町鞆",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・鞆鍛冶信仰"
       },
       {
         "id": "spot-import-24fd201d",
@@ -68981,7 +69027,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 大手町二丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "岩礁と常夜灯"
       },
       {
         "id": "spot-import-f3754697",
@@ -69002,7 +69049,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 中島町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・被爆資料"
       },
       {
         "id": "spot-import-6bc2290b",
@@ -69064,7 +69112,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 大手町一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・被爆遺構"
       },
       {
         "id": "spot-import-d164b4f8",
@@ -69122,7 +69171,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 和白東一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・境内古墳"
       },
       {
         "id": "spot-wajiro-yonsha",
@@ -69142,7 +69192,8 @@
           "provider": "official-poi",
           "reference": "福岡神社参拝帳 福岡県福岡市東区塩浜1-37-16（GSI逆ジオコード 40131 塩浜一丁目確認）",
           "verifiedAt": "2026-12-04"
-        }
+        },
+        "lensCue": "古代・製塩と海人"
       },
       {
         "id": "spot-mitoma-watatsumi",
@@ -69161,7 +69212,8 @@
           "provider": "official-poi",
           "reference": "福岡市文化財・福岡神社参拝帳 №0306 綿津見神社 福岡県福岡市東区三苫6丁目21-19（GSI 40131 三苫八丁目確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・八大龍王"
       },
       {
         "id": "spot-nata-shikishiki",
@@ -69186,7 +69238,8 @@
           "provider": "official-poi",
           "reference": "NAVITIME/Zenrin 福岡県福岡市東区奈多1236（GSI逆ジオコード 40131 大字奈多確認）",
           "verifiedAt": "2026-12-04"
-        }
+        },
+        "lensCue": "古代・お潮井祭祀"
       },
       {
         "id": "spot-ohtake-shrine",
@@ -69206,7 +69259,8 @@
           "provider": "official-poi",
           "reference": "福岡神社参拝帳 福岡県福岡市東区大岳3-24-10（GSI逆ジオコード 40131 大岳三丁目確認）",
           "verifiedAt": "2026-12-04"
-        }
+        },
+        "lensCue": "古墳・風神と高所"
       },
       {
         "id": "spot-shikaumi-jinja",
@@ -69244,7 +69298,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市　東区 大字志賀島",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・鹿角奉納"
       },
       {
         "id": "spot-nakatsumiya-kofun",
@@ -69264,7 +69319,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 大字弘",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・阿曇首長墓"
       },
       {
         "id": "spot-okitsumiya",
@@ -69283,7 +69339,8 @@
           "provider": "official-poi",
           "reference": "志賀海神社 沖津宮 福岡県福岡市東区勝馬（岩礁・満潮時海没小島）",
           "verifiedAt": "2026-12-04"
-        }
+        },
+        "lensCue": "潮干満の神域"
       },
       {
         "id": "spot-hatta-tenma-kifune",
@@ -69302,7 +69359,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 八田二丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・宮中八神"
       },
       {
         "id": "spot-hebi-hachiman",
@@ -69322,7 +69380,8 @@
           "provider": "official-poi",
           "reference": "福岡神社参拝帳 №0317 部木八幡神社 福岡県福岡市東区蒲田3丁目18-8（GSI 40131 蒲田三丁目確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・別火宮遷座"
       },
       {
         "id": "spot-okuma-goryo",
@@ -69341,7 +69400,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40349 福岡県粕屋町 大字大隈",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・八所御霊"
       },
       {
         "id": "spot-kurodono-maruyama",
@@ -69360,7 +69420,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40349 福岡県粕屋町 大字大隈",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・落城の記憶"
       },
       {
         "id": "spot-wada-hachimangu",
@@ -69380,7 +69441,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40342 福岡県篠栗町 田中四丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・阿弥陀堂"
       },
       {
         "id": "spot-tsubakuro-goryo",
@@ -69399,7 +69461,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40342 福岡県篠栗町 津波黒一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・御霊勧請"
       },
       {
         "id": "spot-kiyose-jinja",
@@ -69418,7 +69481,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字久原",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・合祀と復帰"
       },
       {
         "id": "spot-otomiya-kofun",
@@ -69438,7 +69502,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字久原",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・墳丘と社"
       },
       {
         "id": "spot-ino-tenshoko-daijingu",
@@ -69458,7 +69523,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字猪野",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・滝と古神殿"
       },
       {
         "id": "spot-yamada-saigu",
@@ -69477,7 +69543,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字山田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・斎宮比定地"
       },
       {
         "id": "spot-saniwa-jinja",
@@ -69496,7 +69563,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字山田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・審神者伝承"
       },
       {
         "id": "spot-rokushogu-ato",
@@ -69515,7 +69583,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40348 福岡県久山町 大字山田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・旧社地神田"
       },
       {
         "id": "spot-shita-hara-otoshigami",
@@ -69534,7 +69603,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 下原二丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "石祠の自然石"
       },
       {
         "id": "spot-washio-daigongen",
@@ -69553,7 +69623,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 大字下原",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・新四国札所"
       },
       {
         "id": "spot-sarutahiko-koshinzuka-kashii",
@@ -69572,7 +69643,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 下原三丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・境界庚申塚"
       },
       {
         "id": "spot-oyamada-saigu",
@@ -69591,7 +69663,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 小山田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・斎宮伝承地"
       },
       {
         "id": "spot-aitaka-jinja",
@@ -69611,7 +69684,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 谷山",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・鮭遡上伝承"
       },
       {
         "id": "spot-oyamatsumi-jinja-taniyama",
@@ -69630,7 +69704,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 谷山",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・山の神合定"
       },
       {
         "id": "spot-taniyama-hachimangu",
@@ -69649,7 +69724,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 谷山",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・西洋風奉納"
       },
       {
         "id": "spot-funabaru-kofun",
@@ -69669,7 +69745,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 谷山",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・金銅製馬具"
       },
       {
         "id": "spot-yakuoji-shirahige",
@@ -69688,7 +69765,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 薬王寺",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・温泉谷守護"
       },
       {
         "id": "spot-koga-jinja",
@@ -69707,7 +69785,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 駅東二丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・四社合祀"
       },
       {
         "id": "spot-koseki-miya",
@@ -69728,7 +69807,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 美明一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "立石神功皇石"
       },
       {
         "id": "spot-koseki-oki-no-ido",
@@ -69747,7 +69827,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40223 福岡県古賀市 美明二丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・御供井管理"
       },
       {
         "id": "spot-kasuya-history-museum",
@@ -69768,7 +69849,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40349 福岡県粕屋町 若宮一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・糟屋評造銘"
       },
       {
         "id": "spot-sue-history-museum",
@@ -69788,7 +69870,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40344 福岡県須恵町 大字上須惠",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・江戸須恵焼"
       },
       {
         "id": "spot-homan-shinguji",
@@ -69833,7 +69916,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40342 福岡県篠栗町 大字若杉",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・太祖神楽"
       },
       {
         "id": "spot-awashima-jinja-moji",
@@ -69855,7 +69939,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40101 福岡県北九州市　門司区 奥田四丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・針供養信仰"
       },
       {
         "id": "spot-mekari-jinja",
@@ -69881,7 +69966,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40101 福岡県北九州市　門司区 大字門司",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・和布刈神事"
       },
       {
         "id": "spot-koso-hachimangu",
@@ -69905,7 +69991,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40101 福岡県北九州市　門司区 旧門司一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・門司関文書"
       },
       {
         "id": "spot-tonogami-jinja",
@@ -69929,7 +70016,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40101 福岡県北九州市　門司区 大里戸ノ上四丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・戸上権現"
       },
       {
         "id": "spot-itatuke-ruins",
@@ -69950,7 +70038,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40132 福岡県福岡市博多区 板付三丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・突帯文土器"
       },
       {
         "id": "spot-onojo-history-museum",
@@ -69971,7 +70060,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40219 福岡県大野城市 曙町二丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・牛頸窯跡群"
       },
       {
         "id": "spot-zenichida-kofun-cluster",
@@ -69993,7 +70083,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40219 福岡県大野城市 乙金東一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・鉄鋏と首長"
       },
       {
         "id": "spot-mizuki-fortification",
@@ -70021,7 +70112,8 @@
           "provider": "official-poi",
           "reference": "NAVITIME 水城館 福岡県太宰府市国分2-1-1（GSI逆ジオコード 40221 国分二丁目確認）",
           "verifiedAt": "2026-12-04"
-        }
+        },
+        "lensCue": "古代・白村江防塁"
       },
       {
         "id": "spot-sugatamii-kinukake-tenmangu",
@@ -70042,7 +70134,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 国分二丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・道真姿見井"
       },
       {
         "id": "spot-goryo-homan-jinja",
@@ -70062,7 +70155,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40219 福岡県大野城市 中一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・五村共同社"
       },
       {
         "id": "spot-umi-hachimangu",
@@ -70088,7 +70182,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40341 福岡県宇美町 宇美一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・子安の石"
       },
       {
         "id": "spot-umi-obiegaura-okumiya",
@@ -70109,7 +70204,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40341 福岡県宇美町 明神坂一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・胞衣水洗地"
       },
       {
         "id": "spot-kyushu-national-museum",
@@ -70132,7 +70228,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 九州国立博物館（40221 福岡県太宰府市 石坂四丁目確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・青銅鏡展示"
       },
       {
         "id": "spot-dazaifu-tenmangu",
@@ -70154,7 +70251,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 宰府四丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・道真左遷地"
       },
       {
         "id": "spot-tenkai-inari-okunoin",
@@ -70175,7 +70273,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 宰府六丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・巨石洞穴社"
       },
       {
         "id": "spot-dazaifu-shiga-sha",
@@ -70196,7 +70295,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 宰府四丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・志賀社殿"
       },
       {
         "id": "spot-dazaifu-kyakukan",
@@ -70216,7 +70316,8 @@
           "provider": "heritage-db",
           "reference": "国特別史跡 大宰府跡 客館跡史跡広場 福岡県太宰府市朱雀3丁目13（太宰府市公式・GSIジオコーダ 朱雀三丁目13番確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・条坊迎賓館"
       },
       {
         "id": "spot-enoki-sha",
@@ -70239,7 +70340,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 五条二丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・府の南館"
       },
       {
         "id": "spot-ojo-jinja-tonokoga",
@@ -70263,7 +70365,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 通古賀一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・四王寺移座"
       },
       {
         "id": "spot-kin-in-park",
@@ -70285,7 +70388,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 大字志賀島",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・金印発見地"
       },
       {
         "id": "spot-moko-zuka",
@@ -70306,7 +70410,8 @@
           "provider": "official-poi",
           "reference": "NAVITIME/Zenrin 福岡県福岡市東区志賀島（GSI逆ジオコード 40131 大字志賀島確認）",
           "verifiedAt": "2026-12-04"
-        }
+        },
+        "lensCue": "中世・元軍供養塔"
       },
       {
         "id": "spot-sumiyoshi-hakata",
@@ -70340,7 +70445,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40132 福岡県福岡市　博多区 住吉三丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・禊の三神"
       },
       {
         "id": "spot-sumiyoshi-shiga-sha",
@@ -70361,7 +70467,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40132 福岡県福岡市博多区 住吉三丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・綿津見並祀"
       },
       {
         "id": "spot-kashii-gu",
@@ -70386,7 +70493,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市　東区 香椎三丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・神託"
       },
       {
         "id": "spot-kashii-tongu",
@@ -70408,7 +70516,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 香椎一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・万葉歌碑"
       },
       {
         "id": "spot-kashiigata-manyo-monument",
@@ -70430,7 +70539,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 香椎一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・香椎潟万葉"
       },
       {
         "id": "spot-hamao-shrine",
@@ -70452,7 +70562,8 @@
           "provider": "official-poi",
           "reference": "香椎宮境外末社・福岡神社参拝帳 №0388 濱男神社 福岡県福岡市東区香椎駅前1丁目3-20（GSI 40131 香椎駅前一丁目確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・御島遥拝"
       },
       {
         "id": "spot-mishima-shrine",
@@ -70474,7 +70585,8 @@
           "provider": "official-poi",
           "reference": "福岡神社参拝帳 福岡県福岡市東区香椎浜・博多湾海上小島（御島）",
           "verifiedAt": "2026-12-04"
-        }
+        },
+        "lensCue": "古代・海上鳥居"
       },
       {
         "id": "spot-kashii-furumiya-shrine",
@@ -70498,7 +70610,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 大字香椎",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・沙庭斎場"
       },
       {
         "id": "spot-kashii-makioto-shrine",
@@ -70519,7 +70632,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40131 福岡県福岡市東区 香椎三丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・中臣祖先神"
       },
       {
         "id": "spot-fukuoka-city-museum",
@@ -70555,7 +70669,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 福岡市博物館（40137 福岡県福岡市早良区 百道浜三丁目確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・那津官家"
       },
       {
         "id": "spot-nagasaki-museum",
@@ -70577,7 +70692,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 長崎歴史文化博物館（長崎県長崎市立山1-1-1・GSI 42201 立山一丁目確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・マリア観音"
       },
       {
         "id": "spot-suwa-shrine-nagasaki",
@@ -70604,7 +70720,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 42201 長崎県長崎市 片淵一丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・三社再興"
       },
       {
         "id": "spot-matsumori-tenmangu",
@@ -70630,7 +70747,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 42201 長崎県長崎市 伊勢町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・職人尽欄間"
       },
       {
         "id": "spot-dejima-nagasaki",
@@ -70651,7 +70769,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 42201 長崎県長崎市 出島町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・和蘭商館"
       },
       {
         "id": "spot-gionyama-kofun",
@@ -70675,7 +70794,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・朱塗箱式棺"
       },
       {
         "id": "spot-tsubuteyama-kofun",
@@ -70694,7 +70814,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・舟形石棺"
       },
       {
         "id": "spot-kora-taisha",
@@ -70725,7 +70846,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・玉垂命論争"
       },
       {
         "id": "spot-takagi-jinja-kurume",
@@ -70747,7 +70869,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 山川町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・借宿伝承"
       },
       {
         "id": "spot-kora-san-kogoishi",
@@ -70769,7 +70892,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・八葉石畳"
       },
       {
         "id": "spot-kora-san-okunoin",
@@ -70790,7 +70914,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・旧御廟所"
       },
       {
         "id": "spot-ise-amaterasu-kurume",
@@ -70809,7 +70934,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・府中大火"
       },
       {
         "id": "spot-kora-san-honbo-ato",
@@ -70830,7 +70956,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 御井町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・廃寺転用"
       },
       {
         "id": "spot-yasutake-hachimangu",
@@ -70851,7 +70978,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 安武町安武本",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・本堂移築"
       },
       {
         "id": "spot-mitsuka-kofun",
@@ -70871,7 +70999,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 大善寺町宮本",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・帆立貝三重"
       },
       {
         "id": "spot-gongenzuka-kofun",
@@ -70891,7 +71020,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 大善寺町宮本",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・二重周溝"
       },
       {
         "id": "spot-daizenji-tamataregu",
@@ -70913,7 +71043,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40203 福岡県久留米市 大善寺町宮本",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・高峰山寺領"
       },
       {
         "id": "spot-kofunpia-hirokawa",
@@ -70932,7 +71063,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40544 福岡県広川町 大字一條",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・装飾比較"
       },
       {
         "id": "spot-kokadani-kofun",
@@ -70951,7 +71083,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 弘化谷古墳（40544 福岡県広川町 大字広川確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・双脚輪状文"
       },
       {
         "id": "spot-sekijinsan-kofun",
@@ -70971,7 +71104,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 石人山古墳（40544 福岡県広川町 大字一條確認）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・武装石人"
       },
       {
         "id": "spot-iwai-no-sato",
@@ -70993,7 +71127,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40210 福岡県八女市 吉田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・磐井の乱"
       },
       {
         "id": "spot-iwatoyama-kofun",
@@ -71012,7 +71147,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40210 福岡県八女市 吉田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・別区衙頭"
       },
       {
         "id": "spot-yoshida-daijingu",
@@ -71032,7 +71168,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40210 福岡県八女市 吉田",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・阿弥陀坐像"
       },
       {
         "id": "spot-yame-folk-museum",
@@ -71051,7 +71188,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40210 福岡県八女市 本町",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・燈籠人形"
       },
       {
         "id": "spot-donanzan-kofun",
@@ -71071,7 +71209,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40210 福岡県八女市 山内",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・巨大石屋形"
       },
       {
         "id": "spot-bengara-mura",
@@ -71114,7 +71253,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 41201 佐賀県佐賀市 大和町大字川上",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・世田姫石神"
       },
       {
         "id": "spot-yoshinogari-site",
@@ -71144,7 +71284,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 41210 佐賀県神埼市 神埼町鶴",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・環濠内郭"
       },
       {
         "id": "spot-gekko-jinja",
@@ -71167,7 +71308,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40205 福岡県飯塚市 中",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・陶興房棟札"
       },
       {
         "id": "spot-iizuka-history-museum",
@@ -71190,7 +71332,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40205 福岡県飯塚市 柏の森",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・五連式甕棺"
       },
       {
         "id": "spot-ozuka-kofun",
@@ -71212,7 +71355,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40421 福岡県桂川町 大字寿命",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・極彩色壁画"
       },
       {
         "id": "spot-daibu-hachimangu",
@@ -71235,7 +71379,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40205 福岡県飯塚市 大分",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・筥崎宮元宮"
       },
       {
         "id": "spot-kamado-jinja-gegu",
@@ -71256,7 +71401,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字内山",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・宝満修験道"
       },
       {
         "id": "spot-homan-akanoi",
@@ -71276,7 +71422,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字内山",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・閼伽の霊泉"
       },
       {
         "id": "spot-homan-kameishibo-rock-hotel",
@@ -71295,7 +71442,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字内山",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・岩窟ホテル"
       },
       {
         "id": "spot-homan-chugu-ato",
@@ -71315,7 +71463,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字北谷",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・廃仏跡石祠"
       },
       {
         "id": "spot-homan-bateiseki",
@@ -71334,7 +71483,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字北谷",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・仙厓の碑文"
       },
       {
         "id": "spot-homan-kongobyoekutsu",
@@ -71353,7 +71503,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40221 福岡県太宰府市 大字北谷",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・岩窟石仏群"
       },
       {
         "id": "spot-kamado-jinja-jogu",
@@ -71376,7 +71527,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSI逆ジオコード確認 40217 福岡県筑紫野市 大字本道寺",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・山城俯瞰"
       },
       {
         "id": "spot-mikasa-no-yu",
@@ -71415,7 +71567,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 福岡県福岡市博多区金の隈一丁目８番",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近世・古塚と鏡石"
       },
       {
         "id": "spot-kanenokuma-ruins",
@@ -71436,7 +71589,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 金隈遺跡",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・甕棺墓群"
       },
       {
         "id": "spot-imazato-fudo-kofun",
@@ -71457,7 +71611,8 @@
           "provider": "heritage-db",
           "reference": "福岡市指定史跡 今里不動古墳（福岡市博多区大字金隈2-2）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・不動石室"
       },
       {
         "id": "spot-shinmei-daijingu-kyushu",
@@ -71497,7 +71652,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 福岡県福岡市博多区諸岡四丁目４番６号（諸岡B遺跡丘陵）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "弥生・細形銅剣"
       },
       {
         "id": "spot-morooka-hachimangu",
@@ -71516,7 +71672,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 福岡県福岡市博多区諸岡四丁目４番６号（諸岡丘陵南側斜面・諸岡八幡宮）",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・忠魂社建立"
       },
       {
         "id": "spot-naka-hachiman-kofun",
@@ -71538,7 +71695,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 福岡県福岡市博多区那珂一丁目４４番",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・三角縁鏡"
       },
       {
         "id": "spot-hie-warehouse-site",
@@ -71558,7 +71716,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 比恵遺跡",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古代・高床倉庫群"
       },
       {
         "id": "spot-hakozaki-gu",
@@ -71581,7 +71740,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 筥崎宮",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・敵国降伏"
       },
       {
         "id": "spot-ekoin-torodo",
@@ -71601,7 +71761,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 福岡県福岡市東区馬出五丁目３６番３５号",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・燈籠堂移築"
       },
       {
         "id": "spot-najima-jinja",
@@ -71622,7 +71783,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 福岡県福岡市東区名島一丁目２６番１号",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・弁財天遷座"
       },
       {
         "id": "spot-najima-kofun",
@@ -71641,7 +71803,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 福岡県福岡市東区名島四丁目",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "古墳・三角縁鏡"
       },
       {
         "id": "spot-najima-castle-ruins",
@@ -71662,7 +71825,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 福岡県福岡市東区名島一丁目１５番",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "中世・小早川築城"
       },
       {
         "id": "spot-soei-ji-najima-benzaiten",
@@ -71683,7 +71847,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 福岡県福岡市東区名島一丁目２５番",
           "verifiedAt": "2026-12-05"
-        }
+        },
+        "lensCue": "近代・弁才天還御"
       },
       {
         "id": "spot-nabatake-matsurokan",
@@ -71705,7 +71870,8 @@
           "provider": "gsi-geocoder",
           "reference": "Wikipedia末盧館・GSI逆ジオコード確認 41202 佐賀県唐津市菜畑",
           "verifiedAt": "2026-12-12"
-        }
+        },
+        "lensCue": "縄文・初期水田"
       },
       {
         "id": "spot-tajima-jinja-kabeshima",
@@ -71730,7 +71896,8 @@
           "provider": "gsi-geocoder",
           "reference": "Wikipedia田島神社・GSI逆ジオコード確認 41202 佐賀県唐津市呼子町加部島",
           "verifiedAt": "2026-12-12"
-        }
+        },
+        "lensCue": "中世・秀吉朱印状"
       },
       {
         "id": "spot-yobuko-tourism-hall",
@@ -71752,7 +71919,8 @@
           "provider": "gsi-geocoder",
           "reference": "NAVITIME呼子観光物産館・GSI逆ジオコード確認 41202 佐賀県唐津市呼子町加部島",
           "verifiedAt": "2026-12-12"
-        }
+        },
+        "lensCue": "古代・弟日姫子"
       },
       {
         "id": "spot-hyotanzuka-kofun-kabeshima",
@@ -71773,7 +71941,8 @@
           "provider": "gsi-geocoder",
           "reference": "NAVITIME杉ノ原放牧場・GSI逆ジオコード確認 41202 佐賀県唐津市呼子町加部島",
           "verifiedAt": "2026-12-12"
-        }
+        },
+        "lensCue": "古墳・鉄銛首長墓"
       },
       {
         "id": "spot-nagoya-castle-museum",
@@ -71795,7 +71964,8 @@
           "provider": "gsi-geocoder",
           "reference": "GSIジオコーダ・逆ジオコード確認 41202 佐賀県唐津市鎮西町名護屋（佐賀県立名護屋城博物館）",
           "verifiedAt": "2026-12-12"
-        }
+        },
+        "lensCue": "中世・黄金茶室"
       },
       {
         "id": "spot-nagoya-castle-ruins",
@@ -71816,7 +71986,8 @@
           "provider": "gsi-geocoder",
           "reference": "Wikipedia名護屋城・GSI逆ジオコード確認 41202 佐賀県唐津市鎮西町名護屋",
           "verifiedAt": "2026-12-12"
-        }
+        },
+        "lensCue": "中世・文禄役本営"
       },
       {
         "id": "spot-hadomisaki-undersea-tower",
@@ -71858,7 +72029,8 @@
           "provider": "gsi-geocoder",
           "reference": "Wikipedia唐津神社・佐賀県唐津市南城内3-13（唐津神社）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "近世・唐津くんち"
       },
       {
         "id": "spot-karatsu-castle-outer-moat",
@@ -71877,7 +72049,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 佐賀県唐津市西城内1番1号（唐津市役所周辺）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "近世・城下町外堀"
       },
       {
         "id": "spot-kumanohara-jinja",
@@ -71896,7 +72069,8 @@
           "provider": "official-poi",
           "reference": "マピオン POI 佐賀県唐津市西寺町1371-1（熊野原神社）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "古代・不知火伝承"
       },
       {
         "id": "spot-karatsu-nishiteramachi-temples",
@@ -71916,7 +72090,8 @@
           "provider": "official-poi",
           "reference": "マピオン POI 佐賀県唐津市西寺町（浄土寺・大聖院1369・長得寺1376隣接寺院群）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "近世・箱館新選組"
       },
       {
         "id": "spot-kasuga-jinja-yobuta",
@@ -71937,7 +72112,8 @@
           "provider": "gsi-geocoder",
           "reference": "国土地理院ジオコーダ 佐賀県唐津市養母田331番地（春日神社）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "近代・昭和創建"
       },
       {
         "id": "spot-kuri-sozui-kofun",
@@ -71958,7 +72134,8 @@
           "provider": "heritage-db",
           "reference": "佐賀県史跡 久里双水古墳（唐津市双水・既存アトラス登録座標）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "古墳・盤龍鏡"
       },
       {
         "id": "spot-kagami-jinja-karatsu",
@@ -71980,7 +72157,8 @@
           "provider": "gsi-geocoder",
           "reference": "Wikipedia鏡神社 佐賀県唐津市鏡1827（鏡宮の原）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "古代・広嗣の廟宮"
       },
       {
         "id": "spot-kagamiyama-jinja",
@@ -72000,7 +72178,8 @@
           "provider": "official-poi",
           "reference": "NAVITIME POI 佐賀県唐津市鏡6052-20（鏡山神社・鏡山稲荷神社）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "度瓊可久岩"
       },
       {
         "id": "spot-sayohime-jinja-kagamiyama",
@@ -72038,7 +72217,8 @@
           "provider": "official-poi",
           "reference": "ホトカミ 照鏡山愛染院（鏡山稲荷神社から南南西163m・佐賀県唐津市鏡448-174）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "近代・岩壁観音窟"
       },
       {
         "id": "spot-kagamiyama-dosojin",
@@ -72057,7 +72237,8 @@
           "provider": "official-poi",
           "reference": "NAVITIME 鏡山山頂駐車場南隣（鏡山道祖神・佐賀県唐津市半田448付近）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "観音銘道祖神"
       },
       {
         "id": "spot-tamashima-jinja",
@@ -72077,7 +72258,8 @@
           "provider": "official-poi",
           "reference": "NAVITIME ゼンリン POI 佐賀県唐津市浜玉町南山2396（玉島神社）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "古代・紫石鮎占"
       },
       {
         "id": "spot-taniguchi-kofun",
@@ -72098,7 +72280,8 @@
           "provider": "heritage-db",
           "reference": "NAVITIME ゼンリン POI・国史跡 佐賀県唐津市浜玉町谷口字立中876（谷口古墳）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "古墳・長持形石棺"
       },
       {
         "id": "spot-fuchikami-jinja",
@@ -72139,7 +72322,8 @@
           "provider": "official-poi",
           "reference": "NAVITIME POI 福岡県糸島市二丈深江2310-2（鎮懐石八幡宮）",
           "verifiedAt": "2026-12-13"
-        }
+        },
+        "lensCue": "古代・鎮懐石歌碑"
       }
     ],
     "connections": [
@@ -76837,7 +77021,8 @@
         ],
         "lensId": "mythology",
         "topicId": "marine-deities-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・絶海祭祀"
       },
       {
         "id": "next-munakata-nakatsumiya",
@@ -76864,7 +77049,8 @@
         ],
         "lensId": "mythology",
         "topicId": "marine-deities-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・大島中継地"
       },
       {
         "id": "next-munakata-okitsumiya-yohai",
@@ -76891,7 +77077,8 @@
         ],
         "lensId": "mythology",
         "topicId": "marine-deities-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "近代・沖ノ島遥拝"
       },
       {
         "id": "next-kasuya-ae-kanga",
@@ -76920,7 +77107,8 @@
         ],
         "lensId": "politics",
         "topicId": "yayoi-archaeology-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・官衙"
       },
       {
         "id": "next-sue-sueki-kilns",
@@ -76949,7 +77137,8 @@
         ],
         "lensId": "politics",
         "topicId": "yayoi-archaeology-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・須恵器窯跡"
       },
       {
         "id": "next-chikushi-yametsuhime-shrine",
@@ -76977,7 +77166,8 @@
         ],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "神の窟伝承"
       },
       {
         "id": "next-chikushi-tsurugi-kurate",
@@ -77004,7 +77194,8 @@
         ],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・鞍運伝承"
       },
       {
         "id": "sugg-hotaka-shrine-azumino",
@@ -77033,7 +77224,8 @@
         ],
         "lensId": "mythology",
         "topicId": "marine-deities-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・阿曇氏祖神"
       },
       {
         "id": "sugg-sumiyoshi-taisha-osaka",
@@ -77063,7 +77255,8 @@
         ],
         "lensId": "mythology",
         "topicId": "marine-deities-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・津守氏祭祀"
       },
       {
         "id": "sugg-yamato-oimatsu-shrine",
@@ -77093,7 +77286,8 @@
         ],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・田油津媛"
       },
       {
         "id": "sugg-yasufuri-shrine-asakura",
@@ -77122,7 +77316,8 @@
         ],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・羽白熊鷲"
       },
       {
         "id": "sugg-notsu-miyake-site",
@@ -77157,7 +77352,8 @@
         ],
         "lensId": "mythology",
         "topicId": "marine-deities-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・那津官家"
       },
       {
         "id": "sugg-roji-kofun-fukuoka",
@@ -77187,7 +77383,8 @@
         ],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・横口式石室"
       },
       {
         "id": "sugg-sukizaki-kofun-imajuku",
@@ -77216,7 +77413,8 @@
         ],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・初期横穴室"
       },
       {
         "id": "sugg-yoshitake-bairin-sawara",
@@ -77246,7 +77444,8 @@
         ],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・栄山江土器"
       },
       {
         "id": "sugg-oura-church-nagasaki",
@@ -77274,7 +77473,8 @@
         ],
         "lensId": "politics",
         "topicId": "early-modern-port-network-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "近代・信徒発見"
       },
       {
         "id": "sugg-sotome-kakure-kirishitan",
@@ -77303,7 +77503,8 @@
         ],
         "lensId": "politics",
         "topicId": "early-modern-port-network-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "近世・潜伏信仰"
       },
       {
         "id": "sugg-hongouchi-reservoir-nagasaki",
@@ -77331,7 +77532,8 @@
         ],
         "lensId": "politics",
         "topicId": "early-modern-port-network-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "近代・五釐金水道"
       },
       {
         "id": "sugg-ishizukayama-kofun",
@@ -77359,7 +77561,8 @@
         ],
         "lensId": "route",
         "topicId": "setouchi-maritime-route-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・周防灘西門"
       },
       {
         "id": "sugg-goshoyama-kofun",
@@ -77387,7 +77590,8 @@
         ],
         "lensId": "route",
         "topicId": "setouchi-maritime-route-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・京都平野墓"
       },
       {
         "id": "sugg-goshogatani-kogoishi",
@@ -77415,7 +77619,8 @@
         ],
         "lensId": "politics",
         "topicId": "setouchi-polity-integration-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・神籠石山城"
       },
       {
         "id": "sugg-buzen-kokufu-park",
@@ -77442,7 +77647,8 @@
         ],
         "lensId": "politics",
         "topicId": "setouchi-polity-integration-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・豊前国府跡"
       },
       {
         "id": "sugg-oyamazumi-shrine",
@@ -77500,7 +77706,8 @@
         ],
         "lensId": "politics",
         "topicId": "setouchi-polity-integration-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・吉備王墓"
       },
       {
         "id": "sugg-sakuyama-kofun-soja",
@@ -77527,7 +77734,8 @@
         ],
         "lensId": "politics",
         "topicId": "setouchi-polity-integration-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・吉備再編期"
       },
       {
         "id": "sugg-kibitsu-shrine",
@@ -77554,7 +77762,8 @@
         ],
         "lensId": "politics",
         "topicId": "setouchi-polity-integration-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・温羅伝承"
       },
       {
         "id": "sugg-kurume-maibun-center",
@@ -77584,7 +77793,8 @@
         ],
         "lensId": "religion",
         "topicId": "korasan-sacred-landscape-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・祇園山資料"
       },
       {
         "id": "sugg-chikugo-kokufu",
@@ -77613,7 +77823,8 @@
         ],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・筑後国府跡"
       },
       {
         "id": "sugg-shimobaba-kofun",
@@ -77642,7 +77853,8 @@
         ],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・舟文様石室"
       },
       {
         "id": "next-saga-kyoseki-park",
@@ -77667,7 +77879,8 @@
         "connectionIds": [],
         "lensId": "religion",
         "topicId": "archaic-local-shrines",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "川上の巨石群"
       },
       {
         "id": "next-chikuho-takehara-kofun",
@@ -77692,7 +77905,8 @@
         "connectionIds": [],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・さしば壁画"
       },
       {
         "id": "next-chikuho-kakeuma-kogoishi",
@@ -77716,7 +77930,8 @@
         "connectionIds": [],
         "lensId": "politics",
         "topicId": "dazaifu-defense-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・鹿毛馬山城"
       },
       {
         "id": "next-chikuho-kama-sake-okide",
@@ -77742,7 +77957,8 @@
         "connectionIds": [],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・鮭塚と首長"
       },
       {
         "id": "next-south-chikugo-ishigamiyama",
@@ -77769,7 +77985,8 @@
         "connectionIds": [],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・武装石人"
       },
       {
         "id": "next-south-chikugo-kurosaki-kanzeonzuka",
@@ -77796,7 +78013,8 @@
         "connectionIds": [],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・有明海王墓"
       },
       {
         "id": "next-higo-kamao-kofun",
@@ -77824,7 +78042,8 @@
         "connectionIds": [],
         "lensId": "people",
         "topicId": "ancient-chieftains-network",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・双脚輪状文"
       },
       {
         "id": "next-kakarashima-obiyaura",
@@ -77850,7 +78069,8 @@
         ],
         "lensId": "mythology",
         "topicId": "jingu-kogo-legend-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古墳・武寧王出生"
       },
       {
         "id": "next-tsukada-minami-fukae-ekika",
@@ -77876,7 +78096,8 @@
         ],
         "lensId": "route",
         "topicId": "ancient-highways-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・深江駅家"
       },
       {
         "id": "next-kashiwajima-sumiyoshi",
@@ -77904,7 +78125,8 @@
         ],
         "lensId": "mythology",
         "topicId": "marine-deities-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・見通し伝承"
       }
     ]
   }
