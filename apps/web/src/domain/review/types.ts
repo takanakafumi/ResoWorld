@@ -22,6 +22,8 @@ export type ReviewAtlasSpot = {
   positionStatus?: "candidate" | "confirmed" | "rejected";
   /** Authoritative coordinate provenance (orthogonal to mapRole and positionStatus; Issue #60) */
   coordinateSource?: CoordinateSource;
+  /** Optional concise Type-B cue (era・character) projected to Even G2 Field Lens */
+  lensCue?: string | null;
 };
 
 export type ReviewConnectionFacet = {
@@ -79,6 +81,8 @@ export type ReviewExplorationSuggestion = {
   lensId?: string;
   topicId?: string | null;
   initialStatus: ExplorationSuggestionStatus;
+  /** Optional concise Type-B cue (era・character) projected to Even G2 Field Lens */
+  lensCue?: string | null;
 };
 
 export type ReviewJourney = {
