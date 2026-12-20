@@ -3,7 +3,7 @@
 > **正本（Executable SSOT）**: [`apps/web/src/domain/ontology/core-ontology.ts`](../apps/web/src/domain/ontology/core-ontology.ts) / [`site-category.ts`](../apps/web/src/domain/ontology/site-category.ts) / [`sanctuary-complex.ts`](../apps/web/src/domain/ontology/sanctuary-complex.ts) / [`adr-index.ts`](../apps/web/src/domain/ontology/adr-index.ts) / [`ontology-audit.ts`](../apps/web/src/domain/ontology/ontology-audit.ts)  
 > **CI 検証**: [`apps/web/src/domain/ontology/ontology-invariants.test.ts`](../apps/web/src/domain/ontology/ontology-invariants.test.ts)
 
-本ドキュメントは、ResoWorld のコンセプト・データモデル・直交認識軸・全 ADR（0001–0032）・不変条件を **1 枚の軽量ドメインオントロジー（Lv.1）** として統合する索引・憲章である。RDF/OWL などの重量級セマンティックWeb基盤は採用せず、**TypeScript / Zod スキーマと CI 不変条件テストに直結した実行可能なオントロジー**として運用する。
+本ドキュメントは、ResoWorld のコンセプト・データモデル・直交認識軸・全 ADR（0001–0033）・不変条件を **1 枚の軽量ドメインオントロジー（Lv.1）** として統合する索引・憲章である。RDF/OWL などの重量級セマンティックWeb基盤は採用せず、**TypeScript / Zod スキーマと CI 不変条件テストに直結した実行可能なオントロジー**として運用する。
 
 ---
 
@@ -98,7 +98,7 @@ ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）�
 
 ---
 
-## 5. 全 ADR（0001–0032）のオントロジー配置
+## 5. 全 ADR（0001–0033）のオントロジー配置
 
 > 以下の網羅性は CI テスト（`Invariant O1`）で `docs/decisions/*.md` と 100% 突合される。新規 ADR 追加時は `apps/web/src/domain/ontology/adr-index.ts` への登録が必須。
 
@@ -107,7 +107,7 @@ ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）�
 - **3. 直交認識軸**: ADR-0002, ADR-0003, ADR-0023, ADR-0031
 - **4. 垂直地層投影 (STRATUM)**: ADR-0018, ADR-0026, ADR-0030, ADR-0032
 - **5. 水平観点投影 (LENS)**: ADR-0008, ADR-0010, ADR-0017, ADR-0021, ADR-0029
-- **6. 空間投影・フロンティア**: ADR-0006, ADR-0012, ADR-0014, ADR-0022, ADR-0024, ADR-0025, ADR-0027, ADR-0028
+- **6. 空間投影・フロンティア**: ADR-0006, ADR-0012, ADR-0014, ADR-0022, ADR-0024, ADR-0025, ADR-0027, ADR-0028, ADR-0033
 
 ---
 

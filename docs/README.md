@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | [`AGENTS.md`](../AGENTS.md) | ベテランエンジニア開発原則（8本柱）・ガバナンス索引・完了定義（DoD） | 全 CI スイート |
 | [`docs/ontology.md`](./ontology.md) | コア・オントロジー憲章（6層構造・直交認識軸・9分類・複合聖域） | [`core-ontology.ts`](../apps/web/src/domain/ontology/core-ontology.ts) / [`ontology-invariants.test.ts`](../apps/web/src/domain/ontology/ontology-invariants.test.ts) |
-| [`docs/decisions/`](./decisions/) | Architecture Decision Records（ADR 0001–0032） | [`adr-index.ts`](../apps/web/src/domain/ontology/adr-index.ts) |
+| [`docs/decisions/`](./decisions/) | Architecture Decision Records（ADR 0001–0033） | [`adr-index.ts`](../apps/web/src/domain/ontology/adr-index.ts) |
 | [`docs/decisions/_template.md`](./decisions/_template.md) | 新規 ADR テンプレート（`Retires / Supersedes`・`CI Guard` 必須） | [`ontology-invariants.test.ts`](../apps/web/src/domain/ontology/ontology-invariants.test.ts) `Invariant O9` |
 
 ---

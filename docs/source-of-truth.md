@@ -31,3 +31,5 @@ Web検索結果は直接Knowledge Graphへ登録しない。
 5. 採用された内容だけをReviewed Knowledgeへ反映する。
 
 この構造により、Web情報を豊富に利用しながら、ユーザー自身の探索記録とAIの推測を失わずに分離できる。
+
+> **外部クライアント・キャッシュ境界（参照）**: Even G2 現地レンズ、ステートレス中継サーバー（Cloud Run）、再生成専用キャッシュ（Firestore）との一方通行データフロー（`Firestore → ResoWorld` の戻り道禁止）、および「構造化済み GitHub 正本」と「ローカル保持の旅行記原文」の境界は [ADR-0033](./decisions/0033-field-lens-three-stage-relation-and-one-way-cache-boundary.md) を参照。

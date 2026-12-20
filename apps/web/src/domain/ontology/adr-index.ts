@@ -237,4 +237,11 @@ export const ADR_ONTOLOGY_INDEX: readonly AdrOntologyEntry[] = [
     conceptIds: ["stratum-layer", "devotion-layer", "stratigraphy-profile"],
     summary: "垂直STRATUM二軸直交（時代層L1–L5 ⇄ 祈り層P1–P5）・L1純化・2トラック分離・引用モチーフ分離を定める",
   },
+  {
+    adrNumber: "ADR-0033",
+    fileName: "0033-field-lens-three-stage-relation-and-one-way-cache-boundary.md",
+    layer: "frontier-projection",
+    conceptIds: ["atlas-spot", "visit-state-binding", "exploration-frontier"],
+    summary: "現地レンズ連携における三段の関係モデル・候補二系統分離・Firestore一方通行キャッシュ境界を定める",
+  },
 ];
