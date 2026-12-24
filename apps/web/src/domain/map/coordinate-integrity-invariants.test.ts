@@ -245,5 +245,17 @@ describe("Coordinate integrity & Atlas-LENS SSOT invariants (ADR-0031 / Issue #6
       "LENS entities missing verified coordinateSource (neither explicit nor Atlas SSOT inherited)",
     ).toEqual([]);
   });
+
+  it("C8: Every Atlas spot region uses canonical '<都道府県> · <市区町村...>' format", () => {
+    const canonicalRegionPattern = /^(?:北海道|東京都|大阪府|京都府|.{2,3}県) · \S+/;
+    const nonCanonical = spots
+      .filter((spot) => !canonicalRegionPattern.test(spot.region))
+      .map((spot) => `${spot.id} (${spot.name}): ${JSON.stringify(spot.region)}`);
+
+    expect(
+      nonCanonical,
+      "Atlas spots with non-canonical region format (expected '<都道府県> · <市区町村...>')",
+    ).toEqual([]);
+  });
 });
 
