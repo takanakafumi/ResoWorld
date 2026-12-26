@@ -25,6 +25,7 @@ import {
 import { StratigraphicColumnCard } from "./stratigraphic-column-card";
 import { DevotionColumnSection } from "./devotion-column-section";
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
+import { SpotQuestionsCard } from "./spot-questions-card";
 import { PaleoViewshedCard } from "./paleo-viewshed-card";
 import { AtlasLensDirectory } from "./atlas-lens-directory";
 import type { StratumResolutionContext } from "@/domain/review/stratum-types";
@@ -417,6 +418,8 @@ export const AtlasSpotInspector = memo(function AtlasSpotInspector({
               </section>
             );
           })()}
+
+          <SpotQuestionsCard claims={selectedSpotClaims} />
 
           <section className={localStyles.spotRecords}>
 

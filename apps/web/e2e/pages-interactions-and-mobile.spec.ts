@@ -39,6 +39,11 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     await expect(complexCard).toBeVisible();
     await expect(complexCard).toContainText("宝満山・竈門神社 聖域群");
 
+    // Option A SpotQuestionsCard surfaces existing question Claims on Jogu without schema change
+    const questionsCard = stratumInspector.locator('[data-testid="spot-questions-card"]');
+    await expect(questionsCard).toBeVisible();
+    await expect(questionsCard).toContainText("残っている問い");
+
     // 1-click jump from Upper Shrine (Jogu) to Lower Shrine (Gegu)
     const geguChip = complexCard.locator('[data-sanctuary-member-id="spot-kamado-jinja-gegu"]');
     await expect(geguChip).toBeVisible();

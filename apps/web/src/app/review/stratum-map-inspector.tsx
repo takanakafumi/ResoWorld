@@ -19,6 +19,7 @@ import { StratigraphicColumnCard, StratumIndicatorDots } from "./stratigraphic-c
 import { DevotionColumnSection, DevotionIndicatorDots } from "./devotion-column-section";
 import { StratigraphyProfileCard } from "./stratigraphy-profile-card";
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
+import { SpotQuestionsCard } from "./spot-questions-card";
 import { PaleoViewshedCard } from "./paleo-viewshed-card";
 import type {
   SpotDevotionMembership,
@@ -290,6 +291,9 @@ export function StratumMapInspector({
             ) : null}
           </>
         )}
+
+        {/* 残っている問い（既存の claimKind === "question" を再考察の起点として表示） */}
+        <SpotQuestionsCard claims={selectedSpotClaims} compact />
 
         {/* この地点を照射するLENS / TOPIC ポータル */}
         {portals.length > 0 && onSelectLens ? (

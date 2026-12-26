@@ -77678,7 +77678,8 @@
         ],
         "lensId": "route",
         "topicId": "setouchi-maritime-route-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・瀬戸内総鎮守"
       },
       {
         "id": "sugg-tsukuriyama-kofun-kibi",
@@ -78179,7 +78180,8 @@
         ],
         "lensId": "religion",
         "topicId": "chikuzen-homan-shugendo-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "修験・九州本山"
       },
       {
         "id": "next-kubotesan-shugendo",
@@ -78209,7 +78211,8 @@
         ],
         "lensId": "religion",
         "topicId": "chikuzen-homan-shugendo-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "修験・豊前霊山"
       },
       {
         "id": "next-kunisaki-fukiji",
@@ -78240,7 +78243,8 @@
         ],
         "lensId": "religion",
         "topicId": "usa-rokugo-syncretism-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "平安・阿弥陀堂"
       },
       {
         "id": "next-nagato-sumiyoshi-jinja",
@@ -78268,7 +78272,8 @@
         ],
         "lensId": "religion",
         "topicId": "ichinomiya-western-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・長門一宮"
       },
       {
         "id": "next-dazaifu-seicho",
@@ -78295,7 +78300,8 @@
         ],
         "lensId": "route",
         "topicId": "ancient-highways-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・西海道中枢"
       },
       {
         "id": "next-onga-ekika",
@@ -78323,7 +78329,8 @@
         ],
         "lensId": "route",
         "topicId": "ancient-highways-preset",
-        "initialStatus": "suggested"
+        "initialStatus": "suggested",
+        "lensCue": "古代・遠賀駅家"
       }
     ]
   }

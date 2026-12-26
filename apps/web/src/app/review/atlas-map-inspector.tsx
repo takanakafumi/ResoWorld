@@ -11,6 +11,7 @@ import {
 import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-profiles";
 import { resolveSpotArtifactOverlays, type ArtifactOverlayId } from "@/domain/archaeology/artifact-overlay-types";
 import { SanctuaryComplexCard } from "./sanctuary-complex-card";
+import { SpotQuestionsCard } from "./spot-questions-card";
 import { PaleoViewshedCard } from "./paleo-viewshed-card";
 import { useDraggablePanel } from "./use-draggable-panel";
 import styles from "./map-floating-inspector.module.css";
@@ -174,6 +175,9 @@ export function AtlasMapInspector({
           ) : null}
         </div>
       ) : null}
+
+      {/* 残っている問い（既存の claimKind === "question" を再考察の起点として表示） */}
+      <SpotQuestionsCard claims={spotClaims} compact />
 
       {/* この地点を照射するLENS / TOPIC ポータル */}
       {portals.length > 0 && onSelectLens ? (

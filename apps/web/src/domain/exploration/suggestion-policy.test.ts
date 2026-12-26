@@ -84,4 +84,11 @@ describe("published NEXT suggestions invariants", () => {
       ).toBeGreaterThanOrEqual(1);
     }
   });
+
+  it("ensures every published NEXT suggestion carries a concise lensCue", () => {
+    const missingLensCue = suggestions
+      .filter((item) => !item.lensCue?.trim())
+      .map((item) => `${item.id} (${item.targetName})`);
+    expect(missingLensCue, "Published NEXT suggestions missing lensCue").toEqual([]);
+  });
 });
