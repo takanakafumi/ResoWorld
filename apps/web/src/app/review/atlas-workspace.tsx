@@ -300,6 +300,7 @@ export function AtlasWorkspace({
         "--matrix-accent": ws.activeDualMatrixFilterMeta?.accentColor,
       } as CSSProperties}
     >
+      <div className={styles.workspaceViewport}>
       <AtlasTopbar
         title={ws.atlas.title}
         visitedSpotCount={ws.displaySpots.length}
@@ -593,6 +594,7 @@ export function AtlasWorkspace({
           onSelectMode={ws.handleSelectMode}
         />
       </section>
+      </div>
 
       {ws.selectedSuggestion ? (
         <SuggestionDrawer
@@ -623,11 +625,7 @@ export function AtlasWorkspace({
           statuses={ws.suggestionStatuses}
           onSelect={handleSelectSuggestionWithCamera}
         />
-      ) : (
-        <section className={styles.emptyState}>
-          Atlas設定に2地点以上を結ぶテーマを追加すると、つながりが表示されます。
-        </section>
-      )}
+      ) : null}
 
       {/* スマホ専用：画面下部の3タブ固定ナビゲーション */}
       <AtlasMobileBottomNav

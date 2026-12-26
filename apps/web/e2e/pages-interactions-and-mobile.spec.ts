@@ -181,6 +181,44 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     expect(pageErrors).toEqual([]);
   });
 
+  test("Desktop (1920x1080): Tight header/bar heights and full-height map/diagram viewport without empty footer band", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await stubExternalMapTiles(page);
+    await page.goto("./review", { waitUntil: "domcontentloaded" });
+
+    const topbar = page.locator("header").first();
+    const mapPanel = page.locator('section[aria-label="アトラス地図"]');
+
+    await expect(topbar).toBeVisible({ timeout: 20_000 });
+    await expect(mapPanel).toBeVisible({ timeout: 20_000 });
+
+    const metrics = await page.evaluate(() => {
+      const headerEl = document.querySelector("header");
+      const mapEl = document.querySelector('section[aria-label="アトラス地図"]');
+      const barEl = headerEl?.nextElementSibling as HTMLElement | null;
+      return {
+        headerHeight: headerEl?.getBoundingClientRect().height ?? 0,
+        barHeight: barEl?.getBoundingClientRect().height ?? 0,
+        mapHeight: mapEl?.getBoundingClientRect().height ?? 0,
+        scrollHeight: document.documentElement.scrollHeight,
+        innerHeight: window.innerHeight,
+        hasStaleFooter: document.body.innerText.includes("Atlas設定に2地点以上を結ぶテーマを追加すると"),
+      };
+    });
+
+    expect(metrics.headerHeight).toBeLessThanOrEqual(56);
+    expect(metrics.barHeight).toBeLessThanOrEqual(56);
+    expect(metrics.mapHeight).toBeGreaterThanOrEqual(940);
+    expect(metrics.hasStaleFooter).toBe(false);
+    expect(metrics.scrollHeight).toBeLessThanOrEqual(metrics.innerHeight + 2);
+    expect(pageErrors).toEqual([]);
+  });
+
   test("Mobile (390x844): Version badge visible, zero horizontal overflow, quick-selection card open & close symmetry", async ({
     page,
   }) => {
