@@ -474,7 +474,7 @@ export function isClaimEvidenceExemptOrNegated(
   if (stratumCode === "ancient-state") {
     const isNegatedOrUncertainClassicalRef =
       new RegExp(
-        `${escaped}[^。]{0,50}(?:ではなく|ではない|(?:と)?同一神とは断定しない|(?:と)?同一神と確定せず|との比較|比較検討対象|(?:操業)?年代は未照合|未照合のため|今後の検証課題|か近世|別の問題|直接証拠が(?:ない|不足|なく)|直結しない)`,
+        `${escaped}[^。]{0,50}(?:ではなく|ではない|(?:と)?同一神とは断定しない|(?:と)?同一神と確定せず|との比較|比較検討対象|(?:操業)?年代は未照合|未照合のため|今後の検証課題|か近世|別の問題|直接証拠が(?:ない|不足|なく)|直結しない|確認がな(?:い|く)|未確定)`,
       ).test(statement) || new RegExp(`近隣の「?[^。」]{0,16}${escaped}`).test(statement);
     if (isNegatedOrUncertainClassicalRef) {
       return true;

@@ -339,7 +339,7 @@ describe("Karatsu & Itoshima (2026-12-13) Plan A ingestion & governance invarian
     ]);
     expect(devotionCodes("spot-kagamiyama-jinja")).toEqual(["nature_vessel", "narrative_memory"]);
     expect(devotionCodes("spot-aizenin-kagamiyama")).toEqual(["nature_vessel", "lord_sect"]);
-    expect(devotionCodes("spot-kagamiyama-dosojin")).toEqual(["folk_ritual", "lord_sect"]);
+    expect(devotionCodes("spot-kagamiyama-dosojin")).toEqual(["folk_ritual", "lord_sect", "narrative_memory"]);
     expect(devotionCodes("spot-sayohime-jinja-kagamiyama")).toEqual([]);
     expect(devotionCodes("spot-karatsu-jinja")).toEqual([
       "folk_ritual",

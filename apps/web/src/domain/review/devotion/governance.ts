@@ -147,6 +147,21 @@ const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
     sample: "創建時期や由緒伝承は未確認である",
     reason: "未確認記述に誤一致する無境界の裸「伝承」パターンが含まれています",
   },
+  {
+    layerCode: "nature_vessel",
+    sample: "平野の集落にある鎮守の森と境内社叢",
+    reason: "一般表現の「鎮守の森」「境内社叢」に誤一致する過広な自然パターンが含まれています",
+  },
+  {
+    layerCode: "nature_vessel",
+    sample: "松崎神社と老松神社の近現代の合祀記録",
+    reason: "社名・地名に含まれる裸の「松」に誤一致するパターンが含まれています",
+  },
+  {
+    layerCode: "narrative_memory",
+    sample: "日露戦争の歴史背景を展示している資料館",
+    reason: "世俗の戦争史解説に誤一致する無境界の「日露戦争」パターンが含まれています",
+  },
 ];
 
 /**

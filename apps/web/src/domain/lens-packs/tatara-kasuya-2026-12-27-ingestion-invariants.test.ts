@@ -128,13 +128,20 @@ describe("Tatara River Basin & Kasuya Town (2026-12-27) ingestion & epistemic in
     expect(himoriLayers.has("ancient-state")).toBe(false);
     expect(himoriLayers.has("modern-reconstruction")).toBe(true);
 
-    // 内橋熊野神社: unverified 「古墳」 question claim & reserved 「那津官家」 hypothesis must NOT fire L2
+    // 内橋熊野神社: unverified 「古墳」 question, reserved 「那津官家」, and 1930 engi inscription must NOT fire L1–L4
     const uchihashi = spotById.get("spot-uchihashi-kumano-jinja")!;
     const uchihashiLayers = matchedStratumCodes(uchihashi, claimsById);
+    expect(uchihashiLayers.has("animism")).toBe(false);
     expect(uchihashiLayers.has("ancient-state")).toBe(false);
+    expect(uchihashiLayers.has("ritsuryo")).toBe(false);
+    expect(uchihashiLayers.has("syncretism")).toBe(false);
     expect(uchihashiLayers.has("modern-reconstruction")).toBe(true);
     const uchihashiDevotion = detectSpotDevotionMembership(uchihashi, { claimsById });
-    expect(uchihashiDevotion.layers.some((l) => l.code === "folk_ritual")).toBe(true);
+    expect(uchihashiDevotion.layers.map((l) => l.code)).toEqual([
+      "nature_vessel",
+      "folk_ritual",
+      "narrative_memory",
+    ]);
 
     // 正徳2年 / 宝暦元年 -> L5 (modern-reconstruction), 顕孝寺跡 -> L4 (syncretism)
     expect(matchedStratumCodes(spotById.get("spot-oonamochi-jinja-tatara")!, claimsById).has("modern-reconstruction")).toBe(true);

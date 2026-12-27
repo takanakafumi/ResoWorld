@@ -1324,4 +1324,68 @@ export const FUKUOKA_HAKATA_BAY_STRATIGRAPHY_PROFILES: readonly SacredSiteStrati
     historicalNature: "B_BEDROCK_CANDIDATE",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-uchihashi-kumano-jinja",
+    primarySpotIds: ["spot-uchihashi-kumano-jinja"],
+    primarySpotNames: ["内橋熊野神社"],
+    targetSpotIds: ["spot-uchihashi-kumano-jinja"],
+    targetRegion: "粕屋町",
+    spotNames: ["内橋熊野神社"],
+    title: "内橋熊野神社（旧字榊森）天然記念物社叢・放生会榊挿式・近代戦争記憶の層構造",
+    summary:
+      "福岡県糟屋郡粕屋町内橋（旧大川村大字内橋字榊森）に鎮座する村社（祭神：伊邪那岐神・伊邪那美神・速玉男神）。『福岡県神社誌』[A00-0099]に「由緒不詳、明治5年11月3日村社列格、隔年9月1日筥崎宮放生会榊挿式を執行」と記され、境内には粕屋町指定天然記念物「熊野神社のスダジイ」「熊野神社のフジ」および本殿背面から森を向く鳥居・五穀神・機雷献納碑・出征軍人碑が残る。昭和5年（1930年）「熊野神社御由緒記」の社伝回顧は重みC（claimedOrigin）に厳格分離し、時代層はL5（近代社誌・社格制度）、祈り層はP1（自然・依代）・P2（放生会榊挿式）・P5（近代戦争記憶・鎮魂）として評価する。",
+    currentDeities: "伊邪那岐神・伊邪那美神・速玉男神",
+    claimedOrigin: {
+      statement:
+        "昭和5年（1930年）3月銘「熊野神社御由緒記」（筥崎宮宮司・行弘糺謹識）に、往昔より筥崎八幡宮の祓殿として勅使御下向時に祓の儀を修めたと伝える（近代碑文の社伝回顧であり重みCとしてL2〜L4根拠には算入しない）。",
+      sourceTitle: "「熊野神社御由緒記」（昭和5年3月碑文・重みC）",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "昭和5年（1930年）",
+        targetEra: "由緒不詳（古代遡及の一次裏付け未確認）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "『福岡県神社誌』[A00-0099]に、所在地「糟屋郡大川村大字内橋字榊森」、祭神「伊邪那岐神・伊邪那美神・速玉男神」、由緒「不詳、明治五年（1872年）十一月三日村社に定めらる」、祭事に「春季祭・夏季祭・隔年九月一日筥崎宮放生会（仲秋祭）榊挿式を執行す」、昭和10年12月26日神饌幣帛料供進指定と記録される。",
+      sourceTitle: "『福岡県神社誌』[A00-0099]・粕屋町指定天然記念物一覧",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "昭和期（近代神社誌編纂）",
+        targetEra: "明治5年（1872年）〜昭和前期",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "糟屋町内橋759に社殿・本殿背後の森を向く鳥居・粕屋町指定天然記念物「熊野神社のスダジイ」「熊野神社のフジ」・五穀神（古墳状の高まり、古墳否か未確定）・機雷献納碑・出征軍人碑が現存する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "明治5年（1872年）〜昭和10年（1935年）",
+        description:
+          "明治5年11月3日に村社列格、大正11年（1922年）皇后陛下御参拝時の御玉串・御祓串への榊献納、昭和5年（1930年）「熊野神社御由緒記」建立、昭和10年（1935年）神饌幣帛料供進指定（『福岡県神社誌』）。あわせて機雷献納碑・出征軍人碑が境内に建立された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "旧字「榊森」に現存する粕屋町指定天然記念物「熊野神社のスダジイ」「熊野神社のフジ」（御神木・社叢）。なお五穀神下の高まりは粕屋町公開文化財で古墳確認がなく、考古学的裏付けは未確定として留保する。",
+      features: [
+        "粕屋町指定天然記念物「熊野神社のスダジイ」「熊野神社のフジ」",
+        "旧字「榊森」・本殿背面から森を向く鳥居",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["糟屋郡粕屋町内橋氏子共同体"],
+      routeAndPoliticalContext:
+        "隔年9月1日の筥崎宮放生会（仲秋祭）榊挿式・御神輿清め等の祭祀奉仕を通じて広域祭祀と結ぶが、筥崎宮の末社・制度的従属や古代官道・那津官家との直接関係は未確認。",
+      certaintyTier: "B",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
 ];
