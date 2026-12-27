@@ -475,6 +475,17 @@
       "observedAt": "2026-12-13",
       "documentedAt": "2026-12-13",
       "dateStatus": "known"
+    },
+    {
+      "id": "document-10041164fdc5107e",
+      "title": "多々良川流域・粕屋町 神社と古代交通の探索記録",
+      "path": "旅行記/多々良川流域・粕屋町_神社と古代交通探索記録_2026-12-27.md",
+      "sha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+      "authorType": "user-authored",
+      "privacy": "private",
+      "observedAt": "2026-12-27",
+      "documentedAt": "2026-12-27",
+      "dateStatus": "known"
     }
   ],
   "sources": [],
@@ -66115,6 +66126,1770 @@
         }
       ],
       "createdAt": "2026-12-13T06:10:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-matsuzaki-reorg",
+      "statement": "由緒碑によれば、松崎神社はもと多々良村松崎680番地の天神社（菅原神）で、昭和3年（1928）に稲荷社（保食神）を移転合祀し、昭和37年（1962）に松崎神社として認証、平成3年（1991）に中学校用地との等積交換を経て現在地（境内地2,493㎡）へ遷座した。",
+      "subject": {
+        "id": "spot-matsuzaki-jinja-higashi",
+        "name": "松崎神社",
+        "type": "Place"
+      },
+      "predicate": "records_modern_reorganization",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "天神社・稲荷社合祀と遷座",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "昭和3年（1928）〜平成3年（1991）",
+        "startYear": 1928,
+        "endYear": 1991,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-matsuzaki-jinja-higashi",
+          "name": "松崎神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 37,
+            "endLine": 47,
+            "quote": "由緒碑によれば、もとは多々良村松崎680番地に鎮座する天神社で、菅原神を祀っていた。\n\nその後、次の変遷を経ている。\n\n| 年代            | 記録されている出来事            |\n| ------------- | --------------------- |\n| 昭和3年（1928）    | 松崎字浦山の稲荷社（保食神）を移転合祀   |\n| 昭和37年（1962）4月 | 松崎神社として認証             |\n| 平成3年（1991）7月  | 中学校用地との等積交換等を経て現在地に遷座 |\n\n現在地の境内地は2,493㎡と記されている。",
+            "passageSha256": "d48f7f61c43272019f83c9ce1d2c5da81b18e9535e2d5c04acb4304454a1fa23"
+          },
+          "note": "原資料に含まれる外部画像URLは別神社の誤混入のため完全に除外。"
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-matsuzaki-tradition-caveat",
+      "statement": "松崎神社由緒碑に「古代より天神社」とある点は神社側の伝承として記録し、古代創建を証明する考古学的資料とは区別する。",
+      "subject": {
+        "id": "spot-matsuzaki-jinja-higashi",
+        "name": "松崎神社",
+        "type": "Place"
+      },
+      "predicate": "distinguishes_tradition",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "古代創建伝承の留保",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "hypothesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "後世由緒伝承（時代未確定）",
+        "precision": "non-calendar"
+      },
+      "places": [
+        {
+          "entityId": "spot-matsuzaki-jinja-higashi",
+          "name": "松崎神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Tradition",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 65,
+            "endLine": 65,
+            "quote": "碑文に「古代より天神社」とある点は神社側の伝承として記録するが、古代創建を証明する考古学的資料とは区別する。",
+            "passageSha256": "c97e045628bf201da1259eff0a8382081d43b05f4b213eadda0dcf51f1d66cc0"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-oonamochi-obs",
+      "statement": "大名持神社は住宅街にある小社で、小宮に仏像2体が安置され、境内に毘沙門天（多聞天）の解説碑がある。",
+      "subject": {
+        "id": "spot-oonamochi-jinja-tatara",
+        "name": "大名持神社",
+        "type": "Place"
+      },
+      "predicate": "observes_precinct",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "小宮の仏像2体と毘沙門天解説碑",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月27日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-oonamochi-jinja-tatara",
+          "name": "大名持神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 73,
+            "endLine": 83,
+            "quote": "* 住宅街にある小さな神社。\n\n* 小宮に仏像が2体。\n\n* 碑文には、旧所在地を多々良川沿いの須崎（大橋・浜田）の景色のよい丘と記載。\n\n* 大名持神社の祭神建立として、正徳2年（1712）4月18日と記載。\n\n* 香椎宮の末社として今日に至るという説明がある。\n\n* 毘沙門天（多聞天）についての解説碑がある。",
+            "passageSha256": "c2e331ce6e4342d7d795a7587fe665d64d85b4ff622f1b91c474bdacc74af140"
+          },
+          "note": "原資料に含まれる外部画像URL（大神神社）は誤混入のため除外。"
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-oonamochi-inscription",
+      "statement": "碑文によれば、旧所在地は多々良川沿いの須崎（大橋・浜田）の丘にあり、正徳2年（1712）4月18日の祭神建立と香椎宮の末社である旨が記されている（創建年とは即断しない）。",
+      "subject": {
+        "id": "spot-oonamochi-jinja-tatara",
+        "name": "大名持神社",
+        "type": "Place"
+      },
+      "predicate": "records_former_site",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "旧所在地・正徳2年銘",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "正徳2年（1712）",
+        "startYear": 1712,
+        "endYear": 1712,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-oonamochi-jinja-tatara",
+          "name": "大名持神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 77,
+            "endLine": 81,
+            "quote": "* 碑文には、旧所在地を多々良川沿いの須崎（大橋・浜田）の景色のよい丘と記載。\n\n* 大名持神社の祭神建立として、正徳2年（1712）4月18日と記載。\n\n* 香椎宮の末社として今日に至るという説明がある。",
+            "passageSha256": "b9baac023a4b6713cdb4e5213e90dbbaad92d513937714f8eed13c1c8db21d9d"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-oonamochi-question",
+      "statement": "小宮の仏像2体の像種・持物・制作年代（毘沙門天解説碑との関係）および旧所在地（須崎・多々良川沿いの丘）の正確な位置は未確認。",
+      "subject": {
+        "id": "spot-oonamochi-jinja-tatara",
+        "name": "大名持神社",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "仏像2体の同定と旧所在地位置",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "年代未確認"
+      },
+      "places": [
+        {
+          "entityId": "spot-oonamochi-jinja-tatara",
+          "name": "大名持神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 95,
+            "endLine": 97,
+            "quote": "ただし、毘沙門天の説明碑があるからといって、現存する2体の仏像がどちらも毘沙門天だとはいえない。像の同定や安置年代は未確認である。\n\n正徳2年という年代も、祭神の建立という碑文の表現以上の意味を確定できない。創建年と即断しない。",
+            "passageSha256": "c99bc25aa4c8acf9db4a551088aeb24027fe50b97eb586f114c0941a4ac977fa"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-wakahachiman-obs",
+      "statement": "多々良1丁目の若八幡神社は公民館に隣接する小規模な神社で、現地に由緒書きは確認できなかった。",
+      "subject": {
+        "id": "spot-wakahachiman-jinja-tatara",
+        "name": "若八幡神社",
+        "type": "Place"
+      },
+      "predicate": "observes_precinct",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "公民館隣接の小社（由緒書きなし）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月27日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-wakahachiman-jinja-tatara",
+          "name": "若八幡神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 103,
+            "endLine": 107,
+            "quote": "* 多々良1丁目の小規模な神社。\n\n* 現地に由緒書きは確認できなかった。\n\n* 公民館が隣接していた。",
+            "passageSha256": "81543cdf3a29b7e33eb9ee588e2d12715f97e17a3e13b0963120e63d256f6374"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-wakahachiman-record",
+      "statement": "『福岡県神社誌』には祭神を仁徳天皇、旧社格を無格社、由緒不詳とする記録がある。田川市の若八幡神社とは別社。",
+      "subject": {
+        "id": "spot-wakahachiman-jinja-tatara",
+        "name": "若八幡神社",
+        "type": "Place"
+      },
+      "predicate": "records_shrine_register",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "仁徳天皇（由緒不詳）",
+          "type": "Deity"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "assertion",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "近代神社誌記録（由緒不詳）",
+        "precision": "non-calendar"
+      },
+      "places": [
+        {
+          "entityId": "spot-wakahachiman-jinja-tatara",
+          "name": "若八幡神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 109,
+            "endLine": 109,
+            "quote": "外部資料では、祭神を仁徳天皇とする『福岡県神社誌』の記録が確認されている。旧社格は無格社、由緒不詳とされる。",
+            "passageSha256": "c65a9a051c99b4327c9940b5c520d7f03f71ffc99d7caac1fbf375635ecc93ae"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-wakahachiman-question",
+      "statement": "若八幡神社で仁徳天皇が祀られる理由、社名「八幡」との関係、創建時期および旧多々良村集落空間における位置づけは未確認。",
+      "subject": {
+        "id": "spot-wakahachiman-jinja-tatara",
+        "name": "若八幡神社",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "祭神と八幡社名の関係",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "創建時期不明"
+      },
+      "places": [
+        {
+          "entityId": "spot-wakahachiman-jinja-tatara",
+          "name": "若八幡神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 113,
+            "endLine": 117,
+            "quote": "「八幡」という社名から、一般的な八幡神の祭神構成を当てはめることはできない。\n\nここでは、仁徳天皇という記録がある一方、なぜこの土地で祀られているのか、社名との関係は何か、創建時期はいつか、という問いが残る。\n\nまた、若八幡神社と周辺の寺院・老松神社を個別の施設としてではなく、旧多々良村の集落空間として見ることが重要になる。",
+            "passageSha256": "753bea1fa5f173f67e652682e2e8b1e59e88fd93238d32f8fe06890ccc8de35e"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-oimatsu-obs",
+      "statement": "多々良老松神社は住宅街の小丘に鎮座し、再建記念碑があり、近隣に妙正寺と中世の顕孝寺跡に関する石碑が残る。",
+      "subject": {
+        "id": "spot-tatara-oimatsu-jinja",
+        "name": "多々良老松神社",
+        "type": "Place"
+      },
+      "predicate": "observes_precinct",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "小丘社殿と近傍の中世寺院跡石碑",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月27日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-tatara-oimatsu-jinja",
+          "name": "多々良老松神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 125,
+            "endLine": 131,
+            "quote": "* 住宅街の小丘に鎮座。\n\n* 再建記念碑がある。\n\n* 近隣に妙正寺がある。\n\n* 周辺には中世の顕孝寺跡に関する石碑が残る。",
+            "passageSha256": "5255ef1d821f560d3582a906dad9ce82cb65baa20c3ec45096c5dd028eef5983"
+          },
+          "note": "原資料に含まれる外部画像URLは別社（空港前老松神社）のため除外。"
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-oimatsu-history",
+      "statement": "記録上の祭神は菅原神（旧所在地：多々良村大字津屋字屋敷）で、宝暦元年（1751）の神殿造替、文政6年（1823）の拝殿建立、昭和61年（1986）の社殿新築が記される。",
+      "subject": {
+        "id": "spot-tatara-oimatsu-jinja",
+        "name": "多々良老松神社",
+        "type": "Place"
+      },
+      "predicate": "records_rebuilding",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "菅原神と近世〜現代造替",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "assertion",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "宝暦元年（1751）〜昭和61年（1986）",
+        "startYear": 1751,
+        "endYear": 1986,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-tatara-oimatsu-jinja",
+          "name": "多々良老松神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 133,
+            "endLine": 135,
+            "quote": "記録上の祭神は菅原神（菅原道真）。旧所在地は多々良村大字津屋字屋敷とされる。\n\n碑文・地域資料には、宝暦元年（1751）の神殿造替、文政6年（1823）の拝殿建立、昭和61年（1986）の社殿新築などが記録されている。",
+            "passageSha256": "2d3c969c64f1885a8087c25909504726fb9909f9b4413a4dc6acc4072d15895c"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-oimatsu-correction",
+      "statement": "以前言及した「まつろわぬもの」の伝承はみやま市の大塚老松神社との混同であり、多々良老松神社に同様の伝承があるとは確認できていない。",
+      "subject": {
+        "id": "spot-tatara-oimatsu-jinja",
+        "name": "多々良老松神社",
+        "type": "Place"
+      },
+      "predicate": "corrects_misattribution",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "大塚老松神社伝承との混同訂正",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "hypothesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "記録訂正",
+        "precision": "non-calendar"
+      },
+      "places": [
+        {
+          "entityId": "spot-tatara-oimatsu-jinja",
+          "name": "多々良老松神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 149,
+            "endLine": 149,
+            "quote": "なお、以前話題にした「まつろわぬもの」の伝承は、みやま市の大塚老松神社との記憶が混ざっていた。多々良老松神社に同様の伝承があるとは確認できていない。",
+            "passageSha256": "cfb8fa89b771a38ae19eecd71d2ad119e58378d44acafa7e6751206609db224d"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-oimatsu-question",
+      "statement": "顕孝寺の旧鐘楼跡とされる位置と多々良老松神社の空間的関係は認められるが、老松神社が顕孝寺の鎮守だった証拠・祭祀関係は未確認。",
+      "subject": {
+        "id": "spot-tatara-oimatsu-jinja",
+        "name": "多々良老松神社",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "顕孝寺との祭祀関係・鎮守根拠",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "関係時期未確認"
+      },
+      "places": [
+        {
+          "entityId": "spot-tatara-oimatsu-jinja",
+          "name": "多々良老松神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 141,
+            "endLine": 147,
+            "quote": "粕屋町の地域資料によれば、顕孝寺にはかつて鐘楼があり、その場所が後の老松神社の位置と関係していたとされる。\n\n顕孝寺は中世に大陸・朝鮮半島との交流に関係した寺院として紹介されている。\n\nしたがって、この周辺は単なる農村の神社集落ではなく、中世の対外交流と地域の信仰が交差した空間だった可能性がある。\n\nただし、老松神社が顕孝寺の鎮守だったという証拠はまだない。",
+            "passageSha256": "0b29bcd320146753acbd1830d302b6d12a9cf42278a8f83b4c11960f46146de4"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-kenkoji-obs",
+      "statement": "多々良老松神社・妙正寺の近隣に、中世の顕孝寺跡に関する石碑が残ることを現地訪問で確認した。",
+      "subject": {
+        "id": "spot-kenkoji-ato-tatara",
+        "name": "顕孝寺跡",
+        "type": "Place"
+      },
+      "predicate": "observes_monument",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "顕孝寺跡の石碑",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月27日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kenkoji-ato-tatara",
+          "name": "顕孝寺跡",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 129,
+            "endLine": 131,
+            "quote": "* 近隣に妙正寺がある。\n\n* 周辺には中世の顕孝寺跡に関する石碑が残る。",
+            "passageSha256": "698974cd4728dbb845fbd34b683341f27246fb0d0335720874fa87da78e72136"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-kenkoji-medieval",
+      "statement": "地域資料によれば、顕孝寺は中世に大陸・朝鮮半島との交流に関係した寺院で、かつて鐘楼があった場所が後の老松神社の位置と関係していたとされる。",
+      "subject": {
+        "id": "spot-kenkoji-ato-tatara",
+        "name": "顕孝寺跡",
+        "type": "Place"
+      },
+      "predicate": "records_medieval_temple",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "中世対外交流寺院・旧鐘楼",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "assertion",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "中世",
+        "precision": "period"
+      },
+      "places": [
+        {
+          "entityId": "spot-kenkoji-ato-tatara",
+          "name": "顕孝寺跡",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 141,
+            "endLine": 145,
+            "quote": "粕屋町の地域資料によれば、顕孝寺にはかつて鐘楼があり、その場所が後の老松神社の位置と関係していたとされる。\n\n顕孝寺は中世に大陸・朝鮮半島との交流に関係した寺院として紹介されている。\n\nしたがって、この周辺は単なる農村の神社集落ではなく、中世の対外交流と地域の信仰が交差した空間だった可能性がある。",
+            "passageSha256": "a9fc60bb15cffabaa6ee708c3b8f57894ea972fba7be4849cd8c55f9c31ea084"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-kenkoji-question",
+      "statement": "顕孝寺跡・妙正寺を含む中世寺院の位置・規模・周辺集落および老松神社・多々良川旧河道との関係は今後の調査課題。",
+      "subject": {
+        "id": "spot-kenkoji-ato-tatara",
+        "name": "顕孝寺跡",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "中世寺院の位置・規模と周辺集落関係",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "要確認"
+      },
+      "places": [
+        {
+          "entityId": "spot-kenkoji-ato-tatara",
+          "name": "顕孝寺跡",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 531,
+            "endLine": 532,
+            "quote": "| 顕孝寺跡・妙正寺 | 中世寺院の位置・規模・周辺集落との関係         |\n| 多々良川旧河道  | 古代・中世の河道、旧集落や交通路との関係        |",
+            "passageSha256": "33ea172c10e013e063e0a947c49b3783122eef747a120f05e63c853a5480dfdd"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-tsuya-obs",
+      "statement": "津屋天神社は住宅街にある小さな神社で、現地に由緒書きは確認できなかった。",
+      "subject": {
+        "id": "spot-tsuya-tenjinsha",
+        "name": "津屋天神社",
+        "type": "Place"
+      },
+      "predicate": "observes_precinct",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "住宅街の小社（由緒書きなし）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月27日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-tsuya-tenjinsha",
+          "name": "津屋天神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 157,
+            "endLine": 159,
+            "quote": "* 住宅街にある小さな神社。\n\n* 由緒書きは確認できなかった。",
+            "passageSha256": "11b2c5ecdfd0fa25623f27fd3e0898826edf4cd3dcd18597d2c6308135cba5d3"
+          },
+          "note": "原資料に含まれる外部画像URLは別社のもののため除外。"
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-tsuya-record",
+      "statement": "外部資料では祭神は菅原神、旧社格は無格社、由緒不詳、旧所在地は多々良村大字津屋字七清水と記録されている。",
+      "subject": {
+        "id": "spot-tsuya-tenjinsha",
+        "name": "津屋天神社",
+        "type": "Place"
+      },
+      "predicate": "records_shrine_register",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "菅原神・旧小字「七清水」",
+          "type": "Deity"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "assertion",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "近代神社誌記録（由緒不詳）",
+        "precision": "non-calendar"
+      },
+      "places": [
+        {
+          "entityId": "spot-tsuya-tenjinsha",
+          "name": "津屋天神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 161,
+            "endLine": 163,
+            "quote": "外部資料では、祭神は菅原神、旧社格は無格社、由緒不詳とされる。\n\n旧所在地は多々良村大字津屋字七清水と記録されている。",
+            "passageSha256": "ceee66f4f8b6482ca651993f735684bcf66512aefc7c079ef5177366217eb41a"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-tsuya-question",
+      "statement": "旧津屋集落内に多々良老松神社と並んで菅原神を祀る小社がある理由と、旧小字「七清水」が実際の湧水や水利用を示すかは未確認。",
+      "subject": {
+        "id": "spot-tsuya-tenjinsha",
+        "name": "津屋天神社",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "七清水の地名由来と旧津屋集落祭祀",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "時期未確認"
+      },
+      "places": [
+        {
+          "entityId": "spot-tsuya-tenjinsha",
+          "name": "津屋天神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 171,
+            "endLine": 179,
+            "quote": "* 集落内の異なる小区域に設けられた天神社\n\n* 異なる氏子集団による祭祀\n\n* それぞれの土地に根付いた祭祀の後世の天神化\n\nといった複数の可能性がある。\n\n「七清水」という小字名も、地形や水利用を考えるうえで興味深い。ただし、地名だけで湧水の存在を確定することはできない。",
+            "passageSha256": "c41bd387f300e8c9eea4f70fbd4b324a571409b5d06133a945257ff59a40ba47"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-uchihashi-obs",
+      "statement": "内橋熊野神社は本殿背後に森の方向を向く鳥居があり、五穀神が古墳状の高まりの上または付近に祀られ、境内に記念樹・公民館・公園・機雷献納碑・出征軍人碑がある。",
+      "subject": {
+        "id": "spot-uchihashi-kumano-jinja",
+        "name": "内橋熊野神社",
+        "type": "Place"
+      },
+      "predicate": "observes_precinct",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "森を向く鳥居・五穀神と古墳状高まり",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月27日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-uchihashi-kumano-jinja",
+          "name": "内橋熊野神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 189,
+            "endLine": 199,
+            "quote": "* 比較的大きな神社。\n\n* 本殿の背後に、社殿とは反対向きで森の方向を向く鳥居がある。\n\n* 五穀神が、古墳のような高まりの上または付近に祀られている。\n\n* 記念樹、五穀神、公民館、公園が境内周辺にある。\n\n* 複数の石碑がある。\n\n* 機雷献納碑と出征軍人碑がある。",
+            "passageSha256": "8ca89f8921f94c27bbf520b33fccea6d75d9479c88a09272708ba5e2cbe671ac"
+          },
+          "note": "原資料に含まれる外部画像URL（古賀市の筵内熊野神社）は誤混入のため完全に除外。"
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-uchihashi-sakakinomori",
+      "statement": "『福岡県神社誌』では旧所在地を「大川村大字内橋字榊森」と記録し、地域資料でも境内の古木や森が「榊の森」と呼ばれていたと紹介される。",
+      "subject": {
+        "id": "spot-uchihashi-kumano-jinja",
+        "name": "内橋熊野神社",
+        "type": "Place"
+      },
+      "predicate": "records_sacred_grove_name",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "榊森（榊の森）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "assertion",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "近代神社誌・旧地名記録",
+        "precision": "non-calendar"
+      },
+      "places": [
+        {
+          "entityId": "spot-uchihashi-kumano-jinja",
+          "name": "内橋熊野神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 203,
+            "endLine": 205,
+            "quote": "『福岡県神社誌』では旧所在地を「大川村大字内橋字榊森」と記録する。\n\nまた、地域資料では、境内の古木や森が「榊の森」と呼ばれていたことが紹介されている。",
+            "passageSha256": "69235340e16e00003d6a1feba0206fab39a9237c287eba288eedf8aa6777df7e"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-uchihashi-hakozaki-service",
+      "statement": "昭和5年（1930）3月の「熊野神社御由緒記」によれば、筥崎宮祭礼への境内榊の供給、放生会神幸奉仕、神輿造営・御道筋修祓への関与、大正11年（1922）の御玉串・御祓串用榊の献納が記される（末社・従属とは断定しない）。",
+      "subject": {
+        "id": "spot-uchihashi-kumano-jinja",
+        "name": "内橋熊野神社",
+        "type": "Place"
+      },
+      "predicate": "records_regional_ritual_service",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "筥崎宮放生会奉仕・榊供給",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "大正11年（1922）〜昭和5年（1930）碑文",
+        "startYear": 1922,
+        "endYear": 1930,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-uchihashi-kumano-jinja",
+          "name": "内橋熊野神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 227,
+            "endLine": 243,
+            "quote": "昭和5年（1930）3月の「熊野神社御由緒記」には、筥崎宮との関係が記されている。\n\n碑文から読める内容は次のとおり。\n\n* 筥崎宮の祭礼に際し、内橋熊野神社境内の榊を供給。\n\n* 放生会の神幸に関する神事に奉仕。\n\n* 神輿の造営や御道筋の修祓などに関与。\n\n* 大正11年（1922）の皇后陛下参拝時にも、境内の榊を御玉串・御祓串に用いた。\n\nこれは単なる地理的な近さではない。\n\n内橋熊野神社が、筥崎宮の祭祀を支える資材・神事奉仕のネットワークに組み込まれていたことを示す記録である。\n\nただし、筥崎宮の末社だった、制度的に従属していた、とまではいえない。",
+            "passageSha256": "c9d84eb4d1bd12e93ebab84571c258db3da42a9fa9eb742636bc7150f2312720"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-uchihashi-war-memory",
+      "statement": "機雷献納碑には海軍省から譲渡された機雷の献納経緯が記され、出征軍人碑とともに近代の戦争と地域社会の記憶を保存している。",
+      "subject": {
+        "id": "spot-uchihashi-kumano-jinja",
+        "name": "内橋熊野神社",
+        "type": "Place"
+      },
+      "predicate": "records_modern_war_memorial",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "機雷献納碑・出征軍人碑",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "近代（戦前・戦中）",
+        "startYear": 1900,
+        "endYear": 1945,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-uchihashi-kumano-jinja",
+          "name": "内橋熊野神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 247,
+            "endLine": 253,
+            "quote": "機雷献納碑には、海軍省から譲渡された機雷を、地域出身の海軍関係者の斡旋によって熊野神社に献納したことが記されている。\n\nまた、出征軍人碑もある。\n\nこれらは近代の戦争と地域社会の関係を示すものだ。\n\n神社が、地域の祭祀だけでなく、出征・戦争・軍事関係者の記憶を保存する場所にもなっていたことが分かる。",
+            "passageSha256": "224aa2a5d35bb3a0f92d93f3bccec93e4a5154f747aec550367f7c74762f9df9"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-uchihashi-q-torii",
+      "statement": "本殿背面から森へ向く鳥居の先に何が祀られているか、鳥居の設置時期と森が社殿より古いかは未確認。",
+      "subject": {
+        "id": "spot-uchihashi-kumano-jinja",
+        "name": "内橋熊野神社",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "森方向の鳥居の先と設置時期",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "設置時期不明"
+      },
+      "places": [
+        {
+          "entityId": "spot-uchihashi-kumano-jinja",
+          "name": "内橋熊野神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 211,
+            "endLine": 213,
+            "quote": "ここから考えられるのは、現在の社殿だけでは説明できない、森側に向けられた別の祭祀・信仰の軸が存在する可能性である。\n\nただし、鳥居の先に何が祀られているか、森が神社より古いかは未確認。",
+            "passageSha256": "314bb158de462294bbe82d0ae5dde0ee5dacfa8277f6ff8d12042ecba70dc276"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-uchihashi-q-mound",
+      "statement": "五穀神が祀られる古墳状の高まりについて、地域の個人記録には「熊野神社古墳」とあるが、粕屋町公開文化財資料での正式な古墳確認・調査結果は未確認。",
+      "subject": {
+        "id": "spot-uchihashi-kumano-jinja",
+        "name": "内橋熊野神社",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "五穀神の古墳状高まりの考古学的根拠",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "古墳否か未確定"
+      },
+      "places": [
+        {
+          "entityId": "spot-uchihashi-kumano-jinja",
+          "name": "内橋熊野神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 217,
+            "endLine": 221,
+            "quote": "五穀神がある場所には、古墳のような高まりがあった。\n\n地域の個人調査記録には「熊野神社古墳」とする記述もあるが、粕屋町の公開文化財資料から古墳としての正式な確認・調査結果は見つかっていない。\n\nしたがって、現段階では「古墳状の高まり」と記録する。",
+            "passageSha256": "9b4d095e3249476eea22454fc5b1765d578e52a0f3333ab219a05f29ef17ff09"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-uchihashi-q-hakozaki",
+      "statement": "筥崎宮への榊供給・放生会奉仕がいつ始まったか（古代まで遡及するか）は未確認で、現行資料は昭和5年碑文の記載にとどまる。",
+      "subject": {
+        "id": "spot-uchihashi-kumano-jinja",
+        "name": "内橋熊野神社",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "筥崎宮祭祀奉仕の開始時期",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "開始時期未確認"
+      },
+      "places": [
+        {
+          "entityId": "spot-uchihashi-kumano-jinja",
+          "name": "内橋熊野神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 469,
+            "endLine": 469,
+            "quote": "ただし、現在の筥崎宮との関係が古代まで遡るという証拠ではない。",
+            "passageSha256": "1ceb701b03f15178454ec63bf8fcfbc496047da3a79acd30a6b23071a13dbe5e"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-nazu-reservation",
+      "statement": "多々良川流域に古代交通・行政施設候補が確認されたことと那津官家の所在論は別の問題であり、現時点で直接証拠がないため拙速に直結しない。",
+      "subject": {
+        "id": "spot-uchihashi-kumano-jinja",
+        "name": "内橋熊野神社",
+        "type": "Place"
+      },
+      "predicate": "reserves_hypothesis",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "那津官家との直結保留",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "hypothesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "検討保留"
+      },
+      "places": [
+        {
+          "entityId": "spot-uchihashi-kumano-jinja",
+          "name": "内橋熊野神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 510,
+            "endLine": 518,
+            "quote": "| 多々良川流域が那津官家を支える地域だった  | 現時点では直接証拠なし             |\n\n特に、最後の点は重要である。\n\n多々良川流域に古代の交通・行政施設があったことと、那津官家が存在したことは別の問題である。\n\n今回の成果をすぐに那津官家の所在地論へ結びつける必要はない。\n\nまずは、この地域自体の歴史を組み立てるべきだろう。",
+            "passageSha256": "f904a3e2c69a0402592f175766c3866b6cb9769fcf6abc582e5702f5174b75bd"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-himori-obs",
+      "statement": "日守神社は境内にブランコ・滑り台があり、小宮に仏像を祀り、万葉歌碑が建立された小さな神社である。",
+      "subject": {
+        "id": "spot-himori-jinja-kasuya",
+        "name": "日守神社",
+        "type": "Place"
+      },
+      "predicate": "observes_precinct",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "境内の遊具・小宮仏像・万葉歌碑",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月27日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-himori-jinja-kasuya",
+          "name": "日守神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 281,
+            "endLine": 287,
+            "quote": "* 小さな神社。\n\n* 境内にブランコや滑り台がある。\n\n* 小宮に仏像がある。\n\n* 万葉歌碑がある。",
+            "passageSha256": "90bc93a39abd0fa0cdff3237f8c75da84a067ac05c587a90c60e1bf3da848c08"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-himori-monument",
+      "statement": "境内の万葉歌碑は昭和58年（1983）に地元浄財で建立された記念碑であり、『万葉集』巻四の大伴百代の歌を刻み、「夷守」と「日守」の読みの類似から設けられたと考えられる。",
+      "subject": {
+        "id": "spot-himori-jinja-kasuya",
+        "name": "日守神社",
+        "type": "Place"
+      },
+      "predicate": "records_modern_monument",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "1983年建立の歌碑（大伴百代歌）",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "昭和58年（1983）歌碑建立",
+        "startYear": 1983,
+        "endYear": 1983,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-himori-jinja-kasuya",
+          "name": "日守神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 293,
+            "endLine": 305,
+            "quote": "昭和58年（1983）、地元の人々の浄財によって建立された。\n\n碑文には『万葉集』巻第四の歌が刻まれている。\n\n> 草枕　旅行く君を愛しみ 副ひてぞ来し　志珂の浜辺を\n\n歌碑の解説によれば、天平2年（730）、大宰府の帥であった大伴旅人の病気回復後、都に帰る弟・甥を見送るために大伴百代らが同行し、夷守駅家で別れの宴を開いた。\n\nそこで大伴百代が詠んだ歌と説明されている。\n\nここで重要なのは、歌碑が建立された当時、夷守駅家の所在地は確定していなかったことだ。\n\n「夷守」と「日守」の読みの類似から、この場所に歌碑が設けられたと考えられる。",
+            "passageSha256": "c92a764f9e6018255e268c20ea9c5cc43659928bde22614f952440a9d16666eb"
+          },
+          "note": "歌碑本文に天平2年（730）の故事が引用されるが、神社自体の創建・古代駅家跡の証明ではない（記憶継承碑）。"
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-himori-distinction-tsubomi",
+      "statement": "日守神社そのものは駅家跡ではなく歌碑を通じて記憶を伝える場であり、夷守駅家の考古学的な有力候補地は大型掘立柱建物・区画溝・築地塀・大量の古代瓦・大宰府式鬼瓦が出土した内橋坪見遺跡である。",
+      "subject": {
+        "id": "spot-himori-jinja-kasuya",
+        "name": "日守神社",
+        "type": "Place"
+      },
+      "predicate": "distinguishes_archaeological_candidate",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "内橋坪見遺跡（夷守駅家の有力候補）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "hypothesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "現代発掘評価（碑文との区別）",
+        "startYear": 1983,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-himori-jinja-kasuya",
+          "name": "日守神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Archaeology",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 309,
+            "endLine": 329,
+            "quote": "その後の発掘調査を踏まえ、現在は粕屋町内橋の内橋坪見遺跡が夷守駅家の有力候補とされている。\n\n調査では、古代の官衙に関係する次のような遺構・遺物が確認されている。\n\n* 大型掘立柱建物\n\n* 区画溝、柵、築地塀\n\n* 大量の古代瓦\n\n* 瓦葺きの格式ある建物\n\n* 大宰府式鬼瓦\n\nこれらは、一般的な集落の建物とは異なる公的施設の存在を示唆する。\n\nここで今回の探索は、神社の祭祀史から古代の交通・行政史へと広がった。\n\n日守神社そのものが駅家跡ということではない。日守神社は万葉歌碑を通じて駅家の記憶を伝える場所であり、駅家の考古学的な候補地は内橋坪見遺跡である。\n\nこの区別は重要である。",
+            "passageSha256": "2448c9207f922cea9ff9bb7c296f513ab371071bb9144f3d2765116b2cc5cbb3"
+          },
+          "note": "出典：粕屋町教育委員会2019『粕屋町文化財調査報告書44：内橋坪見遺跡』（大字内橋字辻寺）。駅家比定は有力説として留保。"
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-yusu-obs",
+      "statement": "柚須天満宮の境内にはコンクリート囲いの中に風化した自然石の石碑があり、中央やや上部に3つの円形枠と判読不能な文字状痕跡が並び、紙垂付きの榊が供えられ「柚須区」の管理表示がある。",
+      "subject": {
+        "id": "spot-yusu-tenmangu",
+        "name": "柚須天満宮",
+        "type": "Place"
+      },
+      "predicate": "observes_stone_object",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "三円形彫刻のある自然石",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月27日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-yusu-tenmangu",
+          "name": "柚須天満宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 337,
+            "endLine": 351,
+            "quote": "* 小さな神社。\n\n* 境内に印象的な自然石の石碑がある。\n\n* 石碑はコンクリート製の囲いの中に置かれている。\n\n* 表面は風化し、地衣類が付着。\n\n* 中央やや上部に円形の枠が3つ並ぶ。\n\n* 円の中や周囲に文字らしき痕跡があるが、判読できない。\n\n* 左手前に紙垂を付けた榊とみられる枝が供えられている。\n\n* 防犯カメラの管理表示には「柚須区」とある。",
+            "passageSha256": "ac0213078c649e815190e7ed1e2c2bdc1de5b94d377a266564073ff660801a8a"
+          },
+          "note": "原資料に含まれる外部画像URL（綱敷天満宮）は誤混入のため完全に除外。"
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-tatara-yusu-question",
+      "statement": "境内の三円形彫刻を持つ自然石と地域資料上の「石神」が同一物か、また三つの円形彫刻（種子・梵字の可能性含む）の文字・年代・当初の信仰形態は未確認。",
+      "subject": {
+        "id": "spot-yusu-tenmangu",
+        "name": "柚須天満宮",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "石神との同一性と三円形彫刻の判読",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "年代・文字未確認"
+      },
+      "places": [
+        {
+          "entityId": "spot-yusu-tenmangu",
+          "name": "柚須天満宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-10041164fdc5107e",
+            "documentSha256": "10041164fdc5107e81b204c071e6fb81d5303cef980e77b258ceb2614d22cc63",
+            "startLine": 353,
+            "endLine": 369,
+            "quote": "地域の神社情報には境内のものとして「石神」という項目がある。\n\nただし、現物の石碑と、その「石神」が同一物であるかは確認できていない。\n\n考察\n\nこの石造物は、今回の探索の中でも、現在の神社名や祭神とは別の信仰対象を考える手掛かりになりそうなものだ。\n\n三つの円形彫刻は、仏教系の種子（梵字）などを含めて検討の余地があるが、現状では字形が読めないため特定できない。\n\nまた、現在も榊と紙垂が供えられていることから、地域で何らかの信仰対象として管理されていることは分かる。\n\nただし、建立当初の信仰形態や祭祀対象が現在と同じだったとは限らない。\n\n現時点での記録名称は、\n\n「柚須天満宮境内の三円形彫刻を持つ自然石（地域資料上の石神との同一性未確認）」",
+            "passageSha256": "e1b278d9c6aff39104a1f85bf090dd3b7f1794bfb647ec4e39701440b889fda2"
+          }
+        }
+      ],
+      "createdAt": "2026-12-27T12:00:00Z"
     }
   ]
 }

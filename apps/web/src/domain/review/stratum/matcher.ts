@@ -59,7 +59,7 @@ function detectTierCReferenceForStratum(
   if (context?.claimsById && spot.claimIds?.length) {
     for (const claimId of spot.claimIds) {
       const claim = context.claimsById.get(claimId);
-      if (!claim || claim.temporalScope !== "historical_target") continue;
+      if (!claim || claim.temporalScope !== "historical_target" || claim.claimKind === "question") continue;
       if (isUmbrellaCrossSpotClaimForSpot(claim, spot)) continue;
       for (const pattern of patterns) {
         const match = claim.statement.match(pattern);
@@ -141,7 +141,7 @@ export function detectSpotStratumMatch(
   if (context?.claimsById && spot.claimIds?.length) {
     for (const claimId of spot.claimIds) {
       const claim = context.claimsById.get(claimId);
-      if (!claim || claim.temporalScope !== "historical_target") continue;
+      if (!claim || claim.temporalScope !== "historical_target" || claim.claimKind === "question") continue;
 
       // ADR-0030 基準2: 複数地点を横断する広域まとめ Claim（synthesis / observation / hypothesis 問わず）が
       // 別地点（Place）を主語としている場合、周辺スポットへ他時代の語彙を汚染伝播させない

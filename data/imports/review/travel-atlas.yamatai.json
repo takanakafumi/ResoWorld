@@ -700,6 +700,27 @@
       "connectionIds": [
         "itinerary-karatsu-itoshima-2026-12-13"
       ]
+    },
+    {
+      "id": "journey-tatara-kasuya-2026-12-27",
+      "label": "多々良川流域・粕屋町探索（2026-12-27）",
+      "documentIds": [
+        "document-10041164fdc5107e"
+      ],
+      "spotIds": [
+        "spot-matsuzaki-jinja-higashi",
+        "spot-oonamochi-jinja-tatara",
+        "spot-wakahachiman-jinja-tatara",
+        "spot-tatara-oimatsu-jinja",
+        "spot-kenkoji-ato-tatara",
+        "spot-tsuya-tenjinsha",
+        "spot-uchihashi-kumano-jinja",
+        "spot-himori-jinja-kasuya",
+        "spot-yusu-tenmangu"
+      ],
+      "connectionIds": [
+        "itinerary-tatara-kasuya-2026-12-27"
+      ]
     }
   ],
   "spots": [
@@ -6240,6 +6261,208 @@
         "verifiedAt": "2026-12-13"
       },
       "lensCue": "古代・鎮懐石歌碑"
+    },
+    {
+      "id": "spot-matsuzaki-jinja-higashi",
+      "name": "松崎神社",
+      "region": "福岡県 · 福岡市東区",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.637052,
+      "longitude": 130.443107,
+      "claimIds": [
+        "claim-tatara-matsuzaki-reorg",
+        "claim-tatara-matsuzaki-tradition-caveat"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳[0311]・マピオンPOI 福岡県福岡市東区松崎1丁目48-3",
+        "verifiedAt": "2026-12-27"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "近代・合祀遷座社"
+    },
+    {
+      "id": "spot-oonamochi-jinja-tatara",
+      "name": "大名持神社",
+      "region": "福岡県 · 福岡市東区",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.628644,
+      "longitude": 130.447033,
+      "claimIds": [
+        "claim-tatara-oonamochi-obs",
+        "claim-tatara-oonamochi-inscription",
+        "claim-tatara-oonamochi-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡県福岡市東区多々良2-50-8（komainu.org DMS実測 33°37'43.12\"N 130°26'49.32\"E・神詣6414）",
+        "verifiedAt": "2026-12-27"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "近世・旧河畔小宮"
+    },
+    {
+      "id": "spot-wakahachiman-jinja-tatara",
+      "name": "若八幡神社",
+      "region": "福岡県 · 福岡市東区",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.631038,
+      "longitude": 130.453873,
+      "claimIds": [
+        "claim-tatara-wakahachiman-obs",
+        "claim-tatara-wakahachiman-record",
+        "claim-tatara-wakahachiman-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳[0313]・おまいりナビ・マピオンPOI 福岡県福岡市東区多々良1丁目26-2付近",
+        "verifiedAt": "2026-12-27"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "由緒不詳・仁徳伝"
+    },
+    {
+      "id": "spot-tatara-oimatsu-jinja",
+      "name": "多々良老松神社",
+      "region": "福岡県 · 福岡市東区",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.631138,
+      "longitude": 130.454458,
+      "claimIds": [
+        "claim-tatara-oimatsu-obs",
+        "claim-tatara-oimatsu-history",
+        "claim-tatara-oimatsu-correction",
+        "claim-tatara-oimatsu-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳[0314]・神詣6394 福岡県福岡市東区多々良1丁目36-14",
+        "verifiedAt": "2026-12-27"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "近世・旧津屋丘社"
+    },
+    {
+      "id": "spot-kenkoji-ato-tatara",
+      "name": "顕孝寺跡",
+      "region": "福岡県 · 福岡市東区",
+      "kind": "寺院・中世寺院跡",
+      "siteCategory": "temple",
+      "latitude": 33.631475,
+      "longitude": 130.454716,
+      "claimIds": [
+        "claim-tatara-kenkoji-obs",
+        "claim-tatara-kenkoji-medieval",
+        "claim-tatara-kenkoji-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIMEゼンリンPOI・福岡市教育委員会『顕孝寺遺跡』福岡県福岡市東区多々良1丁目28-1",
+        "verifiedAt": "2026-12-27"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "中世・禅宗顕孝寺"
+    },
+    {
+      "id": "spot-tsuya-tenjinsha",
+      "name": "津屋天神社",
+      "region": "福岡県 · 福岡市東区",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.621108,
+      "longitude": 130.449088,
+      "claimIds": [
+        "claim-tatara-tsuya-obs",
+        "claim-tatara-tsuya-record",
+        "claim-tatara-tsuya-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳[0115] 福岡県福岡市東区多の津5丁目10-9（旧津屋字七清水）",
+        "verifiedAt": "2026-12-27"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "由緒不詳・七清水"
+    },
+    {
+      "id": "spot-uchihashi-kumano-jinja",
+      "name": "内橋熊野神社",
+      "region": "福岡県 · 糟屋郡粕屋町",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.619926,
+      "longitude": 130.453063,
+      "claimIds": [
+        "claim-tatara-uchihashi-obs",
+        "claim-tatara-uchihashi-sakakinomori",
+        "claim-tatara-uchihashi-hakozaki-service",
+        "claim-tatara-uchihashi-war-memory",
+        "claim-tatara-uchihashi-q-torii",
+        "claim-tatara-uchihashi-q-mound",
+        "claim-tatara-uchihashi-q-hakozaki",
+        "claim-tatara-nazu-reservation"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳[0114]・マピオンPOI 福岡県糟屋郡粕屋町大字内橋759（旧字榊森）",
+        "verifiedAt": "2026-12-27"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "榊森・放生会奉仕"
+    },
+    {
+      "id": "spot-himori-jinja-kasuya",
+      "name": "日守神社",
+      "region": "福岡県 · 糟屋郡粕屋町",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.613306,
+      "longitude": 130.452516,
+      "claimIds": [
+        "claim-tatara-himori-obs",
+        "claim-tatara-himori-monument",
+        "claim-tatara-himori-distinction-tsubomi"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳[0371]・粕屋町公式・神詣6034 福岡県糟屋郡粕屋町仲原2895",
+        "verifiedAt": "2026-12-27"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "近代・万葉歌碑社"
+    },
+    {
+      "id": "spot-yusu-tenmangu",
+      "name": "柚須天満宮",
+      "region": "福岡県 · 糟屋郡粕屋町",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.614195,
+      "longitude": 130.449819,
+      "claimIds": [
+        "claim-tatara-yusu-obs",
+        "claim-tatara-yusu-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "マピオンPOI 福岡県糟屋郡粕屋町大字柚須1-1",
+        "verifiedAt": "2026-12-27"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "地域社・三円彫石"
     }
   ],
   "connections": [
@@ -10906,6 +11129,88 @@
           ]
         }
       ]
+    },
+    {
+      "id": "itinerary-tatara-kasuya-2026-12-27",
+      "connectionKind": "itinerary",
+      "initialStatus": "confirmed",
+      "eyebrow": "現地行程・2026年12月27日",
+      "title": "多々良川流域・粕屋町 神社と古代交通の探索（9地点）",
+      "summary": "松崎神社から大名持神社・若八幡神社・多々良老松神社・顕孝寺跡・津屋天神社を経て、粕屋町の内橋熊野神社・日守神社・柚須天満宮までを巡った現地フィールドワーク行程。",
+      "spotIds": [
+        "spot-matsuzaki-jinja-higashi",
+        "spot-oonamochi-jinja-tatara",
+        "spot-wakahachiman-jinja-tatara",
+        "spot-tatara-oimatsu-jinja",
+        "spot-kenkoji-ato-tatara",
+        "spot-tsuya-tenjinsha",
+        "spot-uchihashi-kumano-jinja",
+        "spot-himori-jinja-kasuya",
+        "spot-yusu-tenmangu"
+      ],
+      "claimIds": [
+        "claim-tatara-matsuzaki-reorg",
+        "claim-tatara-oonamochi-obs",
+        "claim-tatara-wakahachiman-obs",
+        "claim-tatara-oimatsu-obs",
+        "claim-tatara-kenkoji-obs",
+        "claim-tatara-tsuya-obs",
+        "claim-tatara-uchihashi-obs",
+        "claim-tatara-himori-obs",
+        "claim-tatara-yusu-obs"
+      ],
+      "concepts": [
+        "合祀・遷座",
+        "神仏習合の痕跡",
+        "榊森と広域祭祀",
+        "古代駅家候補と記憶の区別"
+      ],
+      "facets": [
+        {
+          "id": "itinerary",
+          "label": "現地訪問行程",
+          "weight": 4
+        },
+        {
+          "id": "religion",
+          "label": "地域祭祀・重層性",
+          "weight": 4
+        }
+      ],
+      "lensId": "itinerary",
+      "topicId": null,
+      "displayMode": "line",
+      "eras": [
+        {
+          "id": "era-tatara-kasuya-2026-12-27",
+          "label": "2026年12月27日 現地訪問",
+          "range": "2026-12-27",
+          "mapLabel": "多々良川流域・粕屋町探索",
+          "mapLayer": "present",
+          "spotIds": [
+            "spot-matsuzaki-jinja-higashi",
+            "spot-oonamochi-jinja-tatara",
+            "spot-wakahachiman-jinja-tatara",
+            "spot-tatara-oimatsu-jinja",
+            "spot-kenkoji-ato-tatara",
+            "spot-tsuya-tenjinsha",
+            "spot-uchihashi-kumano-jinja",
+            "spot-himori-jinja-kasuya",
+            "spot-yusu-tenmangu"
+          ],
+          "claimIds": [
+            "claim-tatara-matsuzaki-reorg",
+            "claim-tatara-oonamochi-obs",
+            "claim-tatara-wakahachiman-obs",
+            "claim-tatara-oimatsu-obs",
+            "claim-tatara-kenkoji-obs",
+            "claim-tatara-tsuya-obs",
+            "claim-tatara-uchihashi-obs",
+            "claim-tatara-himori-obs",
+            "claim-tatara-yusu-obs"
+          ]
+        }
+      ]
     }
   ],
   "suggestions": [
@@ -12247,6 +12552,35 @@
       "topicId": "ancient-highways-preset",
       "initialStatus": "suggested",
       "lensCue": "古代・遠賀駅家"
+    },
+    {
+      "id": "next-uchihashi-tsubomi-iseki",
+      "title": "内橋坪見遺跡（夷守駅家の有力候補）",
+      "targetName": "内橋坪見遺跡（夷守駅家候補）",
+      "targetPlaceId": "place-uchihashi-tsubomi-iseki",
+      "targetKind": "knowledge_unvisited",
+      "actionType": "field_visit",
+      "latitude": 33.621391,
+      "longitude": 130.456116,
+      "question": "阿恵官衙遺跡から約1kmに位置する内橋坪見遺跡（8世紀前半〜中頃以降の総瓦葺礎石建物・築地塀・大宰府式鬼瓦）の立地と旧官道・多々良川水系の接続関係は現地でどう読めるか？",
+      "missingInformation": "大字内橋字辻寺の正確な発掘調査区範囲・案内板の有無、微高地と旧河道・古代官道ラインの現地視認性",
+      "reason": "日守神社（1983年万葉歌碑）と混同せず、粕屋町教育委員会2019『文化財調査報告書44』で報告された公的交通・行政遺構を独立の考古学的根拠として現地検証するため。",
+      "expectedObservation": "調査区周辺の微高地地形・道路軸・阿恵官衙遺跡との距離感・現地説明板の有無を確認する。",
+      "uncertainty": "代表座標は国土地理院『福岡県粕屋町内橋』付近であり、発掘調査区（大字内橋字辻寺）の厳密な地点と数百m程度の誤差を含む可能性がある。また夷守駅家比定は有力説であり未確定。",
+      "claimIds": [
+        "claim-tatara-himori-distinction-tsubomi"
+      ],
+      "anchorSpotIds": [
+        "spot-himori-jinja-kasuya",
+        "spot-kasuya-history-museum"
+      ],
+      "connectionIds": [
+        "saikaido-dazaifu-official-road"
+      ],
+      "lensId": "route",
+      "topicId": "ancient-highways-preset",
+      "initialStatus": "suggested",
+      "lensCue": "奈良・夷守駅候補"
     }
   ]
 }

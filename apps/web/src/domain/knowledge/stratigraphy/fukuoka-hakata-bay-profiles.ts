@@ -1202,4 +1202,126 @@ export const FUKUOKA_HAKATA_BAY_STRATIGRAPHY_PROFILES: readonly SacredSiteStrati
     historicalNature: "B_BEDROCK_CANDIDATE",
     formationModel: "reorganized",
   },
+  {
+    id: "stratigraphy-tsuya-tenjinsha",
+    primarySpotIds: ["spot-tsuya-tenjinsha"],
+    primarySpotNames: ["津屋天神社"],
+    targetSpotIds: ["spot-tsuya-tenjinsha"],
+    targetRegion: "多々良川流域",
+    spotNames: ["津屋天神社"],
+    title: "津屋天神社（旧無格社・字七清水）近代神社誌登録と由緒未確定の地域小社",
+    summary:
+      "福岡市東区多の津5丁目（旧糟屋郡多々良村大字津屋字七清水）に鎮座する菅原神奉斎の小社。『福岡県神社誌』[A00-1883]に旧社格・無格社、由緒不詳として登録されており、古代・中世への遡及根拠は未確認のまま近現代の地域祭祀（L5・重みB）として誠実に保持する。",
+    currentDeities: "菅原神",
+    claimedOrigin: {
+      statement:
+        "由緒不詳（『福岡県神社誌』[A00-1883]）。旧小字「七清水」と水利用・旧津屋集落祭祀の関係は今後の検証課題として留保する。",
+      sourceTitle: "『福岡県神社誌』[A00-1883]（天神社・糟屋郡多々良村大字津屋字七清水）",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "昭和期『福岡県神社誌』",
+        targetEra: "由緒不詳",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "昭和期『福岡県神社誌』[A00-1883]に、社名「天神社」、所在地「糟屋郡多々良村大字津屋字七清水」、祭神「菅原神」、社格「無格社」、由緒「不詳」と記録される。",
+      sourceTitle: "『福岡県神社誌』[A00-1883]",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "昭和期（近代神社誌編纂）",
+        targetEra: "近代（無格社登録・由緒不詳）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "福岡市東区多の津5丁目の住宅街に社殿と小祠が現存し、旧津屋集落の地域小社として維持されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "近代（『福岡県神社誌』記録）",
+        description:
+          "『福岡県神社誌』[A00-1883]に無格社・由緒不詳として登載。創建・分祀の年代や多々良老松神社との前後関係は未確認。",
+        certaintyTier: "B",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "旧小字「七清水」という地名が残るが、現時点で考古学的遺構・湧水祭祀の一次裏付けは未確認。",
+      features: ["旧小字「七清水」（湧水裏付け未確認）"],
+      certaintyTier: "C",
+    },
+    clanAndRouteContext: {
+      clans: ["旧多々良村大字津屋集落"],
+      routeAndPoliticalContext:
+        "多々良老松神社（字屋敷）とともに旧津屋集落に並存する天神祭祀。由来・分祀関係は未確定。",
+      certaintyTier: "C",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-yusu-tenmangu",
+    primarySpotIds: ["spot-yusu-tenmangu"],
+    primarySpotNames: ["柚須天満宮"],
+    targetSpotIds: ["spot-yusu-tenmangu"],
+    targetRegion: "粕屋町",
+    spotNames: ["柚須天満宮"],
+    title: "柚須天満宮（旧村社・柚須氏子総代会）明治村社列格と未確認石造物の層構造",
+    summary:
+      "福岡県糟屋郡粕屋町柚須に鎮座する菅原神奉斎の旧村社。『福岡県神社誌』[A00-0120]に「由緒不詳、明治五年（1872）十一月三日村社に定めらる」と記録され、現在も柚須氏子総代会による年間祭事暦が継承されている。境内の三円形彫刻を持つ自然石は地域資料上の「石神」との同一性・彫刻年代ともに未確認として留保し、L5（明治村社列格）のみを成立層とする。",
+    currentDeities: "菅原神",
+    claimedOrigin: {
+      statement:
+        "由緒不詳（『福岡県神社誌』[A00-0120]）。境内の三円形彫刻を持つ自然石と地域資料上の「石神」の同一性・制作年代は未確認。",
+      sourceTitle: "『福岡県神社誌』[A00-0120]（天満神社・糟屋郡仲原村大字柚須）",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "昭和期『福岡県神社誌』",
+        targetEra: "由緒不詳",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "『福岡県神社誌』[A00-0120]に、社名「天満神社」、所在地「糟屋郡仲原村大字柚須」、祭神「菅原神」、由緒「不詳、明治五年（1872）十一月三日村社に定めらる」と記録される。",
+      sourceTitle: "『福岡県神社誌』[A00-0120]",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "昭和期（原記録は明治5年村社列格）",
+        targetEra: "明治5年（1872年）村社列格・由緒不詳",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "柚須氏子総代会の管理下で歳旦祭・豊作祈願祭・夏祭・天満宮大祭・秋祭（おくんち）・除夜祭の祭事暦が掲示・維持されている。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "明治5年（1872年・近代社格制度）",
+        description:
+          "明治5年11月3日に村社に列格（『福岡県神社誌』[A00-0120]）。以降、柚須区の氏子総代会が年間祭事と境内石造物を管理。",
+        certaintyTier: "B",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "コンクリート囲い内に紙垂付榊を供えた三円形彫刻の自然石が現存するが、地域資料上の「石神」との同一性・文字・年代は未確定。",
+      features: ["三円形彫刻の自然石（石神との同一性・年代未確認）"],
+      certaintyTier: "C",
+    },
+    clanAndRouteContext: {
+      clans: ["糟屋郡粕屋町柚須区・氏子総代会"],
+      routeAndPoliticalContext:
+        "多々良川下流南岸・旧仲原村域の集落鎮守。古代・中世遺構との直接関連は未確認。",
+      certaintyTier: "C",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
 ];

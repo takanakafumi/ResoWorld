@@ -94,6 +94,7 @@ function collectBorrowedMotifs(
     for (const claimId of spot.claimIds) {
       const claim = context.claimsById.get(claimId);
       if (!claim) continue;
+      if (claim.claimKind === "question") continue;
       if (claim.temporalScope !== "historical_target" && claim.temporalScope !== "field_observation") {
         continue;
       }
@@ -166,6 +167,7 @@ export function detectSpotDevotionMembership(
     .filter((c): c is NonNullable<typeof c> => Boolean(c))
     .filter(
       (c) =>
+        c.claimKind !== "question" &&
         (c.temporalScope === "historical_target" || c.temporalScope === "field_observation") &&
         !isUmbrellaCrossSpotClaimForSpot(c, spot),
     );
