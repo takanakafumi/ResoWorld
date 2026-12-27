@@ -1224,7 +1224,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字椿東",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・松陰幽囚宅"
     },
     {
       "id": "spot-ito-hirobumi-house",
@@ -1672,7 +1673,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字椿",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・松陰記念館"
     },
     {
       "id": "spot-hagi-museum",
@@ -1691,7 +1693,8 @@
         "provider": "gsi-geocoder",
         "reference": "国土地理院ジオコーダ 萩博物館（35204 山口県萩市 大字堀内確認）",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・萩城下資料"
     },
     {
       "id": "spot-kikugahama",
@@ -1710,7 +1713,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字今魚店町",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・指月山海岸"
     },
     {
       "id": "spot-shoin-jinja",
@@ -1749,7 +1753,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字川島",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・武家屋敷"
     },
     {
       "id": "spot-hagi-seamart",
@@ -1787,7 +1792,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字呉服町一丁目",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・豪商菊屋家"
     },
     {
       "id": "spot-kubota-residence",
@@ -1806,7 +1812,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 35204 山口県萩市 大字呉服町一丁目",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・商家久保田"
     },
     {
       "id": "spot-senza-kitchen",
@@ -1844,7 +1851,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 35211 山口県長門市 仙崎",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・古式捕鯨"
     },
     {
       "id": "spot-senjojiki-nagato",
@@ -1863,7 +1871,8 @@
         "provider": "gsi-geocoder",
         "reference": "国土地理院ジオコーダ 千畳敷（35211 山口県長門市 日置中確認）",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "景観・日本海草原"
     },
     {
       "id": "spot-taineiji",
@@ -1902,7 +1911,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 35201 山口県下関市 豊田町大字殿敷",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "自然・ホタル展示"
     },
     {
       "id": "spot-hotaru-kaido-nishinoichi",
@@ -2054,7 +2064,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 40341 福岡県宇美町 宇美二丁目",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "歴史・宇美郷土誌"
     },
     {
       "id": "spot-import-bf6c7dfe",
@@ -2089,7 +2100,8 @@
         "provider": "gsi-geocoder",
         "reference": "国土地理院ジオコーダ 大己貴神社（40447 福岡県筑前町 弥永確認）",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "古代・大己貴祭祀"
     },
     {
       "id": "spot-import-f38afd8f",
@@ -2108,7 +2120,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 40228 福岡県朝倉市 平塚",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "弥生・環濠学習館"
     },
     {
       "id": "spot-import-608c9e65",
@@ -2188,7 +2201,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 40228 福岡県朝倉市 林田",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "古代・筑前式内社"
     },
     {
       "id": "spot-import-62468b86",
@@ -2301,7 +2315,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "厳島・摂社荒胡子"
     },
     {
       "id": "spot-import-93854014",
@@ -2336,7 +2351,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "厳島・境外大元社"
     },
     {
       "id": "spot-import-ce8f62f9",
@@ -2387,7 +2403,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "中世・弥山山頂"
     },
     {
       "id": "spot-import-a754a46c",
@@ -2406,7 +2423,8 @@
         "provider": "gsi-geocoder",
         "reference": "国土地理院ジオコーダ 駒ヶ林（34213 広島県廿日市市 宮島町確認）",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "景観・弥山尾根岩"
     },
     {
       "id": "spot-import-d053db18",
@@ -2426,7 +2444,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "厳島・境外滝宮社"
     },
     {
       "id": "spot-import-d739d15a",
@@ -2446,7 +2465,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "厳島・境外粟島社"
     },
     {
       "id": "spot-import-368d8f47",
@@ -2467,7 +2487,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34213 広島県廿日市市 宮島町",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "厳島・摂社三翁社"
     },
     {
       "id": "spot-import-1b5f7bbe",
@@ -2509,7 +2530,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 28110 兵庫県神戸市中央区 新港町",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "現代・劇場型水族館"
     },
     {
       "id": "spot-import-947f9059",
@@ -2635,7 +2657,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34207 広島県福山市 丸之内一丁目",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・備後福山城"
     },
     {
       "id": "spot-import-dcb38264",
@@ -2660,7 +2683,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町鞆",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・潮待ち港町"
     },
     {
       "id": "spot-import-f6a56bb0",
@@ -2721,7 +2745,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町後地",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "古代・鞆の浦古社"
     },
     {
       "id": "spot-import-25b5bc32",
@@ -2780,7 +2805,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34207 広島県福山市 鞆町後地",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "近世・城下町鎮守"
     },
     {
       "id": "spot-import-f56878c3",
@@ -2952,7 +2978,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 34101 広島県広島市中区 中島町",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "現代・原爆追悼館"
     },
     {
       "id": "spot-import-0f006893",
@@ -3034,7 +3061,8 @@
         "provider": "gsi-geocoder",
         "reference": "国土地理院ジオコーダ 大聖院（34213 広島県廿日市市 宮島町確認）",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "中世・弥山別当寺"
     },
     {
       "id": "spot-wajiro-oogami",
@@ -3775,7 +3803,8 @@
         "provider": "gsi-geocoder",
         "reference": "GSI逆ジオコード確認 40344 福岡県須恵町 大字上須惠",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "現代・新造宗教観"
     },
     {
       "id": "spot-taiso-jinja-gegu",
@@ -5514,7 +5543,8 @@
         "provider": "gsi-geocoder",
         "reference": "国土地理院ジオコーダ 福岡県福岡市博多区井相田二丁目１１番２８号",
         "verifiedAt": "2026-12-05"
-      }
+      },
+      "lensCue": "現代・神命別宮"
     },
     {
       "id": "spot-morooka-b-site",
@@ -5891,7 +5921,8 @@
         "provider": "official-poi",
         "reference": "NAVITIME・Wikipedia確認 唐津市鎮西町波戸1628-1 玄海海中展望塔（陸岸から86m桟橋沖合・波戸岬）",
         "verifiedAt": "2026-12-12"
-      }
+      },
+      "lensCue": "現代・海中展望塔"
     },
     {
       "id": "spot-karatsu-jinja",
@@ -6081,7 +6112,8 @@
         "provider": "official-poi",
         "reference": "NAVITIME POI 鏡山展望台至近（ひれふり展望台・佐用姫神社）佐賀県唐津市鏡",
         "verifiedAt": "2026-12-13"
-      }
+      },
+      "lensCue": "現代・佐用姫顕彰"
     },
     {
       "id": "spot-aizenin-kagamiyama",
@@ -6183,7 +6215,8 @@
         "provider": "official-poi",
         "reference": "NAVITIME ゼンリン POI 佐賀県唐津市浜玉町渕上1230-2（渕上神社）",
         "verifiedAt": "2026-12-13"
-      }
+      },
+      "lensCue": "浜玉・川沿いの社"
     },
     {
       "id": "spot-chinkaiseki-hachimangu",

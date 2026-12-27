@@ -257,5 +257,21 @@ describe("Coordinate integrity & Atlas-LENS SSOT invariants (ADR-0031 / Issue #6
       "Atlas spots with non-canonical region format (expected '<都道府県> · <市区町村...>')",
     ).toEqual([]);
   });
+
+  it("C9: Every substantive Atlas spot (excluding infrastructure and area_region) carries a concise lensCue", () => {
+    const missingLensCue = spots
+      .filter(
+        (spot) =>
+          spot.siteCategory !== "infrastructure" &&
+          spot.siteCategory !== "area_region" &&
+          !spot.lensCue?.trim(),
+      )
+      .map((spot) => `${spot.id} (${spot.name} / ${spot.siteCategory ?? "unknown"})`);
+
+    expect(
+      missingLensCue,
+      "Substantive Atlas spots missing lensCue",
+    ).toEqual([]);
+  });
 });
 
