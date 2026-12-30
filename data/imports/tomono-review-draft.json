@@ -486,6 +486,17 @@
       "observedAt": "2026-12-27",
       "documentedAt": "2026-12-27",
       "dateStatus": "known"
+    },
+    {
+      "id": "document-927e30c70d63d0c6",
+      "title": "糸島・雷山 古層祭祀景観探索記録",
+      "path": "旅行記/糸島・雷山_古層祭祀景観探索記録_2026-12-30.md",
+      "sha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+      "authorType": "user-authored",
+      "privacy": "private",
+      "observedAt": "2026-12-30",
+      "documentedAt": "2026-12-30",
+      "dateStatus": "known"
     }
   ],
   "sources": [],
@@ -67890,6 +67901,805 @@
         }
       ],
       "createdAt": "2026-12-27T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-misaka-obs",
+      "statement": "三坂神社は丘上に鎮座し、現地に社伝や由緒の説明板は見当たらなかったが、境内に複数の小さな祠と石碑が残っていた。",
+      "subject": {
+        "id": "spot-misaka-jinja-itoshima",
+        "name": "三坂神社",
+        "type": "Place"
+      },
+      "predicate": "observes_precinct",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "丘上境内と複数の小祠・石碑",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月30日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-misaka-jinja-itoshima",
+          "name": "三坂神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 29,
+            "endLine": 35,
+            "quote": "* 丘の上に鎮座。\n\n* 社伝や由緒を説明するものは見当たらなかった。\n\n* 境内には小さな祠や石碑が複数存在。\n\n* 大きな社殿や整備された観光施設とは異なる、地域に根差した神社の雰囲気があった。",
+            "passageSha256": "995af3577aae6bf4c9a71af6aa59bba103552ffb73e9b44e6a4ec287cbcae139"
+          }
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-misaka-prior-notes",
+      "statement": "事前確認記録には旧称「十六天神」や近世の棟札、明治期の合祀に関する情報がある（※現地未照合）。",
+      "subject": {
+        "id": "spot-misaka-jinja-itoshima",
+        "name": "三坂神社",
+        "type": "Place"
+      },
+      "predicate": "notes_prior_record",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "旧称十六天神・近世棟札・明治合祀メモ",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "hypothesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "近世〜明治期（未検証メモ）",
+        "precision": "non-calendar"
+      },
+      "places": [
+        {
+          "entityId": "spot-misaka-jinja-itoshima",
+          "name": "三坂神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 37,
+            "endLine": 37,
+            "quote": "以前確認した記録には、旧称「十六天神」や近世の棟札、明治期の合祀に関する情報もある。",
+            "passageSha256": "bc7c682e1cc6552b004e9fa409146d8327712af111485f26ad131aa2ac9ae0b1"
+          }
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-misaka-question",
+      "statement": "境内に残る小祠や石碑が何を祀っていたのか、どのような合祀・再編を経て現在の姿になったのかは未確認。",
+      "subject": {
+        "id": "spot-misaka-jinja-itoshima",
+        "name": "三坂神社",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "小祠・石碑の祭祀対象と再編経緯",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "再編経緯未確認"
+      },
+      "places": [
+        {
+          "entityId": "spot-misaka-jinja-itoshima",
+          "name": "三坂神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 39,
+            "endLine": 39,
+            "quote": "ここでは、現在の祭神や社名だけで歴史を理解するのではなく、境内に残る祠や石碑が何を祀っていたのか、どのような再編を経て現在の姿になったのかが調査対象になる。",
+            "passageSha256": "257ca4c46b50b4f0be75ab3308c3a13da34fc5914059ac869f10cc1afe9149ce"
+          }
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-sennyoji-buddhist-art",
+      "statement": "現地案内板と拝観により、平安後期の薬師如来像・不動明王像、鎌倉時代の木造十一面千手千眼観音立像（像高463.6cm）・二天像・木造清賀上人坐像、南北朝の二十八部衆・阿弥陀如来立像、室町時代の心字庭園、平成の石像五百羅漢を確認した。",
+      "subject": {
+        "id": "spot-raizan-sennyoji-daihioin",
+        "name": "雷山千如寺 大悲王院",
+        "type": "Place"
+      },
+      "predicate": "observes_cultural_heritage",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "千手千眼観音立像・清賀上人坐像・心字庭園等",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "平安後期〜室町時代（中世仏教文化財群）",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-raizan-sennyoji-daihioin",
+          "name": "雷山千如寺 大悲王院",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 53,
+            "endLine": 68,
+            "quote": "現地の文化財案内板から、複数の時代にわたる仏教文化の蓄積が確認できた。\n\n### 主要な文化財\n\n| 対象            | 案内板の記載         |\n| ------------- | -------------- |\n| 木造十一面千手千眼観音立像 | 鎌倉時代・像高463.6cm |\n| 木造二天像         | 鎌倉時代           |\n| 木造二十八部衆       | 南北朝時代          |\n| 薬師如来像・不動明王像   | 平安後期           |\n| 阿弥陀如来立像       | 南北朝時代          |\n| 木造清賀上人坐像      | 鎌倉時代           |\n| 石像五百羅漢        | 平成時代           |\n| 心字庭園          | 室町時代の作庭        |\n\nとりわけ木造千手千眼観音は、像高約4.6mという大きさだけでなく、二天像や二十八部衆などを含めた仏教空間としての構成が見どころだった。",
+            "passageSha256": "f666a04a11c9617998ed319aa2ea699cc02c649538ab7949d59ae6a3b312a11d"
+          },
+          "note": "原資料に含まれる外部画像URLは除外。"
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-sennyoji-seiga-caveat",
+      "statement": "写実的な清賀上人坐像（鎌倉時代）の成立と、開山伝承とは区別して評価する必要がある。",
+      "subject": {
+        "id": "spot-raizan-sennyoji-daihioin",
+        "name": "雷山千如寺 大悲王院",
+        "type": "Place"
+      },
+      "predicate": "distinguishes_tradition",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "開山伝承と鎌倉期肖像彫刻成立の峻別",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "hypothesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "鎌倉時代（伝承と像成立の区別）",
+        "precision": "period"
+      },
+      "places": [
+        {
+          "entityId": "spot-raizan-sennyoji-daihioin",
+          "name": "雷山千如寺 大悲王院",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 70,
+            "endLine": 70,
+            "quote": "また、清賀上人坐像は、口を開いて歯を見せる写実的な表情が印象的。開山伝承と現存する鎌倉時代の像の成立は、区別して考える必要がある。",
+            "passageSha256": "2dfd56a3aaf7c7347962647f9d10ada96479b3c3dc33bc5736ac0237d5cab33f"
+          }
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-sennyoji-ritual-practice",
+      "statement": "五鈷杵・金剛錫杖（弘法大師三国伝来伝承）・五大思想と結ぶ卒塔婆供養の実践など、法具・伝承・供養の生きた信仰層を確認した。",
+      "subject": {
+        "id": "spot-raizan-sennyoji-daihioin",
+        "name": "雷山千如寺 大悲王院",
+        "type": "Place"
+      },
+      "predicate": "observes_ritual_practice",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "五鈷杵・金剛錫杖・卒塔婆供養",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月30日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-raizan-sennyoji-daihioin",
+          "name": "雷山千如寺 大悲王院",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 74,
+            "endLine": 82,
+            "quote": "現地案内板では、五鈷杵や金剛錫杖についても説明されていた。\n\n* 五鈷杵：煩悩や邪心を打ち砕く法具。\n\n* 金剛錫杖：弘法大師が唐から持ち帰ったとされる三国伝来の法具。\n\n* 卒塔婆：五大思想や大日如来の教えと結びついた供養の実践。\n\nここには、仏像という物質的な文化財だけでなく、法具・伝承・供養という生きた信仰の層も残っている。",
+            "passageSha256": "dd02262adc502d9612bbd23cb59546bbe8deac2eb806231a15510d69ff71f03a"
+          }
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-sennyoji-shinbutsu-transfer",
+      "statement": "木造千手観音立像はもともと雷神社中宮の観音堂に安置され、明治期の神仏分離に伴い観音堂とともに千如寺へ移されたとされる。",
+      "subject": {
+        "id": "spot-raizan-sennyoji-daihioin",
+        "name": "雷山千如寺 大悲王院",
+        "type": "Place"
+      },
+      "predicate": "records_shinbutsu_transfer",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "明治神仏分離に伴う千手観音像・観音堂移設",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "assertion",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "明治期（神仏分離）",
+        "startYear": 1868,
+        "endYear": 1912,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-raizan-sennyoji-daihioin",
+          "name": "雷山千如寺 大悲王院",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 108,
+            "endLine": 114,
+            "quote": "千如寺で見た巨大な千手観音は、もともと雷神社中宮の観音堂に安置されていたとされ、明治期に観音堂とともに千如寺へ移されたという経緯がある。\n\nこの話が正しければ、現在は寺院と神社に分かれている二つの場所が、かつては一体的な宗教空間を構成していたことになる。\n\nつまり、現在の境内や宗教施設の区分を、そのまま過去に当てはめることはできない。\n\n雷山では、神社と寺院の関係を現地で具体的に確認できる。",
+            "passageSha256": "ad961cd97f87252c5590fb5bcfc02e0c75ee30dcdb8102fa40c86a30140ac6a5"
+          }
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-chugu-obs",
+      "statement": "雷神社中宮は雷山の中腹に鎮座し、境内の古木を含め山岳信仰の場としての雰囲気を確認した。",
+      "subject": {
+        "id": "spot-ikazuchi-jinja-chugu",
+        "name": "雷神社 中宮",
+        "type": "Place"
+      },
+      "predicate": "observes_precinct",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "山腹境内と古木景観",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月30日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-ikazuchi-jinja-chugu",
+          "name": "雷神社 中宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 13,
+            "endLine": 15,
+            "quote": "* 雷神社 中宮\n\n    雷山の中腹にある神社。境内の古木なども含め、山岳信仰の場としての雰囲気を感じた。",
+            "passageSha256": "c170a45fa8b2e8aa3bbe09d8be4923d41eb518bebe21194084f9468ea94ad034"
+          },
+          "note": "原資料に含まれる外部画像URLは除外。"
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-chugu-shinbutsu",
+      "statement": "巨大な千手観音がもと雷神社中宮の観音堂に安置され明治期に千如寺へ移された経緯から、現在の神社・寺院はかつて一体的な神仏習合空間を構成していた。",
+      "subject": {
+        "id": "spot-ikazuchi-jinja-chugu",
+        "name": "雷神社 中宮",
+        "type": "Place"
+      },
+      "predicate": "records_shinbutsu_history",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "旧観音堂と明治期分離前の神仏習合空間",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "assertion",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "中世〜明治神仏分離",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-ikazuchi-jinja-chugu",
+          "name": "雷神社 中宮",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "HistoricalSource",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 108,
+            "endLine": 114,
+            "quote": "千如寺で見た巨大な千手観音は、もともと雷神社中宮の観音堂に安置されていたとされ、明治期に観音堂とともに千如寺へ移されたという経緯がある。\n\nこの話が正しければ、現在は寺院と神社に分かれている二つの場所が、かつては一体的な宗教空間を構成していたことになる。\n\nつまり、現在の境内や宗教施設の区分を、そのまま過去に当てはめることはできない。\n\n雷山では、神社と寺院の関係を現地で具体的に確認できる。",
+            "passageSha256": "ad961cd97f87252c5590fb5bcfc02e0c75ee30dcdb8102fa40c86a30140ac6a5"
+          }
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-jogu-obs",
+      "statement": "積雪したロープ使用の急斜面を登り、雷山7合目（標高約800m）の雷神社上宮で杉林に囲まれ横一列に並ぶ石造社3基（背後側に糸島平野方向）を確認し、さらに雷山山頂（955m）まで登頂した。",
+      "subject": {
+        "id": "spot-ikazuchi-jinja-jogu",
+        "name": "雷神社 上宮（層増岐神社）",
+        "type": "Place"
+      },
+      "predicate": "observes_precinct",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "杉林内の石造社3基（雷山7合目・標高約800m）と山頂登頂",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月30日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-ikazuchi-jinja-jogu",
+          "name": "雷神社 上宮（層増岐神社）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 126,
+            "endLine": 136,
+            "quote": "* 山頂に到達。\n\n* 雪に覆われた山頂は非常に良い雰囲気だった。\n\n* 石でできた社が3つ、横一列に並んでいた。\n\n* 現在は杉林に囲まれている。\n\n* 社の背後側に糸島平野の方向があるように感じられた。\n\n* 山道は積雪しており、ロープを使う箇所もある本格的な登山環境だった。",
+            "passageSha256": "fa281fe17482309d67acc7d6bf43cc52e5c2f795287e6f3a9c608af4461599ff"
+          },
+          "note": "ユーザー確認により雷山最高峰（955m）まで登頂済み。石造社3基のある上宮の位置は標高約800m（7合目）に配置。原資料の外部画像URLは除外。"
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-jogu-q-deities",
+      "statement": "上宮に横一列に並ぶ3基の石造社がそれぞれ何を祀るか（現地銘文未確認）、3基配置の理由、糸島平野に対する向き、杉林の形成時期、山頂側祭祀地点の成立時期は今後の調査課題。",
+      "subject": {
+        "id": "spot-ikazuchi-jinja-jogu",
+        "name": "雷神社 上宮（層増岐神社）",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "石造社3基の祭神・配置・向き・成立時期",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "現地未確認事項"
+      },
+      "places": [
+        {
+          "entityId": "spot-ikazuchi-jinja-jogu",
+          "name": "雷神社 上宮（層増岐神社）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 146,
+            "endLine": 160,
+            "quote": "ただし、現段階では次のことは未確定。\n\n* 三つの社がそれぞれ何を祀っているのか。\n\n* 三基が横一列に並ぶ理由。\n\n* 社の向きと糸島平野との関係。\n\n* 杉林がいつ形成されたのか。\n\n* 山頂の祭祀地点がいつ成立したのか。\n\n三つの社を三神信仰や三山信仰と結びつけるのは、銘文や史料を確認してからでよい。\n\nむしろ、現在の祭神名から意味を決めず、まず石造物の構造・配置・向き・周辺環境を記録しておくことが重要だと思う。",
+            "passageSha256": "e3ae53b8f7176c7883a534b39252d342eeee348f40ae89783066c12e36363c6a"
+          }
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-mountain-unity-q",
+      "statement": "山頂側（上宮）・山腹（雷神社中宮）・山麓（千如寺）が山体全体を軸にどう結びつき、各施設がいつ成立したかは別途史料・銘文の照合が必要。",
+      "subject": {
+        "id": "spot-ikazuchi-jinja-jogu",
+        "name": "雷神社 上宮（層増岐神社）",
+        "type": "Place"
+      },
+      "predicate": "raises_question",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "雷山三区画の成立時期と相互関係",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "成立時期・相互関係未確定"
+      },
+      "places": [
+        {
+          "entityId": "spot-ikazuchi-jinja-jogu",
+          "name": "雷神社 上宮（層増岐神社）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "UserHypothesis",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 194,
+            "endLine": 204,
+            "quote": "① 山そのものが信仰の対象だった可能性\n\n山頂・山腹・山麓に宗教施設が存在することは、雷山という山体を軸にした信仰の広がりを考える材料になる。ただし、各施設の成立時期や相互関係は別途確認が必要。\n\n② 神仏習合は抽象的な歴史用語ではない\n\n千如寺と雷神社の千手観音をめぐる関係は、かつての宗教空間が明治期の制度変更などによって分離・再編された具体例として考えられる。\n\n③ 山頂の祭祀地点には、まだ解明されていない要素がある\n\n三基の石造社、配置、眺望、杉林。これらは祭祀の成立背景を考えるための重要な観察材料だが、現時点では結論を急がない方がよい。",
+            "passageSha256": "a78deea9b3101e886c24bb620f7f386dcf1e59174b77365b2acc20aa56ffcf46"
+          }
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-kogoishi-visit",
+      "statement": "雷山山腹に展開する7世紀後半の古代山城・雷山神籠石（国指定史跡・列石および水門遺構）の近傍を踏査し、山体の宗教景観と古代防衛地形の重なりを確認した。",
+      "subject": {
+        "id": "spot-raizan-kogoishi",
+        "name": "雷山神籠石",
+        "type": "Place"
+      },
+      "predicate": "observes_mountain_fortress",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "雷山神籠石（列石・水門遺構）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "飛鳥時代・7世紀後半（古代山城）",
+        "startYear": 650,
+        "endYear": 700,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-raizan-kogoishi",
+          "name": "雷山神籠石",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 164,
+            "endLine": 166,
+            "quote": "今回の探索で面白いのは、雷山を単独の神社や寺院としてではなく、山全体に広がる宗教空間として捉えられたこと。\n\n雷山の宗教景観を構成する要素",
+            "passageSha256": "5650a9e90c6940addb75a62139949c0f1523622e47b818348dc53742caf80e5a"
+          },
+          "note": "2026-12-30の雷山踏査にて雷山神籠石近傍まで訪問済み（ユーザー確認）。"
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-raizan-yudokoro-visit",
+      "statement": "雪山登山からの無事下山後、伊都の湯どころで入浴して探索行程を終えた。",
+      "subject": {
+        "id": "spot-ito-no-yudokoro",
+        "name": "伊都の湯どころ",
+        "type": "Place"
+      },
+      "predicate": "concludes_itinerary",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "下山後の入浴休憩",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "asserted"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "2026年12月30日現地観察",
+        "startYear": 2026,
+        "endYear": 2026,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-ito-no-yudokoro",
+          "name": "伊都の湯どころ",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-927e30c70d63d0c6",
+            "documentSha256": "927e30c70d63d0c68c27ef1f333cf4ae22c264b3f7d9c0e3cbd81fd9250d7749",
+            "startLine": 21,
+            "endLine": 23,
+            "quote": "* 伊都の湯どころ\n\n    無事下山後、入浴して本日の探索を終了。",
+            "passageSha256": "fe2ca85b6b8431b02b9886767fd3f6ac15d96807508cd760fbc9bd88591093e5"
+          }
+        }
+      ],
+      "createdAt": "2026-12-30T12:00:00Z"
     }
   ]
 }

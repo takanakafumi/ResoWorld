@@ -721,6 +721,24 @@
       "connectionIds": [
         "itinerary-tatara-kasuya-2026-12-27"
       ]
+    },
+    {
+      "id": "journey-raizan-itoshima-2026-12-30",
+      "label": "糸島・雷山探索（2026-12-30）",
+      "documentIds": [
+        "document-927e30c70d63d0c6"
+      ],
+      "spotIds": [
+        "spot-misaka-jinja-itoshima",
+        "spot-raizan-sennyoji-daihioin",
+        "spot-ikazuchi-jinja-chugu",
+        "spot-ikazuchi-jinja-jogu",
+        "spot-raizan-kogoishi",
+        "spot-ito-no-yudokoro"
+      ],
+      "connectionIds": [
+        "itinerary-raizan-itoshima-2026-12-30"
+      ]
     }
   ],
   "spots": [
@@ -6463,6 +6481,133 @@
       },
       "mapRole": "visited-place",
       "lensCue": "地域社・三円彫石"
+    },
+    {
+      "id": "spot-misaka-jinja-itoshima",
+      "name": "三坂神社",
+      "region": "福岡県 · 糸島市",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.522144,
+      "longitude": 130.220542,
+      "claimIds": [
+        "claim-raizan-misaka-obs",
+        "claim-raizan-misaka-prior-notes",
+        "claim-raizan-misaka-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳[0959] 福岡県糸島市三坂902（旧糸島郡雷山村大字三坂字丸熊）",
+        "verifiedAt": "2026-12-30"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "由緒不詳・丘上小祠"
+    },
+    {
+      "id": "spot-raizan-sennyoji-daihioin",
+      "name": "雷山千如寺 大悲王院",
+      "region": "福岡県 · 糸島市",
+      "kind": "寺院",
+      "siteCategory": "temple",
+      "latitude": 33.494558,
+      "longitude": 130.228621,
+      "claimIds": [
+        "claim-raizan-sennyoji-buddhist-art",
+        "claim-raizan-sennyoji-seiga-caveat",
+        "claim-raizan-sennyoji-ritual-practice",
+        "claim-raizan-sennyoji-shinbutsu-transfer"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIMEゼンリンPOI・福岡県文化財データベース 福岡県糸島市雷山626",
+        "verifiedAt": "2026-12-30"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "中世・千手観音移設"
+    },
+    {
+      "id": "spot-ikazuchi-jinja-chugu",
+      "name": "雷神社 中宮",
+      "region": "福岡県 · 糸島市",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.492111,
+      "longitude": 130.224184,
+      "claimIds": [
+        "claim-raizan-chugu-obs",
+        "claim-raizan-chugu-shinbutsu"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "福岡神社参拝帳[0695] 福岡県糸島市雷山148（旧糸島郡雷山村大字雷山字上西谷）",
+        "verifiedAt": "2026-12-30"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "中世習合・観音杉社"
+    },
+    {
+      "id": "spot-ikazuchi-jinja-jogu",
+      "name": "雷神社 上宮（層増岐神社）",
+      "region": "福岡県 · 糸島市",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.482348,
+      "longitude": 130.221846,
+      "claimIds": [
+        "claim-raizan-jogu-obs",
+        "claim-raizan-jogu-q-deities",
+        "claim-raizan-mountain-unity-q"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "ヤマレコ地点DB[ptid=25839] 雷神社上宮（標高約800m・雷山7合目）",
+        "verifiedAt": "2026-12-30"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "近世・標高800m三石祠"
+    },
+    {
+      "id": "spot-raizan-kogoishi",
+      "name": "雷山神籠石",
+      "region": "福岡県 · 糸島市",
+      "kind": "史跡・古代山城",
+      "siteCategory": "archaeological_site",
+      "latitude": 33.500039,
+      "longitude": 130.218564,
+      "claimIds": [
+        "claim-raizan-kogoishi-visit"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "NAVITIMEゼンリンPOI[02300-0002245]・国指定史跡 福岡県糸島市雷山",
+        "verifiedAt": "2026-12-30"
+      },
+      "mapRole": "visited-place",
+      "lensCue": "飛鳥・7世紀古代山城"
+    },
+    {
+      "id": "spot-ito-no-yudokoro",
+      "name": "伊都の湯どころ",
+      "region": "福岡県 · 糸島市",
+      "kind": "温泉・入浴施設",
+      "siteCategory": "infrastructure",
+      "latitude": 33.585564,
+      "longitude": 130.213394,
+      "claimIds": [
+        "claim-raizan-yudokoro-visit"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県糸島市泊７６５番地",
+        "verifiedAt": "2026-12-30"
+      },
+      "mapRole": "visited-place"
     }
   ],
   "connections": [
@@ -11208,6 +11353,76 @@
             "claim-tatara-uchihashi-obs",
             "claim-tatara-himori-obs",
             "claim-tatara-yusu-obs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "itinerary-raizan-itoshima-2026-12-30",
+      "connectionKind": "itinerary",
+      "initialStatus": "confirmed",
+      "eyebrow": "現地行程・2026年12月30日",
+      "title": "糸島・雷山 古層祭祀景観の踏査（三坂〜千如寺〜雷神社中宮・上宮〜神籠石）",
+      "summary": "三坂神社から雷山千如寺大悲王院・雷神社中宮・雷山神籠石近傍を経て、積雪の雷神社上宮（標高約800m）および雷山山頂（955m）へ登り、下山後に伊都の湯どころで終えた現地探索行程。",
+      "spotIds": [
+        "spot-misaka-jinja-itoshima",
+        "spot-raizan-sennyoji-daihioin",
+        "spot-ikazuchi-jinja-chugu",
+        "spot-raizan-kogoishi",
+        "spot-ikazuchi-jinja-jogu",
+        "spot-ito-no-yudokoro"
+      ],
+      "claimIds": [
+        "claim-raizan-misaka-obs",
+        "claim-raizan-sennyoji-buddhist-art",
+        "claim-raizan-chugu-obs",
+        "claim-raizan-jogu-obs",
+        "claim-raizan-kogoishi-visit",
+        "claim-raizan-yudokoro-visit"
+      ],
+      "concepts": [
+        "山岳信仰の三層構造",
+        "神仏分離と移設",
+        "古代山城・神籠石",
+        "山頂石祠群"
+      ],
+      "facets": [
+        {
+          "id": "itinerary",
+          "label": "現地訪問行程",
+          "weight": 4
+        },
+        {
+          "id": "religion",
+          "label": "山岳聖域・神仏習合",
+          "weight": 5
+        }
+      ],
+      "lensId": "itinerary",
+      "topicId": null,
+      "displayMode": "line",
+      "eras": [
+        {
+          "id": "era-raizan-itoshima-2026-12-30",
+          "label": "2026年12月30日 現地訪問",
+          "range": "2026-12-30",
+          "mapLabel": "糸島・雷山探索",
+          "mapLayer": "present",
+          "spotIds": [
+            "spot-misaka-jinja-itoshima",
+            "spot-raizan-sennyoji-daihioin",
+            "spot-ikazuchi-jinja-chugu",
+            "spot-raizan-kogoishi",
+            "spot-ikazuchi-jinja-jogu",
+            "spot-ito-no-yudokoro"
+          ],
+          "claimIds": [
+            "claim-raizan-misaka-obs",
+            "claim-raizan-sennyoji-buddhist-art",
+            "claim-raizan-chugu-obs",
+            "claim-raizan-jogu-obs",
+            "claim-raizan-kogoishi-visit",
+            "claim-raizan-yudokoro-visit"
           ]
         }
       ]

@@ -279,6 +279,20 @@ export const SANCTUARY_COMPLEXES: readonly SanctuaryComplex[] = [
       { spotId: "spot-sayohime-jinja-kagamiyama", role: "historic_monument", stance: "historic_context", roleLabel: "平成24年建立・佐用姫顕彰社", shortName: "佐用姫神社（山頂）" },
     ],
   },
+  {
+    id: "complex-raizan",
+    name: "雷山・雷神社・千如寺 聖域群",
+    region: "福岡県・糸島市雷山",
+    primarySpotId: "spot-ikazuchi-jinja-chugu",
+    summary:
+      "山腹の雷神社中宮（明治43年に旧下宮・笠折神社を合祀）を主座とし、明治神仏分離で千手観音立像・清賀上人坐像を移設した雷山千如寺大悲王院、標高約800mの上宮（層増岐神社）、および山腹を囲む7世紀後半の古代山城・雷山神籠石から成る高良山型の垂直山岳聖域。",
+    members: [
+      { spotId: "spot-ikazuchi-jinja-chugu", role: "primary_precinct", stance: "primary_hub", roleLabel: "山腹主座（旧下宮合祀）", shortName: "雷神社 中宮" },
+      { spotId: "spot-raizan-sennyoji-daihioin", role: "sub_precinct", stance: "functional_shrine", roleLabel: "寺院側（明治神仏分離移設）", shortName: "雷山千如寺 大悲王院" },
+      { spotId: "spot-ikazuchi-jinja-jogu", role: "sub_precinct", stance: "inner_core", roleLabel: "奥宮・標高800m三石祠", shortName: "雷神社 上宮" },
+      { spotId: "spot-raizan-kogoishi", role: "historic_monument", stance: "historic_context", roleLabel: "古代山城遺構（国史跡）", shortName: "雷山神籠石" },
+    ],
+  },
 ];
 
 export type SpotSanctuaryMembership = {

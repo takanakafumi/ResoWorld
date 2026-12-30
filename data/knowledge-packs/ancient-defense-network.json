@@ -176,15 +176,16 @@
         "雷山神籠石",
         "筑前国 雷山神籠石"
       ],
+      "primarySpotId": "spot-raizan-kogoishi",
       "description": "筑前国（福岡県糸島市雷山）。神籠石系山城。7世紀後半築城（大和王権）。玄界灘・伊都国方面からの侵入を防備する山城跡。列石遺構と水門跡が山腹に巡る。",
       "coordinates": {
-        "latitude": 33.5019,
-        "longitude": 130.2289
+        "latitude": 33.500039,
+        "longitude": 130.218564
       },
       "coordinateSource": {
-        "provider": "gsi-geocoder",
-        "reference": "GSI逆ジオコード確認 40230 福岡県 糸島市 雷山",
-        "verifiedAt": "2026-12-05"
+        "provider": "official-poi",
+        "reference": "NAVITIMEゼンリンPOI[02300-0002245]・国指定史跡 福岡県糸島市雷山",
+        "verifiedAt": "2026-12-30"
       }
     },
     {
