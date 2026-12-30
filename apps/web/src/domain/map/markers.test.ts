@@ -363,28 +363,71 @@ describe("projectMapMarkers", () => {
 
     const allSpots = [ancientSpot, modernReligiousSpot, museumSpot, candidateSpot];
 
-    // 1. ancient_only filter
+    const weightBySpotId = new Map([
+      [
+        "spot-ancient",
+        {
+          spotId: "spot-ancient",
+          tier: 3 as const,
+          singleEraCount: 5,
+          singleDevotionCount: 5,
+          effectiveEraCount: 5,
+          effectiveDevotionCount: 5,
+          isComplexPrimary: false,
+        },
+      ],
+      [
+        "spot-modern-rel",
+        {
+          spotId: "spot-modern-rel",
+          tier: 1 as const,
+          singleEraCount: 0,
+          singleDevotionCount: 1,
+          effectiveEraCount: 0,
+          effectiveDevotionCount: 1,
+          complexId: "complex-test",
+          complexName: "テスト聖域群",
+          isComplexPrimary: false,
+          complexMemberCount: 2,
+        },
+      ],
+    ]);
+
+    // 1. ancient_confirmed filter
     const ancientMarkers = projectMapMarkers({
       spots: allSpots,
       suggestions: [],
-      natureFilter: "ancient_only",
+      spotWeightBySpotId: weightBySpotId,
+      natureFilter: "ancient_confirmed",
     });
     expect(ancientMarkers.find((m) => m.id === "spot-ancient")?.isVisible).toBe(true);
     expect(ancientMarkers.find((m) => m.id === "spot-modern-rel")?.isVisible).toBe(false);
     expect(ancientMarkers.find((m) => m.id === "spot-museum")?.isVisible).toBe(false);
     expect(ancientMarkers.find((m) => m.id === "spot-candidate-sueki")?.isVisible).toBe(false);
 
-    // 2. sacred_only filter
-    const sacredMarkers = projectMapMarkers({
+    // 2. weighted_core filter
+    const coreMarkers = projectMapMarkers({
       spots: allSpots,
       suggestions: [],
-      natureFilter: "sacred_only",
+      spotWeightBySpotId: weightBySpotId,
+      natureFilter: "weighted_core",
     });
-    expect(sacredMarkers.find((m) => m.id === "spot-ancient")?.isVisible).toBe(true);
-    expect(sacredMarkers.find((m) => m.id === "spot-modern-rel")?.isVisible).toBe(true);
-    expect(sacredMarkers.find((m) => m.id === "spot-museum")?.isVisible).toBe(false);
+    expect(coreMarkers.find((m) => m.id === "spot-ancient")?.isVisible).toBe(true);
+    expect(coreMarkers.find((m) => m.id === "spot-modern-rel")?.isVisible).toBe(false);
+    expect(coreMarkers.find((m) => m.id === "spot-museum")?.isVisible).toBe(false);
 
-    // 3. museums_only filter
+    // 3. complex_only filter
+    const complexMarkers = projectMapMarkers({
+      spots: allSpots,
+      suggestions: [],
+      spotWeightBySpotId: weightBySpotId,
+      natureFilter: "complex_only",
+    });
+    expect(complexMarkers.find((m) => m.id === "spot-modern-rel")?.isVisible).toBe(true);
+    expect(complexMarkers.find((m) => m.id === "spot-ancient")?.isVisible).toBe(false);
+    expect(complexMarkers.find((m) => m.id === "spot-museum")?.isVisible).toBe(false);
+
+    // 4. museums_only filter
     const museumMarkers = projectMapMarkers({
       spots: allSpots,
       suggestions: [],
@@ -394,7 +437,7 @@ describe("projectMapMarkers", () => {
     expect(museumMarkers.find((m) => m.id === "spot-ancient")?.isVisible).toBe(false);
     expect(museumMarkers.find((m) => m.id === "spot-modern-rel")?.isVisible).toBe(false);
 
-    // 4. candidates_only filter
+    // 5. candidates_only filter
     const candidateMarkers = projectMapMarkers({
       spots: allSpots,
       suggestions: [],

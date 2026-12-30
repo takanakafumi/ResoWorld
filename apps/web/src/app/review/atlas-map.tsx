@@ -1,8 +1,6 @@
 "use client";
 
-import * as maplibregl from "maplibre-gl";
-import type { ErrorEvent, Map as MapLibreMap } from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
+import type { Map as MapLibreMap } from "maplibre-gl";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { ArtifactOverlayId } from "@/domain/archaeology/artifact-overlay-types";
@@ -13,20 +11,18 @@ import {
   resolveConnectionPointClickTarget,
   type MapConnectionProjection,
 } from "@/domain/map/connections";
-import {
-  OVERVIEW_PILL_ZOOM_THRESHOLD,
-  type GhostDotDescriptor,
-  type MapViewportBounds,
-} from "@/domain/map/ghost-dots";
+import type { GhostDotDescriptor } from "@/domain/map/ghost-dots";
 import type { TopicMapScope } from "@/domain/map/markers";
 import type { MapSceneProjection } from "@/domain/map/scene";
-import { hasViewshedForSpot } from "@/domain/paleo-viewshed";
-import {
-  resolveSpotEpistemicNature,
-  spotMatchesNatureFilter,
-  type MapNatureFilter,
-} from "@/domain/map/spot-presentation";
-import type { StratumAxis } from "@/domain/review/devotion-types";
+import type {
+  SanctuaryComplexMapDescriptor,
+  SpotMapWeightInfo,
+} from "@/domain/map/sanctuary-map-overlay";
+import type { MapNatureFilter } from "@/domain/map/spot-presentation";
+import type {
+  SanctuaryComplexResonanceIndex,
+  StratumAxis,
+} from "@/domain/review/devotion-types";
 import type {
   ExplorationSuggestionStatus,
   ReviewAtlasSpot,
@@ -44,14 +40,15 @@ import layerCtrlStyles from "./atlas-connection-layer-control.module.css";
 import spotMarkerStyles from "./atlas-map-spot-markers.module.css";
 import overlayMarkerStyles from "./atlas-map-overlay-markers.module.css";
 import hudStyles from "./atlas-map-hud.module.css";
+import sanctuaryBadgeStyles from "./map-sanctuary-badges.module.css";
 import viewshedBadgeStyles from "./map-viewshed-badge.module.css";
 import { MapAreaZoneInspector } from "./map-area-zone-inspector";
 import { MapArtifactOverlayLayer } from "./map-artifact-overlay-layer";
 import { MapConnectionOverlayLayer } from "./map-connection-overlay-layer";
 import { MapFieldSearchDrawer } from "./map-field-search-drawer";
 import { MapHistoricalOverlayLayer } from "./map-historical-overlay-layer";
-import { buildAtlasMapStyle } from "./map-style";
 import { useAreaZoneOverlay } from "./use-area-zone-overlay";
+import { useAtlasMapNatureAndSanctuary } from "./use-atlas-map-nature-sanctuary";
 import {
   hasVisibleAreaConnections,
   type ConnectionLayerVisibility,
@@ -59,6 +56,10 @@ import {
 import { useGhostDotOverlay } from "./use-ghost-dot-overlay";
 import { useMapCameraControls } from "./use-map-camera-controls";
 import { useMapFieldSearch } from "./use-map-field-search";
+import {
+  useMapLibreInstance,
+  type MapLibreLifecycleCallbacks,
+} from "./use-maplibre-instance";
 import { useMapMarkers, type MapMarkerClassNames } from "./use-map-markers";
 import { usePaleoLayer } from "./use-paleo-layer";
 
@@ -84,6 +85,9 @@ const MAP_MARKER_CLASS_NAMES: MapMarkerClassNames = {
   mapMarkerLabel: spotMarkerStyles.mapMarkerLabel,
   mapSuggestionLabel: overlayMarkerStyles.mapSuggestionLabel,
   mapMultiStratumBadge: spotMarkerStyles.mapMultiStratumBadge,
+  mapWeightTierMarker: sanctuaryBadgeStyles.mapWeightTierMarker,
+  mapComplexPrimaryMarker: sanctuaryBadgeStyles.mapComplexPrimaryMarker,
+  mapComplexBadge: sanctuaryBadgeStyles.mapComplexBadge,
   mapProvenanceOriginMarker: overlayMarkerStyles.mapProvenanceOriginMarker,
   mapOriginBadge: spotMarkerStyles.mapOriginBadge,
   mapFocusedOriginMarker: overlayMarkerStyles.mapFocusedOriginMarker,
@@ -109,6 +113,9 @@ export const AtlasMap = memo(function AtlasMap({
   topicScope,
   spatialOverlay,
   stratumCountBySpotId,
+  spotWeightBySpotId,
+  sanctuaryResonanceIndex,
+  sanctuaryComplexMapDescriptors,
   natureFilter: natureFilterProp,
   onNatureFilterChange: onNatureFilterChangeProp,
   activeArtifactOverlay: activeArtifactOverlayProp,
@@ -142,6 +149,9 @@ export const AtlasMap = memo(function AtlasMap({
   topicScope?: TopicMapScope | null;
   spatialOverlay?: LensSpatialOverlay;
   stratumCountBySpotId?: ReadonlyMap<string, number>;
+  spotWeightBySpotId?: ReadonlyMap<string, SpotMapWeightInfo>;
+  sanctuaryResonanceIndex?: SanctuaryComplexResonanceIndex;
+  sanctuaryComplexMapDescriptors?: readonly SanctuaryComplexMapDescriptor[];
   natureFilter?: MapNatureFilter;
   onNatureFilterChange?: (filter: MapNatureFilter) => void;
   activeArtifactOverlay?: ArtifactOverlayId;
@@ -164,12 +174,19 @@ export const AtlasMap = memo(function AtlasMap({
   const isMapMovingRef = useRef(false);
   const hoveredIdsSetRef = useRef<Set<string>>(new Set());
 
-  const [mapRevision, setMapRevision] = useState(0);
-  const [settledViewport, setSettledViewport] = useState<{
-    zoom: number;
-    bounds: MapViewportBounds;
-  } | null>(null);
-  const [tileError, setTileError] = useState(false);
+  const lifecycleCallbacksRef = useRef<MapLibreLifecycleCallbacks>({
+    onClickPoint: () => {},
+    onDragStart: () => {},
+    onMoveStart: () => {},
+    onCleanup: () => {},
+  });
+  const { mapRevision, settledViewport, tileError } = useMapLibreInstance({
+    containerRef,
+    shellRef,
+    mapRef,
+    isMapMovingRef,
+    callbacksRef: lifecycleCallbacksRef,
+  });
 
   const paleo = usePaleoLayer({ map: mapRef.current, mapRevision });
 
@@ -199,32 +216,47 @@ export const AtlasMap = memo(function AtlasMap({
   );
   const ensureSuggestionsVisible = useCallback(() => handleToggleSuggestions(true), [handleToggleSuggestions]);
 
-  const [internalNatureFilter, setInternalNatureFilter] = useState<MapNatureFilter>("all");
-  const natureFilter = natureFilterProp ?? internalNatureFilter;
-  const handleNatureFilterChange = (filter: MapNatureFilter) => {
-    setInternalNatureFilter(filter);
-    onNatureFilterChangeProp?.(filter);
-  };
+  const onSelectSpotRef = useRef(onSelectSpot);
+  const onSelectSuggestionRef = useRef(onSelectSuggestion);
+  const onHoverSpotRef = useRef(onHoverSpot);
+  const onHoverSuggestionRef = useRef(onHoverSuggestion);
+  const onSelectLensEntityRef = useRef(onSelectLensEntity);
+  const onSelectMapConnectionRef = useRef(onSelectMapConnection);
+  const onClearFocusRef = useRef(onClearFocus);
+  useEffect(() => {
+    onSelectSpotRef.current = onSelectSpot;
+    onSelectSuggestionRef.current = onSelectSuggestion;
+    onHoverSpotRef.current = onHoverSpot;
+    onHoverSuggestionRef.current = onHoverSuggestion;
+    onSelectLensEntityRef.current = onSelectLensEntity;
+    onSelectMapConnectionRef.current = onSelectMapConnection;
+    onClearFocusRef.current = onClearFocus;
+  }, [onClearFocus, onHoverSpot, onHoverSuggestion, onSelectLensEntity, onSelectMapConnection, onSelectSpot, onSelectSuggestion]);
 
-  const natureCounts = useMemo(() => {
-    const all = spots.length;
-    let ancient_only = 0;
-    let sacred_only = 0;
-    let museums_only = 0;
-    let candidates_only = 0;
-    let viewshed_only = 0;
-
-    for (const spot of spots) {
-      const nature = resolveSpotEpistemicNature(spot);
-      if (spotMatchesNatureFilter(nature, "ancient_only")) ancient_only++;
-      if (spotMatchesNatureFilter(nature, "sacred_only")) sacred_only++;
-      if (spotMatchesNatureFilter(nature, "museums_only")) museums_only++;
-      if (spotMatchesNatureFilter(nature, "candidates_only")) candidates_only++;
-      if (hasViewshedForSpot(spot.id)) viewshed_only++;
-    }
-
-    return { all, ancient_only, sacred_only, museums_only, candidates_only, viewshed_only };
-  }, [spots]);
+  const {
+    natureFilter,
+    handleNatureFilterChange,
+    natureCounts,
+    updatePointerHoveredComplex,
+    clearPointerHoveredComplex,
+    handleMapPointerHoverSpotRef,
+    sanctuaryComplexCanvasRef,
+    sanctuaryOverlayState,
+  } = useAtlasMapNatureAndSanctuary({
+    map: mapRef.current,
+    mapRevision,
+    spots,
+    natureFilterProp,
+    onNatureFilterChangeProp,
+    spotWeightBySpotId,
+    sanctuaryResonanceIndex,
+    sanctuaryComplexMapDescriptors,
+    selectedSpotId,
+    hoveredSpotIds,
+    explorationMode,
+    recognitionLens,
+    onHoverSpotRef,
+  });
 
   const { camera, connections: mapConnections, diagnostics, viewportPoints } = scene;
   const focusedViewport = viewportPoints.length > 0;
@@ -249,23 +281,6 @@ export const AtlasMap = memo(function AtlasMap({
     spots,
     userLocationMarkerClassName: overlayMarkerStyles.mapUserLocationMarker,
   });
-
-  const onSelectSpotRef = useRef(onSelectSpot);
-  const onSelectSuggestionRef = useRef(onSelectSuggestion);
-  const onHoverSpotRef = useRef(onHoverSpot);
-  const onHoverSuggestionRef = useRef(onHoverSuggestion);
-  const onSelectLensEntityRef = useRef(onSelectLensEntity);
-  const onSelectMapConnectionRef = useRef(onSelectMapConnection);
-  const onClearFocusRef = useRef(onClearFocus);
-  useEffect(() => {
-    onSelectSpotRef.current = onSelectSpot;
-    onSelectSuggestionRef.current = onSelectSuggestion;
-    onHoverSpotRef.current = onHoverSpot;
-    onHoverSuggestionRef.current = onHoverSuggestion;
-    onSelectLensEntityRef.current = onSelectLensEntity;
-    onSelectMapConnectionRef.current = onSelectMapConnection;
-    onClearFocusRef.current = onClearFocus;
-  }, [onClearFocus, onHoverSpot, onHoverSuggestion, onSelectLensEntity, onSelectMapConnection, onSelectSpot, onSelectSuggestion]);
 
   const fieldSearch = useMapFieldSearch({
     mapRef,
@@ -307,6 +322,7 @@ export const AtlasMap = memo(function AtlasMap({
     hoveredIdsSetRef,
     isMapMovingRef,
     showViewshedBadges,
+    onPointerHoverSpotId: updatePointerHoveredComplex,
   });
   const ghostDotOverlayRef = useRef(ghostDotOverlay);
   ghostDotOverlayRef.current = ghostDotOverlay;
@@ -347,7 +363,7 @@ export const AtlasMap = memo(function AtlasMap({
     onSelectSpotRef,
     onSelectSuggestionRef,
     onSelectLensEntityRef,
-    onHoverSpotRef,
+    onHoverSpotRef: handleMapPointerHoverSpotRef,
     onHoverSuggestionRef,
     onClearConnectionChoiceIds: clearConnectionChoiceIds,
     classes: MAP_MARKER_CLASS_NAMES,
@@ -366,6 +382,7 @@ export const AtlasMap = memo(function AtlasMap({
     focusedViewport,
     topicScope,
     stratumCountBySpotId,
+    spotWeightBySpotId,
     natureFilter,
     activeArtifactOverlay,
     recognitionLens,
@@ -406,9 +423,30 @@ export const AtlasMap = memo(function AtlasMap({
 
   const { open: fieldSearchOpen, close: closeFieldSearch } = fieldSearch;
   useEffect(() => {
-    if (!fieldSearchOpen && !selectedArtifactSiteId && connectionChoiceIds.length === 0 && !focusedAreaZone) return;
+    if (
+      !fieldSearchOpen &&
+      !selectedArtifactSiteId &&
+      connectionChoiceIds.length === 0 &&
+      !focusedAreaZone &&
+      natureFilter === "all"
+    ) {
+      return;
+    }
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (typeof document !== "undefined" && document.querySelector("dialog[open]")) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
       if (fieldSearchOpen) {
         event.preventDefault();
         closeFieldSearch();
@@ -422,90 +460,49 @@ export const AtlasMap = memo(function AtlasMap({
       } else if (focusedAreaZone) {
         event.preventDefault();
         onClearFocusRef.current?.();
+      } else if (natureFilter !== "all" && !selectedSpotId && !selectedSuggestion) {
+        event.preventDefault();
+        handleNatureFilterChange("all");
       }
     };
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [fieldSearchOpen, closeFieldSearch, selectedArtifactSiteId, connectionChoiceIds.length, focusedAreaZone, onClearMapConnection]);
+  }, [
+    fieldSearchOpen,
+    closeFieldSearch,
+    selectedArtifactSiteId,
+    connectionChoiceIds.length,
+    focusedAreaZone,
+    onClearMapConnection,
+    natureFilter,
+    selectedSpotId,
+    selectedSuggestion,
+    handleNatureFilterChange,
+  ]);
 
-  useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
-    const map = new maplibregl.Map({
-      container: containerRef.current,
-      style: buildAtlasMapStyle(),
-      center: [130.8, 33.55],
-      zoom: 7,
-      attributionControl: false,
-    });
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
-    map.on("click", (event) => {
-      const hitGhost = ghostDotOverlayRef.current.findGhostDotAtPoint(event.point);
+  lifecycleCallbacksRef.current = {
+    onClickPoint: (point) => {
+      const hitGhost = ghostDotOverlayRef.current.findGhostDotAtPoint(point);
       if (hitGhost) {
         setConnectionChoiceIds([]);
         onSelectSpotRef.current(hitGhost.id);
         return;
       }
       onClearFocusRef.current?.();
-    });
-    map.on("dragstart", () => {
+    },
+    onDragStart: () => {
       clearLastPannedTarget();
-    });
-    map.on("movestart", () => {
-      isMapMovingRef.current = true;
-      shellRef.current?.setAttribute("data-moving", "true");
+    },
+    onMoveStart: () => {
+      clearPointerHoveredComplex();
       onHoverSpotRef.current?.(null);
       onHoverSuggestionRef.current?.(null);
-    });
-    const syncSettledViewport = () => {
-      const b = map.getBounds();
-      const nextZoom = map.getZoom();
-      const nextBounds: MapViewportBounds = {
-        west: b.getWest(),
-        south: b.getSouth(),
-        east: b.getEast(),
-        north: b.getNorth(),
-      };
-      setSettledViewport((prev) => {
-        if (
-          prev &&
-          prev.zoom < OVERVIEW_PILL_ZOOM_THRESHOLD &&
-          nextZoom < OVERVIEW_PILL_ZOOM_THRESHOLD
-        ) {
-          return prev;
-        }
-        return { zoom: nextZoom, bounds: nextBounds };
-      });
-    };
-    map.on("moveend", () => {
-      isMapMovingRef.current = false;
-      shellRef.current?.removeAttribute("data-moving");
-      syncSettledViewport();
-    });
-    map.on("error", (event: ErrorEvent) => {
-      const message = String(event.error?.message ?? "").toLowerCase();
-      if (message.includes("openstreetmap") || (message.includes("basemap") && message.includes("tile"))) {
-        setTileError(true);
-      }
-    });
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (entry && entry.contentRect.width > 0 && entry.contentRect.height > 0) {
-        map.resize();
-      }
-    });
-    observer.observe(containerRef.current);
-    mapRef.current = map;
-    syncSettledViewport();
-    setMapRevision((revision) => revision + 1);
-    return () => {
-      observer.disconnect();
+    },
+    onCleanup: () => {
       cleanupUserLocationMarker();
       cleanupMarkers();
-      map.remove();
-      mapRef.current = null;
-    };
-  }, [cleanupMarkers, cleanupUserLocationMarker, clearLastPannedTarget]);
+    },
+  };
 
   return (
     <>
@@ -539,6 +536,13 @@ export const AtlasMap = memo(function AtlasMap({
         <div ref={shellRef} className={styles.mapLibreShell}>
           <div ref={containerRef} className={styles.mapLibreCanvas} aria-label="OpenStreetMap背景とローカルLENSレイヤー" />
           <canvas ref={areaZoneCanvasRef} className={hudStyles.mapAreaZoneCanvas} aria-hidden="true" />
+          <canvas
+            ref={sanctuaryComplexCanvasRef}
+            className={hudStyles.mapSanctuaryComplexCanvas}
+            data-sanctuary-overlay-mode={sanctuaryOverlayState.mode}
+            data-sanctuary-enclosure-count={sanctuaryOverlayState.descriptors.length}
+            aria-hidden="true"
+          />
           <canvas ref={ghostDotCanvasRef} className={hudStyles.mapGhostDotCanvas} aria-hidden="true" />
           <AtlasMapFloatingCameraControls
             classes={MAP_CHROME_CLASS_NAMES}

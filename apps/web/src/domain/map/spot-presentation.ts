@@ -2,6 +2,7 @@ import { resolveSpotStratigraphyProfile } from "@/domain/knowledge/stratigraphy-
 import { SITE_CATEGORY_META, resolveSiteCategory } from "@/domain/ontology/site-category";
 import { resolveNonStratumReason } from "@/domain/review/stratum-types";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
+import type { SpotMapWeightTier } from "./sanctuary-map-overlay";
 
 export type MapSpotCategory =
   | "museum"
@@ -63,12 +64,19 @@ export type SpotEpistemicNature =
  * 地図上の地層・性格レイヤーフィルタ
  */
 export type MapNatureFilter =
-  | "all"              // すべて表示
-  | "ancient_only"     // 古層・古代遺跡のみ（古層継承＋古層伝承地）
-  | "sacred_only"      // 聖域景観（古層＋後世再構成＋現代宗教景観）
-  | "museums_only"     // 学術展示・歴史資料館のみ
-  | "candidates_only"  // 未訪問候補地のみ
-  | "viewshed_only";   // 🏔️ 古代視界ありのみ
+  | "all"               // すべて表示
+  | "weighted_core"     // ✨ 重層拠点・核（単体・複合のTier 3）
+  | "complex_only"      // ⛩️ 複合聖域（17聖域群・結界表示）
+  | "ancient_confirmed" // 🏛️ 古層確証（性格Aのみ）
+  | "museums_only"      // 🏺 学術展示・歴史資料館のみ
+  | "candidates_only"   // ⚑ 未訪問候補地のみ
+  | "viewshed_only";    // 🏔️ 3D視界ありのみ
+
+export type SpotNatureFilterContext = {
+  hasViewshed?: boolean;
+  weightTier?: SpotMapWeightTier;
+  isInSanctuaryComplex?: boolean;
+};
 
 export type SpotEpistemicNaturePresentation = {
   nature: SpotEpistemicNature;
@@ -235,32 +243,31 @@ export function resolveSpotEpistemicNature(spot: ReviewAtlasSpot): SpotEpistemic
 }
 
 /**
- * 指定された歴史的性格が、アクティブな地図レイヤーフィルタに適合するか判定する。
+ * 指定された歴史的性格・重み・複合聖域所属が、アクティブな地図レイヤーフィルタに適合するか判定する。
  */
 export function spotMatchesNatureFilter(
   nature: SpotEpistemicNature,
   filter: MapNatureFilter,
-  hasViewshed?: boolean,
+  context?: SpotNatureFilterContext,
 ): boolean {
   switch (filter) {
     case "all":
       return true;
-    case "ancient_only":
-      return nature === "ancient_continuity" || nature === "probable_ancient";
-    case "sacred_only":
-      return (
-        nature === "ancient_continuity" ||
-        nature === "probable_ancient" ||
-        nature === "later_reconstitution" ||
-        nature === "modern_religious"
-      );
+    case "weighted_core":
+      return context?.weightTier === 3;
+    case "complex_only":
+      return Boolean(context?.isInSanctuaryComplex);
+    case "ancient_confirmed":
+      return nature === "ancient_continuity";
     case "museums_only":
       return nature === "museum_archive";
     case "candidates_only":
       return nature === "candidate_frontier";
     case "viewshed_only":
-      return Boolean(hasViewshed);
-    default:
-      return true;
+      return Boolean(context?.hasViewshed);
+    default: {
+      const _exhaustive: never = filter;
+      return Boolean(_exhaustive);
+    }
   }
 }

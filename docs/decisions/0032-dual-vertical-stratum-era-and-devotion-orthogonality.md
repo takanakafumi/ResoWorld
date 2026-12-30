@@ -70,6 +70,7 @@ P1–P5 の 5 相（5×5対称構造）の弁別力を守るため、祭神奉�
    - ADR-0030 基準 5（単一主座原則）による単体層数・相数の独立性を保ったまま、[`SANCTUARY_COMPLEXES`](../../apps/web/src/domain/ontology/sanctuary-complex.ts) の構造役割（`SanctuaryStance`: `primary_hub` / `inner_core` / `functional_shrine` / `ritual_landmark` / `historic_context`）から O(1) 共鳴索引を事前実体化する。
    - **本宮から見た厚み（単体 ⇄ 聖域圏全体の二段表現）**: 本宮自身の `E/P` に加え、`historic_context`（神籠石・怡土城・古墳等）を含めた聖域圏全体の時代地層和集合（`landscapeEraCount` / `landscapeEraCodes`）と祭祀区画合算（`unionDevotionCount`）を併記し、厳格分離後の「山・聖域全体としての象徴的な厚み」を可視化する。
    - **奥宮・小宮から見た厚み**: 単体 `P=1〜3` の奥宮（御許山大元神社・御山神社・勝馬沖津宮・宇美八幡宮奥宮・高良山奥の院・天開稲荷社奥の院等）を浅い地点として矮小化せず、「本宮と一対の奥宮・純化核（`inner_core`）」として位相差および聖域全体層数を明示する。
+   - **地図可視化（4段階重み・選択的結界・弁別的 `MapNatureFilter`）**: 単体スコア正本を改変せず、OVERVIEW/STRATUM 共通の事前実体化索引（[`sanctuary-map-overlay.ts`](../../apps/web/src/domain/map/sanctuary-map-overlay.ts)）で単体核と複合主座（圏合算 `effectiveEraCount / effectiveDevotionCount`）を対称な 4 段階（Tier 0〜3）へ投影する。結界は常時描画せず、ホバー・選択時は該当聖域のみ、地層/性格フィルタで `complex_only`（複合聖域・結界）を選択したときのみ全 17 聖域群の面ジオメトリ（`circle` / `capsule` / `rounded-hull`、ADR-0028 準拠）を表示する。フィルタ語彙は旧 `ancient_only` / `sacred_only` を廃止し、`weighted_core`（重層拠点・核）/ `complex_only` / `ancient_confirmed`（性格Aのみ）/ `museums_only` / `candidates_only` / `viewshed_only` へ再編した。
 
 ---
 

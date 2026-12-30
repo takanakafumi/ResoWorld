@@ -19,6 +19,7 @@ import {
   type TopicMapScope,
 } from "@/domain/map/markers";
 import type { MapNatureFilter, SpotEpistemicNature } from "@/domain/map/spot-presentation";
+import type { SpotMapWeightInfo, SpotMapWeightTier } from "@/domain/map/sanctuary-map-overlay";
 import type { StratumAxis } from "@/domain/review/devotion-types";
 import type {
   ExplorationSuggestionStatus,
@@ -42,6 +43,9 @@ export type MapMarkerClassNames = {
   mapMarkerLabel: string;
   mapSuggestionLabel: string;
   mapMultiStratumBadge: string;
+  mapWeightTierMarker: string;
+  mapComplexPrimaryMarker: string;
+  mapComplexBadge: string;
   mapProvenanceOriginMarker: string;
   mapOriginBadge: string;
   mapFocusedOriginMarker: string;
@@ -65,6 +69,9 @@ type ManagedMarker = {
   isFocusAura?: boolean;
   focusAuraColor?: string;
   hasViewshed?: boolean;
+  weightTier?: SpotMapWeightTier;
+  isComplexPrimary?: boolean;
+  complexMemberCount?: number;
 };
 
 type UseMapMarkersOptions = {
@@ -96,6 +103,7 @@ type UseMapMarkersOptions = {
   focusedViewport: boolean;
   topicScope?: TopicMapScope | null;
   stratumCountBySpotId?: ReadonlyMap<string, number>;
+  spotWeightBySpotId?: ReadonlyMap<string, SpotMapWeightInfo>;
   natureFilter: MapNatureFilter;
   activeArtifactOverlay: ArtifactOverlayId;
   recognitionLens: string;
@@ -134,6 +142,7 @@ export function useMapMarkers({
   focusedViewport,
   topicScope,
   stratumCountBySpotId,
+  spotWeightBySpotId,
   natureFilter,
   activeArtifactOverlay,
   recognitionLens,
@@ -170,6 +179,7 @@ export function useMapMarkers({
       focusedViewport,
       topicScope,
       stratumCountBySpotId,
+      spotWeightBySpotId,
       natureFilter,
       activeArtifactOverlay,
     });
@@ -184,7 +194,7 @@ export function useMapMarkers({
       mode: partitionMode,
       zoom: settledViewport?.zoom,
       bounds: settledViewport?.bounds,
-      promoteViewshedMarkers: natureFilter === "viewshed_only",
+      promoteFilteredMarkers: natureFilter !== "all",
     });
     ghostDotsRef.current = ghostDots;
     ghostDotOverlayRef.current.repaint();
@@ -220,11 +230,15 @@ export function useMapMarkers({
         existing.isCandidate === marker.isCandidate &&
         existing.isProvenanceOrigin === Boolean(marker.isProvenanceOrigin) &&
         existing.provenanceBadgeText === marker.provenanceBadgeText &&
-        existing.hasViewshed === showMarkerViewshed
+        existing.hasViewshed === showMarkerViewshed &&
+        existing.weightTier === marker.weightTier &&
+        existing.isComplexPrimary === Boolean(marker.isComplexPrimary) &&
+        existing.complexMemberCount === marker.complexMemberCount
       ) {
         const el = existing.element;
         el.dataset.active = String(marker.isActive);
         el.dataset.connected = String(marker.isHighlighted);
+        el.title = marker.title;
         el.style.setProperty("--spot-color", marker.color);
         if (marker.status) {
           el.dataset.status = marker.status;
@@ -265,6 +279,7 @@ export function useMapMarkers({
       element.dataset.kind = marker.kind;
       element.dataset.active = String(marker.isActive);
       element.dataset.connected = String(marker.isHighlighted);
+      element.title = marker.title;
       if (marker.status) {
         element.dataset.status = marker.status;
       }
@@ -273,6 +288,15 @@ export function useMapMarkers({
       }
       if (marker.isCandidate) {
         element.dataset.candidate = "true";
+      }
+      if (marker.weightTier !== undefined) {
+        element.dataset.weightTier = String(marker.weightTier);
+      }
+      if (marker.isComplexPrimary) {
+        element.dataset.complexPrimary = "true";
+      }
+      if (marker.complexId) {
+        element.dataset.complexId = marker.complexId;
       }
       if (marker.isFocusAura) {
         element.dataset.focusAura = marker.isFocusAuraActive ? "active" : "true";
@@ -321,6 +345,12 @@ export function useMapMarkers({
       } else {
         if (marker.kind === "visited") {
           element.classList.add(cls.mapSpotMarker);
+          if (marker.weightTier !== undefined) {
+            element.classList.add(cls.mapWeightTierMarker);
+          }
+          if (marker.isComplexPrimary) {
+            element.classList.add(cls.mapComplexPrimaryMarker);
+          }
           if (marker.stratumCount !== undefined) {
             element.dataset.stratumCount = String(marker.stratumCount);
           }
@@ -380,6 +410,19 @@ export function useMapMarkers({
             ? `土地に根づく${marker.stratumCount}相の祈り（P1〜P5）が重なる聖域`
             : `累重する${marker.stratumCount}の時代地層（L1〜L5）を宿す聖域`;
           element.append(stratumBadge);
+        }
+
+        if (
+          marker.kind === "visited" &&
+          marker.isComplexPrimary &&
+          marker.complexMemberCount
+        ) {
+          const complexBadge = document.createElement("span");
+          complexBadge.className = cls.mapComplexBadge;
+          complexBadge.textContent = `圏${marker.complexMemberCount}`;
+          complexBadge.title = `${marker.complexName ?? "複合聖域"}（${marker.complexMemberCount}拠点・圏${marker.effectiveEraCount ?? 0}層×${marker.effectiveDevotionCount ?? 0}相）`;
+          complexBadge.setAttribute("aria-hidden", "true");
+          element.append(complexBadge);
         }
 
         // 産地地点バッジ（Provenance Origin Badge）の付与
@@ -444,6 +487,9 @@ export function useMapMarkers({
         isFocusAura: marker.isFocusAura,
         focusAuraColor: marker.focusAuraColor,
         hasViewshed: showMarkerViewshed,
+        weightTier: marker.weightTier,
+        isComplexPrimary: Boolean(marker.isComplexPrimary),
+        complexMemberCount: marker.complexMemberCount,
       });
     }
 
@@ -480,6 +526,7 @@ export function useMapMarkers({
     settledViewport,
     showViewshedBadges,
     spots,
+    spotWeightBySpotId,
     stratumAxis,
     stratumCountBySpotId,
     suggestions,

@@ -33,6 +33,12 @@ import {
   type SpotDevotionMembership,
   type StratumAxis,
 } from "@/domain/review/devotion-types";
+import {
+  buildSanctuaryComplexMapDescriptors,
+  buildSpotMapWeightIndex,
+  type SanctuaryComplexMapDescriptor,
+  type SpotMapWeightInfo,
+} from "@/domain/map/sanctuary-map-overlay";
 import type { ReviewAtlasConnection, ReviewAtlasSpot } from "@/domain/review/types";
 
 const MATRIX_LABEL_HIGHLIGHT_LIMIT = 16;
@@ -119,6 +125,19 @@ export function useAtlasStratumState({
   const sanctuaryResonanceIndex = useMemo<SanctuaryComplexResonanceIndex>(() => {
     return buildSanctuaryComplexResonanceIndex(spots, fullEraMemberships, fullDevotionMemberships);
   }, [spots, fullEraMemberships, fullDevotionMemberships]);
+
+  const spotMapWeightBySpotId = useMemo<ReadonlyMap<string, SpotMapWeightInfo>>(() => {
+    return buildSpotMapWeightIndex(
+      spots,
+      fullEraMemberships,
+      fullDevotionMemberships,
+      sanctuaryResonanceIndex,
+    );
+  }, [spots, fullEraMemberships, fullDevotionMemberships, sanctuaryResonanceIndex]);
+
+  const sanctuaryComplexMapDescriptors = useMemo<readonly SanctuaryComplexMapDescriptor[]>(() => {
+    return buildSanctuaryComplexMapDescriptors(spots, sanctuaryResonanceIndex);
+  }, [spots, sanctuaryResonanceIndex]);
 
   const activeDualMatrixFilterMeta = useMemo<DualMatrixFilterMeta | undefined>(() => {
     if (explorationMode !== "stratum") return undefined;
@@ -267,6 +286,8 @@ export function useAtlasStratumState({
     clearDualMatrixFilter,
     activeDualMatrixFilterMeta,
     sanctuaryResonanceIndex,
+    spotMapWeightBySpotId,
+    sanctuaryComplexMapDescriptors,
     surfaceHorizonIndex,
     stratumCountBySpotId,
     stratumMatchingSpotIds,

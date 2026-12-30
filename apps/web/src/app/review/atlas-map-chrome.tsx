@@ -11,6 +11,7 @@ import { AtlasConnectionLayerControl } from "./atlas-connection-layer-control";
 import type { ConnectionLayerVisibility } from "./use-connection-lines";
 import type { PaleoThreshold } from "./use-paleo-layer";
 import chromeStyles from "./atlas-map-chrome.module.css";
+import legendStyles from "./atlas-map-legend.module.css";
 
 export type AtlasMapChromeClassNames = {
   panelHeader: string;
@@ -20,8 +21,10 @@ export type AtlasMapChromeClassNames = {
 
 type NatureCounts = {
   all: number;
-  ancient_only: number;
-  sacred_only: number;
+  weighted_core: number;
+  complex_only: number;
+  complex_count: number;
+  ancient_confirmed: number;
   museums_only: number;
   candidates_only: number;
   viewshed_only: number;
@@ -184,19 +187,33 @@ export function AtlasMapHeaderToolbar({
             className={chromeStyles.mapHeaderFilterSelect}
             value={natureFilter}
             onChange={(event) => onChangeNatureFilter(event.target.value as MapNatureFilter)}
-            title="古層聖域、現代宗教景観、資料館などの性格でスポットを絞り込みます"
+            title="重層拠点・複合聖域の結界・古層確証・資料館などの性格でスポットを絞り込みます"
           >
             <option value="all">すべて ({natureCounts.all})</option>
-            <option value="ancient_only">古層・古代遺跡のみ ({natureCounts.ancient_only})</option>
-            <option value="sacred_only">聖域景観 ({natureCounts.sacred_only})</option>
-            <option value="museums_only">資料館・展示施設 ({natureCounts.museums_only})</option>
+            <option value="weighted_core">✨ 重層拠点・核 ({natureCounts.weighted_core})</option>
+            <option value="complex_only">
+              ⛩️ 複合聖域・結界 ({natureCounts.complex_count}群 / {natureCounts.complex_only})
+            </option>
+            <option value="ancient_confirmed">🏛️ 古層確証・性格A ({natureCounts.ancient_confirmed})</option>
+            <option value="museums_only">🏺 資料館・展示施設 ({natureCounts.museums_only})</option>
             {natureCounts.candidates_only > 0 ? (
-              <option value="candidates_only">未訪問候補地 ({natureCounts.candidates_only})</option>
+              <option value="candidates_only">⚑ 未訪問候補地 ({natureCounts.candidates_only})</option>
             ) : null}
             {natureCounts.viewshed_only > 0 ? (
-              <option value="viewshed_only">🏔️ 3D視界ありのみ ({natureCounts.viewshed_only})</option>
+              <option value="viewshed_only">🏔️ 3D視界あり ({natureCounts.viewshed_only})</option>
             ) : null}
           </select>
+          {natureFilter !== "all" ? (
+            <button
+              type="button"
+              className={chromeStyles.mapHeaderFilterReset}
+              aria-label="地層/性格フィルタを解除"
+              onClick={() => onChangeNatureFilter("all")}
+              title="絞り込みを解除して全地点を表示"
+            >
+              × 解除
+            </button>
+          ) : null}
         </div>
       </div>
     </div>
@@ -297,7 +314,7 @@ export function AtlasMapLegend({
   mapConnections: readonly MapConnectionProjection[];
 }) {
   return (
-    <div className={chromeStyles.mapLegend} aria-label="地図の地点状態">
+    <div className={legendStyles.mapLegend} aria-label="地図の地点状態">
       {paleoVisible ? <span><i data-kind="paleo-water" />仮想水域（+{paleoThreshold}m）</span> : null}
       {isArtifactOverlayActive && artifactLegendScene.legend.length > 0 ? (
         <>
@@ -313,6 +330,8 @@ export function AtlasMapLegend({
         </>
       ) : null}
       <span><i data-kind="selected" />選択中</span>
+      <span><i data-kind="weighted-core" />重層核</span>
+      <span><i data-kind="sanctuary-complex" />複合聖域</span>
       <span><i data-category="ancient" style={{ "--legend-color": "#f0cf80" } as CSSProperties}>古</i>古層継承</span>
       <span><i data-category="tradition" style={{ "--legend-color": "#e2a866" } as CSSProperties}>伝</i>古層伝承地</span>
       <span><i data-category="modern" style={{ "--legend-color": "#b388ff" } as CSSProperties}>新</i>現代宗教</span>

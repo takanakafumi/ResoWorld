@@ -1,4 +1,5 @@
 import type { MapMarkerItem } from "./markers";
+import type { SpotMapWeightTier } from "./sanctuary-map-overlay";
 
 export const OVERVIEW_PILL_ZOOM_THRESHOLD = 10.2;
 
@@ -31,7 +32,7 @@ export type MarkerPartitionOptions = {
   bounds?: MapViewportBounds | null;
   pillZoomThreshold?: number;
   viewportPaddingRatio?: number;
-  promoteViewshedMarkers?: boolean;
+  promoteFilteredMarkers?: boolean;
 };
 
 /**
@@ -62,6 +63,12 @@ export type GhostDotDescriptor = {
   variant: CanvasDotVariant;
   stratumCount?: number;
   hasViewshed?: boolean;
+  weightTier?: SpotMapWeightTier;
+  isComplexPrimary?: boolean;
+  complexName?: string;
+  complexMemberCount?: number;
+  effectiveEraCount?: number;
+  effectiveDevotionCount?: number;
 };
 
 export type ProjectedGhostDot = GhostDotDescriptor & {
@@ -116,7 +123,7 @@ export function shouldShowGhostDotViewshedBadge(
  * 3. OVERVIEW モード ("overview"):
  *    - 広域ズーム（zoom < 10.2）時は未選択・非強調・非産地強調の既訪地点をカテゴリ色 Canvas ドットへ。
  *    - 近接ズーム（zoom >= 10.2）時はビューポート外（＋20% 余白外）のオフスクリーン既訪地点を Canvas 側へ。
- *    - 選択中（isActive）・強調中（isHighlighted）・探索候補（suggestion）は常にリッチな DOM ピンを維持。
+ *    - 選択中（isActive）・強調中（isHighlighted）・探索候補（suggestion）およびフィルタ適用時（promoteFilteredMarkers）は常にリッチな DOM ピンを維持。
  */
 export function partitionUnifiedMarkers(
   markers: readonly MapMarkerItem[],
@@ -186,7 +193,7 @@ export function partitionUnifiedMarkers(
           !marker.isActive &&
           !marker.isHighlighted &&
           !marker.isProvenanceOrigin &&
-          !(options.promoteViewshedMarkers && marker.hasViewshed)
+          !options.promoteFilteredMarkers
         ) {
           const isOffscreenAtCloseZoom =
             !isWideZoom &&
@@ -204,6 +211,12 @@ export function partitionUnifiedMarkers(
               variant: "overview",
               stratumCount: marker.stratumCount,
               hasViewshed: marker.hasViewshed,
+              weightTier: marker.weightTier,
+              isComplexPrimary: marker.isComplexPrimary,
+              complexName: marker.complexName,
+              complexMemberCount: marker.complexMemberCount,
+              effectiveEraCount: marker.effectiveEraCount,
+              effectiveDevotionCount: marker.effectiveDevotionCount,
             });
             continue;
           }

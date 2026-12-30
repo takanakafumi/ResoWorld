@@ -8,29 +8,33 @@ import { buildHistoricalLabelSignature } from "./use-historical-overlay";
 describe("Map Pan/Zoom Performance Invariants (Issue #53 Phase 1+2)", () => {
   it("isolates per-frame pan/zoom projection hooks out of AtlasMap into encapsulated overlay components", () => {
     const atlasMapSrc = fs.readFileSync(path.resolve(__dirname, "atlas-map.tsx"), "utf-8");
+    const mapLibreHookSrc = fs.readFileSync(
+      path.resolve(__dirname, "use-maplibre-instance.ts"),
+      "utf-8",
+    );
 
     expect(atlasMapSrc).not.toContain("useConnectionLines(");
     expect(atlasMapSrc).not.toContain("useHistoricalOverlay(");
     expect(atlasMapSrc).not.toContain("useArtifactOverlay(");
+    expect(atlasMapSrc).toContain("useMapLibreInstance(");
 
     // Ensure movestart/moveend direct DOM data-moving throttling & hover suppression exist
-    expect(atlasMapSrc).toContain('setAttribute("data-moving", "true")');
-    expect(atlasMapSrc).toContain('removeAttribute("data-moving")');
-    expect(atlasMapSrc).toContain("isMapMovingRef.current");
+    expect(mapLibreHookSrc).toContain('setAttribute("data-moving", "true")');
+    expect(mapLibreHookSrc).toContain('removeAttribute("data-moving")');
+    expect(mapLibreHookSrc).toContain("isMapMovingRef.current");
 
     const cssSrc = fs.readFileSync(path.resolve(__dirname, "atlas.module.css"), "utf-8");
     expect(cssSrc).toContain('.mapLibreShell[data-moving="true"]');
   });
 
-  it("ensures useAreaZoneOverlay only binds render + resize (no redundant move/zoom redraws)", () => {
-    const areaOverlaySrc = fs.readFileSync(
-      path.resolve(__dirname, "use-area-zone-overlay.ts"),
-      "utf-8",
-    );
-    expect(areaOverlaySrc).toContain('map.on("render", draw)');
-    expect(areaOverlaySrc).toContain('map.on("resize", draw)');
-    expect(areaOverlaySrc).not.toContain('map.on("move", draw)');
-    expect(areaOverlaySrc).not.toContain('map.on("zoom", draw)');
+  it("ensures useAreaZoneOverlay and useSanctuaryComplexOverlay only bind render + resize (no redundant move/zoom redraws)", () => {
+    for (const fileName of ["use-area-zone-overlay.ts", "use-sanctuary-complex-overlay.ts"]) {
+      const overlaySrc = fs.readFileSync(path.resolve(__dirname, fileName), "utf-8");
+      expect(overlaySrc).toContain('map.on("render", draw)');
+      expect(overlaySrc).toContain('map.on("resize", draw)');
+      expect(overlaySrc).not.toContain('map.on("move", draw)');
+      expect(overlaySrc).not.toContain('map.on("zoom", draw)');
+    }
   });
 
   it("ensures useArtifactOverlay memoizes projectArtifactOverlay to prevent listener teardown cascades", () => {
@@ -109,15 +113,19 @@ describe("Map Pan/Zoom Performance Invariants (Issue #53 Phase 1+2)", () => {
 
   it("offloads non-active ghost and OVERVIEW markers via explicit 3-mode resolver without hijacking STRATUM (Issues #54 & #55)", () => {
     const atlasMapSrc = fs.readFileSync(path.resolve(__dirname, "atlas-map.tsx"), "utf-8");
+    const mapLibreHookSrc = fs.readFileSync(
+      path.resolve(__dirname, "use-maplibre-instance.ts"),
+      "utf-8",
+    );
     const markersHookSrc = fs.readFileSync(path.resolve(__dirname, "use-map-markers.ts"), "utf-8");
     expect(markersHookSrc).toContain("partitionUnifiedMarkers(unifiedMarkers,");
     expect(markersHookSrc).toContain("resolveMapMarkerPartitionMode(");
     expect(markersHookSrc).toContain("explorationMode");
     expect(markersHookSrc).not.toContain("isOverviewMode");
     expect(atlasMapSrc).toContain("useMapMarkers(");
-    expect(atlasMapSrc).toContain("syncSettledViewport()");
+    expect(mapLibreHookSrc).toContain("syncSettledViewport()");
     expect(atlasMapSrc).toContain("useGhostDotOverlay(");
-    expect(atlasMapSrc).toContain("findGhostDotAtPoint(event.point)");
+    expect(atlasMapSrc).toContain("findGhostDotAtPoint(point)");
     expect(atlasMapSrc).toContain("mapGhostDotCanvas");
 
     const ghostHookSrc = fs.readFileSync(

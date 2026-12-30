@@ -165,20 +165,23 @@ describe("Spot Epistemic Nature Resolution & Layer Filtering (Issue #36)", () =>
   });
 
   it("Invariant 5: Map Nature Filter logic operates strictly per layer", () => {
-    // ancient_only filter
-    expect(spotMatchesNatureFilter("ancient_continuity", "ancient_only")).toBe(true);
-    expect(spotMatchesNatureFilter("probable_ancient", "ancient_only")).toBe(true);
-    expect(spotMatchesNatureFilter("modern_religious", "ancient_only")).toBe(false);
-    expect(spotMatchesNatureFilter("museum_archive", "ancient_only")).toBe(false);
-    expect(spotMatchesNatureFilter("candidate_frontier", "ancient_only")).toBe(false);
+    // weighted_core filter (Tier 3 only, single OR composite primary)
+    expect(spotMatchesNatureFilter("ancient_continuity", "weighted_core", { weightTier: 3 })).toBe(true);
+    expect(spotMatchesNatureFilter("probable_ancient", "weighted_core", { weightTier: 3 })).toBe(true);
+    expect(spotMatchesNatureFilter("ancient_continuity", "weighted_core", { weightTier: 2 })).toBe(false);
+    expect(spotMatchesNatureFilter("ancient_continuity", "weighted_core")).toBe(false);
 
-    // sacred_only filter (includes ancient + later + modern religious)
-    expect(spotMatchesNatureFilter("ancient_continuity", "sacred_only")).toBe(true);
-    expect(spotMatchesNatureFilter("probable_ancient", "sacred_only")).toBe(true);
-    expect(spotMatchesNatureFilter("later_reconstitution", "sacred_only")).toBe(true);
-    expect(spotMatchesNatureFilter("modern_religious", "sacred_only")).toBe(true);
-    expect(spotMatchesNatureFilter("museum_archive", "sacred_only")).toBe(false);
-    expect(spotMatchesNatureFilter("modern_infrastructure", "sacred_only")).toBe(false);
+    // complex_only filter (sanctuary complex members)
+    expect(spotMatchesNatureFilter("probable_ancient", "complex_only", { isInSanctuaryComplex: true })).toBe(true);
+    expect(spotMatchesNatureFilter("later_reconstitution", "complex_only", { isInSanctuaryComplex: true })).toBe(true);
+    expect(spotMatchesNatureFilter("ancient_continuity", "complex_only", { isInSanctuaryComplex: false })).toBe(false);
+
+    // ancient_confirmed filter (strictly A_BEDROCK_CONTINUITY, excludes unverified probable_ancient)
+    expect(spotMatchesNatureFilter("ancient_continuity", "ancient_confirmed")).toBe(true);
+    expect(spotMatchesNatureFilter("probable_ancient", "ancient_confirmed")).toBe(false);
+    expect(spotMatchesNatureFilter("modern_religious", "ancient_confirmed")).toBe(false);
+    expect(spotMatchesNatureFilter("museum_archive", "ancient_confirmed")).toBe(false);
+    expect(spotMatchesNatureFilter("candidate_frontier", "ancient_confirmed")).toBe(false);
 
     // museums_only filter
     expect(spotMatchesNatureFilter("museum_archive", "museums_only")).toBe(true);
@@ -188,6 +191,10 @@ describe("Spot Epistemic Nature Resolution & Layer Filtering (Issue #36)", () =>
     // candidates_only filter
     expect(spotMatchesNatureFilter("candidate_frontier", "candidates_only")).toBe(true);
     expect(spotMatchesNatureFilter("ancient_continuity", "candidates_only")).toBe(false);
+
+    // viewshed_only filter
+    expect(spotMatchesNatureFilter("ancient_continuity", "viewshed_only", { hasViewshed: true })).toBe(true);
+    expect(spotMatchesNatureFilter("ancient_continuity", "viewshed_only", { hasViewshed: false })).toBe(false);
 
     // all filter
     expect(spotMatchesNatureFilter("ancient_continuity", "all")).toBe(true);

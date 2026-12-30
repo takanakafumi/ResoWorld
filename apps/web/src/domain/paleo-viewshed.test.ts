@@ -304,12 +304,12 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
     const visibleIds = markersFiltered.filter((m) => m.isVisible).map((m) => m.id);
     expect(visibleIds.sort()).toEqual([...PALEO_VIEWSHED_MANIFEST.spotOrder].sort());
 
-    // When promoteViewshedMarkers is true in overview wide zoom, viewshed markers stay DOM pills instead of Canvas dots
+    // When promoteFilteredMarkers is true in overview wide zoom, viewshed markers stay DOM pills instead of Canvas dots
     const partitioned = partitionUnifiedMarkers(markersFiltered, {
       mode: "overview",
       zoom: 7.5,
       bounds: { west: 128.5, south: 31.0, east: 136.0, north: 36.0 },
-      promoteViewshedMarkers: true,
+      promoteFilteredMarkers: true,
     });
     expect(
       partitioned.domMarkers.filter((m) => m.isVisible).map((m) => m.id).sort(),
@@ -386,8 +386,10 @@ describe("Paleo Viewshed (Plan B) Domain & UI Integration Invariants", () => {
       natureFilter: "all" as const,
       natureCounts: {
         all: 210,
-        ancient_only: 10,
-        sacred_only: 20,
+        weighted_core: 21,
+        complex_only: 66,
+        complex_count: 17,
+        ancient_confirmed: 44,
         museums_only: 5,
         candidates_only: 1,
         viewshed_only: PALEO_VIEWSHED_MANIFEST.spotOrder.length,

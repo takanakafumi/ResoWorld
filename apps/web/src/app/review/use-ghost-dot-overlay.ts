@@ -70,7 +70,20 @@ function drawCanvasTooltipPill(
 ) {
   const baseLabel = dot.label;
   if (!baseLabel) return;
-  const text = shouldShowGhostDotViewshedBadge(dot, showViewshedBadges) ? `${baseLabel} · 3D` : baseLabel;
+  let suffix = "";
+  if (dot.variant === "overview") {
+    if (dot.isComplexPrimary && dot.complexMemberCount) {
+      suffix += ` · ⛩️${dot.complexMemberCount}拠点 圏${dot.effectiveEraCount ?? 0}層×${dot.effectiveDevotionCount ?? 0}相`;
+    } else if (dot.complexName) {
+      suffix += ` · ⛩️ ${dot.complexName.replace(/\s*聖域群$/, "")}`;
+    } else if (dot.weightTier === 3) {
+      suffix += ` · ${dot.effectiveEraCount ?? 0}層×${dot.effectiveDevotionCount ?? 0}相`;
+    }
+  }
+  if (shouldShowGhostDotViewshedBadge(dot, showViewshedBadges)) {
+    suffix += " · 3D";
+  }
+  const text = `${baseLabel}${suffix}`;
 
   ctx.save();
   ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif';
@@ -107,7 +120,7 @@ function drawCanvasTooltipPill(
  * 専用 Retina 2D Canvas へ一括描画するフック（Issue #54・#55）。
  *
  * - LENS モード: トピック外ゴースト地点を控えめなスレートドットで描画。
- * - OVERVIEW モード: 広域ズーム時は全203地点を凡例と同一の地層/性格カラーで鮮明に描画し、
+ * - OVERVIEW モード: 広域ズーム時は全訪問地点を4段階の重み＋複合聖域の破線輪付きで描画し、
  *   ホバー時は Canvas 上に地名ピルを即時表示（React 再レンダリング・DOM 生成ともにゼロ）。
  * - クリック時は 14px ヒット半径で最寄り地点を判定し詳細インスペクタへ直結。
  */
@@ -119,6 +132,7 @@ export function useGhostDotOverlay({
   hoveredIdsSetRef,
   isMapMovingRef,
   showViewshedBadges = true,
+  onPointerHoverSpotId,
 }: {
   map: MapLibreMap | null;
   mapRevision: number;
@@ -127,11 +141,14 @@ export function useGhostDotOverlay({
   hoveredIdsSetRef: RefObject<Set<string>>;
   isMapMovingRef: RefObject<boolean>;
   showViewshedBadges?: boolean;
+  onPointerHoverSpotId?: (spotId: string | null) => void;
 }) {
   const projectedDotsRef = useRef<ProjectedGhostDot[]>([]);
   const pointerHoveredIdRef = useRef<string | null>(null);
   const drawRef = useRef<() => void>(() => {});
   const showViewshedBadgesRef = useRef(showViewshedBadges);
+  const onPointerHoverSpotIdRef = useRef(onPointerHoverSpotId);
+  onPointerHoverSpotIdRef.current = onPointerHoverSpotId;
 
   useEffect(() => {
     showViewshedBadgesRef.current = showViewshedBadges;
@@ -230,22 +247,74 @@ export function useGhostDotOverlay({
         ctx.stroke();
       }
 
-      // Pass 2: OVERVIEW wide-zoom color-coded category dots
+      // Pass 2: OVERVIEW wide-zoom 4-tier weighted dots with dashed sanctuary ring on complex primaries
       if (overviewDots.length > 0) {
-        ctx.strokeStyle = "rgba(7, 24, 24, 0.92)";
-        ctx.lineWidth = 1.5;
+        overviewDots.sort((a, b) => (a.weightTier ?? 1) - (b.weightTier ?? 1));
         for (const dot of overviewDots) {
-          if ((dot.stratumCount ?? 0) >= 2) {
+          const tier = dot.weightTier ?? 1;
+          ctx.save();
+          if (tier === 3) {
+            // Outer warm gold glow + inner crisp gold ring
             ctx.beginPath();
-            ctx.arc(dot.x, dot.y, 7.2, 0, Math.PI * 2);
+            ctx.arc(dot.x, dot.y, 12.2, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(240, 207, 128, 0.22)";
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(dot.x, dot.y, 9.0, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(240, 207, 128, 0.8)";
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(dot.x, dot.y, 6.3, 0, Math.PI * 2);
+            ctx.fillStyle = dot.color;
+            ctx.strokeStyle = "rgba(7, 24, 24, 0.94)";
+            ctx.lineWidth = 1.6;
+            ctx.fill();
+            ctx.stroke();
+          } else if (tier === 2) {
+            ctx.beginPath();
+            ctx.arc(dot.x, dot.y, 7.6, 0, Math.PI * 2);
             ctx.fillStyle = "rgba(213, 180, 109, 0.24)";
             ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(dot.x, dot.y, 5.3, 0, Math.PI * 2);
+            ctx.fillStyle = dot.color;
+            ctx.strokeStyle = "rgba(213, 180, 109, 0.72)";
+            ctx.lineWidth = 1.4;
+            ctx.fill();
+            ctx.stroke();
+          } else if (tier === 0) {
+            ctx.globalAlpha = 0.62;
+            ctx.beginPath();
+            ctx.arc(dot.x, dot.y, 3.4, 0, Math.PI * 2);
+            ctx.fillStyle = dot.color;
+            ctx.strokeStyle = "rgba(7, 24, 24, 0.85)";
+            ctx.lineWidth = 1.0;
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(dot.x, dot.y, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = dot.color;
+            ctx.strokeStyle = "rgba(7, 24, 24, 0.9)";
+            ctx.lineWidth = 1.4;
+            ctx.fill();
+            ctx.stroke();
           }
-          ctx.beginPath();
-          ctx.arc(dot.x, dot.y, 5, 0, Math.PI * 2);
-          ctx.fillStyle = dot.color;
-          ctx.fill();
-          ctx.stroke();
+
+          if (dot.isComplexPrimary) {
+            ctx.globalAlpha = 1;
+            ctx.beginPath();
+            ctx.arc(dot.x, dot.y, tier === 3 ? 13.5 : 10.2, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(251, 191, 36, 0.92)";
+            ctx.lineWidth = 1.4;
+            ctx.setLineDash([3.5, 2.5]);
+            ctx.stroke();
+          }
+          ctx.restore();
         }
       }
 
@@ -285,6 +354,7 @@ export function useGhostDotOverlay({
         if (pointerHoveredIdRef.current !== null) {
           pointerHoveredIdRef.current = null;
           map.getCanvas().style.cursor = "";
+          onPointerHoverSpotIdRef.current?.(null);
         }
         return;
       }
@@ -294,6 +364,7 @@ export function useGhostDotOverlay({
       if (nextId !== pointerHoveredIdRef.current) {
         pointerHoveredIdRef.current = nextId;
         map.getCanvas().style.cursor = nextId ? "pointer" : "";
+        onPointerHoverSpotIdRef.current?.(nextId);
         draw();
       }
     };
@@ -302,6 +373,7 @@ export function useGhostDotOverlay({
       if (pointerHoveredIdRef.current !== null) {
         pointerHoveredIdRef.current = null;
         map.getCanvas().style.cursor = "";
+        onPointerHoverSpotIdRef.current?.(null);
         draw();
       }
     };

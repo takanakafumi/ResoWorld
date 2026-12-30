@@ -1,0 +1,157 @@
+/* Colocated map legend CSS extracted from atlas-map-chrome.module.css */
+
+.mapLegend {
+  align-items: center;
+  background: rgba(7, 21, 21, .78);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  bottom: 14px;
+  color: var(--faint);
+  display: flex;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: var(--font-minimum);
+  gap: 15px;
+  left: 16px;
+  max-width: calc(100% - 220px);
+  padding: 8px 10px;
+  position: absolute;
+  flex-wrap: wrap;
+  z-index: 4;
+}
+
+.mapLegend span {
+  align-items: center;
+  display: flex;
+  gap: 5px;
+}
+
+.mapLegend i {
+  background: var(--aqua);
+  border-radius: 50%;
+  display: block;
+  height: 6px;
+  width: 6px;
+}
+
+.mapLegend i[data-kind="selected"] {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.mapLegend i[data-kind="paleo-water"] {
+  background: #00e5ff;
+  border: 1px solid #fff;
+  box-shadow: 0 0 8px rgba(0, 229, 255, .9);
+}
+
+.mapLegend i[data-kind="link"] {
+  background: transparent;
+  border: 1px dashed var(--gold);
+  border-radius: 0;
+  height: 1px;
+  width: 13px;
+}
+
+.mapLegend i[data-kind="hull"] {
+  background: rgba(200, 155, 95, 0.28);
+  border: 1px dashed #c89b5f;
+  border-radius: 2px;
+  height: 8px;
+  width: 12px;
+}
+
+.mapLegend i[data-kind="focus-aura"] {
+  background: transparent;
+  border: 1.5px solid #38bdf8;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #38bdf8;
+  height: 8px;
+  width: 8px;
+}
+
+.mapLegend i[data-kind="weighted-core"] {
+  background: #f0cf80;
+  border: 1px solid #071818;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgba(240, 207, 128, 0.85), 0 0 8px rgba(240, 207, 128, 0.7);
+  height: 8px;
+  width: 8px;
+}
+
+.mapLegend i[data-kind="sanctuary-complex"] {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1.5px dashed rgba(251, 191, 36, 0.92);
+  border-radius: 50%;
+  height: 11px;
+  width: 11px;
+}
+
+.mapLegend i[data-kind="next"] {
+  background: #d7a6ff;
+  box-shadow: 0 0 7px rgba(215, 166, 255, .65);
+}
+
+.mapLegend i[data-category] {
+  align-items: center;
+  background: color-mix(in srgb, var(--legend-color) 18%, #071818);
+  border: 1px solid var(--legend-color);
+  color: var(--legend-color);
+  display: inline-flex;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 750;
+  height: 16px;
+  justify-content: center;
+  width: 16px;
+}
+
+.mapLegend i[data-kind="route-source"],
+.mapLegend i[data-kind="route-kyushu"],
+.mapLegend i[data-kind="route-kinai"] {
+  background: transparent;
+  border-radius: 0;
+  height: 2px;
+  width: 14px;
+}
+
+.mapLegend i[data-kind="route-source"] {
+  background: var(--aqua);
+}
+
+.mapLegend i[data-kind="route-kyushu"] {
+  border-top: 2px dashed #75d4ba;
+}
+
+.mapLegend i[data-kind="route-kinai"] {
+  border-top: 2px dashed var(--gold);
+}
+
+.mapLegend i[data-kind="area-zone"] {
+  background: rgba(16, 185, 129, 0.3);
+  border: 1.5px dashed #6ee7b7;
+  border-radius: 50%;
+}
+
+.mapLegend i[data-kind="candidate"] {
+  background: transparent;
+  border: 1px dashed var(--gold);
+}
+
+@media (max-width: 768px) {
+  .mapLegend {
+    bottom: 8px;
+    flex-wrap: nowrap;
+    gap: 10px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    overflow-x: auto;
+    padding: 5px 8px;
+    scrollbar-width: none;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mapLegend::-webkit-scrollbar {
+    display: none;
+  }
+}

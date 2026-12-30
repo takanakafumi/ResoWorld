@@ -329,4 +329,47 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
 
     expect(pageErrors).toEqual([]);
   });
+
+  test("Nature filter & selective sanctuary complex enclosure overlay (weighted_core, complex_only, reset)", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    await stubExternalMapTiles(page);
+    await page.goto("./review", { waitUntil: "domcontentloaded" });
+
+    const filterSelect = page.locator("#nature-filter-select");
+    await expect(filterSelect).toBeVisible({ timeout: 20_000 });
+
+    const sanctuaryCanvas = page.locator("canvas[data-sanctuary-overlay-mode]");
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-overlay-mode", "none");
+
+    // 1. Switch to weighted_core (single + composite Tier 3 anchors)
+    await filterSelect.selectOption("weighted_core");
+    await expect
+      .poll(async () => page.locator('button[data-kind="visited"][data-weight-tier="3"]').count(), {
+        timeout: 10_000,
+      })
+      .toBeGreaterThanOrEqual(15);
+    const totalAfterCore = await page.locator('button[data-kind="visited"]').count();
+    expect(totalAfterCore).toBeLessThan(40);
+    await expect(page.getByRole("button", { name: "地層/性格フィルタを解除" })).toBeVisible();
+
+    // 2. Switch to complex_only -> all 17 sanctuary enclosures appear
+    await filterSelect.selectOption("complex_only");
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-overlay-mode", "all-complexes");
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-enclosure-count", "17");
+    await expect
+      .poll(async () => page.locator('button[data-kind="visited"][data-complex-primary="true"]').count(), {
+        timeout: 10_000,
+      })
+      .toBeGreaterThanOrEqual(17);
+
+    // 3. Reset button cleanly restores all spots & hides enclosures
+    await page.getByRole("button", { name: "地層/性格フィルタを解除" }).click();
+    await expect(filterSelect).toHaveValue("all");
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-overlay-mode", "none");
+    expect(pageErrors).toEqual([]);
+  });
 });

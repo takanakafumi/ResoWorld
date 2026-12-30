@@ -1,0 +1,78 @@
+/* Colocated 4-tier weight & sanctuary complex badge CSS (mirrors map-viewshed-badge.module.css) */
+
+.mapComplexBadge {
+  background: rgba(34, 21, 5, .94);
+  border: 1px solid rgba(251, 191, 36, .92);
+  border-radius: 99px;
+  color: #fde68a;
+  flex-shrink: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1;
+  margin-left: 4px;
+  padding: 2px 5px;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .55);
+  white-space: nowrap;
+  z-index: 11;
+}
+
+.mapComplexPrimaryMarker[data-connected="false"]:not([data-active="true"]):not(:hover):not([data-stratum-count="0"]) > .mapComplexBadge {
+  bottom: -8px;
+  display: inline-block !important;
+  margin-left: 0;
+  position: absolute;
+  right: -10px;
+}
+
+/* Subtle dashed sanctuary ring on composite sanctuary primary hubs (avoid colliding with hover ::before pulse) */
+.mapComplexPrimaryMarker[data-connected="false"]:not([data-active="true"]):not(:hover):not([data-hovered="true"]):not([data-stratum-count="0"])::before {
+  border: 1.5px dashed rgba(251, 191, 36, .9);
+  border-radius: 50%;
+  content: "";
+  inset: -5px;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* OVERVIEW 4-tier weight hierarchy (strictly scoped away from STRATUM [data-stratum-count] CSS) */
+.mapWeightTierMarker:not([data-stratum-count])[data-weight-tier="0"][data-connected="false"]:not([data-active="true"]):not(:hover):not([data-hovered="true"]) {
+  height: 18px;
+  opacity: .54;
+  width: 18px;
+}
+
+.mapWeightTierMarker:not([data-stratum-count])[data-weight-tier="1"][data-connected="false"]:not([data-active="true"]):not(:hover):not([data-hovered="true"]) {
+  height: 21px;
+  opacity: .88;
+  width: 21px;
+}
+
+.mapWeightTierMarker:not([data-stratum-count])[data-weight-tier="2"][data-connected="false"]:not([data-active="true"]):not(:hover):not([data-hovered="true"]) {
+  border-color: rgba(213, 180, 109, .8);
+  box-shadow:
+    0 0 0 2px rgba(213, 180, 109, .45),
+    0 0 10px rgba(213, 180, 109, .32),
+    0 2px 8px rgba(0, 0, 0, .55);
+  height: 23px;
+  opacity: 1;
+  width: 23px;
+}
+
+.mapWeightTierMarker:not([data-stratum-count])[data-weight-tier="3"][data-connected="false"]:not([data-active="true"]):not(:hover):not([data-hovered="true"]) {
+  border-color: #f0cf80 !important;
+  box-shadow:
+    0 0 0 2.5px rgba(240, 207, 128, .82),
+    0 0 0 6px rgba(213, 180, 109, .26),
+    0 0 18px rgba(240, 207, 128, .66),
+    0 3px 10px rgba(0, 0, 0, .65) !important;
+  height: 26px;
+  opacity: 1;
+  width: 26px;
+}
+
+.mapWeightTierMarker:not([data-stratum-count])[data-weight-tier="3"]:global(.maplibregl-marker) {
+  z-index: 12;
+}

@@ -360,6 +360,9 @@ export function AtlasWorkspace({
             selectedLensLabel={ws.selectedLensDefinition?.label}
             topicScope={ws.topicScope}
             stratumCountBySpotId={ws.stratumCountBySpotId}
+            spotWeightBySpotId={ws.spotMapWeightBySpotId}
+            sanctuaryResonanceIndex={ws.sanctuaryResonanceIndex}
+            sanctuaryComplexMapDescriptors={ws.sanctuaryComplexMapDescriptors}
             spatialOverlay={ws.activeSpatialOverlay}
             activeArtifactOverlay={activeArtifactOverlay}
             onActiveArtifactOverlayChange={setActiveArtifactOverlay}

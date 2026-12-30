@@ -11,6 +11,7 @@ import {
   type MapNatureFilter,
   type SpotEpistemicNature,
 } from "./spot-presentation";
+import type { SpotMapWeightInfo, SpotMapWeightTier } from "./sanctuary-map-overlay";
 import type { ExplorationSuggestionStatus, ReviewAtlasSpot, ReviewExplorationSuggestion } from "../review/types";
 
 export type MapMarkerKind = "visited" | "suggestion" | "reference";
@@ -46,6 +47,13 @@ export type MapMarkerItem = {
   focusAuraColor?: string;
   isFocusAuraActive?: boolean;
   hasViewshed?: boolean;
+  weightTier?: SpotMapWeightTier;
+  isComplexPrimary?: boolean;
+  complexId?: string;
+  complexName?: string;
+  complexMemberCount?: number;
+  effectiveEraCount?: number;
+  effectiveDevotionCount?: number;
 };
 
 export type TopicMapScope = {
@@ -95,6 +103,7 @@ export function projectMapMarkers({
   focusedViewport = false,
   topicScope,
   stratumCountBySpotId,
+  spotWeightBySpotId,
   natureFilter = "all",
   activeArtifactOverlay,
 }: {
@@ -111,6 +120,7 @@ export function projectMapMarkers({
   focusedViewport?: boolean;
   topicScope?: TopicMapScope | null;
   stratumCountBySpotId?: ReadonlyMap<string, number>;
+  spotWeightBySpotId?: ReadonlyMap<string, SpotMapWeightInfo>;
   natureFilter?: MapNatureFilter;
   activeArtifactOverlay?: ArtifactOverlayId;
 }): MapMarkerItem[] {
@@ -148,7 +158,12 @@ export function projectMapMarkers({
     const stratumCount = stratumCountBySpotId?.get(spot.id) ?? 0;
     const isMultiStratum = stratumCount >= 2;
     const hasViewshed = hasViewshedForSpot(spot.id);
-    const matchesNature = spotMatchesNatureFilter(epistemicNature, natureFilter, hasViewshed);
+    const weightInfo = spotWeightBySpotId?.get(spot.id);
+    const matchesNature = spotMatchesNatureFilter(epistemicNature, natureFilter, {
+      hasViewshed,
+      weightTier: weightInfo?.tier,
+      isInSanctuaryComplex: Boolean(weightInfo?.complexId),
+    });
 
     const originMeta = resolveProvenanceOriginMeta({ id: spot.id, name: spot.name });
     const isProvenanceOrigin = Boolean(
@@ -188,6 +203,11 @@ export function projectMapMarkers({
     const focusAuraColor = matchedAuraConnection?.appearance?.color ?? "#38bdf8";
     const isFocusAuraActive = isAuraActive;
 
+    const complexTitleSuffix =
+      !isGhost && weightInfo?.isComplexPrimary && weightInfo.complexName
+        ? ` · ⛩️ ${weightInfo.complexName}（${weightInfo.complexMemberCount}拠点・圏${weightInfo.effectiveEraCount}層×${weightInfo.effectiveDevotionCount}相）`
+        : "";
+
     markers.push({
       id: spot.id,
       kind: "visited",
@@ -209,6 +229,7 @@ export function projectMapMarkers({
           : isMultiStratum
             ? `${spot.name} · ${stratumCount}層重層聖域 · ${natureDef.label}`
             : `${spot.name} · ${natureDef.label} · ${presentation.label}`) +
+        complexTitleSuffix +
         (hasViewshed && !isGhost ? " · 🏔️ 3D視界あり" : ""),
       targetId: spot.id,
       positionStatus: spot.positionStatus ?? "confirmed",
@@ -224,6 +245,13 @@ export function projectMapMarkers({
       focusAuraColor: isFocusAura ? focusAuraColor : undefined,
       isFocusAuraActive,
       hasViewshed,
+      weightTier: weightInfo?.tier,
+      isComplexPrimary: weightInfo?.isComplexPrimary,
+      complexId: weightInfo?.complexId,
+      complexName: weightInfo?.complexName,
+      complexMemberCount: weightInfo?.complexMemberCount,
+      effectiveEraCount: weightInfo?.effectiveEraCount,
+      effectiveDevotionCount: weightInfo?.effectiveDevotionCount,
     });
   }
 
