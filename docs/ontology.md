@@ -143,8 +143,8 @@ ResoWorld の設計品質は「似た概念を混ぜないこと（直交性）�
 ### Lv.3 導入（`SanctuaryComplex` 複合聖域 `part_of` 階層モデルと双方向共鳴）
 上宮・中宮跡・下宮、本宮・奥宮・御旅所・境内摂末社・旧別当寺院・神籠石など、物理的に複数スポットへ分かれる単一聖域群を [`sanctuary-complex.ts`](../apps/web/src/domain/ontology/sanctuary-complex.ts) に宣言登録し、O(1) 静的辞書（`SANCTUARY_COMPLEX_BY_SPOT_ID`）と 3 モード対称インスペクタカード（[`SanctuaryComplexCard`](../apps/web/src/app/review/sanctuary-complex-card.tsx)）、および [`complex-resonance.ts`](../apps/web/src/domain/review/devotion/complex-resonance.ts) による双方向共鳴索引を構築した。
 
-- **登録複合聖域（15聖域群 / `SanctuaryStance` 5位相）**: 宝満山・竈門神社、香椎宮、厳島神社・弥山（宮島5摂末社を含む10地点統合）、高良大社・高良山、伊野・山田邑斎宮、皇石宮・小山田斎宮、志賀海・志賀島、太宰府天満宮、博多住吉神社、宇美八幡宮、宇佐・御許山、国東・六郷満山、筥崎宮・恵光院、名島神社・名島弁財天、鏡山・鏡神社。各メンバーに `SanctuaryStance`（`primary_hub` 本宮・総合核 / `inner_core` 奥宮・純化核 / `functional_shrine` 分掌小宮 / `ritual_landmark` 祭祀遺構 / `historic_context` 関連史跡）を明示宣言する。
-- **地層判定との直交保護**: `part_of` および `SanctuaryComplexResonance` は空間ナビゲーションと聖域全体の立体把握（本宮側の分掌生態系・奥宮側の純化核位相）を担い、ADR-0030 基準 5（単一主座規則）による各スポット単体の層数・相数判定の独立性はそのまま厳格に維持する。
+- **登録複合聖域（17聖域群 / `SanctuaryStance` 5位相）**: 宝満山・竈門神社、香椎宮、厳島神社・弥山（宮島5摂末社を含む10地点統合）、高良大社・高良山、伊野・山田邑斎宮、皇石宮・小山田斎宮、志賀海・志賀島、太宰府天満宮、博多住吉神社、宇美八幡宮、宇佐・御許山、国東・六郷満山、筥崎宮・恵光院、名島神社・名島弁財天、鏡山・鏡神社、雷山・雷神社・千如寺、高祖山・高祖神社。各メンバーに `SanctuaryStance`（`primary_hub` 本宮・総合核 / `inner_core` 奥宮・純化核 / `functional_shrine` 分掌小宮 / `ritual_landmark` 祭祀遺構 / `historic_context` 関連史跡）を明示宣言する。
+- **地層判定との直交保護・二段可視化**: `part_of` および `SanctuaryComplexResonance` は空間ナビゲーションと聖域全体の立体把握を担い、ADR-0030 基準 5（単一主座規則）による各スポット単体の層数・相数判定の独立性はそのまま厳格に維持したうえで、`historic_context`（神籠石・怡土城・古墳等）を含む聖域圏全体の時代地層和集合（`landscapeEraCount` / `landscapeEraCodes`）と祭祀区画合算（`unionDevotionCount`）を併記する二段可視化を提供する。
 - **Lv.3 監査で同時検知・是正された実不具合**:
   - `stratigraphy-sumiyoshi` の主座 ID が旧 ID（`spot-sumiyoshi-jinja-fukuoka`）のまま残存し、`spot-sumiyoshi-hakata`（筑前国一宮 住吉神社）が従属扱いになっていたバグを是正。
   - `AtlasMapInspector` 内の旧ローカル辞書（`B_HISTORICAL_REORGANIZATION` 等の失効キー）を撤去し `HISTORICAL_NATURE_META` 正本へ統一。

@@ -578,5 +578,14 @@ describe("ADR-0030 STRATUM Governance Auditor (地層判定ガバナンス監査
     // 3. Modern peace memorials remain honestly outside STRATUM (handled by Surface Horizon / museum & infrastructure)
     expect(matchedCodesOf("spot-import-726e7d67")).toEqual([]);
     expect(matchedCodesOf("spot-import-0f006893")).toEqual([]);
+
+    // 4. 7th-century Kogoishi numeric megalith count must never trigger prehistoric L1 animism
+    expect(
+      isClaimEvidenceExemptOrNegated(
+        "高良山神籠石は確認延長約1.6km・巨石1,300余に及ぶ7世紀後半の列石遺構である。",
+        "animism",
+        "巨石1,300",
+      ),
+    ).toBe(true);
   });
 });

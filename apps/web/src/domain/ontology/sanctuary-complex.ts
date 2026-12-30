@@ -293,6 +293,18 @@ export const SANCTUARY_COMPLEXES: readonly SanctuaryComplex[] = [
       { spotId: "spot-raizan-kogoishi", role: "historic_monument", stance: "historic_context", roleLabel: "古代山城遺構（国史跡）", shortName: "雷山神籠石" },
     ],
   },
+  {
+    id: "complex-takasu",
+    name: "高祖山・高祖神社 聖域群",
+    region: "福岡県・糸島市高祖",
+    primarySpotId: "spot-entity-c7a88993fa1035fe5cf1",
+    summary:
+      "西麓の国史現在社・高祖神社（877年『日本三代実録』・1541年原田氏造営本殿・高祖神楽）を主座とし、背後の高祖山（標高416m・8世紀怡土城跡・中世高祖城跡）と一体で怡土平野を俯瞰する山麓〜山城複合聖域。",
+    members: [
+      { spotId: "spot-entity-c7a88993fa1035fe5cf1", role: "primary_precinct", stance: "primary_hub", roleLabel: "山麓本宮・国史現在社（主座）", shortName: "高祖神社" },
+      { spotId: "spot-import-ff7ade7e", role: "historic_monument", stance: "historic_context", roleLabel: "山体・怡土城跡・高祖城跡", shortName: "高祖山（怡土城跡）" },
+    ],
+  },
 ];
 
 export type SpotSanctuaryMembership = {

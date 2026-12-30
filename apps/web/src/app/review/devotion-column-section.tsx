@@ -103,12 +103,17 @@ export const DevotionColumnSection = memo(function DevotionColumnSection({
       ) : null}
 
       {sanctuaryResonance?.isPrimaryHub &&
-      sanctuaryResonance.complex.innerCoreCount + sanctuaryResonance.complex.functionalShrineCount >=
-        1 ? (
+      sanctuaryResonance.complex.totalMemberCount >= 2 ? (
         <div className={localStyles.devotionResonanceHubCallout}>
-          ⛩️ 複合聖域エコシステム（配下 奥宮/核 {sanctuaryResonance.complex.innerCoreCount} ·
-          分掌小宮 {sanctuaryResonance.complex.functionalShrineCount} · 聖域全体 祈
-          {sanctuaryResonance.complex.unionDevotionCount}相）
+          ⛩️ 複合聖域エコシステム（{sanctuaryResonance.complex.totalMemberCount}区画 · 聖域圏全体 時
+          {sanctuaryResonance.complex.landscapeEraCount}·祈
+          {sanctuaryResonance.complex.unionDevotionCount}相 / 奥宮・核{" "}
+          {sanctuaryResonance.complex.innerCoreCount} · 分掌小宮{" "}
+          {sanctuaryResonance.complex.functionalShrineCount}
+          {sanctuaryResonance.complex.historicContextCount > 0
+            ? ` · 関連史跡 ${sanctuaryResonance.complex.historicContextCount}`
+            : ""}
+          ）
         </div>
       ) : null}
 

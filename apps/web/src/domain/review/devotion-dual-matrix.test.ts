@@ -72,13 +72,10 @@ describe("Issue #66/#67/#68 Dual-Axis Era × Devotion 2D Matrix, Live Filter Met
       "munakata-taisha",
       "usa-jingu",
       "spot-shikaumi-jinja",
-      "spot-kora-taisha",
       "spot-sumiyoshi-hakata",
       "spot-kamado-jinja-jogu",
-      "spot-entity-c7a88993fa1035fe5cf1",
       "spot-entity-20c6c6a47c1356d70583",
       "spot-kashii-gu",
-      "spot-import-3048de44",
       "spot-import-bf6c7dfe",
       "spot-ino-tenshoko-daijingu",
     ]) {
@@ -87,12 +84,17 @@ describe("Issue #66/#67/#68 Dual-Axis Era × Devotion 2D Matrix, Live Filter Met
 
     const q2Ids = new Set(matrix.quadrantById.historical_rich_devotion.members.map((e) => e.spot.id));
     for (const id of [
+      "spot-kora-taisha",
+      "spot-entity-c7a88993fa1035fe5cf1",
+      "spot-import-3048de44",
       "spot-hakozaki-gu",
       "spot-dazaifu-tenmangu",
       "spot-umi-hachimangu",
       "spot-yodohime-jinja",
       "spot-daibu-hachimangu",
       "spot-daizenji-tamataregu",
+      "spot-ikazuchi-jinja-chugu",
+      "spot-raizan-sennyoji-daihioin",
     ]) {
       expect(q2Ids, `Expected ${id} in Q2 historical_rich_devotion`).toContain(id);
     }
@@ -211,6 +213,23 @@ describe("Issue #66/#67/#68 Dual-Axis Era × Devotion 2D Matrix, Live Filter Met
       const res = matrix.sanctuaryResonanceBySpotId.get(innerCoreId);
       expect(res, `Expected SanctuaryComplexResonance for ${innerCoreId}`).toBeDefined();
       expect(res?.isInnerCore, `${innerCoreId} must have inner_core stance`).toBe(true);
+    }
+
+    const expectedComplexTiers: ReadonlyArray<readonly [string, number, number, number, number]> = [
+      ["complex-usa-omoto", 4, 5, 5, 5],
+      ["complex-itsukushima-misen", 3, 5, 4, 5],
+      ["complex-kora-taisha", 3, 5, 4, 5],
+      ["complex-takasu", 3, 5, 4, 5],
+      ["complex-raizan", 2, 5, 3, 5],
+      ["complex-kagamiyama-kagami-jinja", 2, 5, 3, 5],
+    ];
+    for (const [complexId, primaryE, primaryP, landscapeE, unionP] of expectedComplexTiers) {
+      const c = matrix.complexById.get(complexId);
+      expect(c, `Expected complex ${complexId}`).toBeDefined();
+      expect(c!.primaryEraCount, `${complexId} primaryEraCount`).toBe(primaryE);
+      expect(c!.primaryDevotionCount, `${complexId} primaryDevotionCount`).toBe(primaryP);
+      expect(c!.landscapeEraCount, `${complexId} landscapeEraCount`).toBe(landscapeE);
+      expect(c!.unionDevotionCount, `${complexId} unionDevotionCount`).toBe(unionP);
     }
   });
 });

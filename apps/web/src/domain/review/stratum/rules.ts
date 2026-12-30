@@ -190,7 +190,7 @@ export function isClaimEraAlignedWithStratum(
  */
 export const L1_ARCHAEOLOGICAL_PATTERNS: readonly RegExp[] = [
   /磐座/,
-  /(?:山頂|山岳|磐座|岩盤丘陵|中宮・)[^。]{0,16}(?:巨石|巨岩)|(?:巨石|巨岩)(?:群|祭祀|信仰|の周り|の上|と一体化|[0-9,]+)/,
+  /(?:山頂|山岳|磐座|岩盤丘陵|中宮・)[^。]{0,16}(?:巨石|巨岩)|(?:巨石|巨岩)(?:群|祭祀|信仰|の周り|の上|と一体化)/,
   /神体山|遥拝所/,
   /禁足地/,
   /環濠|弥生時代|縄文|甕棺|王墓|水田稲作|水田遺構/,
@@ -337,7 +337,7 @@ export const STRATUM_EVIDENCE_RULES: Record<
       ...L1_ARCHAEOLOGICAL_PATTERNS,
       ...L1_ANCIENT_TEXTUAL_PATTERNS,
     ],
-    knownSpotTokens: ["弥山", "沖ノ島", "三輪山", "平塚川添遺跡", "吉野ヶ里", "厳島", "大嶽山", "駒ヶ林", "平原遺跡", "三雲南小路遺跡"],
+    knownSpotTokens: ["弥山", "沖ノ島", "三輪山", "平塚川添遺跡", "吉野ヶ里", "大嶽山", "駒ヶ林", "平原遺跡", "三雲南小路遺跡"],
   },
   "ancient-state": {
     targetKinds: [
@@ -467,6 +467,9 @@ export function isClaimEvidenceExemptOrNegated(
         `${escaped}[^。]{0,24}(?:を証明するものではない|確認されていない|存在しない|ではない|ではなく|のすぐ近くにある)`,
       ).test(statement) || new RegExp(`近隣の[^。]{0,16}${escaped}`).test(statement);
     if (isNegatedOrNeighborPrehistoricRef) {
+      return true;
+    }
+    if (/巨石|巨岩/.test(matchedToken) && statement.includes("神籠石")) {
       return true;
     }
   }

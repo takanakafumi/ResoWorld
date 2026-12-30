@@ -45,8 +45,9 @@ describe("shrine deity registry and spot resolver (ADR-0019)", () => {
       expect(koso?.hasStratigraphyProfile).toBe(true);
       expect(koso?.stratigraphyProfileId).toBe("stratigraphy-takasu-jinja");
       expect(koso?.currentDeities).toContain("彦火々出見尊");
-      expect(koso?.ancientBedrockOrLegend).toContain("怡土城");
-      expect(koso?.ancientBedrockOrLegend).toContain("高祖城");
+      expect(koso?.ancientBedrockOrLegend).toContain("高祖山麓");
+      expect(koso?.ancientBedrockOrLegend).toContain("分離評価");
+      expect(koso?.ancientBedrockOrLegend).not.toContain("怡土城");
     });
 
     it("resolves Deep Stratigraphy profile for Onamuchi Shrine (大己貴神社) after Issue #68 promotion", () => {

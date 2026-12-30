@@ -118,6 +118,11 @@ const STATIC_REGEX_SAFETY_CASES: ReadonlyArray<{
     reason: "比定段階の「延喜式内社論社」を P4（国家・公儀）に算入する無境界の式内社パターンが含まれています",
   },
   {
+    layerCode: "state_public",
+    sample: "神功皇后が山頂で宝鏡を捧げて異国降伏を祈願したとする社伝",
+    reason: "神功皇后伝承のみの「異国降伏を祈願」を P4（国家・公儀）に算入する無境界パターンが含まれています",
+  },
+  {
     layerCode: "folk_ritual",
     sample: "一般的な市場調査と商業開発の記録",
     reason: "一般商業記述に誤一致する無境界の市場パターンが含まれています",

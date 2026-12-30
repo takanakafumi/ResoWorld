@@ -142,5 +142,37 @@ describe("StratumDualMatrixPanel — ADR-0030 Criterion 9 (時0 vs 時? separati
     expect(complexHtml).toContain("筥崎宮・恵光院 聖域群");
     expect(complexHtml).toContain("恵光院燈籠堂");
     expect(complexHtml).toContain("神仏分離・習合");
+    expect(complexHtml).toContain("聖域圏全体");
+
+    const raizanHtml = renderToStaticMarkup(
+      createElement(StratumDualMatrixPanel, {
+        projection,
+        activeFilter: { kind: "complex", id: "complex-raizan" },
+        onPickSpot: () => {},
+      }),
+    );
+    expect(raizanHtml).toContain("聖域圏全体: 時代3層（L2・L4・L5） × 祈り5相 · 主座単体: 時2·祈5");
+
+    const takasuHtml = renderToStaticMarkup(
+      createElement(StratumDualMatrixPanel, {
+        projection,
+        activeFilter: { kind: "cell", key: "3:5" },
+        onPickSpot: () => {},
+      }),
+    );
+    expect(takasuHtml).toContain("高祖神社");
+    expect(takasuHtml).toContain("高良大社");
+    expect(takasuHtml).toContain("厳島神社");
+    expect(takasuHtml).toContain("圏時4");
+
+    const raizanCellHtml = renderToStaticMarkup(
+      createElement(StratumDualMatrixPanel, {
+        projection,
+        activeFilter: { kind: "cell", key: "2:5" },
+        onPickSpot: () => {},
+      }),
+    );
+    expect(raizanCellHtml).toContain("雷神社 中宮");
+    expect(raizanCellHtml).toContain("圏時3");
   });
 });

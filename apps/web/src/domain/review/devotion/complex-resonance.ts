@@ -18,6 +18,18 @@ export type MemberResonanceSummary = {
   devotionCodes: readonly DevotionLayerCode[];
 };
 
+const STRATUM_CODE_ORDER: readonly StratumCode[] = [
+  "animism",
+  "ancient-state",
+  "ritsuryo",
+  "syncretism",
+  "modern-reconstruction",
+];
+
+function sortStratumCodes(codes: ReadonlySet<StratumCode>): StratumCode[] {
+  return STRATUM_CODE_ORDER.filter((code) => codes.has(code));
+}
+
 export type SanctuaryComplexResonanceSummary = {
   complexId: string;
   complexName: string;
@@ -26,12 +38,16 @@ export type SanctuaryComplexResonanceSummary = {
   primaryEraCount: number;
   primaryDevotionCount: number;
   unionEraCount: number;
+  unionEraCodes: readonly StratumCode[];
+  landscapeEraCount: number;
+  landscapeEraCodes: readonly StratumCode[];
   unionDevotionCount: number;
   unionDevotionCodes: readonly DevotionLayerCode[];
   totalMemberCount: number;
   innerCoreCount: number;
   functionalShrineCount: number;
   ritualLandmarkCount: number;
+  historicContextCount: number;
   members: readonly MemberResonanceSummary[];
 };
 
@@ -53,7 +69,7 @@ export type SanctuaryComplexResonanceIndex = {
 
 /**
  * 複合聖域群（SanctuaryComplex）の構成役割と各メンバーの時代層・祈り層から、
- * 本宮 ⇄ 奥宮・小宮の双方向共鳴インデックスを O(1) ルックアップ用に事前実体化する。
+ * 本宮 ⇄ 奥宮・小宮・関連史跡の双方向共鳴インデックスを O(1) ルックアップ用に事前実体化する。
  * ※ 各スポット単体の E/P スコアは改変せず、ADR-0030 基準5（単一主座原則）との直交性を保つ。
  */
 export function buildSanctuaryComplexResonanceIndex(
@@ -70,12 +86,14 @@ export function buildSanctuaryComplexResonanceIndex(
   const byComplexId = new Map<string, SanctuaryComplexResonanceSummary>();
 
   for (const complex of SANCTUARY_COMPLEXES) {
-    const unionEraCodes = new Set<StratumCode>();
+    const unionEraCodeSet = new Set<StratumCode>();
+    const landscapeEraCodeSet = new Set<StratumCode>();
     const unionDevotionCodeSet = new Set<DevotionLayerCode>();
     const members: MemberResonanceSummary[] = [];
     let innerCoreCount = 0;
     let functionalShrineCount = 0;
     let ritualLandmarkCount = 0;
+    let historicContextCount = 0;
 
     for (const spec of complex.members) {
       const eraMem = eraMemberships.get(spec.spotId);
@@ -87,10 +105,15 @@ export function buildSanctuaryComplexResonanceIndex(
       if (spec.stance === "inner_core") innerCoreCount += 1;
       if (spec.stance === "functional_shrine") functionalShrineCount += 1;
       if (spec.stance === "ritual_landmark") ritualLandmarkCount += 1;
+      if (spec.stance === "historic_context") historicContextCount += 1;
+
+      for (const stratum of eraMem?.strata ?? []) {
+        landscapeEraCodeSet.add(stratum.code);
+      }
 
       if (spec.stance !== "historic_context") {
         for (const stratum of eraMem?.strata ?? []) {
-          unionEraCodes.add(stratum.code);
+          unionEraCodeSet.add(stratum.code);
         }
         for (const code of devotionCodes) {
           unionDevotionCodeSet.add(code);
@@ -114,6 +137,8 @@ export function buildSanctuaryComplexResonanceIndex(
       spotsById.get(complex.primarySpotId)?.name ?? primaryMember?.shortName ?? complex.name;
     const primaryEraCount = eraMemberships.get(complex.primarySpotId)?.strataCount ?? 0;
     const primaryDevotionCount = devotionMemberships.get(complex.primarySpotId)?.devotionCount ?? 0;
+    const unionEraCodes = sortStratumCodes(unionEraCodeSet);
+    const landscapeEraCodes = sortStratumCodes(landscapeEraCodeSet);
     const unionDevotionCodes = [...unionDevotionCodeSet];
 
     const summary: SanctuaryComplexResonanceSummary = {
@@ -123,13 +148,17 @@ export function buildSanctuaryComplexResonanceIndex(
       primarySpotName,
       primaryEraCount,
       primaryDevotionCount,
-      unionEraCount: unionEraCodes.size,
+      unionEraCount: unionEraCodes.length,
+      unionEraCodes,
+      landscapeEraCount: landscapeEraCodes.length,
+      landscapeEraCodes,
       unionDevotionCount: unionDevotionCodes.length,
       unionDevotionCodes,
       totalMemberCount: members.length,
       innerCoreCount,
       functionalShrineCount,
       ritualLandmarkCount,
+      historicContextCount,
       members,
     };
 

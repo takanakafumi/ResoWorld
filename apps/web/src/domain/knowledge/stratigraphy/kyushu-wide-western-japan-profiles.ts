@@ -21,7 +21,7 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     ],
     title: "厳島・弥山 祭祀景観の層構造",
     summary:
-      "神体山である弥山山頂の巨岩群（自然神域・磐座層）を基底とし、9世紀初頭の古代史料（『日本後紀』・『延喜式』：史料A）、平安末期の平清盛による海上寝殿造社殿と空海・修験系の三鬼大権現信仰（神仏習合層）、明治の神仏分離による再編までが立体的に重なる。",
+      "大野瀬戸の潮汐を活かす海上祭祀空間（背後の弥山山頂の原初祭祀遺構は奥宮・山頂区画で独立評価）に、9世紀初頭の古代史料（『日本後紀』・『延喜式』：史料A）、平安末期の平清盛による海上寝殿造社殿と空海・修験系の三鬼大権現信仰（神仏習合層）、明治の神仏分離による再編までが立体的に重なる。",
     currentDeities:
       "宗像三女神 — 市杵島姫命・田心姫命・湍津姫命（御山神社も同三女神、大聖院・弥山三鬼堂は三鬼大権現）",
     claimedOrigin: {
@@ -54,12 +54,6 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     },
     reorganizationHistory: [
       {
-        era: "先史〜古代（基底層）",
-        description:
-          "弥山（標高535m）の山体・山頂巨岩群（くぐり岩・舟岩・盤石）を神体とする島嶼・山岳自然崇拝。",
-        certaintyTier: "A",
-      },
-      {
         era: "9〜10世紀（律令期）",
         description:
           "安芸国佐伯郡の「伊都岐嶋神」として名神大社に列格し、安芸国一宮へと発展。",
@@ -80,8 +74,8 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     ],
     archaeologyAndNaturalTarget: {
       statement:
-        "花崗岩の奇岩・巨石が露出する弥山山頂部の巨岩群（磐座）、弥山原始林、および大野瀬戸に面した御笠浜の干満差を持つ海浜・入江。",
-      features: ["弥山山頂巨岩群（磐座・くぐり岩）", "弥山原始林（神体山）", "御笠浜（潮汐海浜祭祀空間）"],
+        "大野瀬戸に面した御笠浜の干満差を活かす海上祭祀空間と海浜・入江の寝殿造社殿群、背後に弥山原始林を仰ぐ立地（山頂部の原初祭祀遺構は弥山山頂・御山神社区画で独立評価）。",
+      features: ["御笠浜（潮汐海上祭祀空間・寝殿造社殿群）", "背後の弥山原始林への遥拝景観"],
       certaintyTier: "A",
     },
     clanAndRouteContext: {
@@ -108,7 +102,7 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     ],
     title: "宇佐神宮・御許山 祭祀景観の層構造",
     summary:
-      "宇佐平野の背後に聳える御許山（大元山）山頂の三巨石（磐座）と比売大神の在地基層祭祀に、応神天皇（八幡神）・神功皇后の国家神話と初期の神仏習合（弥勒寺・神宮寺）が重層した八幡総本宮。",
+      "小椋山（亀山）の独立丘陵と菱形池の御霊水を擁する八幡総本宮。奈良時代の『続日本紀』一次史料（737/749年）を起点に、応神天皇（八幡神）・比売大神・神功皇后の三殿体制と初期神仏習合（弥勒寺・神宮寺）、明治神仏分離までが重層する（奥宮・御許山山頂の原初祭祀は別区画で独立評価）。",
     currentDeities:
       "一之御殿：八幡大神（応神天皇）、二之御殿：比売大神（多岐津姫命・市杵島姫命・多紀理姫命）、三之御殿：神功皇后",
     claimedOrigin: {
@@ -136,16 +130,10 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     },
     oldestCurrentSiteRecord: {
       statement:
-        "8世紀前半（神亀2年／725年〜天平年間）には現在の小椋山（亀山）に宇佐宮および神宮寺（弥勒寺）の複合空間が形成されており、奥宮にあたる御許山山頂の三巨石は社殿を持たない禁足磐座として現在も維持されている。",
+        "8世紀前半（神亀2年／725年〜天平年間）には現在の小椋山（亀山）に宇佐宮および神宮寺（弥勒寺）の複合空間が形成されていた（奥宮・御許山の山岳祭祀空間は別区画で独立評価）。",
       certaintyTier: "A",
     },
     reorganizationHistory: [
-      {
-        era: "古墳〜飛鳥時代（基層）",
-        description:
-          "御許山山頂の三巨石（磐座）における自然崇拝・比売大神（在地女神）祭祀と、宇佐国造・辛嶋氏・大神氏ら複数氏族の関与。",
-        certaintyTier: "A",
-      },
       {
         era: "8世紀（奈良時代・国家神化と初期神仏習合）",
         description:
@@ -167,8 +155,8 @@ export const KYUSHU_WIDE_WESTERN_JAPAN_STRATIGRAPHY_PROFILES: readonly SacredSit
     ],
     archaeologyAndNaturalTarget: {
       statement:
-        "御許山（標高647m）山頂の禁足地に立つ3基の巨石（磐座）、小椋山の独立丘陵と菱形池（湧水・鍛冶伝承池）、および駅館川流域の宇佐古墳群（赤塚古墳・免ヶ平古墳等）。",
-      features: ["御許山山頂・三巨石（禁足磐座）", "菱形池（御霊水）", "駅館川・川部高森古墳群"],
+        "小椋山（亀山）の独立丘陵と境内の菱形池（御霊水・湧水池）を中心とした八幡総本宮の鎮座空間（南東約8kmの奥宮・御許山山頂および駅館川流域の古墳群は別区画で独立評価）。",
+      features: ["小椋山（亀山）の社叢・本宮三殿空間", "菱形池（御霊水）"],
       certaintyTier: "A",
     },
     clanAndRouteContext: {

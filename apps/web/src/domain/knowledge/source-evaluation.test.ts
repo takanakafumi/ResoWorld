@@ -165,7 +165,8 @@ describe("source evaluation & stratigraphy profile domain", () => {
 
     const kora = resolveSpotStratigraphyProfile({ name: "高良大社" });
     expect(kora?.id).toBe("stratigraphy-kora-taisha");
-    expect(kora?.archaeologyAndNaturalTarget.features.some((f) => f.includes("神籠石"))).toBe(true);
+    expect(kora?.archaeologyAndNaturalTarget.features.some((f) => f.includes("馬蹄石"))).toBe(true);
+    expect(kora?.archaeologyAndNaturalTarget.features.some((f) => f.includes("神籠石"))).toBe(false);
 
     const izumo = resolveSpotStratigraphyProfile({ name: "出雲大社" });
     expect(izumo?.id).toBe("stratigraphy-izumo-taisha");

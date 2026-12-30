@@ -16,6 +16,18 @@ import compareStyles from "./stratum-dual-matrix-compare.module.css";
 const DEVOTION_AXIS_LABELS = ["0相", "1相", "2相", "3相", "4相", "5相"] as const;
 const COLLAPSED_LIST_LIMIT = 12;
 
+const STRATUM_SHORT_CODE: Readonly<Record<string, string>> = {
+  animism: "L1",
+  "ancient-state": "L2",
+  ritsuryo: "L3",
+  syncretism: "L4",
+  "modern-reconstruction": "L5",
+};
+
+function formatEraLabels(codes: readonly string[]): string {
+  return codes.map((code) => STRATUM_SHORT_CODE[code] ?? code).join("・");
+}
+
 export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
   projection,
   activeFilter: controlledFilter,
@@ -121,11 +133,14 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
             ⛩️ 小宮·{entry.sanctuaryResonance.complex.primarySpotName}
           </span>
         ) : entry.sanctuaryResonance?.isPrimaryHub &&
-          entry.sanctuaryResonance.complex.innerCoreCount +
-            entry.sanctuaryResonance.complex.functionalShrineCount >=
-            1 ? (
-          <span className={localStyles.sanctuaryHubBadge}>
-            聖域{entry.sanctuaryResonance.complex.totalMemberCount}区画
+          entry.sanctuaryResonance.complex.totalMemberCount >= 2 ? (
+          <span
+            className={localStyles.sanctuaryHubBadge}
+            title={`単体時${entry.eraCount} / 聖域圏全体時${entry.sanctuaryResonance.complex.landscapeEraCount}・祈${entry.sanctuaryResonance.complex.unionDevotionCount}`}
+          >
+            {entry.sanctuaryResonance.complex.landscapeEraCount > entry.eraCount
+              ? `⛩️ 聖域${entry.sanctuaryResonance.complex.totalMemberCount}区画·圏時${entry.sanctuaryResonance.complex.landscapeEraCount}`
+              : `⛩️ 聖域${entry.sanctuaryResonance.complex.totalMemberCount}区画`}
           </span>
         ) : null}
         <small>{entry.spot.region}</small>
@@ -322,6 +337,9 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
                     {complex.hasShinbutsuPair ? (
                       <span className={compareStyles.shinbutsuBadge}>神仏分離・習合</span>
                     ) : null}
+                    <span className={compareStyles.complexDepthBadge}>
+                      聖域全体 時{complex.landscapeEraCount}·祈{complex.unionDevotionCount}
+                    </span>
                     <small>{complex.members.length}区画</small>
                   </span>
                 </button>
@@ -381,6 +399,14 @@ export const StratumDualMatrixPanel = memo(function StratumDualMatrixPanel({
                 {selectedComplex.hasShinbutsuPair ? "⚖️" : "🏛️"} {selectedComplex.name}（
                 {selectedComplex.members.length}区画）
               </strong>
+              <small>
+                聖域圏全体: 時代{selectedComplex.landscapeEraCount}層
+                {selectedComplex.landscapeEraCodes.length > 0
+                  ? `（${formatEraLabels(selectedComplex.landscapeEraCodes)}）`
+                  : ""}
+                {" "}× 祈り{selectedComplex.unionDevotionCount}相 · 主座単体: 時
+                {selectedComplex.primaryEraCount}·祈{selectedComplex.primaryDevotionCount}
+              </small>
               <small>{selectedComplex.summary}</small>
             </div>
             <div className={localStyles.resultActions}>

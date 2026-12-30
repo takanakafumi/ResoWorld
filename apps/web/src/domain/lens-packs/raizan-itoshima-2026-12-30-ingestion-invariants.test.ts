@@ -140,6 +140,7 @@ describe("Itoshima / Raizan (2026-12-30) ingestion, complex-raizan, and epistemi
       "nature_vessel",
       "folk_ritual",
       "lord_sect",
+      "state_public",
       "narrative_memory",
     ]);
 
@@ -148,6 +149,7 @@ describe("Itoshima / Raizan (2026-12-30) ingestion, complex-raizan, and epistemi
       "nature_vessel",
       "folk_ritual",
       "lord_sect",
+      "state_public",
       "narrative_memory",
     ]);
 
@@ -180,6 +182,15 @@ describe("Itoshima / Raizan (2026-12-30) ingestion, complex-raizan, and epistemi
     expect(raizanComplex).toBeDefined();
     expect(raizanComplex!.hasShinbutsuPair).toBe(true);
     expect(raizanComplex!.members).toHaveLength(4);
+    expect(raizanComplex!.primaryEraCount).toBe(2);
+    expect(raizanComplex!.primaryDevotionCount).toBe(5);
+    expect(raizanComplex!.landscapeEraCount).toBe(3);
+    expect(raizanComplex!.landscapeEraCodes).toEqual([
+      "ancient-state",
+      "syncretism",
+      "modern-reconstruction",
+    ]);
+    expect(raizanComplex!.unionDevotionCount).toBe(5);
 
     expect(projection.sanctuaryResonanceBySpotId.get("spot-ikazuchi-jinja-chugu")?.isPrimaryHub).toBe(true);
     expect(projection.sanctuaryResonanceBySpotId.get("spot-ikazuchi-jinja-jogu")?.isInnerCore).toBe(true);

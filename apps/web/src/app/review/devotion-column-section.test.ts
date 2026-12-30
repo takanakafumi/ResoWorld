@@ -86,6 +86,30 @@ describe("DevotionColumnSection (祈り層 P1–P5 UI Section)", () => {
       }),
     );
     expect(itsukushimaHtml).toContain("複合聖域エコシステム");
+    expect(itsukushimaHtml).toContain("聖域圏全体 時4·祈5相");
+
+    const takasu = spotById.get("spot-entity-c7a88993fa1035fe5cf1")!;
+    const takasuHtml = renderToStaticMarkup(
+      createElement(DevotionColumnSection, {
+        spot: takasu,
+        membership: devotionMemberships.get("spot-entity-c7a88993fa1035fe5cf1")!,
+        sanctuaryResonance: resonanceIndex.bySpotId.get("spot-entity-c7a88993fa1035fe5cf1"),
+      }),
+    );
+    expect(takasuHtml).toContain("複合聖域エコシステム");
+    expect(takasuHtml).toContain("聖域圏全体 時4·祈5相");
+    expect(takasuHtml).toContain("関連史跡 1");
+
+    const raizan = spotById.get("spot-ikazuchi-jinja-chugu")!;
+    const raizanHtml = renderToStaticMarkup(
+      createElement(DevotionColumnSection, {
+        spot: raizan,
+        membership: devotionMemberships.get("spot-ikazuchi-jinja-chugu")!,
+        sanctuaryResonance: resonanceIndex.bySpotId.get("spot-ikazuchi-jinja-chugu"),
+      }),
+    );
+    expect(raizanHtml).toContain("複合聖域エコシステム");
+    expect(raizanHtml).toContain("聖域圏全体 時3·祈5相");
   });
 
   it("distinguishes anchored 0-phase shrines (奉斎確認・祭祀相未調査), unanchored shrines (祭祀相・未調査), and non-devotional burials (非祭祀遺構・痕跡なし)", () => {

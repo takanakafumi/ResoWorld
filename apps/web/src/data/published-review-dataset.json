@@ -6869,11 +6869,6 @@
           "entityId": "entity-edfe2b1d797a2a43f273",
           "name": "高祖山",
           "role": "observed_place"
-        },
-        {
-          "entityId": "entity-c7a88993fa1035fe5cf1",
-          "name": "高祖神社",
-          "role": "observed_place"
         }
       ],
       "evidence": [
@@ -6924,11 +6919,6 @@
         {
           "entityId": "entity-edfe2b1d797a2a43f273",
           "name": "高祖山",
-          "role": "observed_place"
-        },
-        {
-          "entityId": "entity-c7a88993fa1035fe5cf1",
-          "name": "高祖神社",
           "role": "observed_place"
         }
       ],
@@ -6999,11 +6989,6 @@
           "entityId": "entity-edfe2b1d797a2a43f273",
           "name": "高祖山",
           "role": "observed_place"
-        },
-        {
-          "entityId": "entity-c7a88993fa1035fe5cf1",
-          "name": "高祖神社",
-          "role": "observed_place"
         }
       ],
       "evidence": [
@@ -7054,11 +7039,6 @@
         {
           "entityId": "entity-edfe2b1d797a2a43f273",
           "name": "高祖山",
-          "role": "observed_place"
-        },
-        {
-          "entityId": "entity-c7a88993fa1035fe5cf1",
-          "name": "高祖神社",
           "role": "observed_place"
         }
       ],
@@ -7115,11 +7095,6 @@
           "entityId": "entity-edfe2b1d797a2a43f273",
           "name": "高祖山",
           "role": "observed_place"
-        },
-        {
-          "entityId": "entity-c7a88993fa1035fe5cf1",
-          "name": "高祖神社",
-          "role": "observed_place"
         }
       ],
       "evidence": [
@@ -7170,11 +7145,6 @@
         {
           "entityId": "entity-edfe2b1d797a2a43f273",
           "name": "高祖山",
-          "role": "observed_place"
-        },
-        {
-          "entityId": "entity-c7a88993fa1035fe5cf1",
-          "name": "高祖神社",
           "role": "observed_place"
         }
       ],
@@ -55963,12 +55933,8 @@
         "modality": "synthesis"
       },
       "certaintyTier": "A",
-      "temporalScope": "historical_target",
-      "historicalTime": {
-        "kind": "named",
-        "label": "古墳時代前期〜現代（通史6層モデル）",
-        "precision": "broad-range"
-      },
+      "temporalScope": "atemporal",
+      "historicalTime": null,
       "places": [
         {
           "entityId": "kora-taisha",
@@ -60267,14 +60233,8 @@
         "modality": "asserted"
       },
       "certaintyTier": "A",
-      "temporalScope": "historical_target",
-      "historicalTime": {
-        "kind": "calendar",
-        "label": "663〜665年（白村江の戦い後・水城/大野城築造期）",
-        "startYear": 663,
-        "endYear": 665,
-        "approximate": false
-      },
+      "temporalScope": "field_observation",
+      "historicalTime": null,
       "places": [
         {
           "entityId": "spot-kamado-jinja-jogu",
@@ -70069,13 +70029,7 @@
           "claim-2d7369bd4ee012dd1a49",
           "claim-a8c4d6b7e20393897502",
           "claim-a42f228a11d789fd5eae",
-          "claim-6006f254550ec1856533",
-          "claim-2b816537f4dbccc11d45",
-          "claim-54321be02ab6e7eefa04",
-          "claim-3bd6945c1fca8b663dba",
-          "claim-c0fc3502f1e88c99b93b",
-          "claim-f237cd013d38a079f115",
-          "claim-a498a8aeda7b08b0725a"
+          "claim-6006f254550ec1856533"
         ],
         "mapRole": "visited-place",
         "positionStatus": "confirmed",

@@ -2,7 +2,7 @@ import {
   SANCTUARY_COMPLEXES,
   type SanctuaryMemberSpec,
 } from "../../ontology/sanctuary-complex";
-import type { SpotStratumMembership } from "../stratum/model";
+import type { SpotStratumMembership, StratumCode } from "../stratum/model";
 import type { ReviewAtlasSpot } from "../types";
 import {
   buildSanctuaryComplexResonanceIndex,
@@ -69,6 +69,11 @@ export type DualMatrixComplexComparison = {
   spotIds: readonly string[];
   maxEraCount: number;
   maxDevotionCount: number;
+  primaryEraCount: number;
+  primaryDevotionCount: number;
+  landscapeEraCount: number;
+  landscapeEraCodes: readonly StratumCode[];
+  unionDevotionCount: number;
 };
 
 export type DualMatrixCell = {
@@ -461,6 +466,7 @@ export function buildDualStratumMatrixProjection(
         m.spot.siteCategory === "temple" ||
         SHINBUTSU_PAIR_MARKER.test(`${m.spec.roleLabel} ${m.spec.shortName} ${m.spot.kind}`),
     );
+    const resonance = resonanceIndex.byComplexId.get(complex.id);
     const comparison: DualMatrixComplexComparison = {
       id: complex.id,
       name: complex.name,
@@ -472,14 +478,21 @@ export function buildDualStratumMatrixProjection(
       spotIds: members.map((m) => m.spot.id),
       maxEraCount: Math.max(...members.map((m) => m.eraCount)),
       maxDevotionCount: Math.max(...members.map((m) => m.devotionCount)),
+      primaryEraCount: resonance?.primaryEraCount ?? 0,
+      primaryDevotionCount: resonance?.primaryDevotionCount ?? 0,
+      landscapeEraCount: resonance?.landscapeEraCount ?? Math.max(...members.map((m) => m.eraCount)),
+      landscapeEraCodes: resonance?.landscapeEraCodes ?? [],
+      unionDevotionCount: resonance?.unionDevotionCount ?? Math.max(...members.map((m) => m.devotionCount)),
     };
     complexes.push(comparison);
     complexById.set(comparison.id, comparison);
   }
-  // 神仏分離・習合ペアを先頭に並べて対比しやすくする
+  // 神仏分離・習合ペアを先頭に、聖域圏全体の層数・祈り相数・区画数順に並べる
   complexes.sort(
     (a, b) =>
       (b.hasShinbutsuPair ? 1 : 0) - (a.hasShinbutsuPair ? 1 : 0) ||
+      b.landscapeEraCount - a.landscapeEraCount ||
+      b.unionDevotionCount - a.unionDevotionCount ||
       b.members.length - a.members.length ||
       a.name.localeCompare(b.name, "ja"),
   );

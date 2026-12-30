@@ -96,10 +96,10 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
     ];
 
     it("matches Layer 1 (Animism & Prehistoric Nature Worship)", () => {
-      // 沖ノ島（孤島巨石祭祀）、平塚川添（弥生拠点遺跡）、厳島（島嶼神域）
+      // 沖ノ島（孤島巨石祭祀）、平塚川添（弥生拠点遺跡）は L1。厳島神社本社（型B）は弥山山頂へ L1 を分離し本社単体では非一致
       expect(spotMatchesStratum(spots[0], animismLayer)).toBe(true); // 沖ノ島
       expect(spotMatchesStratum(spots[2], animismLayer)).toBe(true); // 平塚川添遺跡
-      expect(spotMatchesStratum(spots[3], animismLayer)).toBe(true); // 厳島
+      expect(spotMatchesStratum(spots[3], animismLayer)).toBe(false); // 厳島神社本社（型B分離）
       expect(spotMatchesStratum(spots[5], animismLayer)).toBe(false); // 白神社は近世城下
     });
 
@@ -133,8 +133,8 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(spotMatchesStratum(spots[0], animismLayer)).toBe(true);
       expect(spotMatchesStratum(spots[0], ancientStateLayer)).toBe(true);
 
-      // 厳島は第1層（島嶼神域）と第3層（安芸国一宮・延喜式）の複層性を持つ
-      expect(spotMatchesStratum(spots[3], animismLayer)).toBe(true);
+      // 厳島神社本社の最小モック（claimIds空・ID非一致）では L1 磐座は非一致、L3（延喜式・knownSpotTokens）のみ一致（プロファイル裏付けの L3–L5 複層は Guard 4 で検証）
+      expect(spotMatchesStratum(spots[3], animismLayer)).toBe(false);
       expect(spotMatchesStratum(spots[3], ritsuryoLayer)).toBe(true);
     });
 
@@ -239,57 +239,67 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(matched).toBe(false);
     });
 
-    it("recognizes Koso Shrine as a multi-layered site (sacred mountain + ancient fortress + ritsuryo + medieval castle defense)", async () => {
+    it("separates Koso Shrine (L3-L5) from Mt. Takasu (L2 Ito Castle / L4 medieval fortress) under Type C governance", async () => {
       const dataset = (await import("../../data/published-review-dataset.json")).default;
       const claimsById = buildClaimsByIdMap(dataset.claims as never);
       const koso = dataset.atlas.spots.find((s) => s.name === "高祖神社");
+      const takasuyama = dataset.atlas.spots.find((s) => s.id === "spot-import-ff7ade7e");
       expect(koso).toBeDefined();
+      expect(takasuyama).toBeDefined();
 
-      const memberships = getSpotStratumMemberships([koso as ReviewAtlasSpot], CHRONOLOGICAL_STRATA, { claimsById });
-      const kosoMembership = memberships.get(koso!.id);
-
-      expect(kosoMembership).toBeDefined();
-      expect(kosoMembership?.isMultiLayered).toBe(true);
-      expect(kosoMembership?.strataCount).toBeGreaterThanOrEqual(4);
-      const codes = kosoMembership?.strata.map((s) => s.code) ?? [];
-      // Animism (自然の聖地・神体山), Ancient State (怡土城跡・古代山城), Ritsuryo (式内社), Syncretism (防衛拠点・高祖城)
-      expect(codes).toEqual(
-        expect.arrayContaining(["animism", "ancient-state", "ritsuryo", "syncretism"]),
-      );
-
-      // Verify detailed stratigraphic column report with grounded evidence
       const report = getSpotStratumDetailReport(koso as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
-      expect(report.matchedCount).toBeGreaterThanOrEqual(4);
-      expect(report.details).toHaveLength(CHRONOLOGICAL_STRATA.length);
+      expect(report.matchedLayers.map((l) => l.code)).toEqual([
+        "ritsuryo",
+        "syncretism",
+        "modern-reconstruction",
+      ]);
+      expect(report.details.find((d) => d.layer.code === "animism")?.matched).toBe(false);
+      expect(report.details.find((d) => d.layer.code === "ancient-state")?.matched).toBe(false);
+      expect(report.details.find((d) => d.layer.code === "ritsuryo")?.basis?.evidenceQuote).toContain("日本三代実録");
+      expect(report.details.find((d) => d.layer.code === "syncretism")?.basis?.evidenceQuote).toContain("原田");
 
-      // L4 is syncretism / medieval warrior fortress (高祖山防衛拠点・高祖城)
-      const l4 = report.details.find((d) => d.layer.order === 4);
-      expect(l4?.matched).toBe(true);
-      expect(l4?.basis?.kind).toBe("claim_observation");
-      expect(l4?.basis?.evidenceQuote).toContain("防衛拠点");
-
-      // L2 is ancient state (order 2, 怡土城)
-      const l2 = report.details.find((d) => d.layer.order === 2);
-      expect(l2?.matched).toBe(true);
-      expect(l2?.basis?.kind).toBe("claim_observation");
-      expect(l2?.basis?.evidenceQuote).toContain("怡土城");
+      const mountainReport = getSpotStratumDetailReport(takasuyama as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, {
+        claimsById,
+      });
+      expect(mountainReport.matchedLayers.map((l) => l.code)).toEqual(["ancient-state", "syncretism"]);
+      expect(mountainReport.details.find((d) => d.layer.code === "ancient-state")?.basis?.evidenceQuote).toContain(
+        "怡土城",
+      );
+      expect(mountainReport.details.find((d) => d.layer.code === "syncretism")?.basis?.evidenceQuote).toContain(
+        "防衛拠点",
+      );
     });
 
-    it("verifies full chronological stratigraphy on Munakata Taisha and Usa Jingu via profile and claim grounding", async () => {
+    it("verifies Type A full stratigraphy on Munakata Taisha & Kamado Jogu (archaeological L2) and Type B L2-L5 on Usa Jingu", async () => {
       const dataset = (await import("../../data/published-review-dataset.json")).default;
       const claimsById = buildClaimsByIdMap(dataset.claims as never);
 
-      // Munakata Taisha (宗像大社)
+      // Munakata Taisha (宗像大社 辺津宮 — 同一境内に高宮祭場を持つ型A)
       const munakata = dataset.atlas.spots.find((s) => s.name === "宗像大社 辺津宮");
       expect(munakata).toBeDefined();
       const munakataReport = getSpotStratumDetailReport(munakata as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
       expect(munakataReport.details.every((d) => d.matched)).toBe(true);
 
-      // Usa Jingu (宇佐神宮)
+      // Kamado Jogu (宝満宮 竈門神社上宮 — 眺望先の大野城ではなく上宮自身の8世紀祭祀遺物で L2 成立)
+      const kamadoJogu = dataset.atlas.spots.find((s) => s.id === "spot-kamado-jinja-jogu");
+      expect(kamadoJogu).toBeDefined();
+      const kamadoReport = getSpotStratumDetailReport(kamadoJogu as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
+      expect(kamadoReport.details.every((d) => d.matched)).toBe(true);
+      const kamadoL2 = kamadoReport.details.find((d) => d.layer.code === "ancient-state");
+      expect(kamadoL2?.basis?.kind).toBe("historical_source");
+      expect(kamadoL2?.basis?.evidenceQuote).toMatch(/墨書土器|皇朝十二銭|奈良三彩/);
+
+      // Usa Jingu (宇佐神宮 — 本宮単体は L2 続日本紀〜L5 の4層、L1 磐座は御許山奥宮側へ分離する型B)
       const usa = dataset.atlas.spots.find((s) => s.name === "宇佐神宮");
       expect(usa).toBeDefined();
       const usaReport = getSpotStratumDetailReport(usa as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
-      expect(usaReport.details.every((d) => d.matched)).toBe(true);
+      expect(usaReport.matchedLayers.map((l) => l.code)).toEqual([
+        "ancient-state",
+        "ritsuryo",
+        "syncretism",
+        "modern-reconstruction",
+      ]);
+      expect(usaReport.details.find((d) => d.layer.code === "animism")?.matched).toBe(false);
     });
 
 
@@ -509,9 +519,15 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(isPrimarySiteForStratigraphy(usa!, usaProfile!)).toBe(true);
       expect(isPrimarySiteForStratigraphy(omoto!, omotoProfile!)).toBe(true);
 
-      // 宇佐神宮は全層充足
+      // 宇佐神宮（型B）は本宮単体で L2(続日本紀)〜L5 の4層、L1(三巨石磐座)は奥宮御許山側へ分離
       const usaReport = getSpotStratumDetailReport(usa as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
-      expect(usaReport.details.every((d) => d.matched)).toBe(true);
+      expect(usaReport.matchedLayers.map((l) => l.code)).toEqual([
+        "ancient-state",
+        "ritsuryo",
+        "syncretism",
+        "modern-reconstruction",
+      ]);
+      expect(usaReport.details.find((d) => d.layer.code === "animism")?.matched).toBe(false);
 
       // 御許山・大元神社は独立奥宮プロファイルにより L1(磐座)・L4(大元六坊/神仏習合)・L5(明治維新)を保持し、本宮のL2/L3は継承しないこと
       const omotoCodes = getSpotStratumDetailReport(
@@ -546,11 +562,14 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
       expect(daishoinProfile?.id).toBe("stratigraphy-miyajima-daishoin");
       expect(isPrimarySiteForStratigraphy(daishoin!, daishoinProfile!)).toBe(true);
 
-      // 厳島神社: L1(磐座)・L3(811年日本後紀/延喜式)・L4(平清盛/神仏習合)・L5(近代再編)の4層＋L2重みC（推古朝社伝/宗像三女神）
+      // 厳島神社（型B）: 本社単体は L3(811年日本後紀/延喜式)・L4(平清盛/神仏習合)・L5(近代再編)の3層＋L2重みC（推古朝社伝/宗像三女神）、L1磐座は弥山山頂・御山神社へ分離
       const itsukushimaReport = getSpotStratumDetailReport(itsukushima as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
-      expect(itsukushimaReport.matchedLayers.map((l) => l.code)).toEqual(
-        expect.arrayContaining(["animism", "ritsuryo", "syncretism", "modern-reconstruction"]),
-      );
+      expect(itsukushimaReport.matchedLayers.map((l) => l.code)).toEqual([
+        "ritsuryo",
+        "syncretism",
+        "modern-reconstruction",
+      ]);
+      expect(itsukushimaReport.details.find((d) => d.layer.code === "animism")?.matched).toBe(false);
       expect(itsukushimaReport.details.find((d) => d.layer.code === "ancient-state")?.groundingTier).toBe(
         "C_LATER_LEGEND_TRADITION",
       );
@@ -685,9 +704,15 @@ describe("Chronological Stratum System (祭祀景観の時代地層)", () => {
         return getSpotStratumDetailReport(spot as ReviewAtlasSpot, CHRONOLOGICAL_STRATA, { claimsById });
       };
 
-      // 1. 高良大社（主座）は5層フル累重を維持する
+      // 1. 高良大社（主座・型C）は本宮単体で L3(840年続日本後紀/名神大社)〜L5 の3層、7世紀神籠石・祇園山古墳は複合聖域圏の別区画で独立評価
       const koraTaisha = getReport("spot-kora-taisha");
-      expect(koraTaisha.details.every((d) => d.matched)).toBe(true);
+      expect(koraTaisha.matchedLayers.map((l) => l.code)).toEqual([
+        "ritsuryo",
+        "syncretism",
+        "modern-reconstruction",
+      ]);
+      expect(koraTaisha.details.find((d) => d.layer.code === "animism")?.matched).toBe(false);
+      expect(koraTaisha.details.find((d) => d.layer.code === "ancient-state")?.matched).toBe(false);
 
       // 2. 祇園山古墳・礫山古墳・高良山神籠石は純粋な古代（L2）単層であり、
       //    「祇園」「古代山城」「巨石」「遺跡・古墳」によるL1/L4/L5誤爆がゼロであること
