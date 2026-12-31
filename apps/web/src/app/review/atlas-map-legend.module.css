@@ -79,11 +79,12 @@
 }
 
 .mapLegend i[data-kind="sanctuary-complex"] {
-  background: rgba(245, 158, 11, 0.16);
-  border: 1.5px dashed rgba(251, 191, 36, 0.92);
+  background: radial-gradient(circle, rgba(240, 196, 104, 0.45) 0%, rgba(240, 196, 104, 0.1) 75%);
+  border: 1px solid rgba(240, 196, 104, 0.8);
   border-radius: 50%;
-  height: 11px;
-  width: 11px;
+  box-shadow: 0 0 0 2px rgba(240, 196, 104, 0.22), 0 0 6px rgba(240, 196, 104, 0.35);
+  height: 10px;
+  width: 10px;
 }
 
 .mapLegend i[data-kind="next"] {

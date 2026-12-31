@@ -17,6 +17,7 @@ import { hasViewshedForSpot } from "@/domain/paleo-viewshed";
 import type {
   SanctuaryComplexResonanceIndex,
   SpotSanctuaryResonance,
+  StratumAxis,
 } from "@/domain/review/devotion-types";
 import type { ReviewAtlasSpot } from "@/domain/review/types";
 
@@ -36,6 +37,8 @@ export function useAtlasMapNatureAndSanctuary({
   selectedSpotId,
   hoveredSpotIds,
   explorationMode,
+  stratumAxis = "era",
+  stratumCountBySpotId,
   recognitionLens,
   onHoverSpotRef,
 }: {
@@ -50,6 +53,8 @@ export function useAtlasMapNatureAndSanctuary({
   selectedSpotId: string;
   hoveredSpotIds?: readonly string[];
   explorationMode: "lens" | "stratum";
+  stratumAxis?: StratumAxis;
+  stratumCountBySpotId?: ReadonlyMap<string, number>;
   recognitionLens: string;
   onHoverSpotRef: React.MutableRefObject<((spotId: string | null) => void) | undefined>;
 }) {
@@ -128,6 +133,34 @@ export function useAtlasMapNatureAndSanctuary({
   );
   handleMapPointerHoverSpotRef.current = handleMapPointerHoverSpot;
 
+  const allowAmbientAtmosphere =
+    explorationMode === "stratum" &&
+    (natureFilter === "all" ||
+      natureFilter === "weighted_core" ||
+      natureFilter === "ancient_confirmed");
+
+  const ambientActiveSpotIds = useMemo<ReadonlySet<string> | undefined>(() => {
+    if (!allowAmbientAtmosphere) return undefined;
+    const active = new Set<string>();
+    for (const spot of spots) {
+      if (stratumCountBySpotId && (stratumCountBySpotId.get(spot.id) ?? 0) < 1) {
+        continue;
+      }
+      if (natureFilter !== "all") {
+        const nature = resolveSpotEpistemicNature(spot);
+        const weightInfo = spotWeightBySpotId?.get(spot.id);
+        const matches = spotMatchesNatureFilter(nature, natureFilter, {
+          hasViewshed: hasViewshedForSpot(spot.id),
+          weightTier: weightInfo?.tier,
+          isInSanctuaryComplex: Boolean(weightInfo?.complexId),
+        });
+        if (!matches) continue;
+      }
+      active.add(spot.id);
+    }
+    return active;
+  }, [allowAmbientAtmosphere, spots, stratumCountBySpotId, natureFilter, spotWeightBySpotId]);
+
   const sanctuaryComplexCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const sanctuaryOverlayState = useMemo(
     () =>
@@ -138,6 +171,8 @@ export function useAtlasMapNatureAndSanctuary({
         selectedSpotId,
         hoveredSpotIds,
         pointerHoveredComplexId,
+        allowAmbientAtmosphere,
+        activeSpotIds: ambientActiveSpotIds,
         allowFocusEnclosures:
           explorationMode === "stratum" ||
           recognitionLens === "overview" ||
@@ -150,6 +185,8 @@ export function useAtlasMapNatureAndSanctuary({
       selectedSpotId,
       hoveredSpotIds,
       pointerHoveredComplexId,
+      allowAmbientAtmosphere,
+      ambientActiveSpotIds,
       explorationMode,
       recognitionLens,
     ],
@@ -160,6 +197,7 @@ export function useAtlasMapNatureAndSanctuary({
     mapRevision,
     canvasRef: sanctuaryComplexCanvasRef,
     overlayState: sanctuaryOverlayState,
+    paletteAxis: explorationMode === "stratum" ? stratumAxis : "era",
   });
 
   return {

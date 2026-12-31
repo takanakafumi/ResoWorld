@@ -4,7 +4,9 @@ import { type RefObject, useEffect, useRef } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import type { ScreenPoint } from "@/domain/map/convex-hull";
 import {
+  offsetSanctuaryEnclosure,
   projectSanctuaryComplexEnclosure,
+  resolveSanctuaryVisualDepth,
   type SanctuaryEnclosureGeometry,
   type VisibleSanctuaryComplexState,
 } from "@/domain/map/sanctuary-map-overlay";
@@ -14,6 +16,34 @@ type PillRect = {
   top: number;
   right: number;
   bottom: number;
+};
+
+type AtmospherePalette = {
+  mistRgb: string;
+  deepRgb: string;
+  highlightRgb: string;
+  pillBg: string;
+  pillBorder: string;
+  pillText: string;
+};
+
+const PALETTES: Record<"era" | "devotion", AtmospherePalette> = {
+  era: {
+    mistRgb: "240, 196, 104",
+    deepRgb: "217, 152, 56",
+    highlightRgb: "254, 240, 168",
+    pillBg: "rgba(24, 17, 7, 0.93)",
+    pillBorder: "rgba(240, 196, 104, 0.85)",
+    pillText: "#fef3c7",
+  },
+  devotion: {
+    mistRgb: "192, 132, 252",
+    deepRgb: "147, 82, 226",
+    highlightRgb: "233, 213, 255",
+    pillBg: "rgba(22, 12, 34, 0.93)",
+    pillBorder: "rgba(192, 132, 252, 0.85)",
+    pillText: "#f3e8ff",
+  },
 };
 
 function rectsOverlap(a: PillRect, b: PillRect, pad = 4): boolean {
@@ -96,7 +126,7 @@ function isGeometryInViewport(
   geometry: SanctuaryEnclosureGeometry,
   width: number,
   height: number,
-  margin = 48,
+  margin = 64,
 ): boolean {
   switch (geometry.kind) {
     case "circle":
@@ -129,6 +159,34 @@ function isGeometryInViewport(
   }
 }
 
+function computeGeometryCenter(geometry: SanctuaryEnclosureGeometry): ScreenPoint {
+  switch (geometry.kind) {
+    case "circle":
+      return { x: geometry.cx, y: geometry.cy };
+    case "capsule":
+      return { x: (geometry.ax + geometry.bx) / 2, y: (geometry.ay + geometry.by) / 2 };
+    case "rounded-hull":
+      return geometry.centroid;
+  }
+}
+
+function computeGlowRadius(geometry: SanctuaryEnclosureGeometry): number {
+  let raw = 48;
+  if (geometry.kind === "circle") {
+    raw = geometry.radiusPx * 1.45;
+  } else if (geometry.kind === "capsule") {
+    raw = Math.hypot(geometry.bx - geometry.ax, geometry.by - geometry.ay) * 0.65 + geometry.radiusPx;
+  } else {
+    let maxDist = 0;
+    for (const v of geometry.vertices) {
+      const dist = Math.hypot(v.x - geometry.centroid.x, v.y - geometry.centroid.y);
+      if (dist > maxDist) maxDist = dist;
+    }
+    raw = maxDist * 1.25;
+  }
+  return Math.max(28, Math.min(140, raw));
+}
+
 function drawLabelPill(
   ctx: CanvasRenderingContext2D,
   text: string,
@@ -136,6 +194,7 @@ function drawLabelPill(
   canvasWidth: number,
   canvasHeight: number,
   isFocused: boolean,
+  palette: AtmospherePalette,
   placedRects: PillRect[],
 ) {
   ctx.save();
@@ -160,26 +219,126 @@ function drawLabelPill(
   placedRects.push(rect);
 
   drawRoundedRectPath(ctx, x, y, pillW, pillH, pillH / 2);
-  ctx.fillStyle = isFocused ? "rgba(28, 19, 6, 0.94)" : "rgba(18, 14, 7, 0.88)";
+  ctx.fillStyle = palette.pillBg;
   ctx.fill();
-  ctx.strokeStyle = isFocused ? "rgba(253, 224, 71, 0.95)" : "rgba(251, 191, 36, 0.72)";
-  ctx.lineWidth = isFocused ? 1.5 : 1.1;
-  ctx.setLineDash([]);
+  ctx.strokeStyle = palette.pillBorder;
+  ctx.lineWidth = isFocused ? 1.5 : 1.05;
   ctx.stroke();
 
-  ctx.fillStyle = isFocused ? "#fef3c7" : "#fde68a";
+  ctx.fillStyle = palette.pillText;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(text, x + pillW / 2, y + pillH / 2 + 0.5, pillW - padX * 2 + 2);
   ctx.restore();
 }
 
+function renderSanctuaryAtmosphere(
+  ctx: CanvasRenderingContext2D,
+  descriptor: VisibleSanctuaryComplexState["descriptors"][number],
+  geometry: SanctuaryEnclosureGeometry,
+  variant: "ambient" | "inspect" | "focused",
+  palette: AtmospherePalette,
+  axis: "era" | "devotion",
+) {
+  const { contourCount, mistIntensity } = resolveSanctuaryVisualDepth(descriptor, axis);
+  const mult = variant === "focused" ? 1.55 : variant === "inspect" ? 1.25 : 1.0;
+
+  ctx.save();
+
+  // Layer 1: 3-pass feathered mist fill (soft atmospheric depth without expensive Canvas blur filters)
+  const outerMist = offsetSanctuaryEnclosure(geometry, 14);
+  traceEnclosurePath(ctx, outerMist);
+  ctx.fillStyle = `rgba(${palette.deepRgb}, ${(0.042 * mistIntensity * mult).toFixed(4)})`;
+  ctx.fill();
+
+  const midMist = offsetSanctuaryEnclosure(geometry, 6);
+  traceEnclosurePath(ctx, midMist);
+  ctx.fillStyle = `rgba(${palette.mistRgb}, ${(0.068 * mistIntensity * mult).toFixed(4)})`;
+  ctx.fill();
+
+  traceEnclosurePath(ctx, geometry);
+  ctx.fillStyle = `rgba(${palette.mistRgb}, ${(0.095 * mistIntensity * mult).toFixed(4)})`;
+  ctx.fill();
+
+  // Clipped radial heart glow centered on primary hub (or centroid)
+  const primaryPoint =
+    geometry.memberPoints.find((pt) => pt.isPrimary) ?? computeGeometryCenter(geometry);
+  const glowR = computeGlowRadius(geometry);
+  ctx.save();
+  traceEnclosurePath(ctx, offsetSanctuaryEnclosure(geometry, 8));
+  ctx.clip();
+  const gradient = ctx.createRadialGradient(
+    primaryPoint.x,
+    primaryPoint.y,
+    2,
+    primaryPoint.x,
+    primaryPoint.y,
+    glowR,
+  );
+  gradient.addColorStop(
+    0,
+    `rgba(${palette.highlightRgb}, ${(0.14 * mistIntensity * mult).toFixed(4)})`,
+  );
+  gradient.addColorStop(1, `rgba(${palette.mistRgb}, 0)`);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(primaryPoint.x - glowR, primaryPoint.y - glowR, glowR * 2, glowR * 2);
+  ctx.restore();
+
+  // Layer 2: Solid stratified contour echoes (1..3 rings scaled by sanctuary depth)
+  const ringSpecs =
+    variant === "focused"
+      ? [
+          { offset: 0, width: 1.9, rgb: palette.highlightRgb, alpha: 0.9 },
+          { offset: 5.5, width: 1.1, rgb: palette.mistRgb, alpha: 0.48 },
+          { offset: 11, width: 0.8, rgb: palette.mistRgb, alpha: 0.25 },
+        ]
+      : variant === "inspect"
+        ? [
+            { offset: 0, width: 1.35, rgb: palette.mistRgb, alpha: 0.62 * mistIntensity },
+            { offset: 5.5, width: 0.95, rgb: palette.mistRgb, alpha: 0.34 * mistIntensity },
+            { offset: 11, width: 0.75, rgb: palette.mistRgb, alpha: 0.18 * mistIntensity },
+          ]
+        : [
+            { offset: 0, width: 1.0, rgb: palette.mistRgb, alpha: 0.34 * mistIntensity },
+            { offset: 5.5, width: 0.85, rgb: palette.mistRgb, alpha: 0.2 * mistIntensity },
+            { offset: 11, width: 0.7, rgb: palette.mistRgb, alpha: 0.11 * mistIntensity },
+          ];
+
+  for (let i = 0; i < contourCount; i++) {
+    const spec = ringSpecs[i];
+    traceEnclosurePath(ctx, offsetSanctuaryEnclosure(geometry, spec.offset));
+    ctx.strokeStyle = `rgba(${spec.rgb}, ${spec.alpha.toFixed(4)})`;
+    ctx.lineWidth = spec.width;
+    ctx.stroke();
+  }
+
+  // Focused member anchor halos
+  if (variant === "focused") {
+    for (const pt of geometry.memberPoints) {
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.isPrimary ? 10 : 7.5, 0, Math.PI * 2);
+      ctx.fillStyle = pt.isPrimary
+        ? `rgba(${palette.highlightRgb}, 0.26)`
+        : `rgba(${palette.mistRgb}, 0.20)`;
+      ctx.fill();
+      ctx.strokeStyle = pt.isPrimary
+        ? `rgba(${palette.highlightRgb}, 0.95)`
+        : `rgba(${palette.mistRgb}, 0.82)`;
+      ctx.lineWidth = pt.isPrimary ? 1.8 : 1.3;
+      ctx.stroke();
+    }
+  }
+
+  ctx.restore();
+}
+
 /**
- * 複合聖域（SanctuaryComplex）の選択的結界（circle / capsule / rounded-hull）を
+ * 複合聖域（SanctuaryComplex）の気配・結界（霞の面＋層数に応じた淡い等高線リング）を
  * 専用 2D Canvas オーバーレイへ描画し、MapLibre の毎フレーム `render` イベントに同期するフック。
  *
- * - 常時は非表示（mode === "none"）、ホバー・選択時は該当聖域のみ（mode === "focused"）、
- *   「複合聖域・結界」フィルタ選択時は全17聖域群（mode === "all-complexes"）を描画する。
+ * - STRATUM 常時（mode === "ambient"）: ラベルも点線も出さず、深い霞と等高線の余韻で重みを伝える。
+ * - OVERVIEW 選択・ホバー時（mode === "focused"）: 該当聖域だけ霞が澄み、構成拠点と聖域名が浮かぶ。
+ * - 「複合聖域・結界」フィルタ時（mode === "all-complexes"）: 全聖域群＋衝突回避ラベルを表示する。
  * - ADR-0028 準拠: 非移動関係として折れ線を描かず、2拠点以下も capsule / circle の面で表現する。
  */
 export function useSanctuaryComplexOverlay({
@@ -187,14 +346,16 @@ export function useSanctuaryComplexOverlay({
   mapRevision,
   canvasRef,
   overlayState,
+  paletteAxis = "era",
 }: {
   map: MapLibreMap | null;
   mapRevision: number;
   canvasRef: RefObject<HTMLCanvasElement | null>;
   overlayState: VisibleSanctuaryComplexState;
+  paletteAxis?: "era" | "devotion";
 }) {
-  const stateRef = useRef(overlayState);
-  stateRef.current = overlayState;
+  const stateRef = useRef({ overlayState, paletteAxis });
+  stateRef.current = { overlayState, paletteAxis };
 
   const drawRef = useRef<() => void>(() => {});
 
@@ -223,10 +384,14 @@ export function useSanctuaryComplexOverlay({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const currentState = stateRef.current;
+      const { overlayState: currentState, paletteAxis: axis } = stateRef.current;
       if (currentState.mode === "none" || currentState.descriptors.length === 0) {
         return;
       }
+
+      const palette = PALETTES[axis];
+      const baseVariant: "ambient" | "inspect" =
+        currentState.mode === "all-complexes" ? "inspect" : "ambient";
 
       const unfocusedItems: Array<{
         descriptor: VisibleSanctuaryComplexState["descriptors"][number];
@@ -249,63 +414,45 @@ export function useSanctuaryComplexOverlay({
         }
       }
 
-      // Draw unfocused enclosures first, focused enclosures last (on top)
-      const renderEnclosure = (
-        geometry: SanctuaryEnclosureGeometry,
-        isFocused: boolean,
-      ) => {
-        ctx.save();
-        traceEnclosurePath(ctx, geometry);
-        ctx.fillStyle = isFocused
-          ? "rgba(245, 158, 11, 0.22)"
-          : "rgba(245, 158, 11, 0.13)";
-        ctx.fill();
-
-        ctx.strokeStyle = isFocused
-          ? "rgba(253, 224, 71, 0.96)"
-          : "rgba(251, 191, 36, 0.72)";
-        ctx.lineWidth = isFocused ? 2.3 : 1.7;
-        ctx.setLineDash(isFocused ? [7, 4] : [6, 4]);
-        ctx.stroke();
-
-        if (isFocused) {
-          ctx.setLineDash([]);
-          for (const pt of geometry.memberPoints) {
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, pt.isPrimary ? 10 : 7.5, 0, Math.PI * 2);
-            ctx.fillStyle = pt.isPrimary
-              ? "rgba(253, 224, 71, 0.28)"
-              : "rgba(251, 191, 36, 0.22)";
-            ctx.fill();
-            ctx.strokeStyle = pt.isPrimary
-              ? "rgba(254, 240, 138, 0.95)"
-              : "rgba(251, 191, 36, 0.85)";
-            ctx.lineWidth = pt.isPrimary ? 1.8 : 1.3;
-            ctx.stroke();
-          }
-        }
-        ctx.restore();
-      };
-
       for (const item of unfocusedItems) {
-        renderEnclosure(item.geometry, false);
+        renderSanctuaryAtmosphere(ctx, item.descriptor, item.geometry, baseVariant, palette, axis);
       }
       for (const item of focusedItems) {
-        renderEnclosure(item.geometry, true);
+        renderSanctuaryAtmosphere(ctx, item.descriptor, item.geometry, "focused", palette, axis);
       }
 
-      // Reserve pill collision space for focused complexes first so focused labels always win
+      // Labels: ambient mode suppresses unfocused labels for calm atmospheric clarity
       const placedRects: PillRect[] = [];
       for (const item of focusedItems) {
         const d = item.descriptor;
         const label = `⛩️ ${d.complexName}（${d.totalMemberCount}拠点 · 圏${d.landscapeEraCount}層×${d.unionDevotionCount}相）`;
-        drawLabelPill(ctx, label, item.geometry.labelAnchor, width, height, true, placedRects);
+        drawLabelPill(
+          ctx,
+          label,
+          item.geometry.labelAnchor,
+          width,
+          height,
+          true,
+          palette,
+          placedRects,
+        );
       }
-      for (const item of unfocusedItems) {
-        const d = item.descriptor;
-        const shortName = d.complexName.replace(/\s*聖域群$/, "");
-        const label = `⛩️ ${shortName} (${d.totalMemberCount})`;
-        drawLabelPill(ctx, label, item.geometry.labelAnchor, width, height, false, placedRects);
+      if (currentState.mode === "all-complexes") {
+        for (const item of unfocusedItems) {
+          const d = item.descriptor;
+          const shortName = d.complexName.replace(/\s*聖域群$/, "");
+          const label = `⛩️ ${shortName} (${d.totalMemberCount})`;
+          drawLabelPill(
+            ctx,
+            label,
+            item.geometry.labelAnchor,
+            width,
+            height,
+            false,
+            palette,
+            placedRects,
+          );
+        }
       }
     };
 
@@ -333,5 +480,5 @@ export function useSanctuaryComplexOverlay({
 
   useEffect(() => {
     drawRef.current();
-  }, [overlayState]);
+  }, [overlayState, paletteAxis]);
 }

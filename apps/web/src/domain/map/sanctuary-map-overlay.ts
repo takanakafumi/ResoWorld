@@ -75,7 +75,7 @@ export type SanctuaryEnclosureGeometry =
     };
 
 export type VisibleSanctuaryComplexState = {
-  mode: "none" | "focused" | "all-complexes";
+  mode: "none" | "ambient" | "focused" | "all-complexes";
   descriptors: readonly SanctuaryComplexMapDescriptor[];
   focusedComplexIds: ReadonlySet<string>;
 };
@@ -195,7 +195,7 @@ export function buildSanctuaryComplexMapDescriptors(
 }
 
 /**
- * 現在のフィルタ・選択・ホバー状態から、地図上に結界を描画すべき複合聖域群を決定論的に解決する。
+ * 現在のモード・軸・フィルタ・選択・ホバー状態から、地図上に気配／結界を描画すべき複合聖域群を決定論的に解決する。
  */
 export function resolveVisibleSanctuaryComplexes({
   descriptors,
@@ -204,6 +204,8 @@ export function resolveVisibleSanctuaryComplexes({
   selectedSpotId,
   hoveredSpotIds,
   pointerHoveredComplexId,
+  allowAmbientAtmosphere,
+  activeSpotIds,
   allowFocusEnclosures,
 }: {
   descriptors: readonly SanctuaryComplexMapDescriptor[];
@@ -212,6 +214,8 @@ export function resolveVisibleSanctuaryComplexes({
   selectedSpotId?: string;
   hoveredSpotIds?: readonly string[];
   pointerHoveredComplexId?: string | null;
+  allowAmbientAtmosphere: boolean;
+  activeSpotIds?: ReadonlySet<string>;
   allowFocusEnclosures: boolean;
 }): VisibleSanctuaryComplexState {
   const focusedComplexIds = new Set<string>();
@@ -237,6 +241,28 @@ export function resolveVisibleSanctuaryComplexes({
     };
   }
 
+  if (allowAmbientAtmosphere) {
+    const ambientDescriptors = activeSpotIds
+      ? descriptors.filter(
+          (d) =>
+            d.memberSpotIds.some((id) => activeSpotIds.has(id)) ||
+            focusedComplexIds.has(d.complexId),
+        )
+      : descriptors;
+    if (ambientDescriptors.length === 0) {
+      return {
+        mode: "none",
+        descriptors: [],
+        focusedComplexIds: new Set(),
+      };
+    }
+    return {
+      mode: "ambient",
+      descriptors: ambientDescriptors,
+      focusedComplexIds,
+    };
+  }
+
   if (!allowFocusEnclosures || focusedComplexIds.size === 0) {
     return {
       mode: "none",
@@ -250,6 +276,70 @@ export function resolveVisibleSanctuaryComplexes({
     descriptors: descriptors.filter((d) => focusedComplexIds.has(d.complexId)),
     focusedComplexIds,
   };
+}
+
+/**
+ * 複合聖域の時代層・祈り層合算値から、等高線リング本数（1〜3重）と霞の濃度係数を決定論的に算出する。
+ */
+export function resolveSanctuaryVisualDepth(
+  descriptor: Pick<SanctuaryComplexMapDescriptor, "landscapeEraCount" | "unionDevotionCount">,
+  axis: "era" | "devotion",
+): { contourCount: 1 | 2 | 3; mistIntensity: number } {
+  const contourCount: 1 | 2 | 3 =
+    axis === "devotion"
+      ? descriptor.unionDevotionCount >= 5
+        ? 3
+        : descriptor.unionDevotionCount === 4
+          ? 2
+          : 1
+      : descriptor.landscapeEraCount >= 4
+        ? 3
+        : descriptor.landscapeEraCount === 3
+          ? 2
+          : 1;
+  const combined = descriptor.landscapeEraCount + descriptor.unionDevotionCount;
+  const mistIntensity = Math.min(1, Math.max(0.55, (combined - 3) / 7));
+  return { contourCount, mistIntensity };
+}
+
+/**
+ * 結界ジオメトリ（circle / capsule / rounded-hull）を画面空間で外側へ均一に拡張する純粋関数。
+ */
+export function offsetSanctuaryEnclosure(
+  geometry: SanctuaryEnclosureGeometry,
+  expandPx: number,
+): SanctuaryEnclosureGeometry {
+  if (expandPx === 0) return geometry;
+  switch (geometry.kind) {
+    case "circle":
+      return {
+        ...geometry,
+        radiusPx: geometry.radiusPx + expandPx,
+      };
+    case "capsule":
+      return {
+        ...geometry,
+        radiusPx: geometry.radiusPx + expandPx,
+      };
+    case "rounded-hull": {
+      const vertices = geometry.vertices.map((v) => {
+        const dx = v.x - geometry.centroid.x;
+        const dy = v.y - geometry.centroid.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 1e-3) {
+          return { x: v.x, y: v.y };
+        }
+        return {
+          x: v.x + (dx / dist) * expandPx,
+          y: v.y + (dy / dist) * expandPx,
+        };
+      });
+      return {
+        ...geometry,
+        vertices,
+      };
+    }
+  }
 }
 
 /**

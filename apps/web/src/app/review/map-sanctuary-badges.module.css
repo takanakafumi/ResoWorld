@@ -27,14 +27,26 @@
   right: -10px;
 }
 
-/* Subtle dashed sanctuary ring on composite sanctuary primary hubs (avoid colliding with hover ::before pulse) */
+/* Soft solid double-echo sanctuary halo on composite primary hubs (avoid colliding with hover ::before pulse) */
 .mapComplexPrimaryMarker[data-connected="false"]:not([data-active="true"]):not(:hover):not([data-hovered="true"]):not([data-stratum-count="0"])::before {
-  border: 1.5px dashed rgba(251, 191, 36, .9);
+  border: 1px solid rgba(240, 196, 104, .75);
   border-radius: 50%;
+  box-shadow: 0 0 0 2.5px rgba(240, 196, 104, .18), 0 0 10px rgba(240, 196, 104, .32);
   content: "";
   inset: -5px;
   pointer-events: none;
   position: absolute;
+}
+
+:global([data-stratum-axis="devotion"]) .mapComplexPrimaryMarker[data-connected="false"]:not([data-active="true"]):not(:hover):not([data-hovered="true"]):not([data-stratum-count="0"])::before {
+  border-color: rgba(192, 132, 252, .75);
+  box-shadow: 0 0 0 2.5px rgba(192, 132, 252, .18), 0 0 10px rgba(192, 132, 252, .32);
+}
+
+:global([data-stratum-axis="devotion"]) .mapComplexBadge {
+  background: rgba(24, 12, 38, .94);
+  border-color: rgba(192, 132, 252, .9);
+  color: #f3e8ff;
 }
 
 /* OVERVIEW 4-tier weight hierarchy (strictly scoped away from STRATUM [data-stratum-count] CSS) */

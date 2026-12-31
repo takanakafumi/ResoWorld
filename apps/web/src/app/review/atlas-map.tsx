@@ -254,6 +254,8 @@ export const AtlasMap = memo(function AtlasMap({
     selectedSpotId,
     hoveredSpotIds,
     explorationMode,
+    stratumAxis,
+    stratumCountBySpotId,
     recognitionLens,
     onHoverSpotRef,
   });
@@ -468,16 +470,8 @@ export const AtlasMap = memo(function AtlasMap({
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [
-    fieldSearchOpen,
-    closeFieldSearch,
-    selectedArtifactSiteId,
-    connectionChoiceIds.length,
-    focusedAreaZone,
-    onClearMapConnection,
-    natureFilter,
-    selectedSpotId,
-    selectedSuggestion,
-    handleNatureFilterChange,
+    fieldSearchOpen, closeFieldSearch, selectedArtifactSiteId, connectionChoiceIds.length,
+    focusedAreaZone, onClearMapConnection, natureFilter, selectedSpotId, selectedSuggestion, handleNatureFilterChange,
   ]);
 
   lifecycleCallbacksRef.current = {

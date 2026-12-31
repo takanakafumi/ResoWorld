@@ -306,12 +306,18 @@ export function useGhostDotOverlay({
           }
 
           if (dot.isComplexPrimary) {
+            const innerR = tier === 3 ? 13.2 : 9.8;
             ctx.globalAlpha = 1;
+            ctx.lineWidth = 1.0;
+
             ctx.beginPath();
-            ctx.arc(dot.x, dot.y, tier === 3 ? 13.5 : 10.2, 0, Math.PI * 2);
-            ctx.strokeStyle = "rgba(251, 191, 36, 0.92)";
-            ctx.lineWidth = 1.4;
-            ctx.setLineDash([3.5, 2.5]);
+            ctx.arc(dot.x, dot.y, innerR, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(240, 196, 104, 0.62)";
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(dot.x, dot.y, innerR + 3.2, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(240, 196, 104, 0.24)";
             ctx.stroke();
           }
           ctx.restore();

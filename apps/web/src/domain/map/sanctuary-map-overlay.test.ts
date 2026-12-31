@@ -16,7 +16,9 @@ import { projectMapMarkers } from "./markers";
 import {
   buildSanctuaryComplexMapDescriptors,
   buildSpotMapWeightIndex,
+  offsetSanctuaryEnclosure,
   projectSanctuaryComplexEnclosure,
+  resolveSanctuaryVisualDepth,
   resolveVisibleSanctuaryComplexes,
 } from "./sanctuary-map-overlay";
 
@@ -98,6 +100,19 @@ describe("Sanctuary Map Overlay & 4-Tier Weight Visualization", () => {
     expect(homanGeom?.kind).toBe("rounded-hull");
     if (homanGeom?.kind === "rounded-hull") {
       expect(homanGeom.vertices.length).toBeGreaterThanOrEqual(3);
+      const expanded = offsetSanctuaryEnclosure(homanGeom, 10);
+      expect(expanded.kind).toBe("rounded-hull");
+      if (expanded.kind === "rounded-hull") {
+        const origDist = Math.hypot(
+          homanGeom.vertices[0].x - homanGeom.centroid.x,
+          homanGeom.vertices[0].y - homanGeom.centroid.y,
+        );
+        const nextDist = Math.hypot(
+          expanded.vertices[0].x - expanded.centroid.x,
+          expanded.vertices[0].y - expanded.centroid.y,
+        );
+        expect(nextDist).toBeCloseTo(origDist + 10, 4);
+      }
     }
 
     // 2-member complexes render as capsule (stadium area), never a line
@@ -106,6 +121,10 @@ describe("Sanctuary Map Overlay & 4-Tier Weight Visualization", () => {
       expect(desc, `Missing complex: ${id}`).toBeDefined();
       const geom = projectSanctuaryComplexEnclosure(desc!, scaleProjector);
       expect(geom?.kind).toBe("capsule");
+      if (geom?.kind === "capsule") {
+        const expanded = offsetSanctuaryEnclosure(geom, 6);
+        expect(expanded.kind === "capsule" ? expanded.radiusPx : -1).toBe(geom.radiusPx + 6);
+      }
     }
 
     // Collapsed zoom (< 12px pairwise spread) degrades gracefully to circle
@@ -113,39 +132,128 @@ describe("Sanctuary Map Overlay & 4-Tier Weight Visualization", () => {
     const usa = descriptors.find((d) => d.complexId === "complex-usa-omoto")!;
     const collapsedGeom = projectSanctuaryComplexEnclosure(usa, tinyProjector);
     expect(collapsedGeom?.kind).toBe("circle");
+    if (collapsedGeom?.kind === "circle") {
+      const expanded = offsetSanctuaryEnclosure(collapsedGeom, 8);
+      expect(expanded.kind === "circle" ? expanded.radiusPx : -1).toBe(collapsedGeom.radiusPx + 8);
+    }
   });
 
-  it("resolves selective visibility modes cleanly across natureFilter, focus, hover, and LENS topic mode", () => {
+  it("scales contour counts (1..3) and mist intensity monotonically per axis", () => {
+    const shallow = resolveSanctuaryVisualDepth(
+      { landscapeEraCount: 2, unionDevotionCount: 3 },
+      "era",
+    );
+    const midEra = resolveSanctuaryVisualDepth(
+      { landscapeEraCount: 3, unionDevotionCount: 5 },
+      "era",
+    );
+    const deep = resolveSanctuaryVisualDepth(
+      { landscapeEraCount: 5, unionDevotionCount: 5 },
+      "era",
+    );
+    expect(shallow.contourCount).toBe(1);
+    expect(midEra.contourCount).toBe(2);
+    expect(deep.contourCount).toBe(3);
+    expect(deep.mistIntensity).toBeGreaterThan(midEra.mistIntensity);
+    expect(midEra.mistIntensity).toBeGreaterThanOrEqual(shallow.mistIntensity);
+
+    // Devotion axis follows unionDevotionCount
+    expect(
+      resolveSanctuaryVisualDepth({ landscapeEraCount: 2, unionDevotionCount: 5 }, "devotion")
+        .contourCount,
+    ).toBe(3);
+    expect(
+      resolveSanctuaryVisualDepth({ landscapeEraCount: 5, unionDevotionCount: 4 }, "devotion")
+        .contourCount,
+    ).toBe(2);
+    expect(
+      resolveSanctuaryVisualDepth({ landscapeEraCount: 5, unionDevotionCount: 3 }, "devotion")
+        .contourCount,
+    ).toBe(1);
+  });
+
+  it("resolves ambient atmosphere in STRATUM vs selective focus in OVERVIEW and all-complexes filter", () => {
     const raizanSpotId = spots.find((s) => s.name === "雷神社 中宮")!.id;
     const munakataSpotId = spots.find((s) => s.name === "宗像大社 辺津宮")!.id;
 
-    // At rest: no enclosures
+    // STRATUM ambient mode: all active complexes render without needing hover/filter
+    const ambientAll = resolveVisibleSanctuaryComplexes({
+      descriptors,
+      bySpotId: resonanceIndex.bySpotId,
+      natureFilter: "all",
+      allowAmbientAtmosphere: true,
+      allowFocusEnclosures: true,
+    });
+    expect(ambientAll.mode).toBe("ambient");
+    expect(ambientAll.descriptors.length).toBe(descriptors.length);
+    expect(ambientAll.focusedComplexIds.size).toBe(0);
+
+    // STRATUM ambient + activeSpotIds: filters out non-matching sanctuaries cleanly
+    const ambientSubset = resolveVisibleSanctuaryComplexes({
+      descriptors,
+      bySpotId: resonanceIndex.bySpotId,
+      natureFilter: "all",
+      allowAmbientAtmosphere: true,
+      activeSpotIds: new Set([raizanSpotId]),
+      allowFocusEnclosures: true,
+    });
+    expect(ambientSubset.mode).toBe("ambient");
+    expect(ambientSubset.descriptors.map((d) => d.complexId)).toEqual(["complex-raizan"]);
+
+    // STRATUM ambient with zero matching active spots fades cleanly to "none"
+    const ambientEmpty = resolveVisibleSanctuaryComplexes({
+      descriptors,
+      bySpotId: resonanceIndex.bySpotId,
+      natureFilter: "museums_only",
+      allowAmbientAtmosphere: true,
+      activeSpotIds: new Set(),
+      allowFocusEnclosures: true,
+    });
+    expect(ambientEmpty.mode).toBe("none");
+    expect(ambientEmpty.descriptors).toEqual([]);
+
+    // STRATUM ambient + hover keeps ambient mode while flagging focusedComplexIds
+    const ambientHovered = resolveVisibleSanctuaryComplexes({
+      descriptors,
+      bySpotId: resonanceIndex.bySpotId,
+      natureFilter: "all",
+      hoveredSpotIds: [raizanSpotId],
+      allowAmbientAtmosphere: true,
+      allowFocusEnclosures: true,
+    });
+    expect(ambientHovered.mode).toBe("ambient");
+    expect([...ambientHovered.focusedComplexIds]).toEqual(["complex-raizan"]);
+
+    // OVERVIEW rest: no enclosures
     const idleState = resolveVisibleSanctuaryComplexes({
       descriptors,
       bySpotId: resonanceIndex.bySpotId,
       natureFilter: "all",
+      allowAmbientAtmosphere: false,
       allowFocusEnclosures: true,
     });
     expect(idleState.mode).toBe("none");
     expect(idleState.descriptors).toEqual([]);
 
-    // Hovering a complex member focuses only that 1 sanctuary
+    // OVERVIEW hover focuses only that 1 sanctuary
     const hoveredState = resolveVisibleSanctuaryComplexes({
       descriptors,
       bySpotId: resonanceIndex.bySpotId,
       natureFilter: "all",
       hoveredSpotIds: [raizanSpotId],
+      allowAmbientAtmosphere: false,
       allowFocusEnclosures: true,
     });
     expect(hoveredState.mode).toBe("focused");
     expect(hoveredState.descriptors.map((d) => d.complexId)).toEqual(["complex-raizan"]);
 
-    // Selecting a single non-complex spot shows no enclosure
+    // Selecting a single non-complex spot shows no enclosure in OVERVIEW
     const singleSelected = resolveVisibleSanctuaryComplexes({
       descriptors,
       bySpotId: resonanceIndex.bySpotId,
       natureFilter: "all",
       selectedSpotId: munakataSpotId,
+      allowAmbientAtmosphere: false,
       allowFocusEnclosures: true,
     });
     expect(singleSelected.mode).toBe("none");
@@ -156,6 +264,7 @@ describe("Sanctuary Map Overlay & 4-Tier Weight Visualization", () => {
       bySpotId: resonanceIndex.bySpotId,
       natureFilter: "all",
       selectedSpotId: raizanSpotId,
+      allowAmbientAtmosphere: false,
       allowFocusEnclosures: false,
     });
     expect(lensTopicState.mode).toBe("none");
@@ -165,6 +274,7 @@ describe("Sanctuary Map Overlay & 4-Tier Weight Visualization", () => {
       descriptors,
       bySpotId: resonanceIndex.bySpotId,
       natureFilter: "complex_only",
+      allowAmbientAtmosphere: false,
       allowFocusEnclosures: false,
     });
     expect(allComplexState.mode).toBe("all-complexes");

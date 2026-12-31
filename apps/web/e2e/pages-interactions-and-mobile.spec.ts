@@ -330,7 +330,7 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     expect(pageErrors).toEqual([]);
   });
 
-  test("Nature filter & selective sanctuary complex enclosure overlay (weighted_core, complex_only, reset)", async ({
+  test("Nature filter & sanctuary complex atmosphere (STRATUM ambient, selective filters, reset, OVERVIEW rest)", async ({
     page,
   }) => {
     const pageErrors: string[] = [];
@@ -343,9 +343,11 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
     await expect(filterSelect).toBeVisible({ timeout: 20_000 });
 
     const sanctuaryCanvas = page.locator("canvas[data-sanctuary-overlay-mode]");
-    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-overlay-mode", "none");
+    // Initial STRATUM mode displays ambient mist + stratified contours for all 17 complexes
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-overlay-mode", "ambient");
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-enclosure-count", "17");
 
-    // 1. Switch to weighted_core (single + composite Tier 3 anchors)
+    // 1. Switch to weighted_core: ambient mode stays on, narrowed to Tier-3 complexes only
     await filterSelect.selectOption("weighted_core");
     await expect
       .poll(async () => page.locator('button[data-kind="visited"][data-weight-tier="3"]').count(), {
@@ -354,9 +356,20 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
       .toBeGreaterThanOrEqual(15);
     const totalAfterCore = await page.locator('button[data-kind="visited"]').count();
     expect(totalAfterCore).toBeLessThan(40);
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-overlay-mode", "ambient");
+    const coreEnclosureCount = Number(
+      await sanctuaryCanvas.getAttribute("data-sanctuary-enclosure-count"),
+    );
+    expect(coreEnclosureCount).toBeGreaterThanOrEqual(10);
+    expect(coreEnclosureCount).toBeLessThan(17);
     await expect(page.getByRole("button", { name: "地層/性格フィルタを解除" })).toBeVisible();
 
-    // 2. Switch to complex_only -> all 17 sanctuary enclosures appear
+    // 2. Switch to museums_only: ambient sanctuary mist fades cleanly to "none" (0)
+    await filterSelect.selectOption("museums_only");
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-overlay-mode", "none");
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-enclosure-count", "0");
+
+    // 3. Switch to complex_only -> all 17 sanctuary enclosures appear with inspection labels
     await filterSelect.selectOption("complex_only");
     await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-overlay-mode", "all-complexes");
     await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-enclosure-count", "17");
@@ -366,10 +379,17 @@ test.describe("Pages Static Export — Interactions, Sanctuary Complex Lv.3 & Mo
       })
       .toBeGreaterThanOrEqual(17);
 
-    // 3. Reset button cleanly restores all spots & hides enclosures
+    // 4. Reset button cleanly restores all spots & STRATUM ambient mode (17)
     await page.getByRole("button", { name: "地層/性格フィルタを解除" }).click();
     await expect(filterSelect).toHaveValue("all");
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-overlay-mode", "ambient");
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-enclosure-count", "17");
+
+    // 5. Switching to OVERVIEW (LENS tab) hides ambient enclosures cleanly
+    await page.getByRole("tab", { name: /LENS/ }).click();
+    await expect(page.locator("main[data-mode='lens']")).toBeVisible();
     await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-overlay-mode", "none");
+    await expect(sanctuaryCanvas).toHaveAttribute("data-sanctuary-enclosure-count", "0");
     expect(pageErrors).toEqual([]);
   });
 });
