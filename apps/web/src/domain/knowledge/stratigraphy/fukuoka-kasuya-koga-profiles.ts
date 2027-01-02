@@ -1173,4 +1173,64 @@ export const FUKUOKA_KASUYA_KOGA_STRATIGRAPHY_PROFILES: readonly SacredSiteStrat
     historicalNature: "B_BEDROCK_CANDIDATE",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-kuroo-jinja-hisayama",
+    primarySpotNames: ["黒男神社（久山町山田）"],
+    primarySpotIds: ["spot-kuroo-jinja-hisayama"],
+    targetSpotIds: ["spot-kuroo-jinja-hisayama"],
+    targetRegion: "糟屋郡久山町",
+    spotNames: ["黒男神社（久山町山田）", "黒男神社"],
+    title: "久山山田・黒男神社 文政再建・地域氏神と武内宿禰／阿部氏由緒伝承の層構造",
+    summary:
+      "福岡県糟屋郡久山町大字山田1283に鎮座する無格社（祭神：武内宿禰）。神功皇后の小山田村斎宮設営と武内宿禰カタ山駐屯・阿部氏系譜の由緒伝承は重みC（claimedOrigin）へ分離し、古典の小山田邑記事との直接関係は未確定として留保する。文政8年（1825年）本殿再建と年3回の例祭・咳を治す民間信仰に基づき、時代層L5（近世〜近代）、祈り層P2・P5として評価する。",
+    currentDeities: "武内宿禰",
+    claimedOrigin: {
+      statement:
+        "神功皇后の小山田村斎宮設営時に武内宿禰がカタ山（かため山→片山の地名由来譚）に駐屯し、武淳川別命の滞在・阿部氏系譜と結びついて黒男神として祀られたとする地域社伝由緒（重みC；古典の小山田邑記事との直接関係は未確定として留保する）。",
+      sourceTitle: "久山町教育委員会案内板・「黒男神社由縁の概略」（重みC伝承整理）",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世以降の地域社伝",
+        targetEra: "古代伝承比定未確定（一次裏付け未確認）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "久山町教育委員会案内板・「黒男神社由縁の概略」および『福岡県神社誌』に、旧社殿焼失後の文政8年（1825年）本殿再建、近代の無格社、年3回の例祭（2月29日・6月29日・9月29日）と地域の氏神・咳を治す民間信仰が記録される。",
+      sourceTitle: "久山町教育委員会案内板・『福岡県神社誌』",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "近世後期〜昭和期『福岡県神社誌』",
+        targetEra: "文政8年（1825年）〜近代",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "福岡県糟屋郡久山町大字山田1283に文政8年（1825年）再建系譜の本殿および久山町教育委員会案内板が現存する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "文政8年（1825年）〜近代",
+        description:
+          "旧社殿焼失後に文政8年（1825年）本殿を再建。近代は無格社として山田地区氏子共同体によって維持され、年3回の例祭と咳平癒の民間信仰が継承された。",
+        certaintyTier: "B",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement: "カタ山（片山）丘陵麓に鎮座する地域社地。古代駐屯や阿部氏系譜の考古学的裏付けは未確認。",
+      features: ["文政8年（1825年）再建系譜の本殿", "年3回例祭（2/29・6/29・9/29）と咳平癒の民間信仰"],
+      certaintyTier: "B",
+    },
+    clanAndRouteContext: {
+      clans: ["久山町山田地区氏子（阿部氏系譜伝承を保持）"],
+      routeAndPoliticalContext:
+        "山田邑斎宮伝承地・審神者神社・伊野天照皇大神宮と並ぶ久山山田祭祀圏の関連社であり、王権伝承を地域氏族の由緒へと接続した構造を示す。",
+      certaintyTier: "B",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
 ];

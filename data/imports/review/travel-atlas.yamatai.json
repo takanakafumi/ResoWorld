@@ -739,6 +739,20 @@
       "connectionIds": [
         "itinerary-raizan-itoshima-2026-12-30"
       ]
+    },
+    {
+      "id": "journey-hakata-hisayama-2027-01-02",
+      "label": "博多・久山周辺 神社と地域祭祀探索（2027-01-02整理）",
+      "documentIds": [
+        "document-988b293dcabc640d"
+      ],
+      "spotIds": [
+        "spot-shitateruhime-shrine",
+        "spot-kushida-shrine",
+        "spot-kuroo-jinja-hisayama",
+        "spot-nagatani-suga-jinja"
+      ],
+      "connectionIds": []
     }
   ],
   "spots": [
@@ -6601,6 +6615,99 @@
         "reference": "国土地理院ジオコーダ 福岡県糸島市泊７６５番地",
         "verifiedAt": "2026-12-30"
       },
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-shitateruhime-shrine",
+      "name": "下照姫神社",
+      "region": "福岡県 · 福岡市博多区",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.590885,
+      "longitude": 130.412033,
+      "claimIds": [
+        "claim-shitateruhime-keicho-relocation",
+        "claim-shitateruhime-sumiyoshi-tongu",
+        "claim-shitateruhime-kissei-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市博多区祇園町8-21（下照姫神社）",
+        "verifiedAt": "2027-01-02"
+      },
+      "lensCue": "近世・瓦町住吉頓宮",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-kushida-shrine",
+      "name": "櫛田神社",
+      "region": "福岡県 · 福岡市博多区",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.593357,
+      "longitude": 130.411011,
+      "claimIds": [
+        "claim-kushida-urban-archive-overview",
+        "claim-kushida-hanamoto-haikai-monument",
+        "claim-kushida-kawakami-otojiro-stele",
+        "claim-kushida-taisho-hall-and-aqueduct",
+        "claim-kushida-urasando-precinct-shrines",
+        "claim-kushida-hakata-renbai-monument",
+        "claim-kushida-meoto-ginkgo",
+        "claim-kushida-tsuru-no-ido",
+        "claim-kushida-aqueduct-and-shrines-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県福岡市博多区上川端町1-41（櫛田神社）",
+        "verifiedAt": "2027-01-02"
+      },
+      "lensCue": "中世・博多総鎮守",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-kuroo-jinja-hisayama",
+      "name": "黒男神社（久山町山田）",
+      "region": "福岡県 · 糟屋郡久山町",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.652008,
+      "longitude": 130.483932,
+      "claimIds": [
+        "claim-kuroo-bunsei-rebuilding",
+        "claim-kuroo-jingu-abe-legend",
+        "claim-kuroo-oyamada-abe-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "gsi-geocoder",
+        "reference": "国土地理院ジオコーダ 福岡県糟屋郡久山町大字山田1283（黒男神社）",
+        "verifiedAt": "2027-01-02"
+      },
+      "lensCue": "近世・阿部氏宿禰社",
+      "mapRole": "visited-place"
+    },
+    {
+      "id": "spot-nagatani-suga-jinja",
+      "name": "須賀神社（長谷須賀神社）",
+      "region": "福岡県 · 福岡市東区",
+      "kind": "神社",
+      "siteCategory": "shrine",
+      "latitude": 33.6518,
+      "longitude": 130.4758,
+      "claimIds": [
+        "claim-nagatani-suga-kannon-hall",
+        "claim-nagatani-suga-stele-question"
+      ],
+      "positionStatus": "confirmed",
+      "coordinateSource": {
+        "provider": "official-poi",
+        "reference": "国税庁法人番号7290005000290（福岡県福岡市東区大字香椎48番地・須賀神社）・長谷ダム下流集落（黒男神社から西約750m）",
+        "verifiedAt": "2027-01-02"
+      },
+      "lensCue": "由緒不詳・千手観音堂",
       "mapRole": "visited-place"
     }
   ],

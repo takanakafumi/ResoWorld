@@ -497,6 +497,17 @@
       "observedAt": "2026-12-30",
       "documentedAt": "2026-12-30",
       "dateStatus": "known"
+    },
+    {
+      "id": "document-988b293dcabc640d",
+      "title": "博多・久山周辺 神社と地域祭祀の探索記録（下照姫神社・櫛田神社・黒男神社・須賀神社）",
+      "path": "旅行記/博多・久山周辺_神社と地域祭祀の探索記録_2027-01-02.md",
+      "sha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+      "authorType": "user-authored",
+      "privacy": "private",
+      "observedAt": "2027-01-02",
+      "documentedAt": "2027-01-02",
+      "dateStatus": "known"
     }
   ],
   "sources": [],
@@ -68660,6 +68671,968 @@
         }
       ],
       "createdAt": "2026-12-30T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-shitateruhime-keicho-relocation",
+      "statement": "下照姫神社御略記によれば祭神は下照姫・衣通姫・味耜高彦根神で、旧社地「吉聖の森」からの社伝由緒を伝え、慶長5年（1600年）に黒田長政の博多瓦町町割りに伴って現在地へ移された。旧瓦町に移住した備前瓦職人の町守護神・職人信仰および良縁信仰（旧称・吉祥天社）を担った。",
+      "subject": {
+        "id": "spot-shitateruhime-shrine",
+        "name": "下照姫神社",
+        "type": "Place"
+      },
+      "predicate": "relocated_with_urban_craft_quarter",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "博多瓦町・備前瓦職人",
+          "type": "Group"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "慶長5年（1600年）",
+        "startYear": 1600,
+        "endYear": 1600,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-shitateruhime-shrine",
+          "name": "下照姫神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 19,
+            "endLine": 36,
+            "quote": "### 現地資料：下照姫神社御略記\n\n祭神\n\n* 下照姫\n\n* 衣通姫\n\n* 味耜高彦根神\n\n由緒・変遷\n\n御略記によると、もとは吉聖の森に鎮座していたとされます。\n\n応仁の乱後の火災などで衰退し、慶長5年（1600）、黒田長政による博多瓦町の町割りに伴って現在地へ移されたと説明されています。\n\n旧瓦町は、黒田氏に伴って備前国から移ってきた瓦職人の町とされ、下照姫神社は町の守護神として信仰されていたようです。かつては吉祥天社とも呼ばれ、縁結びの信仰もあったと記されています。",
+            "passageSha256": "0b83e2ffd43f12947627c92abeb6d9415d4d0198f82cc3e8f5650febd161a736"
+          },
+          "note": "火災衰退以前の旧社地「吉聖の森」は社伝由緒として留保"
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-shitateruhime-sumiyoshi-tongu",
+      "statement": "下照姫神社は住吉神社大祭の御旅所（頓宮）として利用されてきた由緒を持ち、明治45年（1912年）に住吉神社の摂社となった。約1700年前から続くとの表現は神社側の由緒として記録し、歴史的事実としての年代確定は留保する。",
+      "subject": {
+        "id": "spot-shitateruhime-shrine",
+        "name": "下照姫神社",
+        "type": "Place"
+      },
+      "predicate": "designated_as_tongu_and_subshrine",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "住吉神社大祭 御旅所（頓宮）",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "明治45年（1912年）",
+        "startYear": 1912,
+        "endYear": 1912,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-shitateruhime-shrine",
+          "name": "下照姫神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 37,
+            "endLine": 38,
+            "quote": "また、住吉神社の大祭における頓宮として利用されていたという由緒もあります。明治45年（1912）には住吉神社の摂社となっています。",
+            "passageSha256": "fcb7a8e6c35c4f9a975bc05fd2b603d193c9059b957fedd179779b6af2b37f20"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-shitateruhime-kissei-question",
+      "statement": "下照姫神社の旧社地とされる「吉聖の森」の具体的な所在地と一次史料上の根拠は未確認であり、今後の調査課題とする。",
+      "subject": {
+        "id": "spot-shitateruhime-shrine",
+        "name": "下照姫神社",
+        "type": "Place"
+      },
+      "predicate": "requires_verification_of",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "吉聖の森旧社地",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "年代未確定"
+      },
+      "places": [
+        {
+          "entityId": "spot-shitateruhime-shrine",
+          "name": "下照姫神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 410,
+            "endLine": 412,
+            "quote": "| 場所    | 次に確認したいこと            |\n| ----- | -------------------- |\n| 下照姫神社 | 吉聖の森の所在地と旧社地の根拠      |",
+            "passageSha256": "d49c277727a7d3a041df1656190563c2ed30e21c4f664f0e23fc4d3dcd099bef"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kushida-urban-archive-overview",
+      "statement": "博多総鎮守・櫛田神社は祭祀施設であるだけでなく、花本大神の句碑から霊泉鶴の井戸まで7項目の記念物・施設を抱え、博多の都市生活・文化・社会活動という地域の記憶を統合する空間として機能している。",
+      "subject": {
+        "id": "spot-kushida-shrine",
+        "name": "櫛田神社",
+        "type": "Place"
+      },
+      "predicate": "integrates_urban_memory_of",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "博多の都市生活・文化記憶",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "synthesis",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "江戸期〜現代",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-kushida-shrine",
+          "name": "櫛田神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 89,
+            "endLine": 92,
+            "quote": "先日の資料のうち、花本大神の句碑から霊泉鶴の井戸までの7項目は、すべて櫛田神社境内のものです。\n\n櫛田神社は博多の総鎮守として知られますが、今回の現地資料から見えてきたのは、祭祀施設としてだけでなく、博多の都市生活や文化、社会活動の記憶を集積した場所としての姿です。",
+            "passageSha256": "44be4162019a117126f169982265d603099fb28cbe98e07b79d8f1624e9a91e4"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kushida-hanamoto-haikai-monument",
+      "statement": "境内に天保14年（1843年）の松尾芭蕉神号授与に由来し明治26年（1893年）10月に建立された花本大神句碑（「蓬莱に聞ばや伊勢の初便」、題字：聖福寺住職・東瀛老師）があり、江戸後期〜明治期の博多町人文化と神社境内の結びつきを示す。",
+      "subject": {
+        "id": "spot-kushida-shrine",
+        "name": "櫛田神社",
+        "type": "Place"
+      },
+      "predicate": "preserves_haikai_monument",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "花本大神句碑（松尾芭蕉神号）",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "天保14年（1843年）〜明治26年（1893年）",
+        "startYear": 1843,
+        "endYear": 1893,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kushida-shrine",
+          "name": "櫛田神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 97,
+            "endLine": 114,
+            "quote": "* 花本大神は松尾芭蕉の神号。\n\n* 天保14年（1843）、芭蕉150回忌に際して大田川鳳朗が二条家に願い出て授けられたとされる。\n\n* 博多では江戸後期から明治にかけて蕉風俳諧が盛んだった。\n\n* 石碑は200回忌を前にした明治26年（1893）10月に建立。\n\n* 句は「蓬莱に聞ばや伊勢の初便」。\n\n* 句碑の題字は聖福寺住職・東瀛老師。\n\n考察\n\n櫛田神社境内に俳諧の記念碑があることから、博多の町人文化と神社境内の関係が見えてきます。\n\n神社は祭祀の場所であると同時に、地域の文化人が記憶を残す場所でもありました。",
+            "passageSha256": "7cb34f4f4fba947e29d641c853c1da495466c31ea1eb940ed2858fd42b9234f8"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kushida-kawakami-otojiro-stele",
+      "statement": "博多出身の近代演劇人・川上音二郎と貞子による土地・建物寄進の石碑と生涯紹介の木製説明板が境内に残る（寄進者住所の一部は判読が難しく未確定として留保）。",
+      "subject": {
+        "id": "spot-kushida-shrine",
+        "name": "櫛田神社",
+        "type": "Place"
+      },
+      "predicate": "preserves_donation_stele",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "川上音二郎寄進碑",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "明治24年（1891年）前後",
+        "startYear": 1891,
+        "endYear": 1911,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-kushida-shrine",
+          "name": "櫛田神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 119,
+            "endLine": 142,
+            "quote": "現地の木製説明板には、川上音二郎の生涯が紹介されていました。\n\n* 文久4年生まれ。博多中対馬小路の出身。\n\n* 14歳で上京。\n\n* 大阪で自由民権運動に関わり、「自由童子」として活動。\n\n* オッペケペー節で知られる。\n\n* 明治24年（1891）に新演劇・書生芝居を展開。\n\n* 貞奴とともに海外公演を行い、シェイクスピアや児童劇にも取り組んだ。\n\n石碑には、土地・建物を神社に寄進した旨が刻まれています。\n\n寄進者名には川上音二郎と貞子の名が確認できます。住所の一部は判読が難しく、現地記録のとおり未確定とします。\n\n考察\n\n博多出身の近代演劇人が、故郷の神社に土地・建物を寄進している点が興味深いところです。\n\n神社と地域出身者の関係が、近代の文化活動や社会的成功を通じても継続していたことを示す資料です。",
+            "passageSha256": "1383ed173b9e9b3710be9431b1aa9db32a4adb50e0860a2ce1842c532fa099f1"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kushida-taisho-hall-and-aqueduct",
+      "statement": "慶長5年（1600年）頃築造と説明される博多大水道の石蓋（近世都市インフラの記憶）と、1916年陸軍特別大演習行幸の旧福岡県庁御休所資材を用いて1957年11月に境内移築された大正天皇行幸記念殿が並んで保存されている。",
+      "subject": {
+        "id": "spot-kushida-shrine",
+        "name": "櫛田神社",
+        "type": "Place"
+      },
+      "predicate": "preserves_civic_infrastructure_and_hall",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "博多大水道石蓋・大正天皇行幸記念殿",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "慶長5年（1600年）〜昭和32年（1957年）",
+        "startYear": 1600,
+        "endYear": 1957,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kushida-shrine",
+          "name": "櫛田神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 147,
+            "endLine": 170,
+            "quote": "### 大正天皇行幸記念殿\n\n* 1916年の陸軍特別大演習に際する行幸に関連する建物。\n\n* 旧福岡県庁舎に設けられた御休所の資材を利用。\n\n* 1957年11月に櫛田神社境内へ移築されたと説明されています。\n\n### 博多大水道の石蓋\n\n* 慶長5年（1600）頃に造られたと説明される水路の石蓋。\n\n* 水路は土砂の堆積などで次第に排水路・下水路のようになったとされる。\n\n* 両側には商店が並び、現在の寿通りに関係するものとして紹介されていました。\n\n考察\n\nこの二つは、櫛田神社が博多の都市史を保存する場所でもあることを示しています。\n\n特に博多大水道の石蓋は、現在の道路の下に埋もれた都市インフラの記憶です。\n\n神社境内に移された旧県庁の御休所と、近世の水路の石蓋。時代も役割も異なるものが同じ境内に並んでいます。",
+            "passageSha256": "000d3b243cf0bd76c9ceb68707ab020b243623336a65a9b612ed010871609218"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kushida-urasando-precinct-shrines",
+      "statement": "裏参道案内板に注連懸稲荷神社・松尾神社・諏訪神社・金刀比羅宮・皇大神宮・竈門神社・今熊野神社・松木天満宮・石堂神社ほか判読不能社を含む境内社群と、復元博多べい・茶室「薦田庵」が示される。配置のみから各社の成立年代や移転経緯は逆算しない。",
+      "subject": {
+        "id": "spot-kushida-shrine",
+        "name": "櫛田神社",
+        "type": "Place"
+      },
+      "predicate": "aggregates_precinct_shrines",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "裏参道境内社群・博多べい・薦田庵",
+          "type": "Place"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "各社成立時期未確定"
+      },
+      "places": [
+        {
+          "entityId": "spot-kushida-shrine",
+          "name": "櫛田神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 171,
+            "endLine": 216,
+            "quote": "### 2-4. 裏参道の境内社\n\n現地の裏参道案内板には、次の社が記載されていました。\n\n* 注連懸稲荷神社（あしどめ稲荷）\n\n* 松尾神社\n\n* 諏訪神社\n\n* 金刀比羅宮\n\n* 皇大神宮\n\n* 竈門神社\n\n* 今熊野神社\n\n* 松木天満宮\n\n* 石堂神社\n\n* その他、判読できなかった社名あり\n\nまた、境内の施設・記念物として次のものも案内されていました。\n\n* 大正天皇行幸記念殿\n\n* 博多大水道石蓋\n\n* 博多べい（復元）\n\n* 川上音二郎寄進碑\n\n* 茶室「薦田庵」\n\n考察\n\n境内社の顔ぶれは多様です。\n\n稲荷、松尾、諏訪、金刀比羅、皇大神宮、竈門、熊野、天満宮など、異なる由緒や信仰を持つ神々が一つの境内に集まっています。\n\nただし、現在の配置から各社の成立年代や移転経緯を逆算することはできません。\n\nここでは、櫛田神社が複数の地域信仰を集約する空間になっているという観察にとどめます。",
+            "passageSha256": "4cc220a254bde06052e1fcf1d52b6d6d51e1ac126bef365d8634e8ca25b1717a"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kushida-hakata-renbai-monument",
+      "statement": "第一次世界大戦期の物価高騰に対し博多有志が廉売会を組織し、1918年10月に櫛田神社境内で原価販売市場を開いた経緯を伝える博多廉売の碑が残る（「今のスーパーの発祥」との表記は説明板評価であり史実起源確定は留保）。",
+      "subject": {
+        "id": "spot-kushida-shrine",
+        "name": "櫛田神社",
+        "type": "Place"
+      },
+      "predicate": "commemorates_civic_relief_market",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "博多廉売の碑（1918年市場）",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "大正6〜7年（1917〜1918年）",
+        "startYear": 1917,
+        "endYear": 1918,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kushida-shrine",
+          "name": "櫛田神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 221,
+            "endLine": 236,
+            "quote": "説明板によると、第一次世界大戦の影響で物価が上昇した1917～1918年頃、博多の有志が廉売会を組織しました。\n\n1918年10月には櫛田神社境内で市場を開き、生産者から直接仕入れた商品を原価で販売したと説明されています。\n\nその後、福岡市内各地に公設市場や廉売市場が広がり、「レンバイ」という呼称も博多・福岡で使われるようになったとされています。\n\n説明板には「今のスーパーの発祥は茲博多であろう」とあります。\n\n考察\n\nここで重要なのは、物価高騰に対する地域社会の自主的な対応です。\n\n神社境内が、祭礼や信仰だけでなく、生活を守るための市場としても使われたことが分かります。\n\nただし、スーパーマーケットの発祥と直接結びつけるのは説明板の評価であり、歴史的な起源として確定するには別の検討が必要です。",
+            "passageSha256": "d7579f5422c4dd2ff4c27e9d2c63b28debe9dba0f82e72ce9e69752b1e5932d8"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kushida-meoto-ginkgo",
+      "statement": "境内三本の大銀杏のうち正面の雌木をはじめとする夫婦銀杏は御神木として子孫繁栄・夫婦円満・縁結びの信仰を集める（樹齢や信仰の成立年代は現地資料のみでは未確定）。",
+      "subject": {
+        "id": "spot-kushida-shrine",
+        "name": "櫛田神社",
+        "type": "Place"
+      },
+      "predicate": "venerates_sacred_ginkgo",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "夫婦銀杏（御神木）",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "樹齢・信仰成立年代未確定"
+      },
+      "places": [
+        {
+          "entityId": "spot-kushida-shrine",
+          "name": "櫛田神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 241,
+            "endLine": 250,
+            "quote": "説明板では、境内の三本の大きな銀杏のうち、正面の木を雌木としています。\n\n秋には実をつけ、子孫繁栄・夫婦円満・縁結びなどの信仰を集めてきたと紹介されていました。\n\n考察\n\n樹木そのものが信仰対象となり、家族や縁に関する願いを受け止めている例です。\n\n樹齢や信仰の成立年代は、今回の資料だけでは判断できません。",
+            "passageSha256": "832c3c5642e1636d380020459eba245eb1533b322346ad1a3d03a5632a439484"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kushida-tsuru-no-ido",
+      "statement": "本殿近くから湧き塩分を含む最古の井戸「霊泉鶴の井戸」は、自分・家族・親類の健康を願って三口飲む長寿の霊泉として信仰された（水質検査等の事情で2016年9月に飲用中止、2025年8月付説明板；塩分のみから古代海岸線は証明せず）。",
+      "subject": {
+        "id": "spot-kushida-shrine",
+        "name": "櫛田神社",
+        "type": "Place"
+      },
+      "predicate": "preserves_sacred_well",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "霊泉鶴の井戸",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "〜2016年9月飲用中止（2025年8月案内板）",
+        "startYear": 1900,
+        "endYear": 2025,
+        "approximate": true
+      },
+      "places": [
+        {
+          "entityId": "spot-kushida-shrine",
+          "name": "櫛田神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 255,
+            "endLine": 276,
+            "quote": "説明板によると、\n\n* 博多は古くは海だったと伝えられる。\n\n* 櫛田神社の境内に最古の井戸があるとされる。\n\n* 井戸水は途中から塩分を含むようになった。\n\n* 本殿の近くから湧く水として、長寿の霊泉と信仰された。\n\n* 自分、家族、親類の健康を願い、三口飲む習わしがあった。\n\n* 水質検査等の事情から2016年9月に飲用を中止。\n\n* 説明板は2025年8月付。\n\n考察\n\n井戸は、神社の境内における水の信仰を示すものです。\n\n塩分を含む水という特徴は、地下水や地質の問題としても興味深いですが、これだけで博多の古代の海岸線を証明することはできません。",
+            "passageSha256": "9f5c042b6a1888f6790f2c63f0d98eca8724aa653935ec4fab80651397660bd0"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kushida-aqueduct-and-shrines-question",
+      "statement": "博多大水道の実際の経路と都市形成との関係、および裏参道境内社それぞれの勧請・合祀・移転時期は未確認であり、今後の調査課題とする。",
+      "subject": {
+        "id": "spot-kushida-shrine",
+        "name": "櫛田神社",
+        "type": "Place"
+      },
+      "predicate": "requires_verification_of",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "博多大水道経路・境内社勧請時期",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "年代未確定"
+      },
+      "places": [
+        {
+          "entityId": "spot-kushida-shrine",
+          "name": "櫛田神社",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 413,
+            "endLine": 414,
+            "quote": "| 櫛田神社  | 博多大水道の実際の経路と都市形成との関係 |\n| 櫛田神社  | 境内社それぞれの勧請・合祀・移転の時期  |",
+            "passageSha256": "2ebb21b2c3f865af2d9c7989ad0e7b711fed2bf978c9fd3651c9d145d15fc131"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kuroo-bunsei-rebuilding",
+      "statement": "久山町教育委員会の案内板・「黒男神社由縁の概略」によれば祭神は武内宿禰。旧社殿は天正年間に焼失したとされ、文政8年（1825年）に本殿を再建した。年3回の例祭（2月29日・6月29日・9月29日）を伝え、地域の氏神および咳を治す神として民間信仰を集めた。",
+      "subject": {
+        "id": "spot-kuroo-jinja-hisayama",
+        "name": "黒男神社（久山町山田）",
+        "type": "Place"
+      },
+      "predicate": "rebuilt_and_observed_annual_festivals",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "文政8年本殿再建・年3回例祭",
+          "type": "Event"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "B",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "calendar",
+        "label": "文政8年（1825年）",
+        "startYear": 1825,
+        "endYear": 1825,
+        "approximate": false
+      },
+      "places": [
+        {
+          "entityId": "spot-kuroo-jinja-hisayama",
+          "name": "黒男神社（久山町山田）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 287,
+            "endLine": 310,
+            "quote": "久山町教育委員会の案内板と「黒男神社由縁の概略」を確認しました。\n\n祭神：武内宿禰\n\n説明板の主な内容は以下のとおりです。\n\n* 神功皇后が小山田村に斎宮を設けた。\n\n* 武内宿禰が軍勢を率いてカタ山に駐屯した。\n\n* この山は「かため山」と呼ばれ、後に片山となった。\n\n* 武淳川別命もこの地に滞在したとされる。\n\n* 武淳川別命の子孫が阿部氏につながったという系譜伝承がある。\n\n* 武内宿禰を祖先とする阿部氏が祀ったことから、黒男神と呼ばれた。\n\n* 旧社殿は天正年間に焼失したとされ、文政8年（1825）に本殿を再建。\n\n* 咳を治す神としても信仰された。\n\n祭礼日は、説明板によると2月29日、6月29日、9月29日などです。",
+            "passageSha256": "e503c2ba267b32dbe608eeaa23cd047a4f63725b0dca8cc84fd2c41709c29755"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kuroo-jingu-abe-legend",
+      "statement": "現地案内板には、神功皇后の小山田村斎宮設営伝承と武内宿禰のカタ山駐屯（かため山→片山の地名由来譚）、および武淳川別命の滞在・阿部氏系譜と結びつく地域氏族の社伝由緒が記される。これは王権伝承を地域由緒へ接続する構造であり歴史的事実とは峻別する。",
+      "subject": {
+        "id": "spot-kuroo-jinja-hisayama",
+        "name": "黒男神社（久山町山田）",
+        "type": "Place"
+      },
+      "predicate": "connects_royal_legend_to_clan_tradition",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "神功皇后伝承・阿部氏系譜由緒",
+          "type": "Belief"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "named",
+        "label": "江戸時代以降の地域由緒伝承",
+        "precision": "broad-period"
+      },
+      "places": [
+        {
+          "entityId": "spot-kuroo-jinja-hisayama",
+          "name": "黒男神社（久山町山田）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 293,
+            "endLine": 324,
+            "quote": "* 神功皇后が小山田村に斎宮を設けた。\n\n* 武内宿禰が軍勢を率いてカタ山に駐屯した。\n\n* この山は「かため山」と呼ばれ、後に片山となった。\n\n* 武淳川別命もこの地に滞在したとされる。\n\n* 武淳川別命の子孫が阿部氏につながったという系譜伝承がある。\n\n* 武内宿禰を祖先とする阿部氏が祀ったことから、黒男神と呼ばれた。\n\n* 旧社殿は天正年間に焼失したとされ、文政8年（1825）に本殿を再建。\n\n* 咳を治す神としても信仰された。\n\n祭礼日は、説明板によると2月29日、6月29日、9月29日などです。\n\n### 考察：中央の伝承と地域の氏族\n\nこの神社の特徴は、神功皇后の伝承と阿部氏の祖先伝承が組み合わされていることです。\n\n神功皇后の斎宮という王権に関係する物語に、武内宿禰の軍事的な役割が加わり、さらに武淳川別命を介して地域の氏族の由緒へとつながっています。\n\nここで重要なのは、伝承の構造と歴史的事実を分けることです。\n\n『日本書紀』には神功皇后が小山田邑に斎宮を設けたという記述があります。しかし、久山町山田がその場所であると確定しているわけではありません。\n\nまた、武淳川別命の滞在や阿部氏との血縁関係も、現地説明板の系譜伝承として記録する段階です。\n\nこの神社は、王権の物語を地域の氏族の由緒へと接続する祭祀のあり方を示しています。",
+            "passageSha256": "66d650d7efe94cf74dace7cc63bbb0c6855451a8b06f3b7cf2a3e1c1bc1bd8b6"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-kuroo-oyamada-abe-question",
+      "statement": "『日本書紀』の小山田邑斎宮伝承と久山町山田の関係、および武淳川別命・阿部氏系譜を裏付ける一次史料は未確定であり、今後の調査課題とする。",
+      "subject": {
+        "id": "spot-kuroo-jinja-hisayama",
+        "name": "黒男神社（久山町山田）",
+        "type": "Place"
+      },
+      "predicate": "requires_verification_of",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "小山田邑斎宮比定・阿部氏系譜史料",
+          "type": "Concept"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "年代未確定"
+      },
+      "places": [
+        {
+          "entityId": "spot-kuroo-jinja-hisayama",
+          "name": "黒男神社（久山町山田）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 415,
+            "endLine": 416,
+            "quote": "| 黒男神社  | 小山田邑の斎宮伝承と久山町山田の関係   |\n| 黒男神社  | 阿部氏の系譜を裏付ける史料        |",
+            "passageSha256": "3583e1b0f09020f086b01bb622005041b93726a11e6f211be584e52b61131fe4"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-nagatani-suga-kannon-hall",
+      "statement": "長谷ダム下流集落の氏神・産土神である須賀神社（祭神：素盞嗚命）境内に千手観音菩薩立像を安置する小規模な観音堂（仏堂）を確認したが、説明板がなく像の制作年代や堂の成立経緯は不明である。",
+      "subject": {
+        "id": "spot-nagatani-suga-jinja",
+        "name": "須賀神社（長谷須賀神社）",
+        "type": "Place"
+      },
+      "predicate": "contains_undated_kannon_hall",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "千手観音堂（年代・成立経緯不明）",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "observation",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "qualified"
+      },
+      "certaintyTier": "A",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "年代・成立経緯不明"
+      },
+      "places": [
+        {
+          "entityId": "spot-nagatani-suga-jinja",
+          "name": "須賀神社（長谷須賀神社）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 329,
+            "endLine": 336,
+            "quote": "### 現地で確認したこと\n\n今回訪問した小規模な神社です。\n\n境内には、千手観音菩薩立像を安置する小さな堂がありました。\n\n観音堂には説明板がなく、像の制作年代や堂の成立経緯は分かりません。",
+            "passageSha256": "8ab2163afae81e06641dc6652fe3cd97fe0de6d59e47e79db9fb5fd62a3e17fb"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.2.0",
+      "id": "claim-nagatani-suga-stele-question",
+      "statement": "境内の石碑に「垂申尊天」のように見える文字を確認したが、「庚申尊天」の読みは写真未確認の暫定段階であり、観音堂の年代・由来とあわせて今後の確認課題とする。",
+      "subject": {
+        "id": "spot-nagatani-suga-jinja",
+        "name": "須賀神社（長谷須賀神社）",
+        "type": "Place"
+      },
+      "predicate": "requires_verification_of",
+      "object": {
+        "kind": "entity",
+        "entity": {
+          "name": "石碑刻字・千手観音堂の年代と由来",
+          "type": "Artifact"
+        }
+      },
+      "qualifiers": {},
+      "claimKind": "question",
+      "originType": "user",
+      "reviewStatus": "confirmed",
+      "epistemic": {
+        "verification": "personal-evidence",
+        "modality": "question"
+      },
+      "certaintyTier": "C",
+      "temporalScope": "historical_target",
+      "historicalTime": {
+        "kind": "unknown",
+        "label": "年代・由来不明"
+      },
+      "places": [
+        {
+          "entityId": "spot-nagatani-suga-jinja",
+          "name": "須賀神社（長谷須賀神社）",
+          "role": "observed_place"
+        }
+      ],
+      "evidence": [
+        {
+          "role": "supports",
+          "sourceNature": "Observation",
+          "documentVoice": "user-narrator",
+          "passage": {
+            "documentId": "document-988b293dcabc640d",
+            "documentSha256": "988b293dcabc640db701739b3d08603f331fe7a0cfb73eb311733dd6dc9657b3",
+            "startLine": 337,
+            "endLine": 340,
+            "quote": "また、石碑には「垂申尊天」のように見える文字がありました。\n\n先ほどの調査では、これは\\*\\*「庚申尊天」\\*\\*の可能性が高いと考えましたが、写真での確認はできていないため暫定的な読みです。",
+            "passageSha256": "357b4d7e5a94d7ee4ca61a157d2aff5f0a5df054959def41f60e0c2d56f1f28f"
+          }
+        }
+      ],
+      "createdAt": "2027-01-02T12:00:00Z"
     }
   ]
 }

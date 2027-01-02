@@ -282,6 +282,8 @@ export function ingestTravelogue(params: {
       unverifiedCoordinateSpotIds.push(spec.id);
     }
 
+    const resolvedLensCue = spec.lensCue ?? existing?.lensCue;
+
     return {
       ...spotWithoutCoordinateSource,
       name: spec.name,
@@ -292,6 +294,7 @@ export function ingestTravelogue(params: {
       longitude: spec.longitude,
       positionStatus: resolvedPositionStatus,
       ...(resolvedCoordinateSource ? { coordinateSource: resolvedCoordinateSource } : {}),
+      ...(resolvedLensCue ? { lensCue: resolvedLensCue } : {}),
       mapRole: "visited-place" as const,
     };
   });

@@ -277,7 +277,7 @@ export const L2_ANCIENT_TEXTUAL_PATTERNS: readonly RegExp[] = [
 export const L2_LATER_LEGEND_REFERENCE_PATTERNS: readonly RegExp[] = [
   /神功皇后|応神天皇|仲哀天皇|武内宿禰/,
   /宗像三女神|市杵島姫|田心姫|湍津姫|綿津見|阿曇|海人|志賀三神|住吉三神|塩土老翁/,
-  /大己貴|素戔嗚|事代主|少彦名|国常立|豊玉姫|斎宮|審神者|中臣烏賊津/,
+  /大己貴|素[戔盞]嗚|事代主|少彦名|国常立|豊玉姫|斎宮|審神者|中臣烏賊津/,
 ];
 
 export function isL2LaterLegendOnlyToken(token: string): boolean {
@@ -492,6 +492,13 @@ export function isClaimEvidenceExemptOrNegated(
       `${escaped}[^。]{0,12}(?:よりも|とは?一線を画し|ではなく|ではない)`,
     ).test(statement);
     if (isContrastiveExclusion) {
+      return true;
+    }
+    const isUndatedReservation =
+      /(?:制作年代|成立年代|成立経緯|年代(?:・由来|由来)?)[^。]{0,20}(?:不明|不詳|未確認|分からな|分かりません)/.test(
+        statement,
+      );
+    if (isUndatedReservation) {
       return true;
     }
   }

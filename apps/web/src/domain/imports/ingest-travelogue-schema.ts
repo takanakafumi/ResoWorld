@@ -58,6 +58,7 @@ const TravelogueSpotSpecSchema = z.object({
   coordinateSource: CoordinateSourceSchema.optional(),
   addressState: z.string().trim().min(1).optional(),
   addressCity: z.string().trim().min(1).optional(),
+  lensCue: z.string().trim().min(1).optional(),
 });
 
 const TravelogueClaimSpecSchema = z

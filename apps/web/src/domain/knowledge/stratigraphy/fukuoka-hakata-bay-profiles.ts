@@ -1388,4 +1388,139 @@ export const FUKUOKA_HAKATA_BAY_STRATIGRAPHY_PROFILES: readonly SacredSiteStrati
     historicalNature: "B_BEDROCK_CANDIDATE",
     formationModel: "accumulated",
   },
+  {
+    id: "stratigraphy-kushida-shrine",
+    primarySpotNames: ["櫛田神社"],
+    primarySpotIds: ["spot-kushida-shrine"],
+    targetSpotIds: ["spot-kushida-shrine"],
+    targetRegion: "福岡市博多区",
+    spotNames: ["櫛田神社"],
+    title: "博多総鎮守・櫛田神社 中世祇園祭礼と近世〜近代都市記憶集積の層構造",
+    summary:
+      "福岡市博多区上川端町に鎮座する博多総鎮守。天平宝字元年（757年）勧請の社伝は重みC（claimedOrigin）として古代層へは算入せず、正慶2年（1333年）『博多日記』初見と中世祇園祭礼（博多祇園山笠）・元寇遺物（蒙古碇石）、天正15年（1587年）豊臣秀吉の太閤町割りに伴う社殿造営・近世黒田家庇護（『筑前国続風土記』）、さらに近代の句碑・演劇人寄進碑・廉売市場・行幸記念殿が集積した都市記憶の器として、時代層はL4（中世）・L5（近世〜近代）、祈り層はP1・P2・P3・P5として評価する。",
+    currentDeities: "大幡主命（櫛田宮）・天照皇大神（大神宮）・素盞嗚命（祇園宮）",
+    claimedOrigin: {
+      statement:
+        "天平宝字元年（757年）に伊勢国松坂の櫛田神社を勧請したとする社伝由緒（重みCとして古代L2/L3層には算入しない）。",
+      sourceTitle: "櫛田神社社伝由緒（重みC）",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世以降の社伝",
+        targetEra: "天平宝字元年（757年）伝承（一次裏付け未確認）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "正慶2年（1333年）『博多日記』に「櫛田宮」の記載が確認され、中世博多の祇園祭礼（博多祇園山笠）および元寇（蒙古襲来）関連遺物の蒙古碇石、さらに天正15年（1587年）豊臣秀吉による太閤町割りに伴う社殿造営・近世黒田家庇護（『筑前国続風土記』）へと連なる。",
+      sourceTitle: "『博多日記』（1333年）・『筑前国続風土記』・福岡市文化財情報",
+      sourceCategory: "A",
+      certaintyTier: "A",
+      chronology: {
+        compilationEra: "鎌倉末〜近世地誌",
+        targetEra: "1333年〜近世",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "福岡市博多区上川端町1-41に本殿・博多祇園山笠飾り山・福岡県指定天然記念物「櫛田の銀杏（イチョウ）」（夫婦銀杏・御神木）・霊泉鶴の井戸・博多大水道石蓋・花本大神句碑・川上音二郎寄進碑・博多廉売の碑・大正天皇行幸記念殿が現存する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "天正15年（1587年）〜江戸期",
+        description:
+          "天正15年（1587年）豊臣秀吉による太閤町割りと社殿造営、および慶長5年（1600年）頃の博多大水道整備・江戸期黒田家庇護を経て博多の総鎮守空間が整えられた。",
+        certaintyTier: "A",
+      },
+      {
+        era: "明治〜昭和期",
+        description:
+          "明治26年（1893年）花本大神句碑建立（題字：聖福寺住職・東瀛老師）、川上音二郎寄進碑、1918年10月博多廉売市場（博多廉売の碑）、1957年11月大正天皇行幸記念殿移築など都市生活・文化の記憶が集積した。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement:
+        "福岡県指定天然記念物「櫛田の銀杏（イチョウ）」・夫婦銀杏（御神木）・霊泉鶴の井戸（P1 自然・依代として評価し、先史L1層数には算入しない）。",
+      features: [
+        "福岡県指定天然記念物「櫛田の銀杏（イチョウ）」",
+        "夫婦銀杏（御神木）・霊泉鶴の井戸",
+      ],
+      certaintyTier: "A",
+    },
+    clanAndRouteContext: {
+      clans: ["博多町人共同体・山笠衆"],
+      routeAndPoliticalContext:
+        "中世貿易都市博多の祇園祭礼と、近世太閤町割り・黒田家庇護から近代都市活動までを受け止めた地域の記憶を統合する中心空間。",
+      certaintyTier: "A",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
+  {
+    id: "stratigraphy-shitateruhime-shrine",
+    primarySpotNames: ["下照姫神社"],
+    primarySpotIds: ["spot-shitateruhime-shrine"],
+    targetSpotIds: ["spot-shitateruhime-shrine"],
+    targetRegion: "福岡市博多区",
+    spotNames: ["下照姫神社"],
+    title: "博多瓦町・下照姫神社 慶長町割移転・瓦職人守護と住吉頓宮の層構造",
+    summary:
+      "福岡市博多区祇園町8-21に鎮座する下照姫神社。旧社地「吉聖の森」からの社伝由緒は重みC（claimedOrigin）として分離し、慶長5年（1600年）黒田長政による博多瓦町町割りに伴う移転、備前国瓦職人の町守護神・職人信仰（旧称・吉祥天社、良縁信仰）、住吉神社大祭の御旅所（頓宮）、明治45年（1912年）住吉神社摂社化という近世〜近代の都市再編史に基づき、時代層L5・祈り層P2・P3・P5として評価する。",
+    currentDeities: "下照姫・衣通姫・味耜高彦根神",
+    claimedOrigin: {
+      statement:
+        "もと吉聖の森に鎮座し火災で衰退したとの社伝由緒、および住吉神社大祭の御旅所（頓宮）由緒（重みCとして古代・中世層には算入しない）。",
+      sourceTitle: "『下照姫神社御略記』（社伝由緒・重みC）",
+      sourceCategory: "C",
+      certaintyTier: "C",
+      chronology: {
+        compilationEra: "近世以降の社伝",
+        targetEra: "慶長5年（1600年）以前（一次史料未確認）",
+      },
+    },
+    oldestAttestedRecord: {
+      statement:
+        "慶長5年（1600年）、黒田長政による博多瓦町の町割りに伴い現在地へ移転し、備前国から移住した瓦職人の町守護神・職人信仰（旧称・吉祥天社、良縁信仰）および住吉神社大祭の御旅所（頓宮）として祀られ、明治45年（1912年）に住吉神社の摂社となった記録（『下照姫神社御略記』・『福岡県神社誌』）。",
+      sourceTitle: "『下照姫神社御略記』・『福岡県神社誌』",
+      sourceCategory: "B",
+      certaintyTier: "B",
+      chronology: {
+        compilationEra: "近世〜昭和期編纂",
+        targetEra: "慶長5年（1600年）〜明治45年（1912年）",
+      },
+    },
+    oldestCurrentSiteRecord: {
+      statement:
+        "福岡市博多区祇園町8-21に社殿および「下照姫神社御略記」説明板が現存する。",
+      certaintyTier: "A",
+    },
+    reorganizationHistory: [
+      {
+        era: "慶長5年（1600年）",
+        description:
+          "黒田長政による博多瓦町の町割りに伴い現在地へ移転し、備前瓦職人の町守護神として維持された。",
+        certaintyTier: "B",
+      },
+      {
+        era: "明治45年（1912年）",
+        description: "住吉神社の摂社に列せられ、大祭御旅所（頓宮）としての連携が制度的に継承された。",
+        certaintyTier: "A",
+      },
+    ],
+    archaeologyAndNaturalTarget: {
+      statement: "慶長5年（1600年）町割再編後の博多市街地に位置し、旧社地「吉聖の森」の所在地・遺構は未確認。",
+      features: ["旧博多瓦町町割の守護神空間", "住吉神社大祭の御旅所（頓宮）"],
+      certaintyTier: "B",
+    },
+    clanAndRouteContext: {
+      clans: ["備前国移住瓦職人集団・博多瓦町氏子"],
+      routeAndPoliticalContext:
+        "黒田長政の博多町割整備と職人集団移住、ならびに住吉神社大祭の頓宮連携を結節する都市再編社。",
+      certaintyTier: "B",
+    },
+    historicalNature: "B_BEDROCK_CANDIDATE",
+    formationModel: "accumulated",
+  },
 ];

@@ -152,11 +152,12 @@ export const SANCTUARY_COMPLEXES: readonly SanctuaryComplex[] = [
     name: "伊野天照皇大神宮・山田邑斎宮 聖域群",
     region: "福岡県・糟屋郡久山町",
     primarySpotId: "spot-ino-tenshoko-daijingu",
-    summary: "「九州のお伊勢さま」伊野天照皇大神宮と、神功皇后斎宮伝承を伝える山田邑斎宮・審神者社・六所宮跡の複合聖域。",
+    summary: "「九州のお伊勢さま」伊野天照皇大神宮と、神功皇后斎宮伝承を伝える山田邑斎宮・審神者社・六所宮跡、および武内宿禰駐屯伝承の黒男神社（久山町山田）の複合聖域。",
     members: [
       { spotId: "spot-ino-tenshoko-daijingu", role: "primary_precinct", stance: "primary_hub", roleLabel: "本宮（主座）", shortName: "伊野天照皇大神宮" },
       { spotId: "spot-yamada-saigu", role: "ritual_site", stance: "ritual_landmark", roleLabel: "斎宮伝承地", shortName: "山田邑斎宮" },
       { spotId: "spot-saniwa-jinja", role: "ritual_site", stance: "ritual_landmark", roleLabel: "審神者伝承社", shortName: "審神者神社" },
+      { spotId: "spot-kuroo-jinja-hisayama", role: "auxiliary_shrine", stance: "functional_shrine", roleLabel: "武内宿禰駐屯・阿部氏祭祀社", shortName: "黒男神社（久山町山田）" },
       { spotId: "spot-rokushogu-ato", role: "historic_monument", stance: "historic_context", roleLabel: "旧社地遺構", shortName: "六所宮跡" },
     ],
   },
@@ -202,10 +203,11 @@ export const SANCTUARY_COMPLEXES: readonly SanctuaryComplex[] = [
     name: "筑前国一宮 住吉神社 聖域群",
     region: "福岡県・福岡市博多区",
     primarySpotId: "spot-sumiyoshi-hakata",
-    summary: "筑前国一宮住吉神社本宮と、境内に海神綿津見神を併祀する摂社志賀神社から成る博多湾航海神聖域。",
+    summary: "筑前国一宮住吉神社本宮と、境内に海神綿津見神を併祀する摂社志賀神社、および境外摂社・住吉大祭頓宮の下照姫神社から成る博多湾航海神聖域。",
     members: [
       { spotId: "spot-sumiyoshi-hakata", role: "primary_precinct", stance: "primary_hub", roleLabel: "本宮（筑前一宮）", shortName: "住吉神社 本宮" },
       { spotId: "spot-sumiyoshi-shiga-sha", role: "auxiliary_shrine", stance: "functional_shrine", roleLabel: "境内摂社（海神併祀）", shortName: "境内 志賀神社" },
+      { spotId: "spot-shitateruhime-shrine", role: "auxiliary_shrine", stance: "functional_shrine", roleLabel: "境外摂社・住吉大祭頓宮", shortName: "下照姫神社" },
     ],
   },
   {

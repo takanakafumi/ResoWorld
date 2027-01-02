@@ -239,7 +239,7 @@ export const routePoliticsPackTopicMappings: readonly KnowledgePackTopicMapping[
         perspectiveId: "politics",
         label: "近世港湾都市の対外管理と都市神社アーカイブ",
         description:
-          "平戸・出島・長崎奉行所・鞆の浦の近世対外交易・海港網と、諏訪神社・松森天満宮に刻まれた職人尽・五釐金近代水道・公共記憶を対比する",
+          "平戸・出島・長崎奉行所・鞆の浦の近世対外交易・海港網と、諏訪神社・松森天満宮（長崎）および櫛田神社・下照姫神社（博多）に刻まれた職人・町割・近代公共記憶を対比する",
         focus: "maritime-network",
         archetype: "matrix",
         features: ["structural", "narrative"],

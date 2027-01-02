@@ -146,6 +146,13 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       note: "2026年12月13日現地案内板・参拝ノ栞、および『万葉集』巻五（天平2年頃730〜・神亀3年726年山上憶良歌・序）・『肥前国風土記』・『筑前国風土記』逸文（『釈日本紀』所引）・鏡神社宝物明徳2年銘「楊柳観音画像」・応永21年備州長船家助太刀（旧国宝）等の一次根拠に基づく神功皇后伝承地比較記録。",
       reviewStatus: "reviewed",
     },
+    {
+      id: "hisayama-kuroo-field-note",
+      kind: "user-input",
+      title: "博多・久山周辺探索記録（黒男神社・久山町山田）",
+      note: "2027年1月2日整理。久山町教育委員会案内板・「黒男神社由縁の概略」に基づく祭神・武内宿禰、カタ山駐屯伝承（かため山→片山）、武淳川別命・阿部氏系譜伝承、文政8年（1825年）本殿再建の現地記録。",
+      reviewStatus: "reviewed",
+    },
   ],
   viewpoints: [
     {
@@ -542,6 +549,21 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
         verifiedAt: "2026-12-13",
       },
       primarySpotId: "spot-chinkaiseki-hachimangu",
+    },
+    {
+      id: "kuroo-jinja-hisayama",
+      kind: "place",
+      label: "黒男神社（久山町山田）",
+      aliases: ["黒男神社", "黒男神社（久山町山田）", "久山 黒男神社"],
+      description:
+        "福岡県糟屋郡久山町大字山田1283。祭神・武内宿禰。神功皇后の小山田村斎宮設営時に武内宿禰がカタ山（かため山→片山）に駐屯し、武淳川別命の滞在・阿部氏系譜と結びついて祀られたとの地域社伝を伝える。旧社殿焼失後、文政8年（1825年）に本殿を再建。",
+      coordinates: { latitude: 33.652008, longitude: 130.483932 },
+      coordinateSource: {
+        provider: "gsi-geocoder",
+        reference: "国土地理院ジオコーダ 福岡県糟屋郡久山町大字山田1283（黒男神社）",
+        verifiedAt: "2027-01-02",
+      },
+      primarySpotId: "spot-kuroo-jinja-hisayama",
     },
   ],
   assertions: [
@@ -1069,6 +1091,32 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
       reviewStatus: "reviewed",
       note: "子負ヶ原「鎮懐石」信仰と神亀3年（726年）山上憶良『万葉集』巻五長歌・反歌および『筑前国風土記』逸文の奈良時代文献比定地。安政6年九州最古の万葉歌碑を現社地（昭和11年遷座）に伝承。",
     },
+    {
+      id: "jingu-043",
+      subjectId: "takenouchi-no-sukune",
+      predicate: "enshrined_at",
+      objectId: "kuroo-jinja-hisayama",
+      relationFamily: "enshrinement",
+      nature: "reviewed-reference",
+      viewpointIds: ["jingu-chikushi-spatial-view"],
+      sourceIds: ["hisayama-kuroo-field-note"],
+      confidence: "medium",
+      reviewStatus: "reviewed",
+      note: "神功皇后の小山田村斎宮設営時に武内宿禰がカタ山（かため山→片山）へ駐屯し、阿部氏系譜と結びついて黒男神として祀られたとする地域社伝（『日本書紀』小山田邑比定の一次裏付けは未確定）。",
+    },
+    {
+      id: "jingu-044",
+      subjectId: "kuroo-jinja-hisayama",
+      predicate: "associated_with",
+      objectId: "yamada-saigu",
+      relationFamily: "association",
+      nature: "reviewed-reference",
+      viewpointIds: ["jingu-chikushi-spatial-view"],
+      sourceIds: ["hisayama-kuroo-field-note"],
+      confidence: "medium",
+      reviewStatus: "reviewed",
+      note: "久山町山田の山田邑斎宮伝承地・審神者神社・伊野天照皇大神宮と並ぶ王権伝承・氏族由緒接続社。",
+    },
   ],
   presets: [
     {
@@ -1090,6 +1138,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
         "mishima-shrine",
         "hamao-shrine",
         "yamada-saigu",
+        "kuroo-jinja-hisayama",
         "koseki-miya",
         "oyamada-saigu-koga",
         "oka-minato-shrine",
@@ -1119,7 +1168,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
           id: "jingu-chikushi-birth-corridor",
           label: "神功皇后・筑紫八幡誕生回廊",
           description:
-            "橿日宮（香椎宮・古宮大明神社）・香椎潟（御島神社・濱男神社）・名島神社での沙庭神託と三女神奉斎から、久山・山田邑斎宮と審神者神社・伊野天照皇大神宮、古賀・小山田斎宮と皇石宮、応神天皇御降誕地・宇美八幡宮、御胞衣を洗った奥宮・御胞衣ヶ浦、筥崎宮元宮の大分八幡宮、胞衣を納めた筥崎宮、渡海祈願の宮地嶽神社、戦勝祈願の大己貴神社、さらに松浦・糸島の加唐島・鏡神社・鏡山・玉島神社・鎮懐石八幡宮を結ぶ筑紫・玄界灘の聖地回廊。",
+            "橿日宮（香椎宮・古宮大明神社）・香椎潟（御島神社・濱男神社）・名島神社での沙庭神託と三女神奉斎から、久山・山田邑斎宮と審神者神社・伊野天照皇大神宮・黒男神社、古賀・小山田斎宮と皇石宮、応神天皇御降誕地・宇美八幡宮、御胞衣を洗った奥宮・御胞衣ヶ浦、筥崎宮元宮の大分八幡宮、胞衣を納めた筥崎宮、渡海祈願の宮地嶽神社、戦勝祈願の大己貴神社、さらに松浦・糸島の加唐島・鏡神社・鏡山・玉島神社・鎮懐石八幡宮を結ぶ筑紫・玄界灘の聖地回廊。",
           displayMode: "focus-only",
           epistemicRole: "canonical_itinerary",
           contextEntityIds: ["chuai-tenno", "jingu-kogo", "ojin-tenno", "takenouchi-no-sukune", "nakatomi-ikatsuomi"],
@@ -1131,6 +1180,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "yamada-saigu",
             "saniwa-jinja",
             "ino-tenshoko-daijingu",
+            "kuroo-jinja-hisayama",
             "koseki-miya",
             "oyamada-saigu-koga",
             "umi-hachimangu",
@@ -1154,6 +1204,7 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "yamada-saigu": "yamada-saigu",
             "saniwa-jinja": "saniwa-jinja",
             "ino-tenshoko-daijingu": "ino-tenshoko-daijingu",
+            "kuroo-jinja-hisayama": "kuroo-jinja-hisayama",
             "koseki-miya": "koseki-miya",
             "oyamada-saigu-koga": "oyamada-saigu-koga",
             "umi-hachimangu": "umi-hachimangu",
@@ -1179,6 +1230,8 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "jingu-018",
             "jingu-019",
             "jingu-020",
+            "jingu-043",
+            "jingu-044",
             "jingu-021",
             "jingu-022",
             "jingu-008",
@@ -1213,6 +1266,10 @@ export const jinguKogoLegendPack = LensKnowledgePackSchema.parse({
             "hamao-shrine": {
               question: "海上の御島神社を陸側から遥拝する濱男神社の祭祀構造は、香椎潟の古代景観の中でどのように機能していたか？",
               reason: "御島神社への陸上からの参拝・遥拝拠点であり、海と陸を繋ぐ祭祀の相関構造を伝える古社。",
+            },
+            "kuroo-jinja-hisayama": {
+              question: "久山町山田の黒男神社は、神功皇后・武内宿禰の王権伝承（カタ山駐屯）を武淳川別命・阿部氏の地域系譜由緒へどのように接続しているか？",
+              reason: "『日本書紀』小山田邑斎宮記事の久山比定と阿部氏系譜の一次史料根拠を切り分けつつ、文政8年再建社と地域氏神信仰の重層を読み解く拠点。",
             },
             "koseki-miya": {
               question: "社殿背後に鎮座する巨石「皇石」と沖の井戸は、神功皇后の軍議・出陣伝承とどのような地政学的関係を持つか？",
